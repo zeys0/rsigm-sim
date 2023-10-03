@@ -37,6 +37,7 @@
                   <th>Tipe</th>
                   <th>Spesialis</th>
                   <th>Hak Akses</th>
+                  <th>BPJS</th>
                   <th><i class="icon-grid"></i></th>
                 </tr>
               </thead>
@@ -117,6 +118,15 @@
                   </select>
                 </div>
               </div>
+              <div class="form-group form-inline">
+                <label for="dpjp_bpjs" class="col-md-4 col-form-label" style="text-align:left;">Dokter BPJS</label>
+                <div class="col-md-8 p-0">
+                  <select name="dpjp_bpjs" id="dpjp_bpjs" class="form-control select2" style="width: 100%;" placeholder='Pilih Dokter BPJS'>
+                  </select>
+                  <input id="kode_dokter_bpjs" name="kode_dokter_bpjs" type="hidden">
+                  <input id="nama_dokter_bpjs" name="nama_dokter_bpjs" type="hidden">
+                </div>
+              </div>
             </div>
           </div>
         </form>
@@ -141,6 +151,8 @@
   });
 
   $(document).ready(function () {
+    getDokterBpjs();
+
     var tabel = $('#tabel-data').DataTable({
       paginate: true,
       info: true,
@@ -161,6 +173,7 @@
         { data: 'tipe',             width: '100px'  },
         { data: 'nama_spesialis',   width: '100px'  },
         { data: 'nama_hak_akses',   width: '100px'  },
+        { data: 'nama_dokter_bpjs'  },
         { data: 'action',           width: '50px',  class: 'text-center', orderable: false, searchable: false }
       ]
     });
@@ -197,6 +210,7 @@
       $('#tipe').val($(this).data('tipe')).trigger('change');
       $('#spesialis_id').val($(this).data('spesialis')).trigger('change');
       $('#hak_akses').val($(this).data('hakakses')).trigger('change');
+      $('#dpjp_bpjs').val($(this).data('kodebpjs')).trigger('change');
       $('#btn-simpan').removeAttr('disabled');
       $('#form-detail').parsley().validate();
       $('#modal-detail').modal('show');
@@ -294,6 +308,46 @@
         }).submit();
       }
     });
+
+    $('#dpjp_bpjs').on('change', function() {
+      $('#kode_dokter_bpjs').val('');
+      $('#nama_dokter_bpjs').val('');
+
+      if ($('#dpjp_bpjs').val() != null) {
+        var data = $('#dpjp_bpjs').select2('data')
+        $('#kode_dokter_bpjs').val(data[0].id);
+        $('#nama_dokter_bpjs').val(data[0].text);
+      }
+    });
   });
+
+  function getDokterBpjs() {
+    var tanggal = new Date;
+    $.ajax({
+      type: 'ajax',
+      method: 'GET',
+      url: '{{ url("/bpjsService/cariDpjpPoli") }}',
+      data: {
+        'tglSep': tanggal.toLocaleString('sv').substr(0, 10),
+        'poli_bpjs': 'IGD'
+      },
+      async: true,
+      success: function (response) {
+        if (response.code==200) {
+          var addOption;
+          for (let index = 0; index < response.data.list.length; index++) {
+            addOption = addOption + '<option value="' + response.data.list[index].kode + '">' + response.data.list[index].nama + '</option>';
+          }
+          $('#dpjp_bpjs').html(addOption);
+          $('#dpjp_bpjs').val(null).trigger('change');
+        } else {
+          console.log("DPJP tidak ditemukan.");
+        }
+      },
+      error: function () {
+        console.log("Error get DPJP");
+      }
+    });
+  };
 </script>
 @endpush

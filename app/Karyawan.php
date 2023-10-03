@@ -27,7 +27,9 @@ class Karyawan extends Model
         'users_groups_id',
         'email',
         'spesialis_id',
-        'deposit'
+        'deposit',
+        'kode_dokter_bpjs',
+        'nama_dokter_bpjs'
     ];
 
     protected $hidden = [

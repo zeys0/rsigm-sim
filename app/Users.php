@@ -36,7 +36,9 @@ class Users extends Model
         'name',
         'users_groups_id',
         'deposit',
-        'spesialis_id'
+        'spesialis_id',
+        'kode_dokter_bpjs',
+        'nama_dokter_bpjs'
     ];
 
     protected $hidden = [

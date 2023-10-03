@@ -54,13 +54,15 @@ class KaryawanController extends Controller
 
             $resultCreate = Karyawan::create(
                 [
-                    'email'         => $request->email,
-                    'username'      => $request->nomor_induk,
-                    'password'      => bcrypt($request->nomor_induk),
-                    'name'          => $request->nama,
-                    'tipe'          => $request->tipe,
-                    'spesialis_id'  => $request->spesialis ? $request->spesialis : null,
-                    'users_groups_id' => $request->hak_akses
+                    'email'             => $request->email,
+                    'username'          => $request->nomor_induk,
+                    'password'          => bcrypt($request->nomor_induk),
+                    'name'              => $request->nama,
+                    'tipe'              => $request->tipe,
+                    'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
+                    'users_groups_id'   => $request->hak_akses,
+                    'kode_dokter_bpjs'  => $request->kode_dokter_bpjs,
+                    'nama_dokter_bpjs'  => $request->nama_dokter_bpjs
                 ]
             );
 
@@ -109,12 +111,14 @@ class KaryawanController extends Controller
             $resultUpdate = Karyawan::where('id', '=', $request->id)
                 ->update(
                     [
-                        'name'         => $request->nama,
-                        'email'        => $request->email,
-                        'username'     => $request->nomor_induk,
-                        'tipe'         => $request->tipe,
-                        'spesialis_id' => $request->spesialis ? $request->spesialis : null,
-                        'users_groups_id' => $request->hak_akses
+                        'name'              => $request->nama,
+                        'email'             => $request->email,
+                        'username'          => $request->nomor_induk,
+                        'tipe'              => $request->tipe,
+                        'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
+                        'users_groups_id'   => $request->hak_akses,
+                        'kode_dokter_bpjs'  => $request->kode_dokter_bpjs,
+                        'nama_dokter_bpjs'  => $request->nama_dokter_bpjs
                     ]
                 );
 
@@ -180,6 +184,8 @@ class KaryawanController extends Controller
                                     data-tipe="'            . $data->tipe               . '"
                                     data-spesialis="'       . $data->spesialis_id       . '"
                                     data-hakakses="'        . $data->users_groups_id    . '"
+                                    data-kodebpjs="'        . $data->kode_dokter_bpjs   . '"
+                                    data-namabpjs="'        . $data->nama_dokter_bpjs   . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
                                     data-id="'              . $data->id                 . '"
@@ -187,6 +193,8 @@ class KaryawanController extends Controller
                                     data-nama="'            . $data->name               . '"
                                     data-email="'           . $data->email              . '"
                                     data-tipe="'            . $data->tipe               . '"
+                                    data-kodebpjs="'        . $data->kode_dokter_bpjs   . '"
+                                    data-namabpjs="'        . $data->nama_dokter_bpjs   . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
                 }
