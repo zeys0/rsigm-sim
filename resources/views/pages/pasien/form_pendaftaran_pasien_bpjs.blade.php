@@ -109,6 +109,18 @@
                         </select>
                       </div>
                     </div>
+
+                    <div class="form-group form-inline" id="option_dokter">
+                      <label for="dokter_id" class="col-md-4 col-form-label" style="text-align: left;">Nama Dokter</label>
+                      <div class="col-md-8 p-0">
+                        <select id="dokter_id" name="dokter_id" class="form-control-sm select2" style="width: 100%">
+                          <option value="" selected>-- Pilih Dokter --</option>
+                          @foreach ($dokterList as $dokter)
+                            <option value="{{ $dokter->id }}">{{ $dokter->name }}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;"></label>
                       <div class="col-md-8 p-0">

@@ -24,7 +24,9 @@ class User extends Authenticatable
         'users_groups_id',
         'deposit',
         'tipe',
-        'spesialis_id'
+        'spesialis_id',
+        'kode_dokter_bpjs',
+        'nama_dokter_bpjs'
     ];
 
     protected $hidden = [
