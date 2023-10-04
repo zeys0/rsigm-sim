@@ -85,7 +85,7 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responseive">
-                        <table class="table">
+                        <table class="table" id="table_transaksi">
                             <thead>
                                 <th>No</th>
                                 <th class="text-center">Tanggal</th>
@@ -228,6 +228,15 @@
                         '</tr>';
                 }
                 $('#transaksi_terakhir').html(table);
+                $('#table_transaksi').DataTable(
+                  {
+                    paginate: true,
+                    info: true,
+                    sort: true,
+                    processing: true,
+                    pageLength: 5
+                  }
+                );
                 $('#overlay').hide();
             }
         });
