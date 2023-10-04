@@ -244,5 +244,17 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('dataPasienJenis', PasienJenis::orderBy('nama_pasien_jenis')->get());
             }
         );
+
+        View::composer(
+            'pages.tindakan.form_tindakan_lab_dental_rujukan',
+            function ($view) {
+                // $listTindakan = MasterTindakan::whereHas('masterTarif', function($masterTarif) {
+                //     $masterTarif->where('lab_cost', '>', 0);
+                // })
+                $listTindakan = MasterTarif::where('lab_cost', '>', 0)->get();
+                $view->with('listTindakan', $listTindakan);
+            }
+        );
+
     }
 }
