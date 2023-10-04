@@ -317,7 +317,7 @@ class MahasiswaController extends Controller
     public function getTransaksiTerakhir($id, LogDepositRepository $logDepositRepository)
     {
 
-        $LogDeposit = $logDepositRepository->getDepositWithTindakanHistory($id, 10);
+        $LogDeposit = $logDepositRepository->getDepositWithTindakanHistory($id);
 
         foreach ($LogDeposit as $LogDeposits) {
             $LogDeposits->saldo = $logDepositRepository->getSaldo($LogDeposits->tanggal, $LogDeposits->mahasiswa_id);
