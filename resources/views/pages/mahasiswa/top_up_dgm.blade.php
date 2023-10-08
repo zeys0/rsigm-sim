@@ -219,7 +219,7 @@
                                 "<td>"+ tindakan +"</td>"+
                                 "<td class='text-right'>"+numeral(data.dataTransaksi[i].deposit_in).format('0,0')+"</td>"+
                                 "<td class='text-right'>"+numeral(data.dataTransaksi[i].deposit_out).format('0,0')+"</td>"+
-                                "<td class='text-right'>"+numeral(data.dataTransaksi[i].saldo).format('0,0')+"</td>"+
+                                "<td class='text-right'>"+numeral(data.dataTransaksi[i].sisa_saldo).format('0,0')+"</td>"+
                                 "</tr>";
                     }
                 } else {
