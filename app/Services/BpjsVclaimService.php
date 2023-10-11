@@ -13,9 +13,9 @@ class BpjsVclaimService
     protected $bpjsVclaimRepository;
     use BpjsTraits;
 
-    public function __construct(BpjsVclaimRepository $bpjsVclaimRepository)
+    public function __construct()
     {
-        $this->bpjsVclaimRepository = $bpjsVclaimRepository;
+        $this->bpjsVclaimRepository = new BpjsVclaimRepository();
     }
 
     /**
@@ -447,5 +447,14 @@ class BpjsVclaimService
         $akhir   = date('Y-m-d', strtotime($request->akhir));
         $getData= $this->requestGetBpjs('/Monitoring/Kunjungan/Tanggal/' . $akhir . '/JnsPelayanan/' . $request->filter);
         return $getData;
+    }
+
+    function getICareFKRTL($request) {
+        $requestBody = [
+            "param" => $request->no_kartu,
+            "kodedokter" => auth()->kode_dokter_bpjs
+        ];
+        $postData = $this->requestPostBpjsICare(config('bpjs.icare_url'), $requestBody);
+        return $postData;
     }
 }

@@ -6,4 +6,5 @@ return [
     'cons_pwd' => env('BPJS_CONS_PWD', null),
     'user_key' => env('BPJS_USER_KEY', null),
     'kode_pk' => env('BPJS_KODE_PK', null),
+    'icare_url' => env('ICARE_BASE_URL', null),
 ];

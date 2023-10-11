@@ -19,6 +19,40 @@ trait BpjsTraits
         }
     }
 
+    public function requestPostBpjsICare($suburl, $request)
+    {
+        try{
+            $xTimestamp = $this->craeteTimestamp();
+            $ch = curl_init();
+            $body = json_encode($request);
+            curl_setopt($ch, CURLOPT_URL, $suburl);
+            curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.13) Gecko/20080311 Firefox/2.0.0.13');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt(
+                $ch,
+                CURLOPT_HTTPHEADER,
+                [
+                    'Content-Type: Application/json',
+                    'Accept: application/json',
+                    'X-cons-id:' . config('bpjs.cons_id'),
+                    'X-timestamp:' . $xTimestamp,
+                    'X-signature:' . $this->createSign($xTimestamp, config('bpjs.cons_id')),
+                    'user_key:' .config('bpjs.user_key')
+                ]
+            );
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+            $output = curl_exec($ch);
+            curl_close($ch);
+            return $this->responseDataBpjs(json_decode($output), $xTimestamp);
+        } catch (\Exception $e) {
+            $statusError['flag'] = 'RSUD Middleware Webservice';
+            $statusError['result'] = 'Communication Errors With BPJS Kesehatan Webservice';
+            $statusError['data'] = $e;
+            return response()->json($statusError, 400);
+        }
+    }
+
     public function requestPostBpjs($suburl, $request)
     {
         try{

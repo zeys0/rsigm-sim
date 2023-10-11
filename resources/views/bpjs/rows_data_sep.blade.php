@@ -27,6 +27,11 @@
         <button id="btn-hapus" class="btn btn-xs btn-danger" data-id="{{ $data[$i]['noSep'] }}">
           <i class="icon-trash"></i>
         </button>
+        @if(auth()->user()->kode_dokter_bpjs != null)
+        <button id="btn-icare" class="btn btn-xs btn-success" data-no-kartu="{{$data[$i]['noKartu']}}" data-id="{{ $data[$i]['noSep'] }}">
+          icare
+        </button>
+        @endif
       </div>
     </td>
     @else
