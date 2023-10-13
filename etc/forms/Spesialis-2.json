@@ -233,52 +233,5 @@
         ]
       }
     ]
-  },
-  "7. Pemeriksaan Fisik": {
-    "type": "normal",
-    "content": [
-      [
-        {
-          "type": "column_title",
-          "label": "Pemeriksaan Fisik"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "TD",
-          "name": "td",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "unit": "x/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "BB",
-          "name": "bb",
-          "unit": "kg"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "TB",
-          "name": "tb",
-          "unit": "cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Kesadaran",
-          "name": "kesadaran",
-          "unit": "GCS"
-        }
-      ]
-    ]
   }
 }
