@@ -452,7 +452,7 @@ class BpjsVclaimService
     function getICareFKRTL($request) {
         $requestBody = [
             "param" => $request->no_kartu,
-            "kodedokter" => auth()->kode_dokter_bpjs
+            "kodedokter" => (int) auth()->user()->kode_dokter_bpjs
         ];
         $postData = $this->requestPostBpjsICare(config('bpjs.icare_url'), $requestBody);
         return $postData;
