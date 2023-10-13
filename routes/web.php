@@ -996,6 +996,12 @@ Route::group(
             }
         );
 
+         Route::prefix('i-care')->group(
+            function () {
+                    Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
+            }
+        );
+
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');

@@ -196,6 +196,31 @@
         let url = "{{ url('/bpjsService/printSep/') }}/" + $(this).data('id');
         window.open(url, '_blank');
       });
+
+      $('#tabel-data').on('click', '#btn-icare', function () {
+        $('#overlay').show();
+        $.ajax({
+          url: "{{action('ICareController@getBPJSUrl')}}",
+          type: 'GET',
+          data: {
+            no_kartu : $(this).data('no-kartu')
+          },
+          success: (res) => {
+            if (res.code != 200) {
+              return swal({
+                title: "Gagal membuka I-Care",
+                text: res.message,
+                icon: 'error'
+              })
+            }
+            window.open(res.data.url, '_blank');
+          },
+          error: (err) => {
+            console.log(err);
+          },
+          complete: () => $('#overlay').hide()
+        });
+      });
     });
   </script>
 @endpush
