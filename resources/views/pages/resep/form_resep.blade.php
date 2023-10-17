@@ -11,9 +11,9 @@
             <th style="text-align: left; width: 200px;">Nama Obat</th>
             <th style="text-align: left;">Dosis</th>
             <th style="text-align: left;">Jumlah</th>
-            <th style="text-align: left;">Cara Pemberian</th>
-            <th style="text-align: left;">Waktu Pemberian</th>
-            <th style="text-align: left;">Harga</th>
+            <th style="text-align: left;">Satuan</th>
+            <th style="text-align: left;">ETiket</th>
+            <th style="text-align: left;">Keterangan</th>
             <th style="text-align: center; width: 40px;">
               <i class="icon-grid"></i>
             </th>
