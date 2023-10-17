@@ -43,7 +43,11 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        // Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+        Route::prefix('select2')->group(
+            function () {
+                Route::get('pencarianObat', 'MasterObatController@select2');
+            }
+        );
 
         Route::prefix('logRekamMedis')->group(
             function () {
