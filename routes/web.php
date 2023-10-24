@@ -191,6 +191,9 @@ Route::group(
                         Route::prefix('organisasi')->group(
                             function () {
                                 Route::get('/', 'SatuSehatOrganisasiController@index');
+                                Route::post('store', 'SatuSehatOrganisasiController@store');
+                                Route::post('data', 'SatuSehatOrganisasiController@data');
+                                Route::put('update/{id}', 'SatuSehatOrganisasiController@update');
                             }
                         );
 
