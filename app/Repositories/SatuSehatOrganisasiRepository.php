@@ -9,23 +9,18 @@ class SatuSehatOrganisasiRepository
 {
     public function createOrganisasi(
         $name,
-        $internalCode,
+        $id_organisasi,
         $reference,
-        $phone,
-        $email,
-        $website,
-        $type
+        $type,
+        $status
     ) {
         return SatuSehatOrganisasi::create(
             [
                 'nama' => $name,
-                'organisasi_id' => 'a21-231sa',
-                'kode_internal' => $internalCode,
+                'organisasi_id' => $id_organisasi,
                 'referensi_id' => $reference,
-                'telepon' => $phone,
-                'email' => $email,
-                'website' => $website,
                 'tipe' => $type,
+                'status' => $status
             ]
         );
     }
@@ -33,24 +28,17 @@ class SatuSehatOrganisasiRepository
     public function updateOrganisasi(
         $id,
         $name,
-        $internalCode,
         $reference,
-        $phone,
-        $email,
-        $website,
-        $type
+        $type,
+        $status
     ) {
         return SatuSehatOrganisasi::where('id', $id)
             ->update(
                 [
                     'nama' => $name,
-                    'organisasi_id' => 'a21-231sa',
-                    'kode_internal' => $internalCode,
                     'referensi_id' => $reference,
-                    'telepon' => $phone,
-                    'email' => $email,
-                    'website' => $website,
                     'tipe' => $type,
+                    'status' => $status
                 ]
             );
     }

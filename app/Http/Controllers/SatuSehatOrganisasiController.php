@@ -8,6 +8,8 @@ use App\Services\SatuSehatOrganisasiService;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\DataTables;
 use App\Http\Traits\SatuSehatTraits;
+use Composer\XdebugHandler\Status;
+use Illuminate\Support\Arr;
 
 class SatuSehatOrganisasiController extends Controller
 {
@@ -15,12 +17,6 @@ class SatuSehatOrganisasiController extends Controller
 
     public function index()
     {
-        $id = '33b5f5a7-e54e-4496-abf5-04b68a39a84e';
-        $body = '';
-        // $getData = $this->requestGetSatuSehat('Organization/'.$id, '');
-        $postData = $this->requestPostSatuSehat('Organization', $body);
-
-        // dd($getData);
         $typeList = [
             [
                 'id' => 0,
@@ -97,15 +93,15 @@ class SatuSehatOrganisasiController extends Controller
             $request->all(),
             [
                 'name' => 'required',
-                'internalCode' => 'required',
                 'reference' => 'required',
                 'type' => 'required',
+                'status' => 'required',
             ],
             [
                 'name.required' => 'Nama wajib diisi',
-                'internalCode.required' => 'Kode internal wajib diisi',
                 'reference.required' => 'Id Referensi wajib diisi',
                 'type.required' => 'Tipe organisasi wajib diisi',
+                'status.required' => 'Status organisasi wajib diisi',
             ]
         );
 
@@ -116,14 +112,67 @@ class SatuSehatOrganisasiController extends Controller
             ];
         }
 
-        $res = $satuSehatOrganisasiService->create($request);
+        if ($request->type == 'prov') {
+            $display = 'Healthcare Provider';
+        } elseif ($request->type == 'dept') {
+            $display = 'Hospital Department';
+        } elseif ($request->type == 'team') {
+            $display = 'Organizational Team';
+        } elseif ($request->type == 'govt') {
+            $display = 'Government';
+        } elseif ($request->type == 'ins') {
+            $display = 'Insurance Company';
+        } elseif ($request->type == 'pay') {
+            $display = 'Payer';
+        } elseif ($request->type == 'edu') {
+            $display = 'Educational Institute';
+        } elseif ($request->type == 'reli') {
+            $display = 'Religious Institution';
+        } elseif ($request->type == 'crs') {
+            $display = 'Clinical Research Sponsor';
+        } elseif ($request->type == 'cg') {
+            $display = 'Community Group';
+        } elseif ($request->type == 'bus') {
+            $display = 'Non-Healthcare Business or Corporation';
+        } elseif ($request->type == 'other') {
+            $display = 'Other';
+        }
+
+        if ($request->status == 'active') {
+            $status = true;
+        } else {
+            $status = false;
+        }
+
+        $requestBody = array(
+            "resourceType" => "Organization",
+            "active" => $status,
+            "type" => array(
+                array(
+                    "coding" => array(
+                        array(
+                            "system" => "http://terminology.hl7.org/CodeSystem/organization-type",
+                            "code" => $request->type,
+                            "display" => $display
+                        )
+                    )
+                )
+            ),
+            "name" => $request->name,
+            "partOf" => array(
+                "reference" => "Organization/".$request->reference
+            )
+        );
+        $postData = $this->requestPostSatuSehat('Organization', $requestBody);
+        $id_organisasi = $postData->id;
+
+        $res = $satuSehatOrganisasiService->create($request, $id_organisasi);
         return response()->json($res);
     }
 
     public function data()
     {
         $dataOrganisasi = SatuSehatOrganisasi::get();
-        // dd($dataOrganisasi);
         return Datatables::of($dataOrganisasi)
             ->addColumn(
                 'action',
@@ -131,13 +180,11 @@ class SatuSehatOrganisasiController extends Controller
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning"
                                     data-id="'      . $data->id      . '"
+                                    data-organizationid="'      . $data->organisasi_id      . '"
                                     data-name="'    . $data->nama    . '"
-                                    data-internalcode="'    . $data->kode_internal    . '"
                                     data-reference="'    . $data->referensi_id    . '"
-                                    data-phone="'    . $data->telepon    . '"
-                                    data-email="'    . $data->email    . '"
-                                    data-website="'    . $data->website    . '"
                                     data-type="'    . $data->tipe    . '"
+                                    data-status="'    . $data->status    . '"
                                     ><i class="icon-note"></i></button>
                             </div>';
                 }
@@ -148,20 +195,19 @@ class SatuSehatOrganisasiController extends Controller
 
     public function update(Request $request, SatuSehatOrganisasiService $satuSehatOrganisasiService)
     {
-        // dd($request);
         $validator = Validator::make(
             $request->all(),
             [
                 'name' => 'required',
-                'internalCode' => 'required',
                 'reference' => 'required',
                 'type' => 'required',
+                'status' => 'required',
             ],
             [
                 'name.required' => 'Nama wajib diisi',
-                'internalCode.required' => 'Kode internal wajib diisi',
                 'reference.required' => 'Id Referensi wajib diisi',
                 'type.required' => 'Tipe organisasi wajib diisi',
+                'status.required' => 'Status organisasi wajib diisi',
             ]
         );
 
@@ -171,6 +217,62 @@ class SatuSehatOrganisasiController extends Controller
                 'title' => $validator->getMessageBag()->first(),
             ];
         }
+
+        if ($request->type == 'prov') {
+            $display = 'Healthcare Provider';
+        } elseif ($request->type == 'dept') {
+            $display = 'Hospital Department';
+        } elseif ($request->type == 'team') {
+            $display = 'Organizational Team';
+        } elseif ($request->type == 'govt') {
+            $display = 'Government';
+        } elseif ($request->type == 'ins') {
+            $display = 'Insurance Company';
+        } elseif ($request->type == 'pay') {
+            $display = 'Payer';
+        } elseif ($request->type == 'edu') {
+            $display = 'Educational Institute';
+        } elseif ($request->type == 'reli') {
+            $display = 'Religious Institution';
+        } elseif ($request->type == 'crs') {
+            $display = 'Clinical Research Sponsor';
+        } elseif ($request->type == 'cg') {
+            $display = 'Community Group';
+        } elseif ($request->type == 'bus') {
+            $display = 'Non-Healthcare Business or Corporation';
+        } elseif ($request->type == 'other') {
+            $display = 'Other';
+        }
+
+        if ($request->status == 'active') {
+            $status = true;
+        } else {
+            $status = false;
+        }
+
+        $id_organisasi = $request->organisasi_id;
+
+        $requestBody = array(
+            "resourceType" => "Organization",
+            "id" => $id_organisasi,
+            "active" => $status,
+            "type" => array(
+                array(
+                    "coding" => array(
+                        array(
+                            "system" => "http://terminology.hl7.org/CodeSystem/organization-type",
+                            "code" => $request->type,
+                            "display" => $display
+                        )
+                    )
+                )
+            ),
+            "name" => $request->name,
+            "partOf" => array(
+                "reference" => "Organization/".$request->reference
+            )
+        );
+        $updateData = $this->requestUpdateSatuSehat('Organization', $requestBody, $id_organisasi);
 
         $res = $satuSehatOrganisasiService->update($request);
         return response()->json($res);
