@@ -89,44 +89,33 @@
     // $('.select2resep').select2();
   });
 
-  var listObat{{$riwayatPasien->id}} = '';
-
-  @foreach($obatList as $obatList2)
-    listObat{{$riwayatPasien->id}} += "<option value='{{ $obatList2->id }}' data-harga='{{ $obatList2->harga_jual ?? 'Data belum tersedia' }}'>{{ $obatList2->nama_obat }}</option>";
-  @endforeach ;
-
-  var selectObat{{$riwayatPasien->id}} = '<select class="form-control select-obat custom-input select2resep"  name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
-    '<option value="" selected>-- Pilih Obat --</option>' +
-    listObat{{ $riwayatPasien->id }} +
-    '</select>';
-
   function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) {
     var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
     var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
-                      '<td style="padding: 2px 2px !important;"><select class="form-control select-obat custom-input select2resep"  name="id_obat[]" onchange="addHarga{{$riwayatPasien->id}}(this)">' +
-                        '</select>' + 
+                      '<td style="padding: 2px 2px !important;">' +
+                        '<select class="form-control select-obat select2resep"  name="id_obat[]" onchange="pilihObat(this)">' +
+                        '</select>' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="dosis_obat[]">' +
+                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="dosis_obat[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control custom-input text-right" name="jumlah_obat[]" min="1" onkeyup="changeHarga' + riwayatId + '(this)">' +
+                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control text-right" name="jumlah_obat[]" min="1" onkeyup="hitungSemua(this)">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="nama_satuan[]">' +
-                        '<input type="hidden" name="satuan_id[]">' +
+                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="nama_satuan[]">' +
+                        '<input type="text" class="form-control" name="satuan_id[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                          '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="etiket[]">' +
+                          '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="etiket[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="keterangan[]">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="cara_pemberian_obat[]">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control custom-input" name="waktu_pemberian_obat[]">' +
-                        '<input type="text" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;" class="form-control custom-input harga' + riwayatId + ' text-right" name="harga" disabled>' +
-                        '<input type="text" class="form-control harga-asli' + riwayatId + ' text-right" name="harga_obat[]" hidden>' +
-                        '<input type="hidden" name="nama_obat[]" class="nama-obat">' +
+                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="keterangan[]">' +
+                        '<input type="text" class="form-control" name="cara_pemberian_obat[]">' +
+                        '<input type="text" class="form-control" name="waktu_pemberian_obat[]">' +
+                        '<input type="text" class="form-control" name="harga_obat[]">' +
+                        '<input type="text" class="form-control" name="nama_obat[]">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
                         '<button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="' + action +';">' +
@@ -135,6 +124,7 @@
                       '</td>'+
                     '</tr>';
     $('#tabel-data-obat-' + riwayatId + ' tr:last').before(tambah);
+
     $('.select2resep').select2({
       ajax: {
         url: '{{ url("/select2/pencarianObat") }}',
@@ -167,7 +157,7 @@
           'Satuan : ' + data.master_obat_satuan['nama_satuan'] + '<br>' +
           'Harga : Rp. ' + numeral(data.harga_jual).format();
       }
-      return '<b>' + data.text + '</b><br>' + 
+      return '<b>' + data.text + '</b><br>' +
         'Harga : Rp. ' + numeral(data.harga_jual).format();
     };
   }
@@ -234,61 +224,35 @@
       }
     };
 
-  function addHarga{{ $riwayatPasien->id }}(select){
-    var hargaSatuan = $(select).find(':selected').data('harga');
-    var jumlahObat = $(select).closest("tr").find("input.jumlah-obat").val();
-    var namaObat =  $(select).find(':selected').html();
-    var hargaTotal = ( hargaSatuan * jumlahObat );
-    var hargaRibuan = numeral(hargaTotal).format('0,0');
-    $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
-    $(select).closest("tr").find("input.harga-asli{{ $riwayatPasien->id }}").val(hargaTotal);
-    $(select).closest("tr").find("input.nama-obat").val(namaObat);
-    calculateSum{{ $riwayatPasien->id }}();
+  function pilihObat(a) {
+    let data = $(a).find(':selected').data();
+    let parent = a.parentNode.parentNode;
+    console.log(data);
+    console.log(parent);
+    parent.getElementsByTagName("input")[1].value = 1;
+    parent.getElementsByTagName("input")[2].value = data.data.master_obat_satuan.nama_satuan;
+    parent.getElementsByTagName("input")[3].value = data.data.master_obat_satuan.id;
+    parent.getElementsByTagName("input")[8].value = data.data.harga_jual;
+    parent.getElementsByTagName("input")[9].value = data.data.text;
+    hitungSemua(a);
   };
 
-  function changeHarga{{ $riwayatPasien->id }}(select){
-    var hargaSatuan = $(select).closest("tr").find(':selected').data('harga');
-    var jumlahObat = $(select).val();
-    var hargaTotal = ( hargaSatuan * jumlahObat );
-    var hargaRibuan = numeral(hargaTotal).format('0,0');
-    if (jumlahObat == 0 || jumlahObat == '') {
-      $(select).val(1);
-      jumlahObat = 1;
-      $(select).tooltip({
-        title: 'Jumlah obat tidak boleh sama dengan 0',
-        placement: "bottom",
-      });
-    } else {
-      $(select).tooltip('disable');
-    }
-    $(select).closest("tr").find("input.harga{{ $riwayatPasien->id }}").val(hargaRibuan);
-    $(select).closest("tr").find("input.harga-asli{{ $riwayatPasien->id }}").val(hargaTotal);
-    calculateSum{{ $riwayatPasien->id }}();
-  }
+  function hitungSemua(a) {
+    let tabel = a.parentNode.parentNode.parentNode.parentNode;
+    let rows = tabel.rows.length;
+    console.log(rows);
+    let total_biaya = 0;
 
-  function calculateSum{{ $riwayatPasien->id }}() {
-    var sum = 0;
-    $(".harga-asli{{ $riwayatPasien->id }}").each(function() {
-      if(!isNaN(this.value) && this.value.length!=0) {
-        sum += parseFloat(this.value);
-      }
-    });
-    //.toFixed() method will roundoff the final sum to 2 decimal places
-    $("#subtotal{{ $riwayatPasien->id }}").html((sum).toLocaleString());
-	}
-
-  function deleteResepUrl{{ $riwayatPasien->id }}() {
-    if ('{{$riwayatPasien->log_type}}' == 'IGD') {
-      return 'igd';
-    } else if ('{{$riwayatPasien->log_type}}' == 'Klinik Integrasi') {
-      return 'klinikIntegrasi';
-    } else {
-      return 'spesialis';
+    for (i = 1; i < (rows-1); i++) {
+      data_harga  = numeral(tabel.rows[i].getElementsByTagName("input")[1].value).value();
+      data_qty    = numeral(tabel.rows[i].getElementsByTagName("input")[8].value).value();
+      data_total  = data_harga * data_qty;
+      total_biaya = total_biaya + data_total;
+      tabel.rows[rows-1].cells[1].innerHTML = numeral(total_biaya).format();
     }
-  }
+  };
 
   $(document).ready(function(e){
-    calculateSum{{ $riwayatPasien->id }}();
     if('{{ $riwayatPasien->log_status }}' == 'Done') {
       $('.btn-delete-obat').attr('disabled', true);
     }
