@@ -112,37 +112,45 @@ class SatuSehatOrganisasiController extends Controller
             ];
         }
 
-        if ($request->type == 'prov') {
-            $display = 'Healthcare Provider';
-        } elseif ($request->type == 'dept') {
-            $display = 'Hospital Department';
-        } elseif ($request->type == 'team') {
-            $display = 'Organizational Team';
-        } elseif ($request->type == 'govt') {
-            $display = 'Government';
-        } elseif ($request->type == 'ins') {
-            $display = 'Insurance Company';
-        } elseif ($request->type == 'pay') {
-            $display = 'Payer';
-        } elseif ($request->type == 'edu') {
-            $display = 'Educational Institute';
-        } elseif ($request->type == 'reli') {
-            $display = 'Religious Institution';
-        } elseif ($request->type == 'crs') {
-            $display = 'Clinical Research Sponsor';
-        } elseif ($request->type == 'cg') {
-            $display = 'Community Group';
-        } elseif ($request->type == 'bus') {
-            $display = 'Non-Healthcare Business or Corporation';
-        } elseif ($request->type == 'other') {
-            $display = 'Other';
+        switch($request->type) {
+            case('prov'):
+                $display = 'Healthcare Provider';
+                break;
+            case('dept'):
+                $display = 'Hospital Department';
+                break;
+            case('team'):
+                $display = 'Organizational Team';
+                break;
+            case('govt'):
+                $display = 'Government';
+                break;
+            case('ins'):
+                $display = 'Insurance Company';
+                break;
+            case('pay'):
+                $display = 'Payer';
+                break;
+            case('edu'):
+                $display = 'Educational Institute';
+                break;
+            case('reli'):
+                $display = 'Religious Institution';
+                break;
+            case('crs'):
+                $display = 'Clinical Research Sponsor';
+                break;
+            case('cg'):
+                $display = 'Community Group';
+                break;
+            case('bus'):
+                $display = 'Non-Healthcare Business or Corporation';
+                break;
+            default:
+                $display = 'Other';
         }
 
-        if ($request->status == 'active') {
-            $status = true;
-        } else {
-            $status = false;
-        }
+        $status = ($request->status === 'active') ? true : false;
 
         $requestBody = array(
             "resourceType" => "Organization",
@@ -218,37 +226,45 @@ class SatuSehatOrganisasiController extends Controller
             ];
         }
 
-        if ($request->type == 'prov') {
-            $display = 'Healthcare Provider';
-        } elseif ($request->type == 'dept') {
-            $display = 'Hospital Department';
-        } elseif ($request->type == 'team') {
-            $display = 'Organizational Team';
-        } elseif ($request->type == 'govt') {
-            $display = 'Government';
-        } elseif ($request->type == 'ins') {
-            $display = 'Insurance Company';
-        } elseif ($request->type == 'pay') {
-            $display = 'Payer';
-        } elseif ($request->type == 'edu') {
-            $display = 'Educational Institute';
-        } elseif ($request->type == 'reli') {
-            $display = 'Religious Institution';
-        } elseif ($request->type == 'crs') {
-            $display = 'Clinical Research Sponsor';
-        } elseif ($request->type == 'cg') {
-            $display = 'Community Group';
-        } elseif ($request->type == 'bus') {
-            $display = 'Non-Healthcare Business or Corporation';
-        } elseif ($request->type == 'other') {
-            $display = 'Other';
+        switch($request->type) {
+            case('prov'):
+                $display = 'Healthcare Provider';
+                break;
+            case('dept'):
+                $display = 'Hospital Department';
+                break;
+            case('team'):
+                $display = 'Organizational Team';
+                break;
+            case('govt'):
+                $display = 'Government';
+                break;
+            case('ins'):
+                $display = 'Insurance Company';
+                break;
+            case('pay'):
+                $display = 'Payer';
+                break;
+            case('edu'):
+                $display = 'Educational Institute';
+                break;
+            case('reli'):
+                $display = 'Religious Institution';
+                break;
+            case('crs'):
+                $display = 'Clinical Research Sponsor';
+                break;
+            case('cg'):
+                $display = 'Community Group';
+                break;
+            case('bus'):
+                $display = 'Non-Healthcare Business or Corporation';
+                break;
+            default:
+                $display = 'Other';
         }
 
-        if ($request->status == 'active') {
-            $status = true;
-        } else {
-            $status = false;
-        }
+        $status = ($request->status === 'active') ? true : false;
 
         $id_organisasi = $request->organisasi_id;
 
