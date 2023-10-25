@@ -14,13 +14,13 @@ class CreateMasterLocation extends Migration
     public function up()
     {
         Schema::create('master_location', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->string('resourceType');
+            $table->bigIncrements('id');
+            $table->string('reference_id');
             $table->string('name');
             $table->string('status');
             $table->text('description');
-            $table->json('physicalType');
-            $table->json('managingOrganization');
+            $table->string('code');
+            $table->string('reference');
             $table->timestamps();
         });
     }

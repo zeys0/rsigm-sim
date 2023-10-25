@@ -27,6 +27,7 @@
                           <thead>
                               <tr>
                                   <th>No</th>
+                                  <th>Id</th>
                                   <th>Nama Ruangan</th>
                                   <th>Status</th>
                                   <th>Deskripsi</th>
@@ -52,40 +53,52 @@
           </div>
           <div class="modal-body">
               <form id="form-detail" data-parsley-validate method="POST" action="">
-                  {{ csrf_field() }} {{ method_field('POST') }}
+                  {{ csrf_field() }}
                   <div class="row">
                       <div class="col-md-12">
+                        <input type="hidden" name="_method" value="POST" id="ajax-method">
                           <input id="id" name="id" type="hidden">
 
                           <div class="form-group form-inline">
                               <label class="col-md-4 col-form-label" style="text-align: left;">Nama</label>
                               <div class="col-md-8 p-0">
-                                  <input type="text" id="nama" name="nama" class="form-control input-full required" placeholder="Nama Ruangan" required data-parsley-errors-messages-disabled>
+                                  <input type="text" id="nama" name="nama" class="form-control input-full" placeholder="Nama Ruangan" required data-parsley-errors-messages-disabled>
                               </div>
                           </div>
                           <div class="form-group form-inline">
-                              <label class="col-md-4 col-form-label" style="text-align: left;">Status</label>
-                              <div class="col-md-8 p-0">
-                                  <input type="text" id="status" name="status" class="form-control input-full required" placeholder="Lokasi" required data-parsley-errors-messages-disabled>
-                              </div>
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Status</label>
+                            <div class="col-md-8 p-0">
+                              <select id="status" name="status" class="form-control input-full" required
+                              data-parsley-errors-messages-disabled style="width: 100%;">
+                                  <option value="">Select an option</option>
+                                  <option value="active">Aktif</option>
+                                  <option value="inactive">Tidak Aktif</option>
+                              </select>
+                            </div>
                           </div>
+
                           <div class="form-group form-inline">
                               <label class="col-md-4 col-form-label" style="text-align: left;">Deskripsi</label>
                               <div class="col-md-8 p-0">
-                                  <input type="text" id="desc" name="desc" class="form-control input-full required" placeholder="Deskripsi" required data-parsley-errors-messages-disabled>
+                                  <input type="text" id="desc" name="desc" class="form-control input-full" placeholder="Deskripsi">
                               </div>
                           </div>
                           <div class="form-group form-inline">
-                              <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Fisik ruangan</label>
-                              <div class="col-md-8 p-0">
-                                <select name="type" class="form-control input-full required" id="type" placeholder="Tipe Fisik Ruangan" required data-parsley-errors-messages-disabled>
-                                <option value="">Pilih Tipe Ruangan</option>
-                                <option value="si">Site</option>
-                                <option value="bu">Building</option>
-                                <option value="wi">Wing</option>
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Fisik ruangan</label>
+                            <div class="col-md-8 p-0">
+                                <select name="type" class="form-control input-full" id="type" placeholder="Tipe Fisik Ruangan" required data-parsley-errors-messages-disabled>
+                                    @foreach($typeList as $type)
+                                    <option value="{{ $type['code'] }}">{{ $type['display'] }}</option>
+                                    @endforeach
                                 </select>
                               </div>
                           </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-4 col-form-label" style="text-align: left;">Reference</label>
+                            <div class="col-md-8 p-0">
+                                <input type="text" id="reference" name="reference" class="form-control input-full" placeholder="Reference" required data-parsley-errors-messages-disabled>
+                            </div>
+                        </div>
                       </div>
                   </div>
               </form>
@@ -117,6 +130,7 @@
             },
             columns: [
               { data: 'DT_RowIndex',          width: '40px', class: 'text-center', orderable: false, searchable: false },
+              { data: 'reference_id' },
               { data: 'name' },
               { data: 'status' },
               { data: 'description'},
@@ -130,8 +144,9 @@
             $('#modal-title').html('Tambah Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-success');
-            $('#form-detail').attr('action', '')
+            $('#form-detail').attr('action', '{{ url("satusehat/lokasi/store") }}')
             $('#form-detail')[0].reset();
+            $('form-detail').val('POST');
             $('#form-detail').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
@@ -140,84 +155,25 @@
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
+          console.log($(this).data('id'));
             $('#header-modal').css('background-color', '#FFAD46');
             $('#header-modal').css('color', '#fff');
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '' + $(this).data('id') );
-
+            $('#form-detail').attr('action', '{{ url("satusehat/lokasi/update") }}' + '/' + $(this).data('id'),);
+            $('#ajax-method').val('POST');
             $('#id').val($(this).data('id'));
-            $('#nama').val($(this).data('nama'));
+            $('#nama').val($(this).data('name'));
             $('#status').val($(this).data('status'));
-
-            $('#desc').val($(this).data('desc'));
-
-            setSelectedIndex($('#satuan_id'), $(this).data('satuan'));
-            setSelectedIndex($('#kategori_id'), $(this).data('kategori'));
-            setSelectedIndex($('#supplier_id'), $(this).data('supplier'));
+            $('#desc').val($(this).data('description'));
+            $('#type').val($(this).data('type'));
+            $('#reference').val($(this).data('reference'));
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
             $('#status').select();
             $('#nama').focus();
-        });
-
-        $('#tabel-data').on('click', '#btn-hapus', function () {
-            swal({
-                title: 'Hapus data',
-                text: "Apakah anda yakin akan menghapus data ini ?",
-                type: 'warning',
-                icon: "warning",
-                showLoaderOnConfirm: true,
-                buttons: {
-                    cancel: {
-                        visible: true,
-                        text: 'Batal',
-                        className: 'btn btn-warning'
-                    },
-                    confirm: {
-                        text: 'Hapus',
-                        className: 'btn btn-danger'
-                    }
-                }
-            }).then((Delete) => {
-                if (Delete) {
-                    $('#overlay').show();
-                    $.ajax({
-                        type: 'ajax',
-                        method: 'delete',
-                        url: '{{ url("admin/dataBahan/delete") }}/' + $(this).data('id'),
-                        data: {
-                            "_token": "{{ csrf_token() }}"
-                        },
-                        async: true,
-                        dataType: 'json',
-                        success: function (response) {
-                            console.log(response);
-                            tabel.ajax.reload();
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
-                            $('#overlay').hide();
-                        },
-                        error: function () {
-                            console.log('ok');
-                            tabel.ajax.reload();
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            });
-                            $('#overlay').hide();
-                        }
-                    });
-                } else {
-                    swal.close();
-                }
-            });
         });
 
         $('#btn-simpan').on('click', function () {

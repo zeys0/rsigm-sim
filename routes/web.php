@@ -196,10 +196,10 @@ Route::group(
 
                         Route::prefix('lokasi')->group(
                             function () {
-                                Route::get('/', 'SatuSehatLokasiController@index');
-                                Route::post('/getData','SatuSehatLokasiController@getData');
-                                Route::post('/getById','SatuSehatLokasiController@getById');
-                                Route::post('/token','SatuSehatLokasiController@token');
+                                Route::get('/', 'SatuSehatLocationController@index');
+                                Route::post('/getData','SatuSehatLocationController@getData');
+                                Route::post('store', 'SatuSehatLocationController@store');
+                                Route::post('update/{id}', 'SatuSehatLocationController@update');
                             }
                         );
                     }
