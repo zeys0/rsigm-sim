@@ -28,7 +28,7 @@
           <i class="icon-trash"></i>
         </button>
         @if(auth()->user()->kode_dokter_bpjs != null)
-        <button id="btn-icare" class="btn btn-xs btn-success" data-no-kartu="{{$data[$i]['noKartu']}}" data-id="{{ $data[$i]['noSep'] }}">
+        <button id="btn-icare" class="btn btn-xs btn-success" data-nama-pasien="{{$data[$i]['nama']}}" data-no-kartu="{{$data[$i]['noKartu']}}" data-id="{{ $data[$i]['noSep'] }}">
           icare
         </button>
         @endif

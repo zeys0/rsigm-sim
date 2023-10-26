@@ -1,6 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 
 Auth::routes();
 
@@ -184,6 +185,25 @@ Route::group(
 
                 Route::get('home', 'HomeController@index');
                 Route::get('testForm', 'PendaftaranController@testForm');
+
+                Route::prefix('satusehat')->group(
+                    function () {
+                        Route::prefix('organisasi')->group(
+                            function () {
+                                Route::get('/', 'SatuSehatOrganisasiController@index');
+                            }
+                        );
+
+                        Route::prefix('lokasi')->group(
+                            function () {
+                                Route::get('/', 'SatuSehatLocationController@index');
+                                Route::post('/getData','SatuSehatLocationController@getData');
+                                Route::post('store', 'SatuSehatLocationController@store');
+                                Route::post('update/{id}', 'SatuSehatLocationController@update');
+                            }
+                        );
+                    }
+                );
 
                 Route::prefix('admin')->group(
                     function () {
