@@ -1001,7 +1001,7 @@ Route::group(
             }
         );
 
-         Route::prefix('i-care')->group(
+        Route::prefix('i-care')->group(
             function () {
                     Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
             }

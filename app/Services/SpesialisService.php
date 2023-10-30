@@ -179,6 +179,11 @@ class SpesialisService
                 $waktuPemberianObat = $request->waktu_pemberian_obat;
                 $hargaJualObat      = $request->harga_obat;
 
+                $idSatuan           = $request->satuan_id;
+                $namaSatuan         = $request->nama_satuan;
+                $eTiket             = $request->etiket;
+                $keteranganResep    = $request->keterangan_resep;
+
                 DB::delete(
                     "DELETE FROM log_resep_detail
                     WHERE log_resep_id IN (
@@ -238,6 +243,7 @@ class SpesialisService
                 }
 
                 $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
+
                 DB::delete(
                     "DELETE FROM log_farmasi_detail
                     WHERE log_farmasi_id IN (
@@ -250,14 +256,18 @@ class SpesialisService
                     if ($idObat[$i]<>null) {
                         LogResepDetail::create(
                             [
-                                'log_resep_id'     => $logResep->id,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
+                                'log_resep_id'      => $logResep->id,
+                                'obat_id'           => $idObat[$i],
+                                'dosis'             => $dosisObat[$i],
+                                'jumlah'            => CustomHelpers::parseNumber($jumlahObat[$i]),
+                                'cara_pemberian'    => $caraPemberianObat[$i],
+                                'waktu_pemberian'   => $waktuPemberianObat[$i],
+                                'harga_jual'        => CustomHelpers::parseNumber($hargaJualObat[$i]),
+                                'nama_obat'         => $namaObat[$i],
+                                'satuan_id'         => $idSatuan[$i],
+                                'nama_satuan'       => $namaSatuan[$i],
+                                'etiket'            => $eTiket[$i],
+                                'keterangan_resep'  => $keteranganResep[$i]
                             ]
                         );
 

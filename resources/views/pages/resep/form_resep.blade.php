@@ -26,8 +26,7 @@
           <tbody>
             @foreach($dataResep as $dataResep1)
               <tr>
-                <td style="text-align: left;" class="align-middle">
-                  <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
+                <td style="padding: 2px 2px !important;">
                   <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
                   {{ $dataResep1->nama_obat }}
                   <br>
@@ -37,28 +36,31 @@
                     <span style="font-size: 12px; color: blue; font-style: italic;">Data belum tersedia</span>
                   @endif
                 </td>
-                <td class="align-middle">
-                    <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
-                    {{ $dataResep1->dosis }}
+                <td style="padding: 2px 2px !important;">
+                  <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
+                  {{ $dataResep1->dosis }}
                 </td>
-                <td style="text-align: right;" class="align-middle">
-                    <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
-                    {{ $dataResep1->jumlah }}
+                <td style="padding: 2px 2px !important;">
+                  <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
+                  {{ $dataResep1->jumlah }}
                 </td>
-                <td class="align-middle">
-                    <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
-                    {{ $dataResep1->cara_pemberian }}
+                <td style="padding: 2px 2px !important;">
+                  <input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="nama_satuan[]">
+                  <input type="text" class="form-control" name="satuan_id[]">
                 </td>
-                <td class="align-middle">
-                    <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
-                    {{ $dataResep1->waktu_pemberian }}
+                <td style="padding: 2px 2px !important;">
+                    <input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="etiket[]">
                 </td>
-                <td style="text-align: right;" class="align-middle">
-                    <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
-                    {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}
+                <td style="padding: 2px 2px !important;">
+                  <input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="keterangan_resep[]">
+                  <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
+                  <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
+                  <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
+                  {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}
+                  <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
                 </td>
-                <td style="text-align: center;" class="align-middle">
-                  <button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapus_row_obat{{ $riwayatPasien->id }}(this, 'tabel-data-obat-{{$riwayatPasien->id}}', {{$dataResep1->id}});">
+                <td style="text-align: center;">
+                  <button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapusResep(this);">
                     <i class="icon-trash"></i>
                   </button>
                 </td>
@@ -90,8 +92,6 @@
   });
 
   function addIntoTableResep{{ $riwayatPasien->id }}(riwayatId) {
-    var rows        = document.getElementById("tabel-data-obat-{{$riwayatPasien->id}}").rows.length;
-    var action  =   "hapus_row_obat" + riwayatId + "(this, 'tabel-data-obat-" + riwayatId + "')";
     var tambah 	=   '<tr>' +
                       '<td style="padding: 2px 2px !important;">' +
                         '<select class="form-control select-obat select2resep"  name="id_obat[]" onchange="pilihObat(this)">' +
@@ -101,7 +101,7 @@
                         '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="dosis_obat[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control text-right" name="jumlah_obat[]" min="1" onkeyup="hitungSemua(this)">' +
+                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class=" jumlah-obat form-control text-right" name="jumlah_obat[]" min="1" onkeyup="hitungRowResep(this)">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
                         '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="nama_satuan[]">' +
@@ -111,14 +111,14 @@
                           '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="etiket[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
-                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="keterangan[]">' +
+                        '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="keterangan_resep[]">' +
                         '<input type="text" class="form-control" name="cara_pemberian_obat[]">' +
                         '<input type="text" class="form-control" name="waktu_pemberian_obat[]">' +
                         '<input type="text" class="form-control" name="harga_obat[]">' +
                         '<input type="text" class="form-control" name="nama_obat[]">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
-                        '<button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="' + action +';">' +
+                        '<button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapusResep(this);">' +
                           '<i class="icon-trash"></i>'+
                         '</button>'+
                       '</td>'+
@@ -162,71 +162,10 @@
     };
   }
 
-    function hapus_row_obat{{ $riwayatPasien->id }}(r, tableNameId, resep_detail_id = null) {
-      if (resep_detail_id !== null) {
-        swal({
-          title: "Hapus Obat?",
-          icon: "info",
-          showCancelButton: true,
-          showLoaderOnConfirm: true,
-          buttons: {
-            cancel: {
-              visible: true,
-              text: 'Tidak',
-              className: 'btn btn-warning'
-            },
-            confirm: {
-              text: 'Hapus',
-              className: 'btn btn-danger'
-            }
-          }
-        })
-        .then((Confirm) => {
-          if (Confirm) {
-            $.ajax({
-                url: "{{ url('/') }}/" + deleteResepUrl{{ $riwayatPasien->id }}() + "/delete_resep",
-                method: "POST",
-                data: {
-                  id: resep_detail_id,
-                  pendaftaran_id: "{{ $riwayatPasien->log_pendaftaran_id }}"
-                },
-                headers: {
-                  "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                },
-                success: function(data) {
-                  if (data.status) {
-                    swal({
-                      title: data.message,
-                      text: data.notes,
-                      type: "success",
-                      icon: "success",
-                    }).then((Confirm) => {
-                      window.location.reload();
-                    })
-                  } else {
-                    swal({
-                      title: data.message,
-                      text: data.notes,
-                      type: "error",
-                      icon: "error",
-                    }).then((Confirm) => {
-                      window.location.reload();
-                    })
-                  }
-                }
-            });
-          }
-        })
-      } else {
-        var i           = r.parentNode.parentNode.rowIndex;
-        document.getElementById(tableNameId).deleteRow(i);
-        calculateSum{{ $riwayatPasien->id }}();
-      }
-    };
-
   function pilihObat(a) {
     let data = $(a).find(':selected').data();
     let parent = a.parentNode.parentNode;
+    let tabel = a.parentNode.parentNode.parentNode.parentNode;
     console.log(data);
     console.log(parent);
     parent.getElementsByTagName("input")[1].value = 1;
@@ -234,22 +173,32 @@
     parent.getElementsByTagName("input")[3].value = data.data.master_obat_satuan.id;
     parent.getElementsByTagName("input")[8].value = data.data.harga_jual;
     parent.getElementsByTagName("input")[9].value = data.data.text;
-    hitungSemua(a);
+    hitungBiayaResep(tabel);
   };
 
-  function hitungSemua(a) {
+  function hitungRowResep(a) {
     let tabel = a.parentNode.parentNode.parentNode.parentNode;
+    hitungBiayaResep(tabel);
+  };
+
+  function hitungBiayaResep(tabel) {
     let rows = tabel.rows.length;
-    console.log(rows);
     let total_biaya = 0;
 
     for (i = 1; i < (rows-1); i++) {
-      data_harga  = numeral(tabel.rows[i].getElementsByTagName("input")[1].value).value();
-      data_qty    = numeral(tabel.rows[i].getElementsByTagName("input")[8].value).value();
-      data_total  = data_harga * data_qty;
+      data_harga = numeral(tabel.rows[i].getElementsByTagName("input")[1].value).value();
+      data_qty = numeral(tabel.rows[i].getElementsByTagName("input")[8].value).value();
+      data_total = data_harga * data_qty;
       total_biaya = total_biaya + data_total;
       tabel.rows[rows-1].cells[1].innerHTML = numeral(total_biaya).format();
     }
+  };
+
+  function hapusResep(a) {
+    let tabel = a.parentNode.parentNode.parentNode.parentNode;
+    let rowTabel = a.parentNode.parentNode.rowIndex;
+    tabel.deleteRow(rowTabel);
+    hitungBiayaResep(tabel);
   };
 
   $(document).ready(function(e){
