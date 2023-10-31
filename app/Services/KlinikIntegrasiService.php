@@ -152,13 +152,13 @@ class KlinikIntegrasiService
 
             // Simpan data Bahan
             if (isset($request->id_bahan)) {
-                $idBahan            = $request->id_bahan;
-                $namaBahan          = $request->nama_bahan;
-                $kodeBahan         = $request->kode_bahan;
-                $hargaBeliBahan        = $request->harga_beli_bahan;
-                $hargaPokokBahan        = $request->harga_pokok_bahan;
-                $hargaJualBahan         = $request->harga_jual_bahan;
-                $jumlahBahan      = $request->jumlah_bahan;
+                $idBahan        = $request->id_bahan;
+                $namaBahan      = $request->nama_bahan;
+                $kodeBahan      = $request->kode_bahan;
+                $hargaBeliBahan = $request->harga_beli_bahan;
+                $hargaPokokBahan= $request->harga_pokok_bahan;
+                $hargaJualBahan = $request->harga_jual_bahan;
+                $jumlahBahan    = $request->jumlah_bahan;
 
                 LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
 
@@ -226,11 +226,12 @@ class KlinikIntegrasiService
                 if ($logResep == null) {
                     $logResep = LogResep::create(
                         [
-                            'log_type'      => 'Klinik Integrasi',
-                            'log_table'     => 'log_klinik_integrasi',
-                            'log_id'        => $spesialisId,
-                            'user_id'       => Auth::user()->id,
-                            'dokter_id'     => $dokterId
+                            'log_pendaftaran_id'=> $log_pendaftaran_id,
+                            'log_type'          => 'Klinik Integrasi',
+                            'log_table'         => 'log_klinik_integrasi',
+                            'log_id'            => $spesialisId,
+                            'user_id'           => Auth::user()->id,
+                            'dokter_id'         => $dokterId
                         ]
                     );
 

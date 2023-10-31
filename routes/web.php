@@ -817,6 +817,7 @@ Route::group(
                 Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
+                Route::get('cetakResep/{id}', 'FarmasiController@pdfResep');
 
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');

@@ -45,18 +45,20 @@
                   {{ $dataResep1->jumlah }}
                 </td>
                 <td style="padding: 2px 2px !important;">
-                  <input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="nama_satuan[]">
-                  <input type="text" class="form-control" name="satuan_id[]">
+                  {{ $dataResep1->nama_satuan }}
+                  <input type="hidden" name="nama_satuan[]" value="{{ $dataResep1->nama_satuan }}">
+                  <input type="hidden" name="satuan_id[]" value="{{ $dataResep1->satuan_id }}">
                 </td>
                 <td style="padding: 2px 2px !important;">
-                    <input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="etiket[]">
+                  {{ $dataResep1->etiket }}
+                  <input type="hidden" name="etiket[]" value="{{ $dataResep1->etiket }}">
                 </td>
                 <td style="padding: 2px 2px !important;">
-                  <input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="keterangan_resep[]">
+                  {{ $dataResep1->keterangan }}
+                  <input type="hidden" name="keterangan_resep[]" value="{{ $dataResep1->keterangan }}">
                   <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
                   <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
                   <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
-                  {{ number_format($dataResep1->harga_jual) ?? 'Data belum tersedia' }}
                   <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
                 </td>
                 <td style="text-align: center;">
@@ -66,7 +68,7 @@
                 </td>
               </tr>
             @endforeach
-              <tr>
+              <tr style="display: none;">
                 <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
                   Total :
                 </th>
@@ -79,6 +81,7 @@
       @if ($riwayatPasien->log_status == 'Ready')
         <button type="button"  id="btn-tambah{{$riwayatPasien->id}}" class="btn btn-success btn-border float-center">Tambah Obat</button>
       @endif
+      <a class="btn btn-info btn-border float-center" href="{{ url('/spesialis/cetakResep') }}/{{ $riwayatPasien->log_pendaftaran_id }}">Cetak Resep</a>
     </div>
   </div>
 </div>
@@ -105,17 +108,17 @@
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
                         '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="nama_satuan[]">' +
-                        '<input type="text" class="form-control" name="satuan_id[]">' +
+                        '<input type="hidden" class="form-control" name="satuan_id[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
                           '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="etiket[]">' +
                       '</td>'+
                       '<td style="padding: 2px 2px !important;">' +
                         '<input type="text" autocomplete="off" style="border-color: #a8a9ad !important; padding: 0.57rem .75rem;"  class="form-control" name="keterangan_resep[]">' +
-                        '<input type="text" class="form-control" name="cara_pemberian_obat[]">' +
-                        '<input type="text" class="form-control" name="waktu_pemberian_obat[]">' +
-                        '<input type="text" class="form-control" name="harga_obat[]">' +
-                        '<input type="text" class="form-control" name="nama_obat[]">' +
+                        '<input type="hidden" class="form-control" name="cara_pemberian_obat[]">' +
+                        '<input type="hidden" class="form-control" name="waktu_pemberian_obat[]">' +
+                        '<input type="hidden" class="form-control" name="harga_obat[]">' +
+                        '<input type="hidden" class="form-control" name="nama_obat[]">' +
                       '</td>'+
                       '<td style="text-align: center;">'+
                         '<button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapusResep(this);">' +

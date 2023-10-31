@@ -136,11 +136,11 @@ class SpesialisService
             if (isset($request->id_bahan)) {
                 $idBahan            = $request->id_bahan;
                 $namaBahan          = $request->nama_bahan;
-                $kodeBahan         = $request->kode_bahan;
-                $hargaBeliBahan        = $request->harga_beli_bahan;
-                $hargaPokokBahan        = $request->harga_pokok_bahan;
-                $hargaJualBahan         = $request->harga_jual_bahan;
-                $jumlahBahan      = $request->jumlah_bahan;
+                $kodeBahan          = $request->kode_bahan;
+                $hargaBeliBahan     = $request->harga_beli_bahan;
+                $hargaPokokBahan    = $request->harga_pokok_bahan;
+                $hargaJualBahan     = $request->harga_jual_bahan;
+                $jumlahBahan        = $request->jumlah_bahan;
 
                 LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
 
@@ -208,11 +208,12 @@ class SpesialisService
                 if ($logResep == null) {
                     $logResep = LogResep::create(
                         [
-                            'log_type'      => 'Spesialis',
-                            'log_table'     => 'log_spesialis',
-                            'log_id'        => $spesialisId,
-                            'user_id'       => Auth::user()->id,
-                            'dokter_id'     => $dokterId
+                            'log_pendaftaran_id'=> $log_pendaftaran_id,
+                            'log_type'          => 'Spesialis',
+                            'log_table'         => 'log_spesialis',
+                            'log_id'            => $spesialisId,
+                            'user_id'           => Auth::user()->id,
+                            'dokter_id'         => $dokterId
                         ]
                     );
 
@@ -267,7 +268,7 @@ class SpesialisService
                                 'satuan_id'         => $idSatuan[$i],
                                 'nama_satuan'       => $namaSatuan[$i],
                                 'etiket'            => $eTiket[$i],
-                                'keterangan_resep'  => $keteranganResep[$i]
+                                'keterangan'        => $keteranganResep[$i]
                             ]
                         );
 

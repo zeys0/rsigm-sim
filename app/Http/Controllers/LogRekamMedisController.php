@@ -166,6 +166,7 @@ class LogRekamMedisController extends Controller
             ];
         } else {
             $information = array_filter($request->all());
+            $log_pendaftaran_id = $request->log_pendaftaran_id;
             unset($information['_token']);
             unset($information['_method']);
             DB::beginTransaction();
@@ -322,6 +323,7 @@ class LogRekamMedisController extends Controller
                     if ($logResep == null) {
                         $logResep = LogResep::create(
                             [
+                                'log_pendaftaran_id'=> $log_pendaftaran_id,
                                 'log_type'      => 'IGD',
                                 'log_table'     => 'log_igd',
                                 'log_id'        => $request->igd_id,
