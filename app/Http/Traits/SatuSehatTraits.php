@@ -150,4 +150,136 @@ trait SatuSehatTraits
 
     }
 
+
+    public function requestPostLocationSatuSehat($body, $display)
+    {
+        $url = config('satusehat.base_url');
+        $auth = $this->requestAuthSatuSehat();
+        // dd($url.$suburl);
+        $curl = curl_init();
+        $postData = array(
+            "resourceType"  => "Location",
+            "status" =>  $body['status'],
+            "name" =>  $body['nama'],
+            "description" => $body['desc'],
+            "physicalType" => array(
+                "coding" => array(
+                    array(
+                        "system" => "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                        "code" => $body['type'],
+                        "display" => $display,
+                    )
+                ),
+            ),
+            "managingOrganization" => array(
+                "reference" => $body['reference']
+            )
+        );
+
+        $postDataJson = json_encode($postData);
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url.'/'.'Location',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => $postDataJson,
+            CURLOPT_HTTPHEADER => array(
+                'Content-Type: application/json',
+                'Authorization: Bearer '.$auth->access_token
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        curl_close($curl);
+        return json_decode($response);
+
+    }
+
+    public function requestGetLocationSatuSehat($suburl, $params)
+    {
+        try {
+            $url = config('satusehat.base_url');
+            $auth = $this->requestAuthSatuSehat();
+            // dd($auth->access_token);
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => $url.'/'.$suburl.'?'.$params,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'GET',
+                CURLOPT_HTTPHEADER => array(
+                    'Authorization: Bearer '.$auth->access_token
+                ),
+            ));
+            $response = curl_exec($curl);
+            curl_close($curl);
+            return json_decode($response);
+
+        } catch (\Exception $e) {
+            $statusError['flag'] = 'RSUD Middleware Webservice';
+            $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
+            $statusError['data'] = $e->getMessage();
+            return response()->json($statusError, 400);
+        }
+    }
+
+    public function requestPutLocationSatuSehat($body, $display)
+    {
+        $url = config('satusehat.base_url');
+        $auth = $this->requestAuthSatuSehat();
+        $curl = curl_init();
+
+        $postData = array(
+            "resourceType"  => "Location",
+            "id" => $body['id'],
+            "status" =>  $body['status'],
+            "name" =>  $body['nama'],
+            "description" => $body['desc'],
+            "physicalType" => array(
+                "coding" => array(
+                    array(
+                        "system" => "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                        "code" => $body['type'],
+                        "display" => $display,
+                    )
+                ),
+            ),
+            "managingOrganization" => array(
+                "reference" => $body['reference']
+            )
+        );
+
+        $postDataJson = json_encode($postData);
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url.'/'.'Location'.'/'.$body['id'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'PUT',
+            CURLOPT_POSTFIELDS => $postDataJson,
+            CURLOPT_HTTPHEADER => array(
+                'Content-Type: application/json',
+                'Authorization: Bearer '.$auth->access_token
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        curl_close($curl);
+        return json_decode($response);
+
+    }
+
 }
