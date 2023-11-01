@@ -7,7 +7,7 @@ trait SatuSehatTraits
     public function requestAuthSatuSehat()
     {
         try{
-            $url = config('satusehat.oauth').'accesstoken?grant_type=client_credentials';
+            $url = config('satusehat.oauth').'/'.'accesstoken?grant_type=client_credentials';
             $client_id = config('satusehat.client_id');
             $client_secret = config('satusehat.client_secret');
             // $url = 'https://api-satusehat-dev.dto.kemkes.go.id/oauth2/v1/accesstoken?grant_type=client_credentials';
@@ -42,52 +42,64 @@ trait SatuSehatTraits
         }
     }
 
-    public function requestPostSatuSehat($suburl, $request)
+    public function requestPostLocationSatuSehat($body, $display)
     {
-        try {
-            $body = json_encode($request);
-            $url = config('satusehat.base_url');
-            $auth = $this->requestAuthSatuSehat();
-            $curl = curl_init();
-
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS => $body,
-
-                CURLOPT_HTTPHEADER => array(
-                    'Content-Type: application/json',
-                    'Authorization: Bearer '.$auth->access_token
+        $url = config('satusehat.base_url');
+        $auth = $this->requestAuthSatuSehat();
+        // dd($url.$suburl);
+        $curl = curl_init();
+        $postData = array(
+            "resourceType"  => "Location",
+            "status" =>  $body['status'],
+            "name" =>  $body['nama'],
+            "description" => $body['desc'],
+            "physicalType" => array(
+                "coding" => array(
+                    array(
+                        "system" => "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                        "code" => $body['type'],
+                        "display" => $display,
+                    )
                 ),
-            ));
+            ),
+            "managingOrganization" => array(
+                "reference" => $body['reference']
+            )
+        );
 
-            $response = curl_exec($curl);
+        $postDataJson = json_encode($postData);
 
-            curl_close($curl);
-            return json_decode($response);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url.'/'.'Location',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => $postDataJson,
+            CURLOPT_HTTPHEADER => array(
+                'Content-Type: application/json',
+                'Authorization: Bearer '.$auth->access_token
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        curl_close($curl);
+        return json_decode($response);
 
     }
 
-    public function requestGetSatuSehat($suburl, $params)
+    public function requestGetLocationSatuSehat($suburl, $params)
     {
         try {
             $url = config('satusehat.base_url');
             $auth = $this->requestAuthSatuSehat();
+            // dd($auth->access_token);
             $curl = curl_init();
             curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl.'?'.$params,
+                CURLOPT_URL => $url.'/'.$suburl.'?'.$params,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => '',
                 CURLOPT_MAXREDIRS => 10,
@@ -99,54 +111,65 @@ trait SatuSehatTraits
                     'Authorization: Bearer '.$auth->access_token
                 ),
             ));
-
             $response = curl_exec($curl);
             curl_close($curl);
             return json_decode($response);
 
         } catch (\Exception $e) {
-            $statusError['flag'] = 'Middleware Webservice';
+            $statusError['flag'] = 'RSUD Middleware Webservice';
             $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
-            $statusError['data'] = $e;
+            $statusError['data'] = $e->getMessage();
             return response()->json($statusError, 400);
         }
     }
 
-    public function requestUpdateSatuSehat($suburl, $request, $id)
+    public function requestPutLocationSatuSehat($body, $display)
     {
-        try {
-            $body = json_encode($request);
-            $url = config('satusehat.base_url');
-            $auth = $this->requestAuthSatuSehat();
-            $curl = curl_init();
+        $url = config('satusehat.base_url');
+        $auth = $this->requestAuthSatuSehat();
+        $curl = curl_init();
 
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl.'/'.$id,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'PUT',
-                CURLOPT_POSTFIELDS => $body,
-
-                CURLOPT_HTTPHEADER => array(
-                    'Content-Type: application/json',
-                    'Authorization: Bearer '.$auth->access_token
+        $postData = array(
+            "resourceType"  => "Location",
+            "id" => $body['id'],
+            "status" =>  $body['status'],
+            "name" =>  $body['nama'],
+            "description" => $body['desc'],
+            "physicalType" => array(
+                "coding" => array(
+                    array(
+                        "system" => "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                        "code" => $body['type'],
+                        "display" => $display,
+                    )
                 ),
-            ));
+            ),
+            "managingOrganization" => array(
+                "reference" => $body['reference']
+            )
+        );
 
-            $response = curl_exec($curl);
-            curl_close($curl);
+        $postDataJson = json_encode($postData);
 
-            return json_decode($response);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url.'/'.'Location'.'/'.$body['id'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'PUT',
+            CURLOPT_POSTFIELDS => $postDataJson,
+            CURLOPT_HTTPHEADER => array(
+                'Content-Type: application/json',
+                'Authorization: Bearer '.$auth->access_token
+            ),
+        ));
+
+        $response = curl_exec($curl);
+        curl_close($curl);
+        return json_decode($response);
 
     }
 

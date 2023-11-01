@@ -312,7 +312,6 @@ class KlinikIntegrasiService
                 $this->icdRepository->saveLogIcd($request);
             }
 
-
             if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {
                 $request->request->add(['dokter_id' => $request->supervisor_id]);
                 $logKontrol = $this->logKontrolService->save(
