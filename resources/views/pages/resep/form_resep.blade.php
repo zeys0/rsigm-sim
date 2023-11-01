@@ -81,7 +81,7 @@
       @if ($riwayatPasien->log_status == 'Ready')
         <button type="button"  id="btn-tambah{{$riwayatPasien->id}}" class="btn btn-success btn-border float-center">Tambah Obat</button>
       @endif
-      <a class="btn btn-info btn-border float-center" href="{{ url('/spesialis/cetakResep') }}/{{ $riwayatPasien->log_pendaftaran_id }}">Cetak Resep</a>
+      <a class="btn btn-info btn-border float-center" href="{{ url('/spesialis/cetakResep') }}/{{ $riwayatPasien->log_pendaftaran_id }}" target="_blank">Cetak Resep</a>
     </div>
   </div>
 </div>

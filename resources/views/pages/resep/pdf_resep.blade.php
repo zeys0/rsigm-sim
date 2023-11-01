@@ -71,44 +71,44 @@
         <td colspan="2">
           <table>
             <tr>
-              <td style="width: 090px;">Nama Dokter</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->dokter->name }}</td>
-              <td style="width: 090px;">Jenis Kelamin</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->pendaftaran->pasien->kelamin }}</td>
+              <td style="width: 075px; vertical-align: top;">Nama Dokter</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 195px; vertical-align: top;">{{ $data->dokter->name }}</td>
+              <td style="width: 085px; vertical-align: top;">Jenis Kelamin</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 180px; vertical-align: top;">{{ $data->pendaftaran->pasien->kelamin }}</td>
             </tr>
             <tr>
-              <td style="width: 090px;">SIP</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;"></td>
-              <td style="width: 090px;">Berat Badan</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;"></td>
+              <td style="width: 075px; vertical-align: top;">SIP</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 195px; vertical-align: top;"></td>
+              <td style="width: 085px; vertical-align: top;">Berat Badan</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 180px; vertical-align: top;"></td>
             </tr>
             <tr>
-              <td style="width: 090px;">No. RM</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->pendaftaran->pasien->nomor_rm }}</td>
-              <td style="width: 090px;">Tanggal Resep</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->created_at }}</td>
+              <td style="width: 075px; vertical-align: top;">No. RM</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 195px; vertical-align: top;">{{ $data->pendaftaran->pasien->nomor_rm }}</td>
+              <td style="width: 085px; vertical-align: top;">Tanggal Resep</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 180px; vertical-align: top;">{{ $data->created_at }}</td>
             </tr>
             <tr>
-              <td style="width: 090px;">Nama Pasien</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->pendaftaran->pasien->nama }}</td>
-              <td style="width: 090px;">Sumber Resep</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;"></td>
+              <td style="width: 075px; vertical-align: top;">Nama Pasien</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 195px; vertical-align: top;">{{ $data->pendaftaran->pasien->nama }}</td>
+              <td style="width: 085px; vertical-align: top;">Sumber Resep</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 180px; vertical-align: top;"></td>
             </tr>
             <tr>
-              <td style="width: 090px;">Tanggal Lahir</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->pendaftaran->pasien->tanggal_lahir }}</td>
-              <td style="width: 090px;">Riwayat Alergi</td>
-              <td style="width: 005px;">:</td>
-              <td style="width: 180px;">{{ $data->pendaftaran->pasien->alergi }}</td>
+              <td style="width: 075px; vertical-align: top;">Tanggal Lahir</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 195px; vertical-align: top;">{{ $data->pendaftaran->pasien->tanggal_lahir }}</td>
+              <td style="width: 085px; vertical-align: top;">Riwayat Alergi</td>
+              <td style="width: 005px; vertical-align: top;">:</td>
+              <td style="width: 180px; vertical-align: top;">{{ $data->pendaftaran->pasien->alergi }}</td>
             </tr>
         </table>
         </td>
@@ -117,7 +117,7 @@
         <td colspan="2" style="vertical-align: top;">
           <table>
             <tr>
-              <td style="width: 340px; border: solid 1px black;">
+              <td style="width: 340px;">
                 <table style="font-size: 10px;">
                   <tr>
                     <td style="width: 20px; border-bottom: solid 1px grey; padding: 5px 0px; font-weight: bold;">
@@ -163,7 +163,7 @@
               </td>
               <td style="width: 230px; border: solid 1px black;">
                 <!-- table validation -->
-                <table style="font-size: 10px;">
+                <table style="font-size: 9px;">
                   <tr>
                     <td colspan="2" style="width: 230px;">Resep Masuk Jam :</td>
                   </tr>
@@ -174,14 +174,14 @@
                     <td style="width: 180px;">
                       <b>VALIDASI FARMASI</b><br>
                       <b><u>Telaah Resep</u></b><br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Kejelasan Penulisan<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Obat<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Dosis<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Cara Pemberian<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Waktu Pemberian<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Efek Samping Potensial<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Duplikasi<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Kontraindikasi<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Kejelasan Penulisan<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Obat<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Dosis<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Cara Pemberian<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Waktu Pemberian<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Efek Samping Potensial<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Duplikasi<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Kontraindikasi<br>
                     </td>
                   </tr>
                   <tr>
@@ -190,13 +190,13 @@
                     </td>
                     <td style="width: 180px;">
                       <b><u>Telaah Obat</u></b><br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Pasien<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Indikasi<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Obat<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Dosis<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Cara Pemberian<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Dokumentasi<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Waspada Efek Samping<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Pasien<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Indikasi<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Obat<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Dosis<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Cara Pemberian<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Dokumentasi<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Waspada Efek Samping<br>
                     </td>
                   </tr>
                   <tr>
@@ -208,10 +208,10 @@
                     </td>
                     <td style="width: 180px;">
                       <b><u>Penyiapan Obat</u></b><br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Jumlah<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Etiket<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Obat<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Cek Ulang<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Jumlah<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Etiket<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Obat<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Cek Ulang<br>
                     </td>
                   </tr>
                   <tr>
@@ -235,11 +235,11 @@
                     </td>
                     <td style="width: 180px;">
                       <b><u>Penyerahan Obat</u></b><br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Tepat Pasien<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Verifikasi Obat<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Apoteker Menjelaskan Cara Penggunaan Obat<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Pasien Mengulang Penjelasan<br>
-                      <img src="images/uncheck.png" style="width: 10px; margin-right: 4px;"> Obat Sudah Diserahkan<br><br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Tepat Pasien<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Verifikasi Obat<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Apoteker Menjelaskan Cara Penggunaan Obat<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Pasien Mengulang Penjelasan<br>
+                      <img src="images/uncheck.png" style="width: 9px; margin-right: 4px;"> Obat Sudah Diserahkan<br><br>
                       Catatan :<br><br><br>
                     </td>
                   </tr>
