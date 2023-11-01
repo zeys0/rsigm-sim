@@ -52,6 +52,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Validator;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class PendaftaranController extends Controller
@@ -271,6 +272,35 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
+        if (isset($request->pasien_id)) {
+            $validator = Validator::make(
+                $request->all(),
+                [
+                    'ktpOld' => 'required|numeric|digits:16',
+                ],
+                [
+                    'ktpOld.required' => 'KTP wajib diisi',
+                ]
+            );
+
+            if ($validator->fails()) {
+                switch ($validator->getMessageBag()->first()) {
+                    case('The ktp old must be 16 digits.'):
+                        $pesan = 'No KTP harus 16 digit angka';
+                        break;
+                    case('The ktp old must be a number.'):
+                        $pesan = 'No KTP harus angka';
+                        break;
+                    default:
+                        $pesan = 'No KTP wajib diisi';
+                }
+                return $res = [
+                    'status' => false,
+                    'title' => $validator->getMessageBag()->first(),
+                    'message' => $pesan,
+                ];
+            }
+        }
         DB::beginTransaction();
         try {
             if ($request->source_data == 'lama') {

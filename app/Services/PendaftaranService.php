@@ -10,6 +10,7 @@ use App\MasterUnit;
 use App\Pasien;
 use App\PasienSimLama;
 use App\RiwayatPasien;
+use App\Karyawan;
 use App\Models\LogType;
 
 use App\Repositories\LogPendaftaranRepository;
@@ -19,12 +20,14 @@ use App\Repositories\LogTindakanRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RekamMedisRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\SatuSehatRepository;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Exception;
+use App\Http\Traits\SatuSehatTraits;
 
 class PendaftaranService
 {
@@ -55,6 +58,9 @@ class PendaftaranService
     protected $bpjsVclaimService;
     protected $logTindakanRepository;
     protected $rekamMedisRepository;
+    protected $satuSehatRepository;
+
+    use SatuSehatTraits;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -71,7 +77,8 @@ class PendaftaranService
         FarmasiService $farmasiService,
         BillingService $billingService,
         BpjsVclaimService $bpjsVclaimService,
-        RekamMedisRepository $rekamMedisRepository
+        RekamMedisRepository $rekamMedisRepository,
+        SatuSehatRepository $satuSehatRepository
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
         $this->igdService               = $igdService;
@@ -88,6 +95,7 @@ class PendaftaranService
         $this->billingService           = $billingService;
         $this->bpjsVclaimService        = $bpjsVclaimService;
         $this->rekamMedisRepository     = $rekamMedisRepository;
+        $this->satuSehatRepository      = $satuSehatRepository;
     }
 
     /**
@@ -117,6 +125,30 @@ class PendaftaranService
             $pasien = Pasien::where('id', $pasienId)->first();
         }
         $request->request->add(['status_pasien' => $status_pasien]);
+
+        // get id nakes dan pasien satu sehat
+        if ($status_pasien == 'Pasien Baru') {
+            $nikPasien = $request->ktp;
+            $namaPasien = $request->nama;
+        } else {
+            $nikPasien = $request->ktpOld;
+            Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktpOld]);
+            $dataPasien = Pasien::where('id', $request->pasien_id)->first();
+            $namaPasien = $dataPasien->nama;
+        }
+        $paramsPasien = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$nikPasien;
+        $getIdPasien = $this->requestGetSatuSehat('Patient', $paramsPasien);
+        $idSatuSehatPasien = $getIdPasien->entry[0]->resource->id;
+
+        $nakes = Karyawan::where('id', $request->dokter_id)->get(['name', 'username']);
+        $namaNakes = $nakes[0]->name;
+        // $nikNakes = $nakes[0]->ktp;
+        $nikNakes = '7209061211900001';
+        $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$nikNakes;
+        $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
+        $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
+
+        $this->satuSehatRepository->createLogSatuSehat($idSatuSehatNakes, $namaNakes, $idSatuSehatPasien, $namaPasien);
 
         if (isset($request->penanggung_jawab_nama)) {
             $information_penannggungjawab = array(
