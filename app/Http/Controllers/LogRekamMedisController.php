@@ -4,18 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use App\LogFarmasi;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
-use App\LogResep;
 use App\LogTindakan;
 use App\LogTindakanDental;
 use App\MasterUnit;
-use App\RiwayatPasien;
 
 use App\Services\BillingService;
 use App\Services\PendaftaranService;
 use App\Services\OdontogramService;
+use App\Services\ResepService;
 
 use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
@@ -24,12 +22,25 @@ use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use PhpOffice\PhpSpreadsheet\Style\Border;
-use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class LogRekamMedisController extends Controller
 {
+    protected $logSpesialisRepository;
+    protected $logTindakanRepository;
+    protected $notificationService;
+    protected $odontogramService;
+    protected $icdRepository;
+    protected $logKontrolService;
+    protected $resepService;
+
+    public function __construct(
+        ResepService $resepService
+    )
+    {
+        $this->resepService = $resepService;
+    }
+
     /**
      * Menampilkan detail data kunjungan pasien dalam setiap sekali pendaftaran
      *
@@ -289,128 +300,10 @@ class LogRekamMedisController extends Controller
 
                 $resultOdontogram = $odontogramService->save($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
 
-                // // Simpan data Resep Obat
-                if (isset($request->id_obat)) {
-                    $idObat             = $request->id_obat;
-                    $namaObat           = $request->nama_obat;
-                    $dosisObat          = $request->dosis_obat;
-                    $jumlahObat         = $request->jumlah_obat;
-                    $caraPemberianObat  = $request->cara_pemberian_obat;
-                    $waktuPemberianObat = $request->waktu_pemberian_obat;
-                    $hargaJualObat      = $request->harga_obat;
-
-                    DB::delete(
-                        "DELETE FROM log_resep_detail
-                        WHERE log_resep_id IN (
-                            SELECT id FROM log_resep
-                            WHERE log_type='IGD'
-                            AND log_id=$request->igd_id
-                        );
-                        "
-                    );
-
-                    $logResep = LogResep::where('log_type', '=', 'IGD')
-                        ->where('log_id', '=', $request->igd_id)
-                        ->where('log_table', '=', 'log_igd')
-                        ->first('id');
-
-                    if (isset($request->spesialis_dokterid)) {
-                        $dokterId = $request->spesialis_dokterid;
-                    } else {
-                        $dokterId = LogIgd::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->first()->dokter_id;
-                    }
-
-                    if ($logResep == null) {
-                        $logResep = LogResep::create(
-                            [
-                                'log_pendaftaran_id'=> $log_pendaftaran_id,
-                                'log_type'      => 'IGD',
-                                'log_table'     => 'log_igd',
-                                'log_id'        => $request->igd_id,
-                                'user_id'       => Auth::user()->id,
-                                'dokter_id'     => $dokterId
-                            ]
-                        );
-
-                        $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                            ->update(
-                                ['log_resep_id' => $logResep->id]
-                            );
-
-                        // Insert Notification
-                        if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
-                            $logFarmasiId           = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)->first();
-                            $dataToNotif            = new stdClass();
-                            $dataToNotif->log_type  = "Farmasi";
-                            $dataToNotif->log_id    = $logFarmasiId->id;
-                            $dataToNotif->log_table = 'log_farmasi';
-                            $dataToNotif->title     = "IGD #$request->igd_id";
-                            $dataToNotif->deskripsi = "Resep baru ditambahkan";
-                            $dataToNotif->url       = "/pendaftaran/$request->log_pendaftaran_id";
-
-                            $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
-
-                            foreach ($userFarmasi as $farmasi) {
-                                $dataToNotif->to_id = $farmasi->id;
-
-                                $this->notificationService->insert($dataToNotif);
-                            }
-                        }
-                    }
-
-                    $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)->value('id');
-                    DB::delete(
-                        "DELETE FROM log_farmasi_detail
-                        WHERE log_farmasi_id IN (
-                            SELECT id FROM log_farmasi
-                            WHERE id = '$logFarmasi'
-                        );
-                        "
-                    );
-                    for ($i=0; $i < count($idObat); $i++) {
-                        if ($idObat[$i]<>null) {
-                            if ($jumlahObat[$i] == 0) {
-                                $response = [
-                                    'status' => false,
-                                    'message' => 'Jumlah obat tidak boleh sama dengan 0'
-                                ];
-                                return response()->json($response);
-                            }
-                            LogResepDetail::create(
-                                [
-                                    'log_resep_id'     => $logResep->id,
-                                    'obat_id'          => $idObat[$i],
-                                    'dosis'            => $dosisObat[$i],
-                                    'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                    'cara_pemberian'   => $caraPemberianObat[$i],
-                                    'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                    'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                    'nama_obat'        => $namaObat[$i]
-                                ]
-                            );
-
-                            LogFarmasiDetail::create(
-                                [
-                                    'log_farmasi_id'   => $logFarmasi,
-                                    'obat_id'          => $idObat[$i],
-                                    'dosis'            => $dosisObat[$i],
-                                    'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                    'cara_pemberian'   => $caraPemberianObat[$i],
-                                    'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                    'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                    'nama_obat'        => $namaObat[$i]
-                                ]
-                            );
-                        }
-                    }
-
-                    RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                        ->where('log_type', '=', 'Farmasi')
-                        ->update(
-                            [
-                                'total_cost' => array_sum($request->harga_obat)
-                            ]
-                        );
+                // Simpan data Resep Obat, unit_id=6 adalah LabDental tidak ada resep
+                if ($request->unit_id != 6) {
+                    // Simpan data Resep Obat
+                    $this->resepService->createLogResep($log_pendaftaran_id, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id, $request);
                 }
 
                 DB::commit();
