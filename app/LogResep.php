@@ -8,9 +8,10 @@ class LogResep extends Model
 {
     protected $connection   = 'mysql';
     protected $table        = 'log_resep';
-    
+
     protected $fillable = [
         'id',
+        'log_pendaftaran_id',
         'log_type',
         'log_table',
         'log_id',
@@ -18,7 +19,7 @@ class LogResep extends Model
         'keterangan',
         'user_id',
     ];
-    
+
     protected $hidden = [
         'created_at',
         'deleted_at',
@@ -28,6 +29,16 @@ class LogResep extends Model
     public function karyawan()
     {
         return $this->belongsTo('App\Karyawan', 'user_id', 'id');
+    }
+
+    public function dokter()
+    {
+        return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
     public function resep_detail()

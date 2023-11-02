@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+
 use App\MasterObat;
 use App\MasterObatSupplier;
 use App\MasterObatKategori;
 use App\MasterObatSatuan;
-use DataTables;
-use DB;
 
 class MasterObatController extends Controller
 {
@@ -160,5 +161,22 @@ class MasterObatController extends Controller
             ->get()->toarray();
         
         return response()->json($result);
+    }
+
+    public function select2(Request $request)
+    {
+        $data = MasterObat::select('id', 'nama_obat as text', 'satuan_id', 'harga_jual')
+            ->where(DB::raw('UPPER(nama_obat)'), 'like', '%' . strtoupper($request->q) . '%')
+            ->with('master_obat_satuan')
+            ->orderBy('nama_obat', 'asc')
+            ->limit($request->page)
+            ->get();
+        return response()->json(
+            array(
+                'total_count' => 0,
+                'incomplete_results' => true,
+                'items' => $data
+            )
+        );
     }
 }

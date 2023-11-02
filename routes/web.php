@@ -44,7 +44,11 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        // Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+        Route::prefix('select2')->group(
+            function () {
+                Route::get('pencarianObat', 'MasterObatController@select2');
+            }
+        );
 
         Route::prefix('logRekamMedis')->group(
             function () {
@@ -833,6 +837,7 @@ Route::group(
                 Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
+                Route::get('cetakResep/{id}', 'FarmasiController@pdfResep');
 
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
@@ -1016,7 +1021,7 @@ Route::group(
             }
         );
 
-         Route::prefix('i-care')->group(
+        Route::prefix('i-care')->group(
             function () {
                     Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
             }
