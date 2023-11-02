@@ -142,7 +142,8 @@ class PendaftaranService
 
         $nakes = Karyawan::where('id', $request->dokter_id)->get(['name', 'username']);
         $namaNakes = $nakes[0]->name;
-        // $nikNakes = $nakes[0]->ktp;
+        // nik nakes masih pake data dummy ini karena dev satusehat blm nerima data riil
+        // $nikNakes = $nakes[0]->nik;
         $nikNakes = '7209061211900001';
         $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$nikNakes;
         $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
