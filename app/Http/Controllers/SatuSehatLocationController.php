@@ -93,30 +93,48 @@ class SatuSehatLocationController extends Controller
 
     public function store(Request $request, SatuSehatLocationService $satuSehatLocationService)
     {
-        if ($request->type == 'wi') {
-            $display = 'Wing';
-        } elseif ($request->type == 'wa') {
-            $display = 'Ward';
-        } elseif ($request->type == 'lvl') {
-            $display = 'Level';
-        } elseif ($request->type == 'co') {
-            $display = 'Corridor';
-        } elseif ($request->type == 'ro') {
-            $display = 'Room';
-        } elseif ($request->type == 'bd') {
-            $display = 'Bed';
-        } elseif ($request->type == 've') {
-            $display = 'Vehicle';
-        } elseif ($request->type == 'ho') {
-            $display = 'House';
-        } elseif ($request->type == 'ca') {
-            $display = 'Cabinet';
-        } elseif ($request->type == 'rd') {
-            $display = 'Road';
-        } elseif ($request->type == 'area') {
-            $display = 'Area';
-        } elseif ($request->type == 'jdn') {
-            $display = 'Jurisdiction';
+        $type = $request->type;
+
+        switch ($type) {
+            case 'wi':
+                $display = 'Wing';
+                break;
+            case 'wa':
+                $display = 'Ward';
+                break;
+            case 'lvl':
+                $display = 'Level';
+                break;
+            case 'co':
+                $display = 'Corridor';
+                break;
+            case 'ro':
+                $display = 'Room';
+                break;
+            case 'bd':
+                $display = 'Bed';
+                break;
+            case 've':
+                $display = 'Vehicle';
+                break;
+            case 'ho':
+                $display = 'House';
+                break;
+            case 'ca':
+                $display = 'Cabinet';
+                break;
+            case 'rd':
+                $display = 'Road';
+                break;
+            case 'area':
+                $display = 'Area';
+                break;
+            case 'jdn':
+                $display = 'Jurisdiction';
+                break;
+            default:
+                $display = 'Unknown';
+                break;
         }
 
         $data = $request->all();
@@ -180,30 +198,48 @@ class SatuSehatLocationController extends Controller
 
     public function update(Request $request, SatuSehatLocationService $satuSehatLocationService)
     {
-        if ($request->type == 'wi') {
-            $display = 'Wing';
-        } elseif ($request->type == 'wa') {
-            $display = 'Ward';
-        } elseif ($request->type == 'lvl') {
-            $display = 'Level';
-        } elseif ($request->type == 'co') {
-            $display = 'Corridor';
-        } elseif ($request->type == 'ro') {
-            $display = 'Room';
-        } elseif ($request->type == 'bd') {
-            $display = 'Bed';
-        } elseif ($request->type == 've') {
-            $display = 'Vehicle';
-        } elseif ($request->type == 'ho') {
-            $display = 'House';
-        } elseif ($request->type == 'ca') {
-            $display = 'Cabinet';
-        } elseif ($request->type == 'rd') {
-            $display = 'Road';
-        } elseif ($request->type == 'area') {
-            $display = 'Area';
-        } elseif ($request->type == 'jdn') {
-            $display = 'Jurisdiction';
+        $type = $request->type;
+
+        switch ($type) {
+            case 'wi':
+                $display = 'Wing';
+                break;
+            case 'wa':
+                $display = 'Ward';
+                break;
+            case 'lvl':
+                $display = 'Level';
+                break;
+            case 'co':
+                $display = 'Corridor';
+                break;
+            case 'ro':
+                $display = 'Room';
+                break;
+            case 'bd':
+                $display = 'Bed';
+                break;
+            case 've':
+                $display = 'Vehicle';
+                break;
+            case 'ho':
+                $display = 'House';
+                break;
+            case 'ca':
+                $display = 'Cabinet';
+                break;
+            case 'rd':
+                $display = 'Road';
+                break;
+            case 'area':
+                $display = 'Area';
+                break;
+            case 'jdn':
+                $display = 'Jurisdiction';
+                break;
+            default:
+                $display = 'Unknown';
+                break;
         }
 
         $data = $request->all();
