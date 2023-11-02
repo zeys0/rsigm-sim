@@ -7,7 +7,7 @@ trait SatuSehatTraits
     public function requestAuthSatuSehat()
     {
         try{
-            $url = config('satusehat.oauth').'accesstoken?grant_type=client_credentials';
+            $url = config('satusehat.oauth').'/'.'accesstoken?grant_type=client_credentials';
             $client_id = config('satusehat.client_id');
             $client_secret = config('satusehat.client_secret');
             // $url = 'https://api-satusehat-dev.dto.kemkes.go.id/oauth2/v1/accesstoken?grant_type=client_credentials';
@@ -41,115 +41,6 @@ trait SatuSehatTraits
             return response()->json($statusError, 400);
         }
     }
-
-    public function requestPostSatuSehat($suburl, $request)
-    {
-        try {
-            $body = json_encode($request);
-            $url = config('satusehat.base_url');
-            $auth = $this->requestAuthSatuSehat();
-            $curl = curl_init();
-
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS => $body,
-
-                CURLOPT_HTTPHEADER => array(
-                    'Content-Type: application/json',
-                    'Authorization: Bearer '.$auth->access_token
-                ),
-            ));
-
-            $response = curl_exec($curl);
-
-            curl_close($curl);
-            return json_decode($response);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
-
-    }
-
-    public function requestGetSatuSehat($suburl, $params)
-    {
-        try {
-            $url = config('satusehat.base_url');
-            $auth = $this->requestAuthSatuSehat();
-            $curl = curl_init();
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl.'?'.$params,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'GET',
-                CURLOPT_HTTPHEADER => array(
-                    'Authorization: Bearer '.$auth->access_token
-                ),
-            ));
-
-            $response = curl_exec($curl);
-            curl_close($curl);
-            return json_decode($response);
-
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
-    }
-
-    public function requestUpdateSatuSehat($suburl, $request, $id)
-    {
-        try {
-            $body = json_encode($request);
-            $url = config('satusehat.base_url');
-            $auth = $this->requestAuthSatuSehat();
-            $curl = curl_init();
-
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl.'/'.$id,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'PUT',
-                CURLOPT_POSTFIELDS => $body,
-
-                CURLOPT_HTTPHEADER => array(
-                    'Content-Type: application/json',
-                    'Authorization: Bearer '.$auth->access_token
-                ),
-            ));
-
-            $response = curl_exec($curl);
-            curl_close($curl);
-
-            return json_decode($response);
-        } catch (\Exception $e) {
-            $statusError['flag'] = 'Middleware Webservice';
-            $statusError['result'] = 'Communication Errors With Satu Sehat Webservice';
-            $statusError['data'] = $e;
-            return response()->json($statusError, 400);
-        }
-
-    }
-
 
     public function requestPostLocationSatuSehat($body, $display)
     {

@@ -27,6 +27,7 @@ use stdClass;
 
 use App\Services\OdontogramService;
 use App\Services\LogKontrolService;
+use App\Services\ResepService;
 
 class SpesialisService
 {
@@ -36,6 +37,7 @@ class SpesialisService
     protected $odontogramService;
     protected $icdRepository;
     protected $logKontrolService;
+    protected $resepService;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
@@ -43,7 +45,8 @@ class SpesialisService
         LogTindakanRepository $logTindakanRepository,
         OdontogramService $odontogramService,
         IcdRepository $icdRepository,
-        LogKontrolService $logKontrolService
+        LogKontrolService $logKontrolService,
+        ResepService $resepService
     )
     {
         $this->notificationService = $notificationService;
@@ -52,6 +55,7 @@ class SpesialisService
         $this->odontogramService = $odontogramService;
         $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
+        $this->resepService = $resepService;
     }
 
     /**
@@ -136,11 +140,11 @@ class SpesialisService
             if (isset($request->id_bahan)) {
                 $idBahan            = $request->id_bahan;
                 $namaBahan          = $request->nama_bahan;
-                $kodeBahan         = $request->kode_bahan;
-                $hargaBeliBahan        = $request->harga_beli_bahan;
-                $hargaPokokBahan        = $request->harga_pokok_bahan;
-                $hargaJualBahan         = $request->harga_jual_bahan;
-                $jumlahBahan      = $request->jumlah_bahan;
+                $kodeBahan          = $request->kode_bahan;
+                $hargaBeliBahan     = $request->harga_beli_bahan;
+                $hargaPokokBahan    = $request->harga_pokok_bahan;
+                $hargaJualBahan     = $request->harga_jual_bahan;
+                $jumlahBahan        = $request->jumlah_bahan;
 
                 LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
 
@@ -170,120 +174,134 @@ class SpesialisService
             }
 
             // Simpan data Resep Obat
-            if (isset($request->id_obat)) {
-                $idObat             = $request->id_obat;
-                $namaObat           = $request->nama_obat;
-                $dosisObat          = $request->dosis_obat;
-                $jumlahObat         = $request->jumlah_obat;
-                $caraPemberianObat  = $request->cara_pemberian_obat;
-                $waktuPemberianObat = $request->waktu_pemberian_obat;
-                $hargaJualObat      = $request->harga_obat;
+            $this->resepService->createLogResep($log_pendaftaran_id, 'Spesialis', 'log_spesialis', $spesialisId, $request);
 
-                DB::delete(
-                    "DELETE FROM log_resep_detail
-                    WHERE log_resep_id IN (
-                        SELECT id FROM log_resep
-                        WHERE log_type='Spesialis'
-                        AND log_id=$spesialisId
-                    );
-                    "
-                );
+            // Simpan data Resep Obat
+            // if (isset($request->id_obat)) {
+            //     $idObat             = $request->id_obat;
+            //     $namaObat           = $request->nama_obat;
+            //     $dosisObat          = $request->dosis_obat;
+            //     $jumlahObat         = $request->jumlah_obat;
+            //     $caraPemberianObat  = $request->cara_pemberian_obat;
+            //     $waktuPemberianObat = $request->waktu_pemberian_obat;
+            //     $hargaJualObat      = $request->harga_obat;
 
-                $logResep = LogResep::where('log_type', '=', 'Spesialis')
-                    ->where('log_id', '=', $spesialisId)
-                    ->where('log_table', '=', 'log_spesialis')
-                    ->first('id');
+            //     $idSatuan           = $request->satuan_id;
+            //     $namaSatuan         = $request->nama_satuan;
+            //     $eTiket             = $request->etiket;
+            //     $keteranganResep    = $request->keterangan_resep;
 
-                if (isset($request->spesialis_dokterid)) {
-                    $dokterId = $request->spesialis_dokterid;
-                } else {
-                    $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->dokter_id;
-                }
+            //     DB::delete(
+            //         "DELETE FROM log_resep_detail
+            //         WHERE log_resep_id IN (
+            //             SELECT id FROM log_resep
+            //             WHERE log_type='Spesialis'
+            //             AND log_id=$spesialisId
+            //         );
+            //         "
+            //     );
 
-                if ($logResep == null) {
-                    $logResep = LogResep::create(
-                        [
-                            'log_type'      => 'Spesialis',
-                            'log_table'     => 'log_spesialis',
-                            'log_id'        => $spesialisId,
-                            'user_id'       => Auth::user()->id,
-                            'dokter_id'     => $dokterId
-                        ]
-                    );
+            //     $logResep = LogResep::where('log_type', '=', 'Spesialis')
+            //         ->where('log_id', '=', $spesialisId)
+            //         ->where('log_table', '=', 'log_spesialis')
+            //         ->first('id');
 
-                    $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)
-                        ->update(
-                            ['log_resep_id' => $logResep->id]
-                        );
+            //     if (isset($request->spesialis_dokterid)) {
+            //         $dokterId = $request->spesialis_dokterid;
+            //     } else {
+            //         $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->dokter_id;
+            //     }
 
-                    // Insert Notification
-                    if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
-                        $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->first();
-                        $dataToNotif = new stdClass();
-                        $dataToNotif->log_type = "Farmasi";
-                        $dataToNotif->log_id = $logFarmasiId->id;
-                        $dataToNotif->log_table = 'log_farmasi';
-                        $dataToNotif->title = "Spesialis #$spesialisId";
-                        $dataToNotif->deskripsi = "Resep baru ditambahkan";
-                        $dataToNotif->url = "/pendaftaran/$log_pendaftaran_id";
+            //     if ($logResep == null) {
+            //         $logResep = LogResep::create(
+            //             [
+            //                 'log_pendaftaran_id'=> $log_pendaftaran_id,
+            //                 'log_type'          => 'Spesialis',
+            //                 'log_table'         => 'log_spesialis',
+            //                 'log_id'            => $spesialisId,
+            //                 'user_id'           => Auth::user()->id,
+            //                 'dokter_id'         => $dokterId
+            //             ]
+            //         );
 
-                        $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
+            //         $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)
+            //             ->update(
+            //                 ['log_resep_id' => $logResep->id]
+            //             );
 
-                        foreach ($userFarmasi as $farmasi) {
-                            $dataToNotif->to_id = $farmasi->id;
+            //         // Insert Notification
+            //         if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
+            //             $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->first();
+            //             $dataToNotif = new stdClass();
+            //             $dataToNotif->log_type = "Farmasi";
+            //             $dataToNotif->log_id = $logFarmasiId->id;
+            //             $dataToNotif->log_table = 'log_farmasi';
+            //             $dataToNotif->title = "Spesialis #$spesialisId";
+            //             $dataToNotif->deskripsi = "Resep baru ditambahkan";
+            //             $dataToNotif->url = "/pendaftaran/$log_pendaftaran_id";
 
-                            $this->notificationService->insert($dataToNotif);
-                        }
-                    }
-                }
+            //             $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
 
-                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
-                DB::delete(
-                    "DELETE FROM log_farmasi_detail
-                    WHERE log_farmasi_id IN (
-                        SELECT id FROM log_farmasi
-                        WHERE id = '$logFarmasi'
-                    );
-                    "
-                );
-                for ($i=0; $i < count($idObat); $i++) {
-                    if ($idObat[$i]<>null) {
-                        LogResepDetail::create(
-                            [
-                                'log_resep_id'     => $logResep->id,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
-                            ]
-                        );
+            //             foreach ($userFarmasi as $farmasi) {
+            //                 $dataToNotif->to_id = $farmasi->id;
 
-                        LogFarmasiDetail::create(
-                            [
-                                'log_farmasi_id'   => $logFarmasi,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
-                            ]
-                        );
-                    }
-                }
+            //                 $this->notificationService->insert($dataToNotif);
+            //             }
+            //         }
+            //     }
 
-                RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)
-                    ->where('log_type', '=', 'Farmasi')
-                    ->update(
-                        [
-                            'total_cost' => array_sum($request->harga_obat)
-                        ]
-                    );
-            }
+            //     $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
+
+            //     DB::delete(
+            //         "DELETE FROM log_farmasi_detail
+            //         WHERE log_farmasi_id IN (
+            //             SELECT id FROM log_farmasi
+            //             WHERE id = '$logFarmasi'
+            //         );
+            //         "
+            //     );
+            //     for ($i=0; $i < count($idObat); $i++) {
+            //         if ($idObat[$i]<>null) {
+            //             LogResepDetail::create(
+            //                 [
+            //                     'log_resep_id'      => $logResep->id,
+            //                     'obat_id'           => $idObat[$i],
+            //                     'dosis'             => $dosisObat[$i],
+            //                     'jumlah'            => CustomHelpers::parseNumber($jumlahObat[$i]),
+            //                     'cara_pemberian'    => $caraPemberianObat[$i],
+            //                     'waktu_pemberian'   => $waktuPemberianObat[$i],
+            //                     'harga_jual'        => CustomHelpers::parseNumber($hargaJualObat[$i]),
+            //                     'nama_obat'         => $namaObat[$i],
+            //                     'satuan_id'         => $idSatuan[$i],
+            //                     'nama_satuan'       => $namaSatuan[$i],
+            //                     'etiket'            => $eTiket[$i],
+            //                     'keterangan'        => $keteranganResep[$i]
+            //                 ]
+            //             );
+
+            //             LogFarmasiDetail::create(
+            //                 [
+            //                     'log_farmasi_id'   => $logFarmasi,
+            //                     'obat_id'          => $idObat[$i],
+            //                     'dosis'            => $dosisObat[$i],
+            //                     'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
+            //                     'cara_pemberian'   => $caraPemberianObat[$i],
+            //                     'waktu_pemberian'  => $waktuPemberianObat[$i],
+            //                     'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
+            //                     'nama_obat'        => $namaObat[$i]
+            //                 ]
+            //             );
+            //         }
+            //     }
+
+            //     RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)
+            //         ->where('log_type', '=', 'Farmasi')
+            //         ->update(
+            //             [
+            //                 'total_cost' => array_sum($request->harga_obat)
+            //             ]
+            //         );
+            // }
 
             // ada atau tdak dihapus dulu, kendala awalnya ada tapi dihapus semua maka jika hapus ada di dalam kondisi maka tetap tidak ada action hapusnya
             LogIcd9::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
