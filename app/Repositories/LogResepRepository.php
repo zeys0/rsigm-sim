@@ -20,11 +20,21 @@ class LogResepRepository
             ->where('log_table', '=', $log_table)
             ->where('log_id', '=', $log_id)
             ->first();
-
-        if (isset($request->spesialis_dokterid)) {
-            $dokterId = $request->spesialis_dokterid;
+        // IGD
+        if (isset($request->dokter_id)) {
+            $dokterId = $request->dokter_id;
         } else {
-            $dokterId = LogSpesialis::where('log_pendaftaran_id', '=', $idPendaftaran)->first()->dokter_id;
+            // Spesialist
+            if (isset($request->spesialis_dokterid)) {
+                $dokterId = $request->spesialis_dokterid;
+            } else {
+                // Klinik Integrasi
+                if (isset($request->supervisor_id)) {
+                    $dokterId = $request->supervisor_id;
+                } else {
+                    throw new \Exception("Dokter harus diisi!");
+                }
+            }
         }
 
         if ($checkAvailable == null) {
