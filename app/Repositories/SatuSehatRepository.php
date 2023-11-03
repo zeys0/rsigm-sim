@@ -17,9 +17,9 @@ class SatuSehatRepository
     {
         return SatuSehat::create(
             [
-                'id_pasien' => $idPasien,
+                'id_satusehat_pasien' => $idPasien,
                 'nama_pasien' => $namaPasien,
-                'id_nakes' => $idNakes,
+                'id_satusehat_nakes' => $idNakes,
                 'nama_nakes' => $namaNakes
             ]
         );

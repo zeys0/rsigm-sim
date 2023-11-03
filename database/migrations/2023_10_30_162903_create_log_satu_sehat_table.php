@@ -15,10 +15,18 @@ class CreateLogSatuSehatTable extends Migration
     {
         Schema::create('log_satu_sehat', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('id_pasien');
+            $table->string('uuid');
+            $table->string('id_satusehat_pasien');
             $table->string('nama_pasien');
-            $table->string('id_nakes');
+            $table->string('id_satusehat_nakes');
             $table->string('nama_nakes');
+            $table->datetime('waktu_datang');
+            $table->datetime('waktu_proses_mulai');
+            $table->datetime('waktu_proses_selesai');
+            $table->datetime('waktu_pulang');
+            $table->string('id_lokasi');
+            $table->string('nama_lokasi');
+            $table->string('id_organisasi');
             $table->timestamps();
         });
     }

@@ -9,9 +9,9 @@ class SatuSehat extends Model
     protected $table = 'log_satu_sehat';
 
     protected $fillable = [
-        'id_pasien',
+        'id_satusehat_pasien',
         'nama_pasien',
-        'id_nakes',
+        'id_satusehat_nakes',
         'nama_nakes'
     ];
 }
