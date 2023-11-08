@@ -119,25 +119,6 @@
             <tr>
               <td style="width: 340px;">
                 <table style="font-size: 10px;">
-                  <tr>
-                    <td style="width: 20px; border-bottom: solid 1px grey; padding: 5px 0px; font-weight: bold;">
-                      R/
-                    </td>
-                    <td style="width: 130px; border-bottom: solid 1px grey; padding: 5px 0px; font-weight: bold;">
-                      Nama Obat<br>
-                      ETiket
-                    </td>
-                    <td style="width: 100px; border-bottom: solid 1px grey; padding: 5px 0px; font-weight: bold;">
-                      Dosis<br>
-                      Keterangan
-                    </td>
-                    <td style="width: 040px; border-bottom: solid 1px grey; padding: 5px 0px; font-weight: bold;">
-                      Jumlah
-                    </td>
-                    <td style="width: 040px; border-bottom: solid 1px grey; padding: 5px 0px; font-weight: bold;">
-                      Satuan
-                    </td>
-                  </tr>
                   @foreach($data->resep_detail as $detail)
                     <tr>
                       <td style="width: 20px; border-bottom: solid 1px grey; padding: 5px 0px;">
