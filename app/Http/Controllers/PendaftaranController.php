@@ -46,6 +46,7 @@ use App\MasterRas;
 use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
+use App\SatuSehat;
 use Datatables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
@@ -276,28 +277,17 @@ class PendaftaranController extends Controller
             $validator = Validator::make(
                 $request->all(),
                 [
-                    'ktpOld' => 'required|numeric|digits:16',
+                    'ktp_old' => 'required|numeric|digits:16',
                 ],
                 [
-                    'ktpOld.required' => 'KTP wajib diisi',
+                    'ktp_old.required' => 'KTP wajib diisi',
                 ]
             );
 
             if ($validator->fails()) {
-                switch ($validator->getMessageBag()->first()) {
-                    case('The ktp old must be 16 digits.'):
-                        $pesan = 'No KTP harus 16 digit angka';
-                        break;
-                    case('The ktp old must be a number.'):
-                        $pesan = 'No KTP harus angka';
-                        break;
-                    default:
-                        $pesan = 'No KTP wajib diisi';
-                }
-                return $res = [
+                return [
                     'status' => false,
-                    'title' => $validator->getMessageBag()->first(),
-                    'message' => $pesan,
+                    'message' => $validator->getMessageBag()->first(),
                 ];
             }
         }
@@ -529,6 +519,8 @@ class PendaftaranController extends Controller
         $idDokterInterpretasi = null;
         $isMhsBaru = $this->checkIsMhsBaru();
 
+        $logSatuSehat       = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
 
             switch ($riwayatPasien->log_type) {
@@ -662,7 +654,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru', 'logSatuSehat'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)

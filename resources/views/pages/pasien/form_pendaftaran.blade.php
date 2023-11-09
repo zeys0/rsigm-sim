@@ -102,7 +102,7 @@
                   <div class="form-group form-inline" id="formKtp" style="display: none;">
                     <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
                     <div class="col-md-8 p-0">
-                      <input type="text" id="ktpOld" name="ktpOld" class="form-control input-full" required value="" placeholder="33221803********" onkeypress="return isNumberKey(event)">
+                      <input type="text" id="ktp_old" name="ktp_old" class="form-control input-full" required value="" placeholder="33221803********" onkeypress="return isNumberKey(event)">
                       <div class="text-danger">* KTP wajib diisi</div>
                     </div>
                   </div>
