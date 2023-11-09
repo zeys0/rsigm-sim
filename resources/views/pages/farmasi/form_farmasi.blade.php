@@ -11,7 +11,7 @@
                                 <div class="card-body">
                                     @if(count($dataObat)== 0)
                                         <span style="font-size:18px; font-weight:bold">Belum ada data</span> <hr>
-                                    @else 
+                                    @else
                                         <form id="farmasi-form" method="POST" action="">
                                         {{ csrf_field() }} {{ method_field('POST') }}
                                         @if(isset($dataSpesialis))
@@ -28,14 +28,14 @@
                                                         <th>Cara Pemberian</th>
                                                         <th>Waktu Pemberian</th>
                                                         <th>Harga Jual</th>
-                                                        <th>Total</th> 
+                                                        <th>Total</th>
                                                     </thead>
                                                     <tbody>
                                                         @php
                                                             $total = array() ;
-                                                            $TotalObat = 0; 
+                                                            $TotalObat = 0;
                                                         @endphp
-                                                        @foreach($dataObat as $farmasi) 
+                                                        @foreach($dataObat as $farmasi)
                                                         <tr>
                                                             @php
                                                                 if ($farmasi->jumlah==0) {
@@ -43,15 +43,15 @@
                                                                 } else {
                                                                     $satuan = $farmasi->harga_jual / $farmasi->jumlah;
                                                                 }
-                                                                    
+
                                                                 $total[]  = $farmasi->harga_jual;
-                                                                $TotalObat ++ ; 
-                                                            @endphp 
+                                                                $TotalObat ++ ;
+                                                            @endphp
                                                             <input type="hidden" name="id[]" value="{{ $farmasi->id}}">
                                                             <input type="hidden" name="riwayatPasienId" value="{{ $riwayatPasien->id }}">
                                                             <input type="hidden" name="log_farmasi_id" value="{{ $logFarmasi->id}}">
                                                             <input type="hidden" name="old_obat_id[]" value="{{ $farmasi->obat_id}}">
-                                                            
+
                                                             <td>
                                                                 <input type="text" class="form-control input-table" disabled value="{{ $loop->iteration }}">
                                                             </td>
@@ -62,29 +62,29 @@
                                                             </td>
                                                             <td>
                                                                 <input type="text" min="0" class="form-control  rupiah" name="dosis[]" value="{{ $farmasi->dosis }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td> 
+                                                            </td>
                                                             <td>
                                                                 <input type="text" min="0" class="form-control  rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>
                                                                 <input type="text" class="form-control " name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
-                                                            <td>  
+                                                            <td>
                                                                 <input type="text" class="form-control " name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                             </td>
                                                             <td>
                                                                 <input type="text" min= "0" class="form-control  rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td> 
+                                                            </td>
                                                             <td>
                                                                 <input type="text" class="form-control  rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual)}}">
-                                                            </td> 
-                                                        </tr> 
+                                                            </td>
+                                                        </tr>
                                                         @endforeach
                                                         <tr>
                                                             <input type="hidden" name="totalObat" value="{{ $TotalObat }}">
                                                             <td colspan="7" style="text-align: right; font-weight: bold; font-size: 18px;">Total :</td>
                                                             <td style="text-align: right; font-weight: bold; font-size: 18px;">
-                                                                <input id="subTotal" type="text" disabled class="form-control rupiah" value="{{ number_format(array_sum($total)) }}"> 
+                                                                <input id="subTotal" type="text" disabled class="form-control rupiah" value="{{ number_format(array_sum($total)) }}">
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -92,7 +92,9 @@
                                             </div>
                                         </form>
                                         <div class="row">
-                                            <div class="col-md-6"></div>
+                                            <div class="col-md-6">
+                                              <a class="btn btn-info btn-border float-center" href="{{ url('/spesialis/cetakResep') }}/{{ $riwayatPasien->log_pendaftaran_id }}" target="_blank">Cetak Resep</a>
+                                            </div>
                                             <div class="col-md-6">
                                                 <div class="form-group row">
                                                     <label for="billingGrandTotal" class="col-sm-4 col-form-label">Grand Total (Rp)</label>
@@ -118,15 +120,15 @@
                                         @endif
                                     @endif
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-12 col-12">
                         <div class="dropdown-divider"></div>
-                        <div class="row"> 
+                        <div class="row">
                             <div class="col-md-6 col-12">
                                 <b>Rujukan Dari</b>
-                                <table> 
+                                <table>
                                     @if($riwayatPasien->rujukan_ke<>null)
                                         <tr>
                                             <td>Poli/Unit</td>
@@ -192,7 +194,7 @@
                     swal({
                         title: response.message,
                         type: 'error',
-                        icon: 'error' 
+                        icon: 'error'
                     });
                     location.reload();
                 }
@@ -242,7 +244,7 @@
                             swal({
                                 title: response.message,
                                 type: 'error',
-                                icon: 'error' 
+                                icon: 'error'
                             });
                             location.reload();
                         }
@@ -251,7 +253,7 @@
             }
 
         })
-        
+
     });
 
     @foreach ($dataObat as $obat)
@@ -279,7 +281,7 @@
     @endforeach
 
     function changeTotal (){
-        var total = 0; 
+        var total = 0;
         @foreach ($dataObat as $obat)
             total += numeral($('#total-{{$obat->id}}').val()).value();
         @endforeach
