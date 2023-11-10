@@ -70,11 +70,28 @@
       ]
     ]
   },
-  "4. Resep": {
+  "4. Satu Sehat": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "selects.ClinicalStatus",
+          "label": "Clinical Status",
+          "name": "clinical_status"
+        },
+        {
+          "type": "selects.category",
+          "label": "Category",
+          "name": "category"
+        }
+      ]
+    ]
+  },
+  "5. Resep": {
     "type": "resep",
     "content": []
   },
-  "5. Jadwal Kontrol": {
+  "6. Jadwal Kontrol": {
     "type": "normal",
     "content": [
       [

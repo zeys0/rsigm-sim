@@ -15,7 +15,7 @@ class CreateCondition extends Migration
     {
         Schema::create('condition', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('log_satusehat_id');
+            $table->bigInteger('log_satusehat_id');
             $table->string('uuid');
             $table->string('clinicalStatus_code');
             $table->string('clinicalStatus_display');
