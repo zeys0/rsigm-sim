@@ -579,6 +579,7 @@ Route::group(
                 Route::prefix('satusehat')->group(
                     function(){
                         Route::get('/','SatusehatController@index');
+                        Route::put('update/waktuMulai/{id}', 'SatusehatController@updateWaktuMulai');
                     }
                 );
 
