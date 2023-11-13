@@ -503,7 +503,7 @@
 
 @push('javascript')
 <!-- javascript body here -->
-@if ($logSatuSehat->waktu_proses_mulai == null)
+@if($logSatuSehat->waktu_proses_mulai == null)
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         swal({
