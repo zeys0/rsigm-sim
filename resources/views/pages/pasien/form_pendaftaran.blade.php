@@ -99,6 +99,13 @@
               </div>
               <div class="row">
                 <div class="col-md-6 col-12" id='field-pendaftaran-rawat'>
+                  <div class="form-group form-inline" id="formKtp" style="display: none;">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="ktp_old" name="ktp_old" class="form-control input-full" required value="" placeholder="33221803********" onkeypress="return isNumberKey(event)">
+                      <div class="text-danger">* KTP wajib diisi</div>
+                    </div>
+                  </div>
                   <div class="form-group form-inline">
                     <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Pasien</label>
                     <div class="col-md-8 p-0">
@@ -1410,7 +1417,15 @@
         location.reload();
     });
 
+    function isNumberKey(evt) {
+      var charCode = (evt.which) ? evt.which : evt.keyCode
+      if (charCode > 31 && (charCode < 48 || charCode > 57))
+        return false;
+      return true;
+    }
+
     function writeInformationPasien() {
+        var form = document.getElementById("formKtp");
         if ($('#pasien_id').val() != null) {
             $.ajax({
                 url: $('#source-get-data-pasien').val() + $('#pasien_id').val(),
@@ -1427,6 +1442,11 @@
                         ((response.alergi) ? 'Alergi : ' + (response.alergi ?? '-') : '');
                     $('#informasi1').html(informasi1);
                     $('#informasi2').html(informasi2);
+                    form.style.display = "";
+                    if (response.ktp == '-' || response.ktp == null) {
+                      $('input:text').val('')
+                    }
+                    $('input:text').val(response.ktp)
                 }
             });
         } else {

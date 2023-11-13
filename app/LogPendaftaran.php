@@ -30,7 +30,8 @@ class LogPendaftaran extends Model
         'noSep',        // ini digunakan untuk keperluan BPJS
         'noKartu',      // ini digunakan untuk keperluan BPJS
         'sep_bpjs_id',   // ini digunakan untuk keperluan BPJS
-        'status_pasien'
+        'status_pasien',
+        'uuid_satusehat'
     ];
 
     protected $appends = ['tanggal'];

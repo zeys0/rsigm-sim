@@ -10,6 +10,7 @@ use App\MasterUnit;
 use App\Pasien;
 use App\PasienSimLama;
 use App\RiwayatPasien;
+use App\Karyawan;
 use App\Models\LogType;
 
 use App\Repositories\LogPendaftaranRepository;
@@ -19,12 +20,16 @@ use App\Repositories\LogTindakanRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RekamMedisRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\SatuSehatRepository;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Exception;
+use App\Location;
+use App\SatuSehatOrganisasi;
+use Ramsey\Uuid\Uuid as Uuid;
 
 class PendaftaranService
 {
@@ -55,6 +60,7 @@ class PendaftaranService
     protected $bpjsVclaimService;
     protected $logTindakanRepository;
     protected $rekamMedisRepository;
+    protected $satuSehatRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -71,7 +77,8 @@ class PendaftaranService
         FarmasiService $farmasiService,
         BillingService $billingService,
         BpjsVclaimService $bpjsVclaimService,
-        RekamMedisRepository $rekamMedisRepository
+        RekamMedisRepository $rekamMedisRepository,
+        SatuSehatRepository $satuSehatRepository
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
         $this->igdService               = $igdService;
@@ -88,6 +95,7 @@ class PendaftaranService
         $this->billingService           = $billingService;
         $this->bpjsVclaimService        = $bpjsVclaimService;
         $this->rekamMedisRepository     = $rekamMedisRepository;
+        $this->satuSehatRepository      = $satuSehatRepository;
     }
 
     /**
@@ -118,6 +126,49 @@ class PendaftaranService
         }
         $request->request->add(['status_pasien' => $status_pasien]);
 
+        // get id nakes dan pasien satu sehat
+        if ($status_pasien == 'Pasien Baru') {
+            $namaPasien = $request->nama;
+            $ktpPasien = $request->ktp;
+        } else {
+            Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
+            $dataPasien = Pasien::where('id', $request->pasien_id)->first();
+            $namaPasien = $dataPasien->nama;
+            $ktpPasien = $dataPasien->ktp;
+        }
+
+        if ($request->instalasi_id == "2" || $request->instalasi_id == "4")
+        {
+            $uuid = Uuid::uuid4()->toString();
+            $waktuDatang = Carbon::now()->toIso8601String();
+            $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+
+            $nakes_id = ($request->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
+            $nakes = Karyawan::where('id', $nakes_id)->first();
+            $namaNakes = $nakes->name;
+            // $ktpNakes = $nakes->nik;
+            $ktpNakes = '7209061211900001';
+
+            // $instalasi = ($request->instalasi_id == "2" ? 'Instalasi Rawat Jalan' : 'Instalasi Klinik Integrasi');
+            $instalasi = 'Instalasi Rawat Jalan';
+
+            $location = Location::where('name', $instalasi)->get(['name', 'reference_id']);
+            $idLokasi = $location[0]->reference_id;
+            $namaLokasi = $location[0]->name;
+
+            $this->satuSehatRepository->createLogSatuSehat(
+                $uuid,
+                $namaNakes,
+                $ktpNakes,
+                $namaPasien,
+                $ktpPasien,
+                $waktuDatang,
+                $idLokasi,
+                $namaLokasi,
+                $tanggalKunjungan
+            );
+        }
+
         if (isset($request->penanggung_jawab_nama)) {
             $information_penannggungjawab = array(
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
@@ -147,7 +198,7 @@ class PendaftaranService
 
         if ($request->instalasi_pasien_luar == 'false') {
             if ($request->unit_id) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $status_pasien, $request->pasienType);
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $status_pasien, $request->pasienType, $uuid);
                 $unitId = $request->unit_id;
             } else if ($request->igd_type) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $status_pasien, $request->pasienType);
@@ -156,7 +207,7 @@ class PendaftaranService
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, 19, $information, $userId, $status_pasien, $request->pasienType);
                 $unitId = 19;
             } else if ($request->klinik_integrasi) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $status_pasien, $request->pasienType);
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $status_pasien, $request->pasienType, $uuid);
                 $unitId = $request->klinik_integrasi;
             }
         } else {
@@ -173,146 +224,146 @@ class PendaftaranService
             $createdSep = $this->bpjsVclaimService->createBpjsVclaim($pendaftaranId, $pasien->nomor_rm, $request);
         }
 
-        switch ($request->instalasi_id) {
-            case PendaftaranService::INSTALASI_IGD:
-                $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
-                break;
+        // switch ($request->instalasi_id) {
+        //     case PendaftaranService::INSTALASI_IGD:
+        //         $this->igdService->createLogIgd($pendaftaranId, $request->igd_type, Auth::user()->id, $pasienId, $request->keluhan, $unitId);
+        //         break;
 
-            case PendaftaranService::INSTALASI_RAWAT_INAP:
-                //oralScreeaningGetLastId
-                if ($request->oral_screening == 'on') {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                        ->orderBy('id', 'desc')->first();
-                    if ($oralScreeaningGetLastId != null) {
-                        $information = $oralScreeaningGetLastId->information;
-                        $informationDecode = json_decode($information, true);
-                        $informationDecode['oral_screening_id'] = (isset( $informationDecode['oral_screening_id']) ? intval($informationDecode['oral_screening_id'], 10) : 0) + 1;
-                        $information = json_encode($informationDecode);
-                    } else {
-                        $information = '[]';
-                    }
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
-                } else {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)->orderBy('id', 'desc')->first();
-                    $newRiwayatPasien = $this->riwayatPasienRepository->create(
-                        $pendaftaranId,
-                        PendaftaranService::UNIT_ID_ORALSCREENING,
-                        $pasienId,
-                        '',
-                        'Oral Screening',
-                        'log_oral_screening',
-                        $oralScreeaningGetLastId->id,
-                        ''
-                    );
-                    $riwayatId = $newRiwayatPasien->id;
-                    DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
-                }
-                $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
-                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
-                break;
-            case PendaftaranService::INSTALASI_RAWAT_JALAN:
-                //oralScreeaningGetLastId
-                if ($request->instalasi_pasien_luar == 'false') {
-                    if ($request->oral_screening == 'on') {
-                        $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                            ->orderBy('id', 'desc')->first();
-                        if ($oralScreeaningGetLastId != null) {
-                            $information = $oralScreeaningGetLastId->information;
-                            $informationDecode = json_decode($information, true);
-                            $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
-                            $information = json_encode($informationDecode);
-                        } else {
-                            $information = '[]';
-                        }
-                        $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
-                    } else {
-                        $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                            ->orderBy('id', 'desc')->first();
-                        $newRiwayatPasien = $this->riwayatPasienRepository->create(
-                            $pendaftaranId,
-                            PendaftaranService::UNIT_ID_ORALSCREENING,
-                            $pasienId,
-                            '',
-                            'Oral Screening',
-                            'log_oral_screening',
-                            $oralScreeaningGetLastId->id,
-                            ''
-                        );
-                        $riwayatId = $newRiwayatPasien->id;
-                        DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
-                    }
-                    $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
-                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
-                } else {
-                    $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
-                    $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request, $request->pasienType);
-                }
-                break;
+        //     case PendaftaranService::INSTALASI_RAWAT_INAP:
+        //         //oralScreeaningGetLastId
+        //         if ($request->oral_screening == 'on') {
+        //             $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+        //                 ->orderBy('id', 'desc')->first();
+        //             if ($oralScreeaningGetLastId != null) {
+        //                 $information = $oralScreeaningGetLastId->information;
+        //                 $informationDecode = json_decode($information, true);
+        //                 $informationDecode['oral_screening_id'] = (isset( $informationDecode['oral_screening_id']) ? intval($informationDecode['oral_screening_id'], 10) : 0) + 1;
+        //                 $information = json_encode($informationDecode);
+        //             } else {
+        //                 $information = '[]';
+        //             }
+        //             $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
+        //         } else {
+        //             $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)->orderBy('id', 'desc')->first();
+        //             $newRiwayatPasien = $this->riwayatPasienRepository->create(
+        //                 $pendaftaranId,
+        //                 PendaftaranService::UNIT_ID_ORALSCREENING,
+        //                 $pasienId,
+        //                 '',
+        //                 'Oral Screening',
+        //                 'log_oral_screening',
+        //                 $oralScreeaningGetLastId->id,
+        //                 ''
+        //             );
+        //             $riwayatId = $newRiwayatPasien->id;
+        //             DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
+        //         }
+        //         $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
+        //         $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
+        //         break;
+        //     case PendaftaranService::INSTALASI_RAWAT_JALAN:
+        //         //oralScreeaningGetLastId
+        //         if ($request->instalasi_pasien_luar == 'false') {
+        //             if ($request->oral_screening == 'on') {
+        //                 $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+        //                     ->orderBy('id', 'desc')->first();
+        //                 if ($oralScreeaningGetLastId != null) {
+        //                     $information = $oralScreeaningGetLastId->information;
+        //                     $informationDecode = json_decode($information, true);
+        //                     $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+        //                     $information = json_encode($informationDecode);
+        //                 } else {
+        //                     $information = '[]';
+        //                 }
+        //                 $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
+        //             } else {
+        //                 $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+        //                     ->orderBy('id', 'desc')->first();
+        //                 $newRiwayatPasien = $this->riwayatPasienRepository->create(
+        //                     $pendaftaranId,
+        //                     PendaftaranService::UNIT_ID_ORALSCREENING,
+        //                     $pasienId,
+        //                     '',
+        //                     'Oral Screening',
+        //                     'log_oral_screening',
+        //                     $oralScreeaningGetLastId->id,
+        //                     ''
+        //                 );
+        //                 $riwayatId = $newRiwayatPasien->id;
+        //                 DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
+        //             }
+        //             $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
+        //             $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request);
+        //         } else {
+        //             $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
+        //             $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id_luar, $request, $request->pasienType);
+        //         }
+        //         break;
 
-            case PendaftaranService::INSTALASI_KLINIK_INTEGRASI:
+        //     case PendaftaranService::INSTALASI_KLINIK_INTEGRASI:
 
-                //oralScreeaningGetLastId
-                if ($request->oral_screening == 'on') {
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
-                } else {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                        ->orderBy('id', 'desc')->first();
-                    $newRiwayatPasien = $this->riwayatPasienRepository->create(
-                        $pendaftaranId,
-                        PendaftaranService::UNIT_ID_ORALSCREENING,
-                        $pasienId,
-                        '',
-                        'Oral Screening',
-                        'log_oral_screening',
-                        $oralScreeaningGetLastId->id,
-                        ''
-                    );
-                    $riwayatId = $newRiwayatPasien->id;
-                    DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
-                }
-                $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
-                $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
-                break;
+        //         //oralScreeaningGetLastId
+        //         if ($request->oral_screening == 'on') {
+        //             $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
+        //         } else {
+        //             $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+        //                 ->orderBy('id', 'desc')->first();
+        //             $newRiwayatPasien = $this->riwayatPasienRepository->create(
+        //                 $pendaftaranId,
+        //                 PendaftaranService::UNIT_ID_ORALSCREENING,
+        //                 $pasienId,
+        //                 '',
+        //                 'Oral Screening',
+        //                 'log_oral_screening',
+        //                 $oralScreeaningGetLastId->id,
+        //                 ''
+        //             );
+        //             $riwayatId = $newRiwayatPasien->id;
+        //             DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
+        //         }
+        //         $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
+        //         $this->klinikIntegrasiService->createKlinikIntegrasi($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request->mahasiswa_id, $request->supervisor_id);
+        //         break;
 
-            case PendaftaranService::INSTALASI_RADIOLOGI:
-                $checkTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[0])
-                        ->where('tarif_jenis_id', '=', 1)
-                        ->with('masterTindakan')
-                        ->count();
-                if ($checkTarif>0) {
-                    $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
-                    for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
-                        $masterTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[$index])
-                            ->where('tarif_jenis_id', '=', $request->rujukan_jenis_tarif_id)
-                            ->with('masterTindakan')->with('jenisTarif')->first();
+        //     case PendaftaranService::INSTALASI_RADIOLOGI:
+        //         $checkTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[0])
+        //                 ->where('tarif_jenis_id', '=', 1)
+        //                 ->with('masterTindakan')
+        //                 ->count();
+        //         if ($checkTarif>0) {
+        //             $log_id = $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->radiologi, $request, $request->pasienType);
+        //             for ($index = 0, $total = count($request->jenis_pemeriksaan_radiologi); $index < $total; $index++) {
+        //                 $masterTarif = MasterTarif::where('tindakan_id', '=', $request->jenis_pemeriksaan_radiologi[$index])
+        //                     ->where('tarif_jenis_id', '=', $request->rujukan_jenis_tarif_id)
+        //                     ->with('masterTindakan')->with('jenisTarif')->first();
 
-                        //menyamakan request pada logTindakanRepository
-                        $tindakanInfo = $request->all();
-                        unset($tindakanInfo['_token']);
-                        unset($tindakanInfo['_method']);
-                        $addInfo = array(
-                            'log_pendaftaran_id' => $pendaftaranId,
-                            'pasien_id' => $pasienId,
-                            'jumlah' => 1,
-                            'informasi_biaya_tindakan' => json_encode($masterTarif),
-                            'biaya_tindakan' => $masterTarif->tarif_pembulatan,
-                            'tindakan_id' => $request->jenis_pemeriksaan_radiologi[$index],
-                            'keterangan_tindakan' => ''
-                        );
+        //                 //menyamakan request pada logTindakanRepository
+        //                 $tindakanInfo = $request->all();
+        //                 unset($tindakanInfo['_token']);
+        //                 unset($tindakanInfo['_method']);
+        //                 $addInfo = array(
+        //                     'log_pendaftaran_id' => $pendaftaranId,
+        //                     'pasien_id' => $pasienId,
+        //                     'jumlah' => 1,
+        //                     'informasi_biaya_tindakan' => json_encode($masterTarif),
+        //                     'biaya_tindakan' => $masterTarif->tarif_pembulatan,
+        //                     'tindakan_id' => $request->jenis_pemeriksaan_radiologi[$index],
+        //                     'keterangan_tindakan' => ''
+        //                 );
 
-                        $tindakanInfo = array_merge($tindakanInfo, $addInfo);
-                        $tindakanInfo = json_decode(json_encode($tindakanInfo), FALSE);
+        //                 $tindakanInfo = array_merge($tindakanInfo, $addInfo);
+        //                 $tindakanInfo = json_decode(json_encode($tindakanInfo), FALSE);
 
-                        $this->logTindakanRepository->simpanTindakan($tindakanInfo, 'Radiologi', 'log_radiologi', $log_id->log_id);
-                    }
-                } else {
-                    dd('Tarif belum tersetting');
-                }
-                break;
+        //                 $this->logTindakanRepository->simpanTindakan($tindakanInfo, 'Radiologi', 'log_radiologi', $log_id->log_id);
+        //             }
+        //         } else {
+        //             dd('Tarif belum tersetting');
+        //         }
+        //         break;
 
-            default:
-                break;
-        }
+        //     default:
+        //         break;
+        // }
 
         if ($request->instalasi_id != PendaftaranService::INSTALASI_RADIOLOGI) {
             $this->farmasiService->createLogFarmasi($pendaftaranId, PendaftaranService::FARMASI, $pasienId);
@@ -447,7 +498,7 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId, $status_pasien, $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null)
+    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId, $status_pasien, $pasienType = 'pasien', $uuid = null, $dokterEksternal = null, $faskesEksternal = null)
     {
         try {
             $logPendaftaranRepository = new LogPendaftaranRepository;
@@ -463,6 +514,7 @@ class PendaftaranService
                 $pasienType,
                 $dokterEksternal,
                 $faskesEksternal,
+                $uuid,
             );
             $pendaftaranId = (isset($pendaftaranId->id)) ? $pendaftaranId->id : null;
 
