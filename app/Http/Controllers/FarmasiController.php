@@ -11,9 +11,10 @@ use App\Repositories\LogFarmasiRepository;
 
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
+use App\LogResep;
 use App\Repositories\NotificationRepository;
 use App\Services\NotificationService;
-use DB; 
+use Illuminate\Support\Facades\DB;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class FarmasiController extends Controller
 {
-    public function index() 
+    public function index()
     {
         $data['app'] = $this->app;
         return view('pages.farmasi.farmasi_list', $data);
@@ -31,7 +32,7 @@ class FarmasiController extends Controller
     {
         return view('pages.farmasi.report_farmasi');
     }
-    
+
     public function list(Request $request, DatatableService $datatableService, LogFarmasiRepository $logFarmasiRepository)
     {
         $data = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi);
@@ -43,7 +44,7 @@ class FarmasiController extends Controller
             }
         );
     }
-    
+
     public function laporanPdf(Request $request, LogFarmasiRepository $logFarmasiRepository)
     {
         $data['data'] = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
@@ -56,11 +57,11 @@ class FarmasiController extends Controller
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output($filename); 
+        $html2pdf->output($filename);
 
 
     }
-    
+
     public function laporanExcell(Request $request, LogFarmasiRepository $logFarmasiRepository)
     {
         $data = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
@@ -71,8 +72,8 @@ class FarmasiController extends Controller
         $sheet->setCellValue('A9', 'Periode : ' . Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
         $number         = 1;
         $total_biaya    = 0;
-        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) { 
-            $rd->setRowHeight(-1); 
+        foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
+            $rd->setRowHeight(-1);
         }
         foreach ($data as $content) {
             $row = 10 + $number;
@@ -84,16 +85,16 @@ class FarmasiController extends Controller
             $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
             $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nama);
             $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $namaObat = ''; 
+            $namaObat = '';
             $jumlahObat = '';
             $HargaObat = '';
             foreach ($content->logFarmasiDetail as $obat) {
                 if ($namaObat == '') {
-                    $namaObat .= $obat->nama_obat; 
+                    $namaObat .= $obat->nama_obat;
                     $jumlahObat .=$obat->jumlah;
                     $HargaObat .= $obat->harga_jual;
                 } else {
-                    $namaObat .= PHP_EOL.   $obat->nama_obat; 
+                    $namaObat .= PHP_EOL.   $obat->nama_obat;
                     $jumlahObat .= PHP_EOL. $obat->jumlah;
                     $HargaObat .= PHP_EOL.  $obat->harga_jual;
                 }
@@ -113,7 +114,7 @@ class FarmasiController extends Controller
         $sheet->getStyle('A'. $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
         $sheet->setCellValue('G'. $row, $total_biaya);
         $sheet->getStyle('A'.$row.':G'.$row)->getFont()->setBold(true);
-        
+
         $styleArray = [
             'borders' => [
                 'allBorders' => [
@@ -129,7 +130,7 @@ class FarmasiController extends Controller
         exit;
     }
 
-    public function listAntrian(Request $request, DatatableService $datatableService, LogFarmasiRepository $LogFarmasiRepository) 
+    public function listAntrian(Request $request, DatatableService $datatableService, LogFarmasiRepository $LogFarmasiRepository)
     {
         $listDataDone = [];
         $logPendaftaranId = $LogFarmasiRepository->getLogIdPendaftaran();
@@ -154,7 +155,7 @@ class FarmasiController extends Controller
     {
         $log_farmasi_id = $request->log_farmasi_id;
         $total_cost_farmasi = 0;
-        
+
         try {
             DB::beginTransaction();
             for ($i = 0; $i < $request->totalObat; $i++) {
@@ -168,17 +169,17 @@ class FarmasiController extends Controller
                 }
 
                 $namaObat = MasterObat::where('id', $request->obat_id[$i])->first()->nama_obat;
-                
+
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
-                    ->where('obat_id', $request->old_obat_id[$i])    
+                    ->where('obat_id', $request->old_obat_id[$i])
                     ->update(
                         [
                             'log_farmasi_id' => $log_farmasi_id,
-                            'obat_id' => $request->obat_id[$i],   
+                            'obat_id' => $request->obat_id[$i],
                             'dosis' => $request->dosis[$i],
                             'jumlah' => CustomHelpers::parseNumber($request->jumlah[$i]),
                             'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
-                            'cara_pemberian' => $request->cara_pemberian[$i], 
+                            'cara_pemberian' => $request->cara_pemberian[$i],
                             'waktu_pemberian' => $request->waktu_pemberian[$i],
                             'nama_obat' => $namaObat
                         ]
@@ -190,11 +191,11 @@ class FarmasiController extends Controller
                             'log_status' => $request->status
                         ]
                     );
-                
+
                 if ($request->status == 'Done') {
                     $notificationRepository->readBy('Farmasi', $log_farmasi_id);
                 }
-                
+
             }
             RiwayatPasien::where('id', $request->riwayatPasienId)
                 ->update(
@@ -217,5 +218,28 @@ class FarmasiController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    public function pdfResep($id)
+    {
+        // if ($temp != null) {
+        //     $data['data']       = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp.pasien_pekerjaan')->first();
+        //     $template           = 'pasien.pdf_formulir_pendaftaran_pasien_temp';
+        // } else {
+        //     $data['data']       = LogPendaftaran::where('id', '=', $request->id)->first();
+        //     $template           = 'pasien.pdf_formulir_pendaftaran_pasien';
+        // }
+
+        // $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']   = LogResep::where('log_pendaftaran_id', $id)->first();
+        // $data['data']->printedBy        = Auth::user()->name;
+        // $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
+        // dd($data['data']);
+        $content        = view('pages.resep.pdf_resep', $data)->render();
+        // $html2pdf       = new Html2Pdf('P', 'A4', 'en');
+        $html2pdf       = new Html2Pdf('P', array(165, 215), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
     }
 }

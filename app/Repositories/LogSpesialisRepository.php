@@ -107,8 +107,8 @@ class LogSpesialisRepository implements LogRepository
                 ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
                 ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime')
                 ->with('billing')
-                ->with('getIcd9')
                 ->with('getIcd10')
+                ->with('getIcd9')
                 ->with('dokter:id,name');
         }
     }

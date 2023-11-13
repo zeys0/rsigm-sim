@@ -129,19 +129,16 @@
                     @endif
                   </td>
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
-                  {{ $detail->pendaftaran->status_pasien }}
-                </td>
-
+                  {{ $detail->pendaftaran->status_pasien }}</td>
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
                   @if($detail->getIcd10->count() > 0)
-                      @foreach($detail->getIcd10 as $icd10)
-                          {{ $icd10->nama_icd10 }}<br>
-                      @endforeach
+                        @foreach($detail->getIcd10 as $icd10)
+                            {{ $icd10->nama_icd10 }}<br>
+                        @endforeach
                     @else
                         Belum Terinput
                     @endif
                 </td>
-
                 <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:100px">
                   @if($detail->getIcd9->count() > 0)
                         @foreach($detail->getIcd9 as $icd9)
@@ -151,7 +148,6 @@
                         Belum Terinput
                     @endif
                 </td>
-
                 <td style="vertical-align: middle; border: 1px solid black; width:100px">
                   @if(isset($detail->dokter->name))
                     {{ $detail->dokter->name}}
