@@ -11,11 +11,8 @@ class SatuSehatOrganisasi extends Model
     protected $fillable = [
         'nama',
         'organisasi_id',
-        'kode_internal',
         'referensi_id',
-        'telepon',
-        'email',
-        'website',
-        'tipe'
+        'tipe',
+        'status'
     ];
 }

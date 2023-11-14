@@ -17,12 +17,9 @@ class CreateMasterOrganisasiSatusehatTable extends Migration
             $table->bigIncrements('id');
             $table->string('nama');
             $table->string('organisasi_id');
-            $table->string('kode_internal');
-            $table->string('referensi_id')->nullable();
-            $table->char('telepon', 20)->nullable();
-            $table->string('email')->nullable();
-            $table->string('website')->nullable();
-            $table->string('tipe');
+            $table->string('referensi_id');
+            $table->char('tipe', 10);
+            $table->char('status', 10);
             $table->timestamps();
         });
     }

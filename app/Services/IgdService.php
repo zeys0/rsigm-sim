@@ -11,6 +11,8 @@ use App\Repositories\LogIgdRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogTindakanRepository;
 
+use App\Services\ResepService;
+
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
 use App\LogFarmasi;
@@ -32,12 +34,19 @@ class IgdService
     protected $riwayatPasienRepository;
     protected $logIgdRepository;
     protected $notificationService;
+    protected $resepService;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, LogIgdRepository $logIgdRepository, NotificationService $notificationService, LogTindakanRepository $logTindakanRepository)
+    public function __construct(
+        RiwayatPasienRepository $riwayatPasienRepository,
+        LogIgdRepository $logIgdRepository,
+        NotificationService $notificationService,
+        LogTindakanRepository $logTindakanRepository,
+        ResepService $resepService)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
         $this->logIgdRepository = $logIgdRepository;
         $this->notificationService = $notificationService;
+        $this->resepService = $resepService;
     }
 
     public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan, ?int $unitId)
@@ -67,8 +76,9 @@ class IgdService
 
     public function update(Request $request)
     {
-        
+
         $information = array_filter($request->all());
+        $log_pendaftaran_id = $request->log_pendaftaran_id;
         unset($information['_token']);
         unset($information['_method']);
         unset($information['igd_id']);
@@ -96,11 +106,11 @@ class IgdService
 
             if (isset($request->finalize)) {
                 DB::update(
-                    "UPDATE riwayat_pasien SET log_status='Done' 
+                    "UPDATE riwayat_pasien SET log_status='Done'
                     WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
                 );
 
-                if ($validasiFarmasi == 4 ) { 
+                if ($validasiFarmasi == 4 ) {
                     RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
                         ->where('log_type', 'Farmasi')->update(
                             [
@@ -111,7 +121,7 @@ class IgdService
 
             }
 
-            // Simpan Tindakan 
+            // Simpan Tindakan
             if (isset($request->tindakan_id) && $request->biaya_tindakan>0) {
                 if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
                     $response   = array(
@@ -121,8 +131,8 @@ class IgdService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd', $request->igd_id); 
-            } 
+                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd', $request->igd_id);
+            }
 
             //Simpan Odontogram & Mukosa Mulut
             if (isset($request->diagnosa_id)) {
@@ -131,10 +141,10 @@ class IgdService
                 $terapiId       = $request->terapi_id;
 
                 DB::delete(
-                    "DELETE FROM log_odontogram_detail 
+                    "DELETE FROM log_odontogram_detail
                 WHERE log_odontogram_id IN (
-                    SELECT id FROM log_odontogram 
-                    WHERE log_type='IGD' 
+                    SELECT id FROM log_odontogram
+                    WHERE log_type='IGD'
                     AND log_id=$request->igd_id
                 );
                 "
@@ -212,127 +222,7 @@ class IgdService
             }
 
             // Simpan data Resep Obat
-            if (isset($request->id_obat)) {
-                $idObat             = $request->id_obat;
-                $namaObat           = $request->nama_obat;
-                $dosisObat          = $request->dosis_obat;
-                $jumlahObat         = $request->jumlah_obat;
-                $caraPemberianObat  = $request->cara_pemberian_obat;
-                $waktuPemberianObat = $request->waktu_pemberian_obat;
-                $hargaJualObat      = $request->harga_obat;
-
-                DB::delete( 
-                    "DELETE FROM log_resep_detail 
-                    WHERE log_resep_id IN (
-                        SELECT id FROM log_resep 
-                        WHERE log_type='IGD' 
-                        AND log_id=$request->igd_id
-                    );
-                    "
-                );
-                
-                $logResep = LogResep::where('log_type', '=', 'IGD')
-                    ->where('log_id', '=', $request->igd_id)
-                    ->where('log_table', '=', 'log_igd')
-                    ->first('id');
-                    
-                if (isset($request->spesialis_dokterid)) {
-                    $dokterId = $request->spesialis_dokterid;
-                } else {
-                    $dokterId = LogIgd::where('log_pendaftaran_id', '=', $request->log_pendaftaran_id)->first()->dokter_id;
-                }
-                
-                if ($logResep == null) {
-                    $logResep = LogResep::create(
-                        [
-                            'log_type'      => 'IGD',
-                            'log_table'     => 'log_igd',
-                            'log_id'        => $request->igd_id,
-                            'user_id'       => Auth::user()->id,
-                            'dokter_id'     => $dokterId
-                        ]
-                    );
-
-                    $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                        ->update(
-                            ['log_resep_id' => $logResep->id]
-                        ); 
-                    
-                    // Insert Notification
-                    if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
-                        $logFarmasiId           = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)->first();
-                        $dataToNotif            = new stdClass();
-                        $dataToNotif->log_type  = "Farmasi";
-                        $dataToNotif->log_id    = $logFarmasiId->id;
-                        $dataToNotif->log_table = 'log_farmasi';
-                        $dataToNotif->title     = "IGD #$request->igd_id";
-                        $dataToNotif->deskripsi = "Resep baru ditambahkan";
-                        $dataToNotif->url       = "/pendaftaran/$request->log_pendaftaran_id";
-                        
-                        $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
-
-                        foreach ($userFarmasi as $farmasi) {
-                            $dataToNotif->to_id = $farmasi->id;
-
-                            $this->notificationService->insert($dataToNotif);
-                        }
-                    }
-                }
-
-                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $request->log_pendaftaran_id)->value('id');
-                DB::delete( 
-                    "DELETE FROM log_farmasi_detail 
-                    WHERE log_farmasi_id IN (
-                        SELECT id FROM log_farmasi 
-                        WHERE id = '$logFarmasi'
-                    );
-                    "
-                );
-                for ($i=0; $i < count($idObat); $i++) { 
-                    if ($idObat[$i]<>null) {
-                        if ($jumlahObat[$i] == 0) {
-                            $response = [
-                                'status' => false,
-                                'message' => 'Jumlah obat tidak boleh sama dengan 0'
-                            ];
-                            return response()->json($response);
-                        }
-                        LogResepDetail::create(
-                            [
-                                'log_resep_id'     => $logResep->id,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
-                            ]
-                        );
-
-                        LogFarmasiDetail::create(
-                            [
-                                'log_farmasi_id'   => $logFarmasi,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
-                            ]
-                        );
-                    }
-                }
-
-                RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                    ->where('log_type', '=', 'Farmasi')
-                    ->update(
-                        [
-                            'total_cost' => array_sum($request->harga_obat)
-                        ]
-                    );
-            }
+            $this->resepService->createLogResep($log_pendaftaran_id, 'IGD', 'log_igd', $request->igd_id, $request);
 
             DB::commit();
             $response = array(
@@ -390,7 +280,7 @@ class IgdService
                 );
             }
 
-            
+
             DB::commit();
             $response   = array(
                 'status'        => true,

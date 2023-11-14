@@ -301,15 +301,26 @@
                     $tabBilingId = $riwayatPasien->id;
                   @endphp
                 @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/spesialis') !== false || \Request::is('spesialis/*') || $tipe=='spesialis')
+
+                  <li class="nav-item">
+                    <a class="nav-link {{ $riwayatPasien->log_type == 'Spesialis' ? 'active' : '' }}"
+                      id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                      aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                      {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                    </a>
+                  </li>
+
               @else
-                <li class="nav-item">
-                  <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                    id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                    href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                    aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
-                  </a>
-                </li>
+              <li class="nav-item">
+                <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                  id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                  href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                  aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                  {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                </a>
+              </li>
               @endif
             @endforeach
           </ul>
@@ -328,6 +339,10 @@
                     {!! $form[$i] !!}
                   </div>
                 @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/spesialis') !== false || \Request::is('spesialis/*') || $tipe=='spesialis')
+              <div class="tab-pane fade {{ $i == 1 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
               @else
                 <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
                   {!! $form[$i] !!}
@@ -503,6 +518,56 @@
 
 @push('javascript')
 <!-- javascript body here -->
+@if($logSatuSehat->waktu_proses_mulai == null)
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        swal({
+            title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
+            closeOnClickOutside: false,
+            closeOnEsc: false,
+            buttons: {
+                confirm: {
+                    text: 'Iya',
+                    className: 'btn btn-success'
+                }
+            }
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var uuid = '{{ $logSatuSehat->uuid }}'
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" +uuid,
+                    type: "put",
+                    success: function (response) {
+                        if (response.status == true) {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                type: 'success',
+                                icon: 'success'
+                            }).then((Confirm) => {
+                                location.reload();
+                            });
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                text: response.note,
+                                type: 'error',
+                                icon: 'error',
+                            });
+                            location.reload();
+                        }
+                    }
+                });
+            }
+        });
+      });
+    </script>
+  @endif
 
 <script type="text/javascript">
   function setFormAndButtonActive() {
@@ -752,6 +817,69 @@
   function getFormFocus(targetForm) {
     document.getElementById(targetForm).scrollIntoView();
   }
+
+  $('#btn-test').on('click', function () {
+        swal({
+            title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
+            type: "info",
+            icon: "info",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            buttons: {
+                cancel: {
+                    visible: true,
+                    text: 'Tidak',
+                    className: 'btn btn-danger'
+                },
+                confirm: {
+                    text: 'Iya',
+                    className: 'btn btn-success'
+                }
+            }
+        }).then((Confirm) => {
+            if (Confirm) {
+                $('#overlay').show();
+                var dataForm = $("#form_pendaftaran").serialize();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ url('pendaftaran/create') }}",
+                    type: "post",
+                    data: dataForm,
+                    success: function (response) {
+                        if (response.status == true) {
+                            $('#overlay').hide();
+
+                        } else {
+                            $('#overlay').hide();
+                            swal({
+                                title: response.message,
+                                text: response.note,
+                                type: 'error',
+                                icon: 'error',
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        if (jqXHR.status == 422) {
+                            $('#overlay').hide();
+                            swal({
+                                title: jqXHR.responseJSON.message,
+                                text: Object.values(jqXHR.responseJSON.errors).map(
+                                    error => error[0]).join('\n'),
+                                type: 'error',
+                                icon: 'error'
+                            });
+                        }
+                    }
+                });
+            } else {
+                $('#overlay').hide();
+                swal.close();
+            }
+        });
+    });
 
   $('#btn-simpan').on('click', function () {
     if ($('#form-alergi').parsley().validate() == true) {

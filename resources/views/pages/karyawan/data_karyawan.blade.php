@@ -87,6 +87,13 @@
                 </div>
               </div>
               <div class="form-group form-inline">
+                <label class="col-md-4 col-form-label" style="text-align: left;">NIK</label>
+                <div class="col-md-8 p-0">
+                  <input type="text" id="nik" name="nik" class="form-control input-full required"
+                  placeholder="NIK" required data-parsley-errors-messages-disabled/>
+                </div>
+              </div>
+              <div class="form-group form-inline">
                 <label class="col-md-4 col-form-label" style="text-align: left;">Tipe</label>
                 <div class="col-md-8 p-0">
                   <select name="tipe" id="tipe" class="form-control select2" style="width: 100%;" placeholder="Tipe Karyawan">
@@ -207,6 +214,7 @@
       $('#nomor_induk').val($(this).data('nomor_induk'));
       $('#nama').val($(this).data('nama'));
       $('#email').val($(this).data('email'));
+      $('#nik').val($(this).data('nik'));
       $('#tipe').val($(this).data('tipe')).trigger('change');
       $('#spesialis_id').val($(this).data('spesialis')).trigger('change');
       $('#hak_akses').val($(this).data('hakakses')).trigger('change');

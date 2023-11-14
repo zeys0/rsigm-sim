@@ -23,6 +23,7 @@ class Karyawan extends Model
         'username',
         'tipe',
         'name',
+        'nik',
         'password',
         'users_groups_id',
         'email',

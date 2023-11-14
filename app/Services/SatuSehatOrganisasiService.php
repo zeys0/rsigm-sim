@@ -17,18 +17,16 @@ class SatuSehatOrganisasiService
         $this->satuSehatOrganisasiRepository = $satuSehatOrganisasiRepository;
     }
 
-    public function create(Request $request)
+    public function create(Request $request, $id_organisasi)
     {
         DB::beginTransaction();
         try {
             $this->satuSehatOrganisasiRepository->createOrganisasi(
                 $request['name'],
-                $request['internalCode'],
+                $id_organisasi,
                 $request['reference'],
-                $request['phone'],
-                $request['email'],
-                $request['website'],
-                $request['type']
+                $request['type'],
+                $request['status']
             );
 
             DB::commit();
@@ -57,12 +55,9 @@ class SatuSehatOrganisasiService
             $this->satuSehatOrganisasiRepository->updateOrganisasi(
                 $request['id'],
                 $request['name'],
-                $request['internalCode'],
                 $request['reference'],
-                $request['phone'],
-                $request['email'],
-                $request['website'],
-                $request['type']
+                $request['type'],
+                $request['status']
             );
 
             DB::commit();

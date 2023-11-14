@@ -2,17 +2,13 @@
 
 namespace App\Services;
 
-
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogKlinikIntegrasi;
-use App\LogOdontogram;
 use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
-use App\LogOdontogramDetail;
 use App\RiwayatPasien;
-use App\User;
 
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
@@ -20,15 +16,16 @@ use App\Models\StatusTransaksi;
 use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogTindakanRepository;
+use App\Repositories\IcdRepository;
 
+use App\Services\ResepService;
 use App\Services\OdontogramService;
 
-use App\Helpers\CustomHelpers;
-use App\Repositories\IcdRepository;
+use App\Repositories\ConditionRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use stdClass;
+use App\Helpers\CustomHelpers;
 
 class KlinikIntegrasiService
 {
@@ -39,6 +36,8 @@ class KlinikIntegrasiService
     protected $logTindakanRepository;
     protected $icdRepository;
     protected $logKontrolService;
+    protected $conditionRepository;
+    protected $resepService;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -47,7 +46,9 @@ class KlinikIntegrasiService
         NotificationService $notificationService,
         OdontogramService $odontogramService,
         IcdRepository $icdRepository,
-        LogKontrolService $logKontrolService
+        LogKontrolService $logKontrolService,
+        ConditionRepository $conditionRepository,
+        ResepService $resepService
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -57,6 +58,8 @@ class KlinikIntegrasiService
         $this->odontogramService = $odontogramService;
         $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
+        $this->conditionRepository = $conditionRepository;
+        $this->resepService = $resepService;
     }
 
     /**
@@ -103,7 +106,6 @@ class KlinikIntegrasiService
      */
     public function update(Request $request)
     {
-
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -113,6 +115,20 @@ class KlinikIntegrasiService
         DB::beginTransaction();
 
         try {
+
+            //simpan condition satu sehat
+            if(isset($request->clinical_status) && isset($request->category)){
+                if(empty($request->clinical_status) || empty($request->category)){
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+                    );
+                    return response()->json($response);
+                }
+                $conditionRepository = new ConditionRepository;
+                $conditionRepository->createCondition($request);
+            }
+
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,
                 json_encode($information),
@@ -147,18 +163,21 @@ class KlinikIntegrasiService
                 $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id);
             }
 
+
+
+
             // Odontogram
             $resultOdontogram = $this->odontogramService->save($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id);
 
             // Simpan data Bahan
             if (isset($request->id_bahan)) {
-                $idBahan            = $request->id_bahan;
-                $namaBahan          = $request->nama_bahan;
-                $kodeBahan         = $request->kode_bahan;
-                $hargaBeliBahan        = $request->harga_beli_bahan;
-                $hargaPokokBahan        = $request->harga_pokok_bahan;
-                $hargaJualBahan         = $request->harga_jual_bahan;
-                $jumlahBahan      = $request->jumlah_bahan;
+                $idBahan        = $request->id_bahan;
+                $namaBahan      = $request->nama_bahan;
+                $kodeBahan      = $request->kode_bahan;
+                $hargaBeliBahan = $request->harga_beli_bahan;
+                $hargaPokokBahan= $request->harga_pokok_bahan;
+                $hargaJualBahan = $request->harga_jual_bahan;
+                $jumlahBahan    = $request->jumlah_bahan;
 
                 LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
 
@@ -196,7 +215,7 @@ class KlinikIntegrasiService
                 $caraPemberianObat  = $request->cara_pemberian_obat;
                 $waktuPemberianObat = $request->waktu_pemberian_obat;
                 $hargaJualObat      = $request->harga_obat;
-                
+
                 if (isset($request->spesialis_dokterid)) {
                     $dokterId = $request->spesialis_dokterid;
                 } else {
@@ -307,11 +326,11 @@ class KlinikIntegrasiService
                         ]
                     );
             }
+            $this->resepService->createLogResep($log_pendaftaran_id, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id, $request);
 
             if (isset($request->icd9id) || isset($request->icd10id)) {
                 $this->icdRepository->saveLogIcd($request);
             }
-
 
             if (isset($request->tanggal_kontrol) && isset($request->jam_kontrol) && isset($request->keterangan_kontrol)) {
                 $request->request->add(['dokter_id' => $request->supervisor_id]);

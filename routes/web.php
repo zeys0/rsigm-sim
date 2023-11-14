@@ -44,7 +44,11 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        // Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+        Route::prefix('select2')->group(
+            function () {
+                Route::get('pencarianObat', 'MasterObatController@select2');
+            }
+        );
 
         Route::prefix('logRekamMedis')->group(
             function () {
@@ -199,7 +203,10 @@ Route::group(
 
                         Route::prefix('lokasi')->group(
                             function () {
-
+                                Route::get('/', 'SatuSehatLocationController@index');
+                                Route::post('/getData','SatuSehatLocationController@getData');
+                                Route::post('store', 'SatuSehatLocationController@store');
+                                Route::post('update/{id}', 'SatuSehatLocationController@update');
                             }
                         );
                     }
@@ -575,6 +582,7 @@ Route::group(
                 Route::prefix('satusehat')->group(
                     function(){
                         Route::get('/','SatusehatController@index');
+                        Route::put('update/waktuMulai/{id}', 'SatusehatController@updateWaktuMulai');
                     }
                 );
 
@@ -833,6 +841,7 @@ Route::group(
                 Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
+                Route::get('cetakResep/{id}', 'FarmasiController@pdfResep');
 
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
@@ -850,7 +859,6 @@ Route::group(
                 Route::post('delete_resep', 'KlinikIntegrasiController@deleteResep');
                 Route::get('/report', 'KlinikIntegrasiController@report');
                 Route::post('/list', 'KlinikIntegrasiController@list');
-
             }
         );
 
@@ -1017,7 +1025,7 @@ Route::group(
             }
         );
 
-         Route::prefix('i-care')->group(
+        Route::prefix('i-care')->group(
             function () {
                     Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
             }

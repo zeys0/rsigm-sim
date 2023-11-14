@@ -10,6 +10,7 @@ use App\MasterUnit;
 use App\Pasien;
 use App\PasienSimLama;
 use App\RiwayatPasien;
+use App\Karyawan;
 use App\Models\LogType;
 
 use App\Repositories\LogPendaftaranRepository;
@@ -19,12 +20,16 @@ use App\Repositories\LogTindakanRepository;
 use App\Repositories\PasienRepository;
 use App\Repositories\RekamMedisRepository;
 use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\SatuSehatRepository;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Exception;
+use App\Location;
+use App\SatuSehatOrganisasi;
+use Ramsey\Uuid\Uuid as Uuid;
 
 class PendaftaranService
 {
@@ -55,6 +60,7 @@ class PendaftaranService
     protected $bpjsVclaimService;
     protected $logTindakanRepository;
     protected $rekamMedisRepository;
+    protected $satuSehatRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -71,7 +77,8 @@ class PendaftaranService
         FarmasiService $farmasiService,
         BillingService $billingService,
         BpjsVclaimService $bpjsVclaimService,
-        RekamMedisRepository $rekamMedisRepository
+        RekamMedisRepository $rekamMedisRepository,
+        SatuSehatRepository $satuSehatRepository
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
         $this->igdService               = $igdService;
@@ -88,6 +95,7 @@ class PendaftaranService
         $this->billingService           = $billingService;
         $this->bpjsVclaimService        = $bpjsVclaimService;
         $this->rekamMedisRepository     = $rekamMedisRepository;
+        $this->satuSehatRepository      = $satuSehatRepository;
     }
 
     /**
@@ -118,6 +126,48 @@ class PendaftaranService
         }
         $request->request->add(['status_pasien' => $status_pasien]);
 
+        // get id nakes dan pasien satu sehat
+        if ($status_pasien == 'Pasien Baru') {
+            $namaPasien = $request->nama;
+            $ktpPasien = $request->ktp;
+        } else {
+            Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
+            $dataPasien = Pasien::where('id', $request->pasien_id)->first();
+            $namaPasien = $dataPasien->nama;
+            $ktpPasien = $dataPasien->ktp;
+        }
+
+        if ($request->instalasi_id == "2" || $request->instalasi_id == "4")
+        {
+            $uuid = Uuid::uuid4()->toString();
+            $waktuDatang = Carbon::now()->toIso8601String();
+            $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+
+            $nakes_id = ($request->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
+            $nakes = Karyawan::where('id', $nakes_id)->first();
+            $namaNakes = $nakes->name;
+            $ktpNakes = $nakes->nik;
+
+            // $instalasi = ($request->instalasi_id == "2" ? 'Instalasi Rawat Jalan' : 'Instalasi Klinik Integrasi');
+            $instalasi = 'Instalasi Rawat Jalan';
+
+            $location = Location::where('name', $instalasi)->get(['name', 'reference_id']);
+            $idLokasi = $location[0]->reference_id;
+            $namaLokasi = $location[0]->name;
+
+            $this->satuSehatRepository->createLogSatuSehat(
+                $uuid,
+                $namaNakes,
+                $ktpNakes,
+                $namaPasien,
+                $ktpPasien,
+                $waktuDatang,
+                $idLokasi,
+                $namaLokasi,
+                $tanggalKunjungan
+            );
+        }
+
         if (isset($request->penanggung_jawab_nama)) {
             $information_penannggungjawab = array(
                 'penanggung_jawab_nama'         => $request->penanggung_jawab_nama,
@@ -147,7 +197,7 @@ class PendaftaranService
 
         if ($request->instalasi_pasien_luar == 'false') {
             if ($request->unit_id) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $status_pasien, $request->pasienType);
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->unit_id, $information, $userId, $status_pasien, $request->pasienType, $uuid);
                 $unitId = $request->unit_id;
             } else if ($request->igd_type) {
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->igd_type, $information, $userId, $status_pasien, $request->pasienType);
@@ -156,7 +206,7 @@ class PendaftaranService
                 $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, 19, $information, $userId, $status_pasien, $request->pasienType);
                 $unitId = 19;
             } else if ($request->klinik_integrasi) {
-                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $status_pasien, $request->pasienType);
+                $pendaftaranId = $this->createLogPendaftaran($pasienId, $request->instalasi_id, $request->klinik_integrasi, $information, $userId, $status_pasien, $request->pasienType, $uuid);
                 $unitId = $request->klinik_integrasi;
             }
         } else {
@@ -447,7 +497,7 @@ class PendaftaranService
      * @param $instalasiId
      * @return mixed
      */
-    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId, $status_pasien, $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null)
+    public static function createLogPendaftaran($pasienId, $instalasiId, $unitId, $information, $userId, $status_pasien, $pasienType = 'pasien', $uuid = null, $dokterEksternal = null, $faskesEksternal = null)
     {
         try {
             $logPendaftaranRepository = new LogPendaftaranRepository;
@@ -463,6 +513,7 @@ class PendaftaranService
                 $pasienType,
                 $dokterEksternal,
                 $faskesEksternal,
+                $uuid,
             );
             $pendaftaranId = (isset($pendaftaranId->id)) ? $pendaftaranId->id : null;
 
