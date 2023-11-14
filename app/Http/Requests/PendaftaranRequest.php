@@ -25,7 +25,7 @@ class PendaftaranRequest extends FormRequest
     {
         return [
             'nama'              => 'required_without:pasien_id',
-            'ktp'               => 'required_without:pasien_id|regex:^[0-9]+$',
+            'ktp'               => 'required_without:pasien_id',
             'alamat'            => 'required_without:pasien_id',
             'agama'             => 'required_without:pasien_id',
             'golongan_darah'    => 'required_without:pasien_id',
