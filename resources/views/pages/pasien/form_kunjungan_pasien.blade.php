@@ -301,15 +301,26 @@
                     $tabBilingId = $riwayatPasien->id;
                   @endphp
                 @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/spesialis') !== false || \Request::is('spesialis/*') || $tipe=='spesialis')
+
+                  <li class="nav-item">
+                    <a class="nav-link {{ $riwayatPasien->log_type == 'Spesialis' ? 'active' : '' }}"
+                      id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                      aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                      {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                    </a>
+                  </li>
+
               @else
-                <li class="nav-item">
-                  <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                    id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                    href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                    aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
-                  </a>
-                </li>
+              <li class="nav-item">
+                <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                  id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                  href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
+                  aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
+                  {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                </a>
+              </li>
               @endif
             @endforeach
           </ul>
@@ -328,6 +339,10 @@
                     {!! $form[$i] !!}
                   </div>
                 @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/spesialis') !== false || \Request::is('spesialis/*') || $tipe=='spesialis')
+              <div class="tab-pane fade {{ $i == 1 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
               @else
                 <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
                   {!! $form[$i] !!}
@@ -503,7 +518,7 @@
 
 @push('javascript')
 <!-- javascript body here -->
-@if ($logSatuSehat->waktu_proses_mulai == null)
+@if($logSatuSehat->waktu_proses_mulai == null)
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         swal({

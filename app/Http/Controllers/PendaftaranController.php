@@ -330,6 +330,7 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasienLuar(PendaftaranLuarRequest $request, PendaftaranService $pendaftaranService)
     {
+        dd("2");
         try {
             DB::beginTransaction();
             if ($request->source_data == 'lama') {

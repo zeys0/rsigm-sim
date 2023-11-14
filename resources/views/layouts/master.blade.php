@@ -42,8 +42,7 @@
     <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/parsleyjs/dist/parsley.min.js') }}"></script>
     <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
-    <script src="{{ asset('assets/plugins/moment/moment.min.js') }}"></script>
-
+    <script src="{{ asset('assets/plugins/moment/moment.min.js')}}"></script>
 
     <style>
         #overlay {

@@ -25,9 +25,11 @@ class KaryawanController extends Controller
 
     public function create(Request $request)
     {
+        // dd($request->nik);
         $validasi = array(
             'nomor_induk'   => 'required',
             'nama'          => 'required',
+            'nik'           => 'required|regex:/^\d+$/|min:16|max:16',
             'tipe'          => 'required',
             'email'         => 'required',
         );
@@ -39,7 +41,7 @@ class KaryawanController extends Controller
                 ->json(
                     [
                         'status' => false,
-                        'message'   => json_encode($validator->fails())
+                        'message'   => json_encode($validator->messages())
                     ]
                 );
         }
@@ -58,6 +60,7 @@ class KaryawanController extends Controller
                     'username'          => $request->nomor_induk,
                     'password'          => bcrypt($request->nomor_induk),
                     'name'              => $request->nama,
+                    'nik'               => $request->nik,
                     'tipe'              => $request->tipe,
                     'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
                     'users_groups_id'   => $request->hak_akses,
@@ -95,6 +98,7 @@ class KaryawanController extends Controller
                 'id'                => 'required',
                 'nomor_induk'       => 'required',
                 'nama'              => 'required',
+                'nik'               => 'required',
                 'email'             => 'required',
                 'tipe'              => 'required',
             ]
@@ -114,6 +118,7 @@ class KaryawanController extends Controller
                         'name'              => $request->nama,
                         'email'             => $request->email,
                         'username'          => $request->nomor_induk,
+                        'nik'               => $request->nik,
                         'tipe'              => $request->tipe,
                         'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
                         'users_groups_id'   => $request->hak_akses,
@@ -181,6 +186,7 @@ class KaryawanController extends Controller
                                     data-nomor_induk="'     . $data->username           . '"
                                     data-nama="'            . $data->name               . '"
                                     data-email="'           . $data->email              . '"
+                                    data-nik="'             . $data->nik                . '"
                                     data-tipe="'            . $data->tipe               . '"
                                     data-spesialis="'       . $data->spesialis_id       . '"
                                     data-hakakses="'        . $data->users_groups_id    . '"
@@ -192,6 +198,7 @@ class KaryawanController extends Controller
                                     data-nomor_induk="'     . $data->username           . '"
                                     data-nama="'            . $data->name               . '"
                                     data-email="'           . $data->email              . '"
+                                    data-nik="'             . $data->nik                . '"
                                     data-tipe="'            . $data->tipe               . '"
                                     data-kodebpjs="'        . $data->kode_dokter_bpjs   . '"
                                     data-namabpjs="'        . $data->nama_dokter_bpjs   . '"
