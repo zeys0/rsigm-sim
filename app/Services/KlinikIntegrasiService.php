@@ -22,7 +22,6 @@ use App\Services\ResepService;
 use App\Services\OdontogramService;
 
 use App\Repositories\ConditionRepository;
-use App\Repositories\IcdRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
