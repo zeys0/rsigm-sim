@@ -74,7 +74,6 @@ class KlinikIntegrasiController extends Controller
      */
     public function update(Request $request, KlinikIntegrasiService $klinikIntegrasiService)
     {
-        // dd($request->category);
         if (!$klinikIntegrasiService->validate($request)) {
             return response()->json([
                 'status' => false,

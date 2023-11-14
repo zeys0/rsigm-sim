@@ -7,10 +7,7 @@ use Ramsey\Uuid\Uuid;
 
 class ConditionRepository
 {
-    public function createCondition(
-        $data
-    ){
-        // dd($data->all());
+    public function createCondition($data){
             return Condition::create([
                 'log_satusehat_id' => '1',
                 'uuid' => Uuid::uuid4()->toString(),
