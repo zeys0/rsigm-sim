@@ -75,7 +75,7 @@
     "content": [
       [
         {
-          "type": "selects.ClinicalStatus",
+          "type": "selects.clinicalStatus",
           "label": "Clinical Status",
           "name": "clinical_status"
         },
