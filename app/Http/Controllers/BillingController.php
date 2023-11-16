@@ -80,6 +80,7 @@ class BillingController extends Controller
 
         $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_nakes;
         $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
+        // dd($getIdNakes);
         $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
 
         $waktuPulang = Carbon::now()->toIso8601String();
@@ -89,7 +90,7 @@ class BillingController extends Controller
         }
 
         $encounter = SatuSehat::where('uuid', $uuid)->first();
-        $conditions = Condition::where('uuid_encounter', $encounter->id)->first();
+        $conditions = Condition::where('log_satusehat_id', $encounter->id)->first();
         $postBody = array(
             "resourceType" => "Bundle",
             "type" => "transaction",
