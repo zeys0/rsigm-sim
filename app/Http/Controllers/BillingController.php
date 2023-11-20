@@ -283,7 +283,7 @@ class BillingController extends Controller
                 "type" => $postData->type,
                 "total" => $postData->total,
             );
-
+            dd($response);
             $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($response),'Sukses');
             }else{
                 $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($postData),'Gagal');
