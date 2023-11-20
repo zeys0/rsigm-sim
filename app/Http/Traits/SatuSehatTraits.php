@@ -50,7 +50,6 @@ trait SatuSehatTraits
             $auth = $this->requestAuthSatuSehat();
             $curl = curl_init();
 
-            dd($url.$suburl);
             curl_setopt_array($curl, array(
                 CURLOPT_URL => $url.$suburl,
                 CURLOPT_RETURNTRANSFER => true,
