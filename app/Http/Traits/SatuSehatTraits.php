@@ -46,7 +46,8 @@ trait SatuSehatTraits
     {
         try {
             $body = json_encode($request);
-            $url = config('satusehat.base_url');
+            // $url = config('satusehat.base_url');
+            $url = 'https://api-satusehat-dev.dto.kemkes.go.id/fhir-r4/v1';
             $auth = $this->requestAuthSatuSehat();
             $curl = curl_init();
 
