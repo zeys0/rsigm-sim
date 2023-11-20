@@ -21,7 +21,8 @@ class HomeController extends Controller
             INNER JOIN kamar k ON k.kamar_type_id=kt.id
             LEFT JOIN log_rawat_inap lri ON lri.kamar_id=k.id AND lri.`status`='Ready' 
             WHERE kt.deleted_at IS NULL
-            GROUP BY kt.id, kt.`type`, kt.keterangan;"
+            GROUP BY kt.id, kt.`type`, kt.keterangan
+            ORDER BY kt.keterangan;"
         );
         $awal = date('Y-m-d');
         $akhir = date("Y-m-d", strtotime("$awal +2 week"));
