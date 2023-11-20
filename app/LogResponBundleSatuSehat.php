@@ -10,6 +10,7 @@ class LogResponBundleSatuSehat extends Model
 
     protected $fillable = [
         'log_pendaftaran_id',
-        'response_bundle'
+        'response_bundle',
+        'status_post'
     ];
 }
