@@ -255,6 +255,7 @@ class BillingController extends Controller
 
         if ($instalasiId == 2 || $instalasiId == 4) {
             $postData = $this->requestPostSatuSehat('', $postBody);
+            dd($postData);
             if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
             $response = array(
                 "entry" => array(
@@ -283,7 +284,6 @@ class BillingController extends Controller
                 "type" => $postData->type,
                 "total" => $postData->total,
             );
-            dd($response);
             $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($response),'Sukses');
             }else{
                 $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($postData),'Gagal');
