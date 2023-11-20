@@ -50,6 +50,7 @@ trait SatuSehatTraits
             $auth = $this->requestAuthSatuSehat();
             $curl = curl_init();
 
+            dd($url.$suburl);
             curl_setopt_array($curl, array(
                 CURLOPT_URL => $url.$suburl,
                 CURLOPT_RETURNTRANSFER => true,
@@ -68,7 +69,7 @@ trait SatuSehatTraits
             ));
 
             $response = curl_exec($curl);
-            dd($response);
+
             curl_close($curl);
             return json_decode($response);
         } catch (\Exception $e) {
