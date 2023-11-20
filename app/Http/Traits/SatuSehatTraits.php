@@ -68,7 +68,7 @@ trait SatuSehatTraits
             ));
 
             $response = curl_exec($curl);
-
+            dd($response);
             curl_close($curl);
             return json_decode($response);
         } catch (\Exception $e) {
