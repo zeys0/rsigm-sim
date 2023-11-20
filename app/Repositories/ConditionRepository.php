@@ -16,7 +16,6 @@ class ConditionRepository
 
         $logPendaftaran = LogPendaftaran::where('id', $data->log_pendaftaran_id)->first();
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
-
             return Condition::create([
                 'log_satusehat_id' => $logSatuSehat->id,
                 'uuid' => Uuid::uuid4()->toString(),
@@ -24,8 +23,8 @@ class ConditionRepository
                 'clinicalStatus_display' => $data->clinical_status,
                 'category_code' => $pieces[0],
                 'category_display' => $pieces[1],
-                'icd10_code' => json_encode($data->icd10kode),
-                'icd10_display' => json_encode($data->icd10nama),
+                'icd10_code' => implode("",$data->icd10kode),
+                'icd10_display' => implode("",$data->icd10nama),
                 'rank' => '1'
             ]
         );
