@@ -70,65 +70,113 @@
   </div>
 
   <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Ketersediaan Kamar Rawat Inap</div>
+          <div class="card-title">Ketersediaan Ruang Rawat Inap</div>
         </div>
-        <div class="card-body pb-0" style="max-height: 340px; overflow: auto;">
-          @foreach($kamar as $kamar1)
-            <div class="d-flex">
-              <div class="avatar">
-                <img src="{{ asset('images/kamar.png') }}" alt="..." class="avatar-img rounded-circle">
-              </div>
-              <div class="flex-1 pt-1 ml-2">
-                <h6 class="fw-bold mb-1">Kelas : {{ $kamar1->type }}<br>Nomor Kamar : {{ $kamar1->nomor }}</h6>
-              </div>
-              <div class="d-flex ml-auto align-items-center">
-                @if($kamar1->status_ketersediaan=='Ready')
-                <h3 class="text-warning fw-bold">Terisi</h3>
-                @else
-                  <h3 class="text-success fw-bold">Tersedia</h3>
-                @endif
-              </div>
-            </div>
-            <div class="separator-dashed"></div>
-          @endforeach
+        <div class="card-body p-0" style="max-height: 340px; overflow: auto;">
+            <table class="table table-bordered table-striped mb-0 text-center">
+              <thead>
+                <tr>
+                  <th scope="col">Kelas</th>
+                  <th scope="col">Ruang</th>
+                  <th scope="col">Bed Terpakai</th>
+                  <th scope="col">Bed Tersedia</th>
+                  <th scope="col">Total Bed</th>
+                </tr>
+              </thead>
+              <tbody>
+                @foreach($kamar as $kmr)
+                  <tr>
+                    @if($loop->first || ($kamar[$loop->index - 1]->keterangan != $kmr->keterangan))
+                      <td>{{ $kmr->keterangan }}</td>
+                    @else
+                      <td></td>
+                    @endif
+                    <td>{{ $kmr->type }}</td>
+                    <td>{{ $kmr->terpakai }}</td>
+                    <td>{{ $kmr->tersedia }}</td>
+                    <td>{{ $kmr->total }}</td>
+                  </tr>
+                @endforeach
+              </tbody>
+            </table>
         </div>
       </div>
     </div>
-    <div class="col-md-8">
+    <div class="col-md-6">
       <div class="card">
         <div class="card-header">
-          <div class="card-title"> <span id="headerPengunjung">Pengunjung Harian</span>
-            <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal" data-target="#kunjunganModal"><i class="icon-calendar"></i></button>
+          <div class="card-title"> <span >Jadwal Operasi</span>
           </div>
         </div>
-        <div class="card-body">
-          <div class="chart-container">
-            <canvas id="multipleLineChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-8">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Rencana Kontrol Terdekat</div>
-        </div>
-        <div class="card-body">
-          <table id="data-kontrol" class="table table-bordered table-striped">
-            <thead class="text-center">
-              <th>Tanggal</th>
-              <th>Unit</th>
-              <th>Dokter</th>
-              <th>Pasien</th>
+        <div class="card-body p-0">
+          <table class="table table-bordered table-striped mb-0 text-center">
+            <thead>
+              <tr>
+                <th scope="col">No Peserta</th>
+                <th scope="col">Tanggal</th>
+                <th scope="col">Poli</th>
+              </tr>
             </thead>
             <tbody>
+              @forelse($antreanOperasi as $jadwalOperasi)
+              <tr>
+                <td>{{ $jadwalOperasi->nopeserta }}</td>
+                <td>{{ $jadwalOperasi->tanggaloperasi->isoFormat("DD MMMM Y") }}</td>
+                <td>{{ $jadwalOperasi->namapoli }}</td>
+              </tr>
+              @empty
+              <tr>
+                <td colspan="3">Belum ada jadwal operasi</td>
+              </tr>
+              @endforelse
             </tbody>
           </table>
         </div>
       </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-8">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"> <span id="headerPengunjung">Pengunjung Harian</span>
+                <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal"
+                  data-target="#kunjunganModal"><i class="icon-calendar"></i></button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="multipleLineChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Rencana Kontrol Terdekat</div>
+            </div>
+            <div class="card-body">
+              <table id="data-kontrol" class="table table-bordered table-striped">
+                <thead class="text-center">
+                  <th>Tanggal</th>
+                  <th>Unit</th>
+                  <th>Dokter</th>
+                  <th>Pasien</th>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
     </div>
     <div class="col-md-4">
       <div class="card">
@@ -157,6 +205,7 @@
         </div>
       </div>
     </div>
+    
   </div>
 </div>
 
