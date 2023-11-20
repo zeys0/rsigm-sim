@@ -255,6 +255,7 @@ class BillingController extends Controller
 
         if ($instalasiId == 2 || $instalasiId == 4) {
             $postData = $this->requestPostSatuSehat('', $postBody);
+            dd($postData);
             if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
             $response = array(
                 "entry" => array(
