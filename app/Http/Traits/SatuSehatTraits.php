@@ -7,7 +7,7 @@ trait SatuSehatTraits
     public function requestAuthSatuSehat()
     {
         try{
-            $url = config('satusehat.oauth').'accesstoken?grant_type=client_credentials';
+            $url = config('satusehat.oauth').'/'.'accesstoken?grant_type=client_credentials';
             $client_id = config('satusehat.client_id');
             $client_secret = config('satusehat.client_secret');
             // $url = 'https://api-satusehat-dev.dto.kemkes.go.id/oauth2/v1/accesstoken?grant_type=client_credentials';
@@ -156,7 +156,6 @@ trait SatuSehatTraits
     {
         $url = config('satusehat.base_url');
         $auth = $this->requestAuthSatuSehat();
-        // dd($url.$suburl);
         $curl = curl_init();
         $postData = array(
             "resourceType"  => "Location",
