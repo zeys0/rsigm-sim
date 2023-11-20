@@ -76,13 +76,20 @@ class BillingController extends Controller
 
         $paramsPasien = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_pasien;
         $getIdPasien = $this->requestGetSatuSehat('Patient', $paramsPasien);
-        $idSatuSehatPasien = $getIdPasien->entry[0]->resource->id;
+        if(empty($getIdPasien->entry)){
+            $idSatuSehatPasien = '';
+        }else{
+            $idSatuSehatPasien = $getIdPasien->entry[0]->resource->id;
+        }
 
         $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_nakes;
         $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
-        // dd($getIdNakes);
-        $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
+        if(empty($getIdNakes->entry)){
+            $idSatuSehatNakes = '';
+        }else{
 
+            $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
+        }
         $waktuPulang = Carbon::now()->toIso8601String();
 
         if ($instalasiId == 2 || $instalasiId == 4) {
@@ -248,6 +255,7 @@ class BillingController extends Controller
 
         if ($instalasiId == 2 || $instalasiId == 4) {
             $postData = $this->requestPostSatuSehat('', $postBody);
+            if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
             $response = array(
                 "entry" => array(
                     array(
@@ -276,7 +284,11 @@ class BillingController extends Controller
                 "total" => $postData->total,
             );
 
-            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($response));
+            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($response),'Sukses');
+            }else{
+                $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($postData),'Gagal');
+            }
+
         }
 
 
