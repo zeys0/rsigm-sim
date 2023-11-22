@@ -149,7 +149,12 @@ class PendaftaranService
             $ktpNakes = $nakes->nik;
 
             // $instalasi = ($request->instalasi_id == "2" ? 'Instalasi Rawat Jalan' : 'Instalasi Klinik Integrasi');
-            $instalasi = 'Instalasi Rawat Jalan';
+            // $instalasi = 'Instalasi Rawat Jalan';
+            if($request->instalasi_id == "2"){
+                $instalasi = 'Instalasi Rawat Jalan';
+            }elseif($request->instalasi_id == "4"){
+                $instalasi = "Instalasi Klinik Integrasi";
+            }
 
             $location = Location::where('name', $instalasi)->get(['name', 'reference_id']);
             $idLokasi = $location[0]->reference_id;
