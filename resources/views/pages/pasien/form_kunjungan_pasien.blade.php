@@ -518,56 +518,56 @@
 
 @push('javascript')
 <!-- javascript body here -->
-@if($logSatuSehat->waktu_proses_mulai == null)
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        swal({
-            title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
-            closeOnClickOutside: false,
-            closeOnEsc: false,
-            buttons: {
-                confirm: {
-                    text: 'Iya',
-                    className: 'btn btn-success'
-                }
-            }
-        }).then((Confirm) => {
-            if (Confirm) {
-                $('#overlay').show();
-                var uuid = '{{ $logSatuSehat->uuid }}'
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" +uuid,
-                    type: "put",
-                    success: function (response) {
-                        if (response.status == true) {
-                            $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            }).then((Confirm) => {
-                                location.reload();
-                            });
-                        } else {
-                            $('#overlay').hide();
-                            swal({
-                                title: response.message,
-                                text: response.note,
-                                type: 'error',
-                                icon: 'error',
-                            });
-                            location.reload();
-                        }
-                    }
-                });
-            }
+@if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          swal({
+              title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
+              closeOnClickOutside: false,
+              closeOnEsc: false,
+              buttons: {
+                  confirm: {
+                      text: 'Iya',
+                      className: 'btn btn-success'
+                  }
+              }
+          }).then((Confirm) => {
+              if (Confirm) {
+                  $('#overlay').show();
+                  var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
+                  $.ajax({
+                      headers: {
+                          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                      },
+                      url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" +uuid,
+                      type: "put",
+                      success: function (response) {
+                          if (response.status == true) {
+                              $('#overlay').hide();
+                              swal({
+                                  title: response.message,
+                                  type: 'success',
+                                  icon: 'success'
+                              }).then((Confirm) => {
+                                  location.reload();
+                              });
+                          } else {
+                              $('#overlay').hide();
+                              swal({
+                                  title: response.message,
+                                  text: response.note,
+                                  type: 'error',
+                                  icon: 'error',
+                              });
+                              location.reload();
+                          }
+                      }
+                  });
+              }
+          });
         });
-      });
-    </script>
-  @endif
+      </script>
+    @endif
 
 <script type="text/javascript">
   function setFormAndButtonActive() {
