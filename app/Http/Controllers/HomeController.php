@@ -25,7 +25,7 @@ class HomeController extends Controller
             ORDER BY kt.keterangan;"
         );
         $awal = date('Y-m-d');
-        $akhir = date("Y-m-d", strtotime("$awal +2 week"));
+        $akhir = date("Y-m-d", strtotime("$awal +1 month"));
         $data['antreanOperasi'] = AntreanOperasi::query()
             ->where('tanggaloperasi', '>=', $awal)
             ->where('tanggaloperasi', '<=', $akhir)
