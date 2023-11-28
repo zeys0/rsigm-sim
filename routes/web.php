@@ -586,6 +586,11 @@ Route::group(
                     }
                 );
 
+                Route::prefix('log_satusehat')->group(function(){
+                    Route::get('/', 'SatuSehatController@getLogSatuSehat');
+                    Route::post('/list-log', 'SatuSehatController@getData');
+                });
+
                 Route::prefix('rawatInap')->group(
                     function () {
                         Route::get('', 'RawatInapController@index');
