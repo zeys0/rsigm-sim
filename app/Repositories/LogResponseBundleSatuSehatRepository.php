@@ -10,6 +10,7 @@ class LogResponseBundleSatuSehatRepository
 {
     public function createLogResponse(
         $logPendaftaranId,
+        $pasienId,
         $responseBundle,
         $status
     )
@@ -17,9 +18,16 @@ class LogResponseBundleSatuSehatRepository
         return LogResponBundleSatuSehat::create(
             [
                 'log_pendaftaran_id' => $logPendaftaranId,
+                'pasien_id' => $pasienId,
                 'response_bundle' => $responseBundle,
                 'status_post' => $status
             ]
         );
+    }
+
+    public function getDataLog()
+    {
+        return LogResponBundleSatuSehat::with('pasien')
+        ->with('pendaftaran:id,nomor_pendaftaran');
     }
 }

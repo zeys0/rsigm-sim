@@ -10,7 +10,18 @@ class LogResponBundleSatuSehat extends Model
 
     protected $fillable = [
         'log_pendaftaran_id',
+        'pasien_id',
         'response_bundle',
         'status_post'
     ];
+
+    public function pendaftaran()
+    {
+        return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
+    }
+
+    public function pasien()
+    {
+        return $this->belongsTo('App\Pasien', 'pasien_id', 'id');
+    }
 }

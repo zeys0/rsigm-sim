@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\LogResponBundleSatuSehat;
 use App\SatuSehat;
 use App\Repositories\SatuSehatRepository;
+use App\Repositories\LogResponseBundleSatuSehatRepository;
+use App\Services\DatatableService;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class SatuSehatController extends Controller
@@ -42,6 +46,23 @@ class SatuSehatController extends Controller
         }
 
         return response()->json($response);
+    }
+
+
+    public function getLogSatuSehat()
+    {
+        return view('pages.satusehat.log_satu_sehat');
+    }
+
+    public function getData(Request $request, DatatableService $datatableService, LogResponseBundleSatuSehatRepository $logResponBundleSatuSehat)
+    {
+        $data = $logResponBundleSatuSehat->getDataLog();
+        return $datatableService->logTransaction(
+            $data,
+            function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
     }
 
 }

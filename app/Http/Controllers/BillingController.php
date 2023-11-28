@@ -283,9 +283,9 @@ class BillingController extends Controller
                 "type" => $postData->type,
                 "total" => $postData->total,
             );
-            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($response),'Sukses');
+            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($response),'Sukses');
             }else{
-                $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, json_encode($postData),'Gagal');
+                $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postData),'Gagal');
             }
 
         }
