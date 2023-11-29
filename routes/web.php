@@ -1,6 +1,4 @@
 <?php
-
-use App\Http\Controllers\SatuSehatController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Worksheet\Row;
@@ -583,14 +581,14 @@ Route::group(
 
                 Route::prefix('satusehat')->group(
                     function(){
-                        Route::get('/','SatusehatController@index');
-                        Route::put('update/waktuMulai/{id}', 'SatusehatController@updateWaktuMulai');
+                        Route::get('/','SatuSehatController@index');
+                        Route::put('update/waktuMulai/{id}', 'SatuSehatController@updateWaktuMulai');
                     }
                 );
 
                 Route::prefix('log_satusehat')->group(function(){
                     Route::get('/', 'SatuSehatController@getLogSatuSehat');
-                    Route::post('/list-log', [SatuSehatController::class, 'getData']);
+                    Route::post('/list-log', 'SatuSehatDataController@getData');
                 });
 
                 Route::prefix('rawatInap')->group(
