@@ -581,14 +581,14 @@ Route::group(
 
                 Route::prefix('satusehat')->group(
                     function(){
-                        Route::get('/','SatuSehatController@index');
-                        Route::put('update/waktuMulai/{id}', 'SatuSehatController@updateWaktuMulai');
+                        Route::get('/','SatusehatController@index');
+                        Route::put('update/waktuMulai/{id}', 'SatusehatController@updateWaktuMulai');
                     }
                 );
 
                 Route::prefix('log_satusehat')->group(function(){
-                    Route::get('/', 'SatuSehatController@getLogSatuSehat');
-                    Route::post('/list-log', 'SatuSehatDataController@getData');
+                    Route::get('/', 'SatusehatController@getLogSatuSehat');
+                    Route::post('/list-log', 'SatusehatController@getData');
                 });
 
                 Route::prefix('rawatInap')->group(
