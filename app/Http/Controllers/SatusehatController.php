@@ -64,5 +64,4 @@ class SatuSehatController extends Controller
             }
         );
     }
-
 }

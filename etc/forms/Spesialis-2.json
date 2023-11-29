@@ -233,5 +233,22 @@
         ]
       }
     ]
+  },
+  "7. Satu Sehat": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "selects.clinicalStatus",
+          "label": "Clinical Status",
+          "name": "clinical_status"
+        },
+        {
+          "type": "selects.category",
+          "label": "Category",
+          "name": "category"
+        }
+      ]
+    ]
   }
 }
