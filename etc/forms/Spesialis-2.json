@@ -241,12 +241,14 @@
         {
           "type": "selects.clinicalStatus",
           "label": "Clinical Status",
-          "name": "clinical_status"
+          "name": "clinical_status",
+          "required": true
         },
         {
           "type": "selects.category",
           "label": "Category",
-          "name": "category"
+          "name": "category",
+          "required": true
         },
         {
           "type": "info_clinical_status",
