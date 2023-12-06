@@ -72,6 +72,10 @@
         )
         @break
 
+      @case('info_clinical_status')
+        @include('pages.satusehat.info_clinical_status')
+        @break
+
       @default
         @include(
           'components.forms.' . ($formItem['type'] ?? 'column_title'),
