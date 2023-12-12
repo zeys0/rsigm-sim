@@ -46,12 +46,14 @@ use App\MasterRas;
 use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
+use App\SatuSehat;
 use Datatables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Validator;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class PendaftaranController extends Controller
@@ -271,6 +273,25 @@ class PendaftaranController extends Controller
 
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
+        if (isset($request->pasien_id)) {
+            $validator = Validator::make(
+                $request->all(),
+                [
+                    'ktp_old' => 'required|numeric|digits:16',
+                ],
+                [
+                    'ktp_old.required' => 'Nomor KTP harus diisi',
+                ]
+            );
+
+            if ($validator->fails()) {
+                return [
+                    'status' => false,
+                    'message' => $validator->getMessageBag()->first(),
+                ];
+            }
+        }
+
         DB::beginTransaction();
         try {
             if ($request->source_data == 'lama') {
@@ -499,6 +520,8 @@ class PendaftaranController extends Controller
         $idDokterInterpretasi = null;
         $isMhsBaru = $this->checkIsMhsBaru();
 
+        $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
 
             switch ($riwayatPasien->log_type) {
@@ -632,7 +655,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru','logSatuSehat'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)

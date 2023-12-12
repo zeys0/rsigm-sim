@@ -25,6 +25,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\CustomHelpers;
+use App\Repositories\ConditionRepository;
 
 class KlinikIntegrasiService
 {
@@ -36,6 +37,7 @@ class KlinikIntegrasiService
     protected $icdRepository;
     protected $logKontrolService;
     protected $resepService;
+    protected $conditionRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -45,7 +47,8 @@ class KlinikIntegrasiService
         OdontogramService $odontogramService,
         IcdRepository $icdRepository,
         LogKontrolService $logKontrolService,
-        ResepService $resepService
+        ResepService $resepService,
+        ConditionRepository $conditionRepository
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -56,6 +59,7 @@ class KlinikIntegrasiService
         $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
         $this->resepService = $resepService;
+        $this->conditionRepository = $conditionRepository;
     }
 
     /**
@@ -112,6 +116,22 @@ class KlinikIntegrasiService
         DB::beginTransaction();
 
         try {
+
+            //simpan condition satu sehat
+            if(isset($request->clinical_status) && isset($request->category)){
+                if(empty($request->clinical_status) || empty($request->category)){
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+                    );
+                    return response()->json($response);
+                }
+                $conditionRepository = new ConditionRepository;
+                $conditionRepository->createCondition($request);
+            }
+
+
+
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,
                 json_encode($information),

@@ -15,7 +15,7 @@ use App\RiwayatPasien;
 use App\User;
 use App\LogIcd9;
 use App\LogIcd10;
-
+use App\Repositories\ConditionRepository;
 use App\Repositories\IcdRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogTindakanRepository;
@@ -38,6 +38,7 @@ class SpesialisService
     protected $icdRepository;
     protected $logKontrolService;
     protected $resepService;
+    protected $conditionRepository;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
@@ -46,7 +47,8 @@ class SpesialisService
         OdontogramService $odontogramService,
         IcdRepository $icdRepository,
         LogKontrolService $logKontrolService,
-        ResepService $resepService
+        ResepService $resepService,
+        ConditionRepository $conditionRepository
     )
     {
         $this->notificationService = $notificationService;
@@ -56,6 +58,7 @@ class SpesialisService
         $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
         $this->resepService = $resepService;
+        $this->conditionRepository = $conditionRepository;
     }
 
     /**
@@ -99,6 +102,21 @@ class SpesialisService
                     return response()->json($response);
                 }
             }
+
+            //simpan condition satu sehat
+            if(isset($request->clinical_status) && isset($request->category)){
+                if(empty($request->clinical_status) || empty($request->category)){
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+                    );
+                    return response()->json($response);
+                }
+                $conditionRepository = new ConditionRepository;
+                $conditionRepository->createCondition($request);
+            }
+
+
             $this->logSpesialisRepository->update(
                 $spesialisId,
                 json_encode($information),

@@ -7,7 +7,7 @@ trait SatuSehatTraits
     public function requestAuthSatuSehat()
     {
         try{
-            $url = config('satusehat.oauth').'accesstoken?grant_type=client_credentials';
+            $url = config('satusehat.oauth').'/'.'accesstoken?grant_type=client_credentials';
             $client_id = config('satusehat.client_id');
             $client_secret = config('satusehat.client_secret');
             // $url = 'https://api-satusehat-dev.dto.kemkes.go.id/oauth2/v1/accesstoken?grant_type=client_credentials';
@@ -46,7 +46,8 @@ trait SatuSehatTraits
     {
         try {
             $body = json_encode($request);
-            $url = config('satusehat.base_url');
+            // $url = config('satusehat.base_url');
+            $url = 'https://api-satusehat-dev.dto.kemkes.go.id/fhir-r4/v1';
             $auth = $this->requestAuthSatuSehat();
             $curl = curl_init();
 
@@ -87,7 +88,7 @@ trait SatuSehatTraits
             $auth = $this->requestAuthSatuSehat();
             $curl = curl_init();
             curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl.'?'.$params,
+                CURLOPT_URL => $url.'/'.$suburl.'?'.$params,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => '',
                 CURLOPT_MAXREDIRS => 10,
@@ -96,6 +97,7 @@ trait SatuSehatTraits
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => 'GET',
                 CURLOPT_HTTPHEADER => array(
+                    'Content-Type: application/json',
                     'Authorization: Bearer '.$auth->access_token
                 ),
             ));
@@ -155,7 +157,6 @@ trait SatuSehatTraits
     {
         $url = config('satusehat.base_url');
         $auth = $this->requestAuthSatuSehat();
-        // dd($url.$suburl);
         $curl = curl_init();
         $postData = array(
             "resourceType"  => "Location",
