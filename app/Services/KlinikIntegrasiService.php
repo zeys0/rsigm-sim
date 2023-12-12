@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Condition;
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogKlinikIntegrasi;
@@ -25,7 +26,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\CustomHelpers;
+use App\LogPendaftaran;
 use App\Repositories\ConditionRepository;
+use App\SatuSehat;
 
 class KlinikIntegrasiService
 {
@@ -127,7 +130,15 @@ class KlinikIntegrasiService
                     return response()->json($response);
                 }
                 $conditionRepository = new ConditionRepository;
-                $conditionRepository->createCondition($request);
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+                $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
+                if($condition){
+                    $conditionRepository->updateCondition($request);
+                }else{
+                    $conditionRepository->createCondition($request);
+                }
+
             }
 
 

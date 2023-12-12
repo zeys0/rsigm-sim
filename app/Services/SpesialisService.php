@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Condition;
 use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
 
@@ -15,11 +16,12 @@ use App\RiwayatPasien;
 use App\User;
 use App\LogIcd9;
 use App\LogIcd10;
+use App\LogPendaftaran;
 use App\Repositories\ConditionRepository;
 use App\Repositories\IcdRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogTindakanRepository;
-
+use App\SatuSehat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -113,7 +115,14 @@ class SpesialisService
                     return response()->json($response);
                 }
                 $conditionRepository = new ConditionRepository;
-                $conditionRepository->createCondition($request);
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+                $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
+                if($condition){
+                    $conditionRepository->updateCondition($request);
+                }else{
+                    $conditionRepository->createCondition($request);
+                }
             }
 
 

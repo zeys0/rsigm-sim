@@ -29,4 +29,21 @@ class ConditionRepository
             ]
         );
     }
+
+    public function updateCondition(
+        $data
+    ){
+        $pieces = explode("|",$data->category);
+        $logPendaftaran = LogPendaftaran::where('id', $data->log_pendaftaran_id)->first();
+        $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+        $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->update([
+            'clinicalStatus_code' => strtolower($data->clinical_status),
+            'clinicalStatus_display' => $data->clinical_status,
+            'category_code' => $pieces[0],
+            'category_display' => $pieces[1],
+            'icd10_code' => implode("",$data->icd10kode),
+            'icd10_display' => implode("",$data->icd10nama),
+            'rank' => '1'
+        ]);
+    }
 }
