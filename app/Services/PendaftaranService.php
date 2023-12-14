@@ -271,7 +271,7 @@ class PendaftaranService
                     if ($request->oral_screening == 'on') {
                         $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
                             ->orderBy('id', 'desc')->first();
-                        if ($oralScreeaningGetLastId != null) {
+                        if ($oralScreeaningGetLastId != null && json_decode($oralScreeaningGetLastId->information, true) != null) {
                             $information = $oralScreeaningGetLastId->information;
                             $informationDecode = json_decode($information, true);
                             $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
