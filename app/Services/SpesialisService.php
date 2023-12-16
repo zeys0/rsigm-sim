@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Condition;
 use App\Helpers\CustomHelpers;
 use App\Models\StatusTransaksi;
 
@@ -15,11 +16,12 @@ use App\RiwayatPasien;
 use App\User;
 use App\LogIcd9;
 use App\LogIcd10;
-
+use App\LogPendaftaran;
+use App\Repositories\ConditionRepository;
 use App\Repositories\IcdRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogTindakanRepository;
-
+use App\SatuSehat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -38,6 +40,7 @@ class SpesialisService
     protected $icdRepository;
     protected $logKontrolService;
     protected $resepService;
+    protected $conditionRepository;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
@@ -46,7 +49,8 @@ class SpesialisService
         OdontogramService $odontogramService,
         IcdRepository $icdRepository,
         LogKontrolService $logKontrolService,
-        ResepService $resepService
+        ResepService $resepService,
+        ConditionRepository $conditionRepository
     )
     {
         $this->notificationService = $notificationService;
@@ -56,6 +60,7 @@ class SpesialisService
         $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
         $this->resepService = $resepService;
+        $this->conditionRepository = $conditionRepository;
     }
 
     /**
@@ -99,6 +104,28 @@ class SpesialisService
                     return response()->json($response);
                 }
             }
+
+            //simpan condition satu sehat
+            if(isset($request->clinical_status) && isset($request->category)){
+                if(empty($request->clinical_status) || empty($request->category)){
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+                    );
+                    return response()->json($response);
+                }
+                $conditionRepository = new ConditionRepository;
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+                $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
+                if($condition){
+                    $conditionRepository->updateCondition($request);
+                }else{
+                    $conditionRepository->createCondition($request);
+                }
+            }
+
+
             $this->logSpesialisRepository->update(
                 $spesialisId,
                 json_encode($information),
