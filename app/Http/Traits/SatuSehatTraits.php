@@ -46,13 +46,12 @@ trait SatuSehatTraits
     {
         try {
             $body = json_encode($request);
-            // $url = config('satusehat.base_url');
-            $url = 'https://api-satusehat-dev.dto.kemkes.go.id/fhir-r4/v1';
+            $url = config('satusehat.base_url');
             $auth = $this->requestAuthSatuSehat();
             $curl = curl_init();
 
             curl_setopt_array($curl, array(
-                CURLOPT_URL => $url.$suburl,
+                CURLOPT_URL => $url.'/'.$suburl,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => '',
                 CURLOPT_MAXREDIRS => 10,
@@ -69,7 +68,6 @@ trait SatuSehatTraits
             ));
 
             $response = curl_exec($curl);
-
             curl_close($curl);
             return json_decode($response);
         } catch (\Exception $e) {
@@ -206,7 +204,6 @@ trait SatuSehatTraits
         try {
             $url = config('satusehat.base_url');
             $auth = $this->requestAuthSatuSehat();
-            // dd($auth->access_token);
             $curl = curl_init();
             curl_setopt_array($curl, array(
                 CURLOPT_URL => $url.'/'.$suburl.'?'.$params,
