@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\SatuSehatRepository;
 use App\Repositories\LogResponseBundleSatuSehatRepository;
+use App\Repositories\SatuSehatRepository;
 use App\Services\DatatableService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-
 
 class SatuSehatController extends Controller
 {
@@ -63,5 +61,4 @@ class SatuSehatController extends Controller
             }
         );
     }
-
 }
