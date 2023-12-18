@@ -274,22 +274,32 @@ class PendaftaranController extends Controller
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)
     {
         if (isset($request->pasien_id)) {
-            $validator = Validator::make(
-                $request->all(),
-                [
+            $rules = [
                     'ktp_old' => 'required|numeric|digits:16',
-                ],
-                [
-                    'ktp_old.required' => 'Nomor KTP harus diisi',
-                ]
-            );
-
-            if ($validator->fails()) {
-                return [
-                    'status' => false,
-                    'message' => $validator->getMessageBag()->first(),
                 ];
-            }
+                $messages = [
+                    'ktp_old.required' => 'KTP wajib diisi',
+                    'ktp_old.numeric' => 'KTP harus berupa angka',
+                    'ktp_old.digits' => 'KTP harus terdiri dari 16 digit',
+                ];
+
+        }else{
+            $rules = [
+                'ktp' => 'required|numeric|digits:16',
+            ];
+            $messages = [
+                'ktp.required' => 'KTP wajib diisi',
+                'ktp.numeric' => 'KTP harus berupa angka',
+                'ktp.digits' => 'KTP harus terdiri dari 16 digit',
+            ];
+        }
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+        if ($validator->fails()) {
+            return [
+                'status' => false,
+                'message' => $validator->getMessageBag()->first(),
+            ];
         }
 
         DB::beginTransaction();
