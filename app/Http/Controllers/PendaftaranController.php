@@ -271,7 +271,7 @@ class PendaftaranController extends Controller
             ->make(true);
     }
 
-    public function createPendaftaranPasien(Request $request,PendaftaranService $pendaftaranService)
+    public function createPendaftaranPasien(PendaftaranRequest $request,PendaftaranService $pendaftaranService)
     {
         if (isset($request->pasien_id)) {
             $rules = [
@@ -302,7 +302,6 @@ class PendaftaranController extends Controller
             ];
         }
         DB::beginTransaction();
-        dd($request->all());
         try {
             if ($request->source_data == 'lama') {
                 $pendaftaranId = $pendaftaranService->validatePasienFromOldSim($request);
