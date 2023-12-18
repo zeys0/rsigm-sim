@@ -7,6 +7,7 @@ use App\Repositories\SatuSehatRepository;
 use App\Services\DatatableService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+Use Illuminate\Support\Facades\DB;
 
 class SatuSehatController extends Controller
 {
