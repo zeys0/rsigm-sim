@@ -132,4 +132,14 @@ class LogPendaftaranRepository
                 ->with('masterUnit');
         }
     }
+
+    public function updateUuid($id, $uuid)
+    {
+        return LogPendaftaran::where('id', $id)->update(
+            [
+                'uuid_satusehat' => $uuid
+            ]
+        );
+    }
+
 }

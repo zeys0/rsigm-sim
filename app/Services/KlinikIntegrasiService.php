@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Condition;
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogKlinikIntegrasi;
@@ -26,6 +27,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\CustomHelpers;
+use App\Karyawan;
+use App\Location;
+use App\LogPendaftaran;
+use App\Pasien;
+use App\Repositories\LogPendaftaranRepository;
+use App\Repositories\SatuSehatRepository;
+use App\SatuSehat;
+use Carbon\Carbon;
+use Ramsey\Uuid\Uuid;
 
 class KlinikIntegrasiService
 {
@@ -38,6 +48,9 @@ class KlinikIntegrasiService
     protected $logKontrolService;
     protected $conditionRepository;
     protected $resepService;
+    protected $logPendaftaranRepository;
+    protected $satuSehatRepository;
+
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -48,7 +61,10 @@ class KlinikIntegrasiService
         IcdRepository $icdRepository,
         LogKontrolService $logKontrolService,
         ConditionRepository $conditionRepository,
-        ResepService $resepService
+        ResepService $resepService,
+        LogPendaftaranRepository $logPendaftaranRepository,
+        SatuSehatRepository $satuSehatRepository
+
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -60,6 +76,9 @@ class KlinikIntegrasiService
         $this->logKontrolService = $logKontrolService;
         $this->conditionRepository = $conditionRepository;
         $this->resepService = $resepService;
+        $this->logPendaftaranRepository = $logPendaftaranRepository;
+        $this->satuSehatRepository = $satuSehatRepository;
+
     }
 
     /**
@@ -126,7 +145,36 @@ class KlinikIntegrasiService
                     return response()->json($response);
                 }
                 $conditionRepository = new ConditionRepository;
-                $conditionRepository->createCondition($request);
+                $logPendaftaranRepository = new LogPendaftaranRepository;
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                if($logPendaftaran->uuid_satusehat == null){
+                    $pasien = Pasien::where('id', $logPendaftaran->pasien_id)->first();
+                    $location = Location::where('name', 'Instalasi Klinik Integrasi')->get(['name', 'reference_id']);
+                    $idLokasi = $location[0]->reference_id;
+                    $namaLokasi = $location[0]->name;
+                    $uuid = Uuid::uuid4()->toString();
+                    $waktuDatang = Carbon::now()->toIso8601String();
+                    $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+
+                    $info  = json_decode($logPendaftaran->information);
+                    $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $info->supervisor_id : $request->dokter_id;
+                    $nakes = Karyawan::where('id', $nakes_id)->first();
+                    $namaNakes = $nakes->name;
+                    $ktpNakes = $nakes->nik;
+                    $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
+                    if($updateLogPendaftaran){
+                        $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$pasien->nama,$pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
+                    }
+                }
+                $logPendaftaran = LogPendaftaran::where('id', $logPendaftaran->id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+                $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
+                if($condition){
+                    $conditionRepository->updateCondition($request);
+                }else{
+                    $conditionRepository->createCondition($request);
+                }
+
             }
 
             $this->logKlinikIntegrasiRepository->update(
