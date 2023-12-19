@@ -132,27 +132,23 @@ class SpesialisService
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
 
                 if($logPendaftaran->uuid_satusehat == null){
-                    $pasien = Pasien::where('id', $logPendaftaran->pasien_id)->first();
-                    $location = Location::where('name', 'Instalasi Rawat Jalan')->get(['name', 'reference_id']);
-                    $idLokasi = $location[0]->reference_id;
-                    $namaLokasi = $location[0]->name;
+                    $location = Location::where('name', 'Instalasi Rawat Jalan')->first();
+                    $idLokasi = $location->reference_id;
+                    $namaLokasi = $location->name;
                     $uuid = Uuid::uuid4()->toString();
                     $waktuDatang = Carbon::now()->toIso8601String();
                     $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
-
-
                     $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
                     $nakes = Karyawan::where('id', $nakes_id)->first();
                     $namaNakes = $nakes->name;
                     $ktpNakes = $nakes->nik;
                     $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
                     if($updateLogPendaftaran){
-                        $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$pasien->nama,$pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
+                        $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
                     }
                 }
 
-                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
-                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
                 $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
                 if($condition){
                     $conditionRepository->updateCondition($request);
@@ -160,7 +156,6 @@ class SpesialisService
                     $conditionRepository->createCondition($request);
                 }
             }
-
 
             $this->logSpesialisRepository->update(
                 $spesialisId,
