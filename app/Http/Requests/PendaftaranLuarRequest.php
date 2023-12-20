@@ -27,23 +27,20 @@ class PendaftaranLuarRequest extends FormRequest
         return [
             'nama'              => 'required_without:pasien_id',
             'alamat'            => 'required_without:pasien_id',
-            'tanggal_lahir'     => ['required_without:pasien_id', 'date'],
+            'tanggal_lahir'     => ['required_without:pasien_id'],
             'kelamin'           => 'required_without:pasien_id',
             'telp'              => 'required_without:pasien_id',
             'faskes_perujuk'    => 'required',
             'dokter_perujuk'    => 'required',
             'jenis_pemeriksaan_radiologi' => 'required_if:jenis_instalasi_luar,Radiologi',
-            'unit_id_luar' => 'required_if:jenis_instalasi_luar,RawatJalan',
-            'ktp'               => ['required_without:pasien_id',
-                                    Rule::unique('pasien','ktp')->where(function ($query) {
-                                        return $query->where('pasien_type', 'pasien_luar');
-                                    })]
+            'unit_id_luar'      => 'required_if:jenis_instalasi_luar,RawatJalan',
+            'ktp'               => 'required_without:pasien_id'
         ];
     }
 
     /**
      * Send messages
-     * 
+     *
      * @return array
      */
     public function messages()
