@@ -1201,6 +1201,7 @@
             if (Confirm) {
                 $('#overlay').show();
                 var dataForm = $("#form_pendaftaran").serialize();
+                console.log(dataForm);
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

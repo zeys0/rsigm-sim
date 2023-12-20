@@ -125,15 +125,12 @@ class PendaftaranService
         $request->request->add(['status_pasien' => $status_pasien]);
 
         // get id nakes dan pasien satu sehat
-        if ($status_pasien == 'Pasien Baru') {
-            $namaPasien = $request->nama;
-            $ktpPasien = $request->ktp;
-        } else {
-            Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
-            $dataPasien = Pasien::where('id', $request->pasien_id)->first();
-            $namaPasien = $dataPasien->nama;
-            $ktpPasien = $dataPasien->ktp;
+        if ($request->ktp_old != '' && $request->ktp != $request->ktp_old) {
+            $pasien = Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
         }
+
+        $namaPasien = $pasien->nama;
+        $ktpPasien = $pasien->ktp;
 
         if ($request->instalasi_id == "2" || $request->instalasi_id == "4")
         {
