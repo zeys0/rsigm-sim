@@ -147,8 +147,8 @@ class SpesialisService
                         $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
                     }
                 }
-
-                $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
                 $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
                 if($condition){
                     $conditionRepository->updateCondition($request);
