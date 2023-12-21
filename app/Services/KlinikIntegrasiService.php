@@ -122,7 +122,6 @@ class KlinikIntegrasiService
      */
     public function update(Request $request)
     {
-
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -132,7 +131,6 @@ class KlinikIntegrasiService
         DB::beginTransaction();
 
         try {
-
             //simpan condition satu sehat
             if(isset($request->clinical_status) && isset($request->category)){
                 if(empty($request->clinical_status) || empty($request->category)){
@@ -164,7 +162,8 @@ class KlinikIntegrasiService
                         $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
                     }
                 }
-                $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
                 $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
                 if($condition){
                     $conditionRepository->updateCondition($request);
