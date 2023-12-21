@@ -181,6 +181,9 @@ return [
 
         //CustomHelpers
         App\Providers\CustomHelpersServiceProvider::class,
+
+        //LogViewer
+        Rap2hpoutre\LaravelLogViewer\LaravelLogViewerServiceProvider::class,
     ],
 
     /*

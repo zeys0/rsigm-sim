@@ -1043,8 +1043,11 @@ Route::group(
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');
         Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanTambahanLabDental');
+        //Route Log Viewer
+        Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
     }
 );
 
 Route::get('/auth/google', 'AuthProviderController@authGoogle')->name('auth.google');
 Route::get('/auth/google/callback', 'AuthProviderController@authGoogleCallback')->name('auth.google.callback');
+
