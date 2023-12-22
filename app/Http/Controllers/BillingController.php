@@ -71,35 +71,37 @@ class BillingController extends Controller
         $log_pendaftaran_id = $request->logPendaftaranId;
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $instalasiId = $logPendaftaran->instalasi_id;
-        $uuid = $logPendaftaran->uuid_satusehat;
-        $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
-        $idOrganisasiInduk = (config('app.env') == 'production' ? '100027835' : '90fcf928-a291-4fde-963c-6670ec5efc6b');
 
-        $paramsPasien = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_pasien;
-        $getIdPasien = $this->requestGetSatuSehat('Patient', $paramsPasien);
-        if(empty($getIdPasien->entry)){
-            $idSatuSehatPasien = '';
-        }else{
-            $idSatuSehatPasien = $getIdPasien->entry[0]->resource->id;
-        }
+        if(isset($logPendaftaran->uuid_satusehat)){
 
-        $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_nakes;
-        $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
-        if(empty($getIdNakes->entry)){
-            $idSatuSehatNakes = '';
-        }else{
+            $uuid = $logPendaftaran->uuid_satusehat;
+            $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
+            $idOrganisasiInduk = (config('app.env') == 'production' ? '100027835' : '90fcf928-a291-4fde-963c-6670ec5efc6b');
+            $paramsPasien = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_pasien;
+            $getIdPasien = $this->requestGetSatuSehat('Patient', $paramsPasien);
+            if(empty($getIdPasien->entry)){
+                $idSatuSehatPasien = '';
+            }else{
+                $idSatuSehatPasien = $getIdPasien->entry[0]->resource->id;
+            }
 
-            $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
-        }
+            $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_nakes;
+            $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
+            if(empty($getIdNakes->entry)){
+                $idSatuSehatNakes = '';
+            }else{
 
-        $waktuPulang = Carbon::now()->toIso8601String();
+                $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
+            }
 
-        if ($instalasiId == 2 || $instalasiId == 4) {
-            $this->satuSehatRepository->updateSelesaiPelayanan($uuid, $idSatuSehatNakes, $idSatuSehatPasien, $waktuPulang);
-        }
+            $waktuPulang = Carbon::now()->toIso8601String();
 
-        $encounter = SatuSehat::where('uuid', $uuid)->first();
-        $conditions = Condition::where('log_satusehat_id', $encounter->id)->first();
+            if ($instalasiId == 2 || $instalasiId == 4) {
+                $this->satuSehatRepository->updateSelesaiPelayanan($uuid, $idSatuSehatNakes, $idSatuSehatPasien, $waktuPulang);
+            }
+
+            $encounter = SatuSehat::where('uuid', $uuid)->first();
+            $conditions = Condition::where('log_satusehat_id', $encounter->id)->first();
 
         $postBody = array(
             "resourceType" => "Bundle",
@@ -153,8 +155,8 @@ class BillingController extends Controller
                         "diagnosis" => array(
                             array(
                                 "condition" => array(
-                                    "reference" => "urn:uuid:".$conditions->uuid,
-                                    "display" => $conditions->icd10_display
+                                    "reference" => "urn:uuid:".($conditions->uuid ?? ''),
+                                    "display" => $conditions->icd10_display ?? ''
                                 ),
                                 "use" => array(
                                     "coding" => array(
@@ -165,7 +167,7 @@ class BillingController extends Controller
                                         )
                                     )
                                 ),
-                                "rank" => $conditions->rank
+                                "rank" => $conditions->rank ?? ''
                             )
                         ),
                         "statusHistory" => array(
@@ -207,15 +209,15 @@ class BillingController extends Controller
                     )
                 ),
                 array(
-                    "fullUrl" => "urn:uuid:".$conditions->uuid,
+                    "fullUrl" => "urn:uuid:".($conditions->uuid ?? ''),
                     "resource" => array(
                         "resourceType" => "Condition",
                         "clinicalStatus" => array(
                             "coding" => array (
                                 array(
                                     "system" => "http://terminology.hl7.org/CodeSystem/condition-clinical",
-                                    "code" => $conditions->clinicalStatus_code,
-                                    "display" => $conditions->clinicalStatus_display
+                                    "code" => $conditions->clinicalStatus_code ?? '',
+                                    "display" => $conditions->clinicalStatus_display ?? ''
                                 )
                             )
                         ),
@@ -224,8 +226,8 @@ class BillingController extends Controller
                                 "coding" => array(
                                     array(
                                         "system" => "http://terminology.hl7.org/CodeSystem/condition-category",
-                                        "code" => $conditions->category_code,
-                                        "display" => $conditions->category_display
+                                        "code" => $conditions->category_code ?? '',
+                                        "display" => $conditions->category_display ?? ''
                                     )
                                 )
                             )
@@ -234,8 +236,8 @@ class BillingController extends Controller
                             "coding" => array(
                                 array(
                                     "system" => "http://hl7.org/fhir/sid/icd-10",
-                                    "code" => $conditions->icd10_code,
-                                    "display" => $conditions->icd10_display
+                                    "code" => $conditions->icd10_code ?? '',
+                                    "display" => $conditions->icd10_display ?? ''
                                 )
                             )
                         ),
@@ -257,41 +259,43 @@ class BillingController extends Controller
         );
 
         if ($instalasiId == 2 || $instalasiId == 4) {
-            $postData = $this->requestPostSatuSehat('', $postBody);
-            if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
-            $response = array(
-                "entry" => array(
-                    array(
-                        "response" => array(
-                            "etag" => $postData->entry[0]->response->etag,
-                            "lastModified" => $postData->entry[0]->response->lastModified,
-                            "location" => $postData->entry[0]->response->location,
-                            "status" => $postData->entry[0]->response->status,
-                            "resourceType" => $postData->entry[0]->response->resourceType,
-                            "resourceID" => $postData->entry[0]->response->resourceID,
-                        ),
-                    ),
-                    array(
-                        "response" => array(
-                            "etag" => $postData->entry[1]->response->etag,
-                            "lastModified" => $postData->entry[1]->response->lastModified,
-                            "location" => $postData->entry[1]->response->location,
-                            "status" => $postData->entry[1]->response->status,
-                            "resourceType" => $postData->entry[1]->response->resourceType,
-                            "resourceID" => $postData->entry[1]->response->resourceID,
-                        ),
-                    ),
-                ),
-                "resourceType" => $postData->resourceType,
-                "type" => $postData->type,
-                "total" => $postData->total,
-            );
-            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($response),'Sukses');
-            }else{
-                $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postData),'Gagal');
-            }
+            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postBody) ,json_encode(array()),'Gagal',env('SATUSEHAT_BASE_URL'));
+            // $postData = $this->requestPostSatuSehat('', $postBody);
+            // if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
+            // $response = array(
+            //     "entry" => array(
+            //         array(
+            //             "response" => array(
+            //                 "etag" => $postData->entry[0]->response->etag,
+            //                 "lastModified" => $postData->entry[0]->response->lastModified,
+            //                 "location" => $postData->entry[0]->response->location,
+            //                 "status" => $postData->entry[0]->response->status,
+            //                 "resourceType" => $postData->entry[0]->response->resourceType,
+            //                 "resourceID" => $postData->entry[0]->response->resourceID,
+            //             ),
+            //         ),
+            //         array(
+            //             "response" => array(
+            //                 "etag" => $postData->entry[1]->response->etag,
+            //                 "lastModified" => $postData->entry[1]->response->lastModified,
+            //                 "location" => $postData->entry[1]->response->location,
+            //                 "status" => $postData->entry[1]->response->status,
+            //                 "resourceType" => $postData->entry[1]->response->resourceType,
+            //                 "resourceID" => $postData->entry[1]->response->resourceID,
+            //             ),
+            //         ),
+            //     ),
+            //     "resourceType" => $postData->resourceType,
+            //     "type" => $postData->type,
+            //     "total" => $postData->total,
+            // );
+            // $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($response),'Sukses');
+            // }else{
+            //     $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postData),'Gagal');
+            // }
 
         }
+    }
 
         if ($request->logtindakanid) {
             try {
