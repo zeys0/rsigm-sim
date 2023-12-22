@@ -128,7 +128,7 @@ class PendaftaranService
         if ($request->ktp_old != '' && $request->ktp != $request->ktp_old) {
             $pasien = Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
         }
-
+        $pasien = Pasien::where('id', $request->pasien_id)->first();
         $namaPasien = $pasien->nama;
         $ktpPasien = $pasien->ktp;
 
