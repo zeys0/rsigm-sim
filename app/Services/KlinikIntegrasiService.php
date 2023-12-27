@@ -26,9 +26,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Helpers\CustomHelpers;
+use App\Karyawan;
+use App\Location;
 use App\LogPendaftaran;
+use App\Pasien;
 use App\Repositories\ConditionRepository;
+use App\Repositories\LogPendaftaranRepository;
+use App\Repositories\SatuSehatRepository;
 use App\SatuSehat;
+use Carbon\Carbon;
+use Ramsey\Uuid\Uuid;
 
 class KlinikIntegrasiService
 {
@@ -41,6 +48,8 @@ class KlinikIntegrasiService
     protected $logKontrolService;
     protected $resepService;
     protected $conditionRepository;
+    protected $logPendaftaranRepository;
+    protected $satuSehatRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -51,7 +60,9 @@ class KlinikIntegrasiService
         IcdRepository $icdRepository,
         LogKontrolService $logKontrolService,
         ResepService $resepService,
-        ConditionRepository $conditionRepository
+        ConditionRepository $conditionRepository,
+        LogPendaftaranRepository $logPendaftaranRepository,
+        SatuSehatRepository $satuSehatRepository
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -63,6 +74,8 @@ class KlinikIntegrasiService
         $this->logKontrolService = $logKontrolService;
         $this->resepService = $resepService;
         $this->conditionRepository = $conditionRepository;
+        $this->logPendaftaranRepository = $logPendaftaranRepository;
+        $this->satuSehatRepository = $satuSehatRepository;
     }
 
     /**
@@ -109,7 +122,6 @@ class KlinikIntegrasiService
      */
     public function update(Request $request)
     {
-
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -119,7 +131,6 @@ class KlinikIntegrasiService
         DB::beginTransaction();
 
         try {
-
             //simpan condition satu sehat
             if(isset($request->clinical_status) && isset($request->category)){
                 if(empty($request->clinical_status) || empty($request->category)){
@@ -130,6 +141,27 @@ class KlinikIntegrasiService
                     return response()->json($response);
                 }
                 $conditionRepository = new ConditionRepository;
+                $logPendaftaranRepository = new LogPendaftaranRepository;
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+
+                if($logPendaftaran->uuid_satusehat == null){
+                    $location = Location::where('name', 'Instalasi Klinik Integrasi')->first();
+                    $idLokasi = $location->reference_id;
+                    $namaLokasi = $location->name;
+                    $uuid = Uuid::uuid4()->toString();
+                    $waktuDatang = Carbon::now()->toIso8601String();
+                    $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+
+                    $info  = json_decode($logPendaftaran->information);
+                    $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $info->supervisor_id : $request->dokter_id;
+                    $nakes = Karyawan::where('id', $nakes_id)->first();
+                    $namaNakes = $nakes->name;
+                    $ktpNakes = $nakes->nik;
+                    $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
+                    if($updateLogPendaftaran){
+                        $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
+                    }
+                }
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
                 $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
@@ -138,10 +170,7 @@ class KlinikIntegrasiService
                 }else{
                     $conditionRepository->createCondition($request);
                 }
-
             }
-
-
 
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,

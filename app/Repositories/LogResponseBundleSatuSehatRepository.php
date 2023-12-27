@@ -11,16 +11,20 @@ class LogResponseBundleSatuSehatRepository
     public function createLogResponse(
         $logPendaftaranId,
         $pasienId,
+        $postbody,
         $responseBundle,
-        $status
+        $status,
+        $url
     )
     {
         return LogResponBundleSatuSehat::create(
             [
                 'log_pendaftaran_id' => $logPendaftaranId,
                 'pasien_id' => $pasienId,
+                'postbody' => $postbody,
                 'response_bundle' => $responseBundle,
-                'status_post' => $status
+                'status_post' => $status,
+                'url' => $url
             ]
         );
     }

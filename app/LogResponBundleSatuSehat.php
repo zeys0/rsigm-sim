@@ -11,8 +11,10 @@ class LogResponBundleSatuSehat extends Model
     protected $fillable = [
         'log_pendaftaran_id',
         'pasien_id',
+        'postbody',
         'response_bundle',
-        'status_post'
+        'status_post',
+        'url'
     ];
 
     public function pendaftaran()
