@@ -3,7 +3,6 @@
 namespace App\Repositories;
 
 use App\LogResponBundleSatuSehat;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class LogResponseBundleSatuSehatRepository
@@ -29,9 +28,14 @@ class LogResponseBundleSatuSehatRepository
         );
     }
 
-    public function getDataLog()
+    public function getDataLog(Request $request)
     {
-        return LogResponBundleSatuSehat::with('pasien')
-        ->with('pendaftaran:id,nomor_pendaftaran');
+        $awal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        return LogResponBundleSatuSehat::where('log_respon_bundle_satu_sehat.created_at', '>=', $awal)
+            ->where('log_respon_bundle_satu_sehat.created_at', '<=', $akhir)
+            ->where('log_respon_bundle_satu_sehat.status_post', 'like', '%' . $request->status . '%')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('pasien:id,nama,nomor_rm,alamat');
     }
 }

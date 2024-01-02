@@ -54,7 +54,7 @@ class SatuSehatController extends Controller
 
     public function getData(Request $request, DatatableService $datatableService, LogResponseBundleSatuSehatRepository $logResponBundleSatuSehat)
     {
-        $data = $logResponBundleSatuSehat->getDataLog();
+        $data = $logResponBundleSatuSehat->getDataLog($request);
         return $datatableService->logTransaction(
             $data,
             function ($datum) {

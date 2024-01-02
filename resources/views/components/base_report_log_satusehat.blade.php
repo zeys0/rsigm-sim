@@ -62,6 +62,36 @@
       <div class="col-md-12">
           <div class="card full-height">
               <div class="card-body">
+                <div class="row d-flex align-items-end">
+                  <div class="col-md-3">
+                      <div class="form-group">
+                          <label for="tanggal_awal">Tanggal Awal</label>
+                          <input type="text" class="form-control tanggal" name="tanggal_awal" id="tanggal_awal" value="{{ date('d-m-Y') }}">
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="form-group">
+                          <label for="tanggal_akhir">Tanggal Akhir</label>
+                          <input type="text" class="form-control tanggal" name="tanggal_akhir" id="tanggal_akhir" value="{{ date('d-m-Y') }}">
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="form-group">
+                          <label for="log_status">Status</label>
+                          <select name="log_status" id="log_status" class="custom-select">
+                              <option value="">Semua</option>
+                              <option value="Sukses">Sukses</option>
+                              <option value="Gagal">Gagal</option>
+                          </select>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="form-group">
+                          <button type="button" id="filter_button" class="btn btn-success" onclick="refreshDatatables();">Filter</button>
+                      </div>
+                  </div>
+                </div>
+                <hr>
                   <div class="table-responsive">
                       <table id="tabel-data" class="display table table-striped" width="100%">
                           <thead>
@@ -92,33 +122,42 @@
 
 @push('javascript')
 <script>
-  $('#tabel-data').DataTable({
-    destroy: true,
-    paginate: true,
-    info: true,
-    sort: true,
-    processing: true,
-    serverSide: true,
-    order: [
-        [1, 'desc']
-    ],
-    ajax: {
-          headers: {
-              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-          },
-          url: "{{ $url }}",
-          method: 'POST',
-      },
-      columns: [
-      { data: 'DT_RowIndex',
-        class: 'text-center', width: '30px', orderable: false, searchable: false
-      },
-      { data: 'pasien.nama'},
-      { data: 'pasien.nomor_rm', defaultContent: '', width: '120px' },
-      { data: 'pendaftaran.nomor_pendaftaran', width: '100px' },
-      { data: 'status_post' },
-      { data: 'response_bundle' },
-      ]
-  })
+  refreshDatatables();
+
+  function refreshDatatables() {
+    $('#tabel-data').DataTable({
+      destroy: true,
+      paginate: true,
+      info: true,
+      sort: true,
+      processing: true,
+      serverSide: true,
+      order: [
+          [1, 'desc']
+      ],
+      ajax: {
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{ $url }}",
+            method: 'POST',
+            data: {
+              "tanggal_awal" : $('#tanggal_awal').val(),
+              "tanggal_akhir" : $('#tanggal_akhir').val(),
+              "status" : $('#log_status').val()
+            }
+        },
+        columns: [
+        { data: 'DT_RowIndex',
+          class: 'text-center', width: '30px', orderable: false, searchable: false
+        },
+        { data: 'pasien.nama'},
+        { data: 'pasien.nomor_rm', defaultContent: '', width: '120px' },
+        { data: 'pendaftaran.nomor_pendaftaran', width: '100px' },
+        { data: 'status_post' },
+        { data: 'response_bundle' },
+        ]
+    });
+  };
 </script>
 @endpush
