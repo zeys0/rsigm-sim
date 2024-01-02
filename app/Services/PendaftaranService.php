@@ -411,7 +411,6 @@ class PendaftaranService
             $logType = null;
             $logTable = null;
             $logId = null;
-            dd($unitId);
             switch ($unitId) {
                 case MasterUnit::RADIOLOGI_ID:
                     $log = $this->logRadiologiRepository->create(
