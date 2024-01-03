@@ -37,6 +37,7 @@ class LogResponseBundleSatuSehatRepository
             ->where(DB::raw('LEFT(log_respon_bundle_satu_sehat.created_at, 10)'), '<=', $akhir)
             ->where('log_respon_bundle_satu_sehat.status_post', 'like', '%' . $request->status . '%')
             ->with('pendaftaran:id,nomor_pendaftaran')
-            ->with('pasien:id,nama,nomor_rm,alamat');
+            ->with('pasien:id,nama,nomor_rm,alamat')
+            ->with('pendaftaran.logSatuSehat');
     }
 }

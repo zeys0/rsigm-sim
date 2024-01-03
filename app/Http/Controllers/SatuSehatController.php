@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\LogResponBundleSatuSehat;
 use App\Repositories\LogResponseBundleSatuSehatRepository;
 use App\Repositories\SatuSehatRepository;
 use App\SatuSehat;
@@ -21,8 +22,39 @@ class SatuSehatController extends Controller
 
     public function dataDetail(Request $request)
     {
-        $dataDetail = SatuSehat::fisrt();
+        $dataDetail = LogResponBundleSatuSehat::where('log_pendaftaran_id',$request->id)
+            ->with(['pendaftaran', 'pendaftaran.logSatuSehat'])
+            ->first();
         return response()->json($dataDetail);
+    }
+
+    public function update(Request $request)
+    {
+        $updated = SatuSehat::where('id', $request->id)
+            ->update(
+                [
+                    'ktp_pasien' =>$request->ktp_pasien,
+                    'nama_pasien' =>$request->nama_pasien,
+                    'ktp_nakes' =>$request->ktp_nakes,
+                    'nama_nakes' =>$request->nama_nakes
+                ]
+        );
+
+        if ($updated) {
+            return response()->json(
+                [
+                    'status' => true,
+                    'message' => 'Data Berhasil Diubah'
+                ]
+            );
+        } else {
+            return response()->json(
+                [
+                    'status' => false,
+                    'message' => 'Data Gagal Diubah'
+                ]
+            );
+        }
     }
 
     public function updateWaktuMulai($uuid)
@@ -82,7 +114,7 @@ class SatuSehatController extends Controller
                             return $button;
                         }
                         $button = '<div class="btn-group">
-                                        <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->id . '">
+                                        <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->log_pendaftaran_id . '">
                                             <i class="fas fa-sync-alt"></i>
                                         </button>
                                     </div>';

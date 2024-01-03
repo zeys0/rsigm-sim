@@ -136,49 +136,53 @@
               </button>
           </div>
           <div class="modal-body">
-              <form id="form-detail" data-parsley-validate method="POST" action="">
+              <form id="form-detail" data-parsley-validate method="POST" action="{{ action('SatuSehatController@update') }}">
                   {{ csrf_field() }} {{ method_field('POST') }}
                   <div class="row">
                       <div class="col-md-12">
                           <input id="id" name="id" type="hidden">
+                          <input id="uuid" name="uuid" type="hidden">
                           <div class="form-group form-inline">
-                              <label class="col-md-5 col-form-label" style="text-align: left;">Nama Pasien</label>
-                              <div class="col-md-7 p-0">
-                                  <input type="text" id="kode_bahan" name="kode_bahan" class="form-control input-full required" placeholder="Nama Pasien" required data-parsley-errors-messages-disabled>
-                              </div>
-                          </div>
-                          <div class="form-group form-inline">
-                              <label class="col-md-5 col-form-label" style="text-align: left;">NIK Pasien</label>
-                              <div class="col-md-7 p-0">
-                                  <input type="text" id="nama_bahan" name="nama_bahan" class="form-control input-full required" placeholder="NIK Pasien" required data-parsley-errors-messages-disabled>
-                              </div>
-                          </div>
-                          <div class="form-group form-inline">
-                              <label class="col-md-5 col-form-label" style="text-align: left;">Nama Nakes</label>
-                              <div class="col-md-7 p-0">
-                                  <input type="number" id="harga_beli" name="harga_beli" class="form-control input-full required" placeholder="Nama Nakes" required data-parsley-errors-messages-disabled>
-                              </div>
-                          </div>
-                          <div class="form-group form-inline">
-                              <label class="col-md-5 col-form-label" style="text-align: left;">NIK Nakes</label>
-                              <div class="col-md-7 p-0">
-                                  <input type="number" id="harga_pokok" name="harga_pokok" class="form-control input-full required" placeholder="NIK Nakes" required data-parsley-errors-messages-disabled>
-                              </div>
-                          </div>
-                          <div class="form-group form-inline">
-                              <label class="col-md-5 col-form-label" style="text-align: left;">Nama Lokasi</label>
-                              <div class="col-md-7 p-0">
-                                  <input type="number" id="harga_jual" name="harga_jual" class="form-control input-full required" placeholder="Nama Lokasi" required data-parsley-errors-messages-disabled>
-                              </div>
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Nama Lokasi</label>
+                            <div class="col-md-7 p-0">
+                              <input type="text" id="nama_lokasi" class="form-control input-full" placeholder="Nama Lokasi" readonly>
+                            </div>
                           </div>
                           <div class="form-group form-inline">
                             <label class="col-md-5 col-form-label" style="text-align: left;">Tanggal Kunjungan</label>
                             <div class="col-md-7 p-0">
-                                <input type="number" id="harga_jual" name="harga_jual" class="form-control input-full required" placeholder="Tanggal Kunjungan" required data-parsley-errors-messages-disabled>
+                              <input type="text" id="tanggal_kunjungan" class="form-control input-full" placeholder="Tanggal Kunjungan" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Nama Pasien</label>
+                            <div class="col-md-7 p-0">
+                              <input type="hidden" id="id_satusehat_paeien" name="id_satusehat_paeien" value="">
+                              <input type="text" id="nama_pasien" name="nama_pasien" class="form-control input-full required" placeholder="Nama Pasien" required data-parsley-errors-messages-disabled>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">NIK Pasien</label>
+                            <div class="col-md-7 p-0">
+                              <input type="text" id="ktp_pasien" name="ktp_pasien" class="form-control input-full required" placeholder="NIK Pasien" required data-parsley-errors-messages-disabled>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Nama Nakes</label>
+                            <div class="col-md-7 p-0">
+                              <input type="hidden" id="id_satusehat_paeien" name="id_satusehat_nakes" value="">
+                              <input type="text" id="nama_nakes" name="nama_nakes" class="form-control input-full required" placeholder="Nama Nakes" required data-parsley-errors-messages-disabled>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">NIK Nakes</label>
+                            <div class="col-md-7 p-0">
+                                <input type="text" id="ktp_nakes" name="ktp_nakes" class="form-control input-full required" placeholder="NIK Nakes" required data-parsley-errors-messages-disabled>
                             </div>
                           </div>
                           <div class="form-group form-inline">
                             <div class="col-md-12 p-0">
+                              <label class="col-md-12 col-form-label" style="text-align: left;">Error Log</label>
                               <pre>
                                 <code id="code_here">
                                 </code>
@@ -227,7 +231,7 @@
         },
         columns: [
         { data: 'DT_RowIndex', class: 'text-center', width: '40px', orderable: false, searchable: false},
-        { data: 'pasien.nama', width: '240px'},
+        { data: 'pendaftaran.log_satu_sehat.nama_pasien', width: '240px', orderable: false, searchable: false},
         { data: 'pasien.nomor_rm', defaultContent: '', class: 'text-center', width: '130px'},
         { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
         { data: 'status_post', class: 'text-center', width: '80px'},
@@ -238,29 +242,70 @@
   };
 
   $('#tabel-data').on('click', '#btn-edit', function(){
-      $('#overlay').show();
-      // $.ajax({
-      //   type:     'ajax',
-      //   method:   'get',
-      //   async:    true,
-      //   dataType: 'json',
-      //   success:  function(response){
-      //     $('#id_bahan').val(response.id_bahan);
-      //     $('#kode_bahan').val(response.kode_bahan);
-      //     $('#nama_bahan').val(response.nama_bahan);
-      //     $('#id_unit').val(response.id_unit).trigger('change');
-      //     $('.modal-title').html('Edit Data');
-      //     $('#form-data').parsley().validate();
-      //     $('#btn-save').attr('style', 'background-color: #ffc107; border-color: #ffc107;');
-          $('#modal-detail').modal('show');
-          $('#code_here').html('test;')
-          $('#overlay').hide();
-    //     },
-    //     error: function(){
-    //       swal("Error", "", "error");
-    //       $('#overlay').hide();
-    //     }
-    //   });
+    $('#overlay').show();
+    $.ajax({
+      type: 'ajax',
+      method: 'get',
+      url: '{{ action("SatuSehatController@dataDetail") }}?id=' + $(this).data('id'),
+      async: true,
+      dataType: 'json',
+      success:  function(response){
+        $('#id').val(response.pendaftaran.log_satu_sehat.id);
+        $('#uuid').val(response.pendaftaran.log_satu_sehat.uuid);
+        $('#nama_lokasi').val(response.pendaftaran.log_satu_sehat.nama_lokasi);
+        $('#tanggal_kunjungan').val(response.pendaftaran.log_satu_sehat.tanggal_kunjungan);
+        $('#id_satusehat_pasien').val(response.pendaftaran.log_satu_sehat.id_satusehat_pasien);
+        $('#nama_pasien').val(response.pendaftaran.log_satu_sehat.nama_pasien);
+        $('#ktp_pasien').val(response.pendaftaran.log_satu_sehat.ktp_pasien);
+        $('#id_satusehat_nakes').val(response.pendaftaran.log_satu_sehat.id_satusehat_nakes);
+        $('#nama_nakes').val(response.pendaftaran.log_satu_sehat.nama_nakes);
+        $('#ktp_nakes').val(response.pendaftaran.log_satu_sehat.ktp_nakes);
+        $('#code_here').html(response.response_bundle);
+        $('#form-detail').parsley().validate();
+        $('#modal-detail').modal('show');
+        $('#overlay').hide();
+      },
+      error: function(){
+        swal("Error", "", "error");
+        $('#overlay').hide();
+      }
     });
+  });
+
+  $('#btn-simpan').on('click', function() {
+    if ($('#form-detail').parsley().validate()==true){
+      $('#overlay').show();
+      $('#form-detail').ajaxForm({
+        success: 	function(response){
+          if(response.status==true){
+            refreshDatatables();
+            $('#form-detail')[0].reset();
+            $('#modal-detail').modal('hide');
+            $('#overlay').hide();
+            swal(
+              response.message,
+              '',
+              'success'
+            );
+          }else{
+            swal(
+              response.message,
+              '',
+              'error'
+            );
+            $('#overlay').hide();
+          }
+        },
+        error: function(response){
+          swal(
+            response.message,
+            '',
+            'error'
+          );
+          $('#overlay').hide();
+        }
+      }).submit();
+    }
+  });
 </script>
 @endpush
