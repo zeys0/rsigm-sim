@@ -37,6 +37,13 @@
       }
   }
 
+  pre {
+      background-color: #f4f4f4;
+      padding: 10px;
+      border: 1px solid #ddd;
+      white-space: pre-wrap; /* Preserve line breaks */
+  }
+
 </style>
 @endsection
 
@@ -97,9 +104,9 @@
                           <thead>
                               <tr>
                                   <th style="text-align: center; vertical-align: middle;">No</th>
-                                  <th style="text-align: center; vertical-align: middle;">Nama</th>
-                                  <th style="text-align: center; vertical-align: middle;">No Rekam Medik</th>
-                                  <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
+                                  <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                  <th style="text-align: center; vertical-align: middle;">No.RM</th>
+                                  <th style="text-align: center; vertical-align: middle;">No.Pendaftaran</th>
                                   <th style="text-align: center; vertical-align: middle;">Status</th>
                                   <th style="text-align: center; vertical-align: middle;">Response</th>
                                   @if(@isset($columns))
@@ -114,6 +121,77 @@
                       </table>
                   </div>
               </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-detail">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div id="header-modal" class="modal-header">
+              <h4 class="modal-title" id="modal-title">Data Detail Satu Sehat</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              <form id="form-detail" data-parsley-validate method="POST" action="">
+                  {{ csrf_field() }} {{ method_field('POST') }}
+                  <div class="row">
+                      <div class="col-md-12">
+                          <input id="id" name="id" type="hidden">
+                          <div class="form-group form-inline">
+                              <label class="col-md-5 col-form-label" style="text-align: left;">Nama Pasien</label>
+                              <div class="col-md-7 p-0">
+                                  <input type="text" id="kode_bahan" name="kode_bahan" class="form-control input-full required" placeholder="Nama Pasien" required data-parsley-errors-messages-disabled>
+                              </div>
+                          </div>
+                          <div class="form-group form-inline">
+                              <label class="col-md-5 col-form-label" style="text-align: left;">NIK Pasien</label>
+                              <div class="col-md-7 p-0">
+                                  <input type="text" id="nama_bahan" name="nama_bahan" class="form-control input-full required" placeholder="NIK Pasien" required data-parsley-errors-messages-disabled>
+                              </div>
+                          </div>
+                          <div class="form-group form-inline">
+                              <label class="col-md-5 col-form-label" style="text-align: left;">Nama Nakes</label>
+                              <div class="col-md-7 p-0">
+                                  <input type="number" id="harga_beli" name="harga_beli" class="form-control input-full required" placeholder="Nama Nakes" required data-parsley-errors-messages-disabled>
+                              </div>
+                          </div>
+                          <div class="form-group form-inline">
+                              <label class="col-md-5 col-form-label" style="text-align: left;">NIK Nakes</label>
+                              <div class="col-md-7 p-0">
+                                  <input type="number" id="harga_pokok" name="harga_pokok" class="form-control input-full required" placeholder="NIK Nakes" required data-parsley-errors-messages-disabled>
+                              </div>
+                          </div>
+                          <div class="form-group form-inline">
+                              <label class="col-md-5 col-form-label" style="text-align: left;">Nama Lokasi</label>
+                              <div class="col-md-7 p-0">
+                                  <input type="number" id="harga_jual" name="harga_jual" class="form-control input-full required" placeholder="Nama Lokasi" required data-parsley-errors-messages-disabled>
+                              </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Tanggal Kunjungan</label>
+                            <div class="col-md-7 p-0">
+                                <input type="number" id="harga_jual" name="harga_jual" class="form-control input-full required" placeholder="Tanggal Kunjungan" required data-parsley-errors-messages-disabled>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <div class="col-md-12 p-0">
+                              <pre>
+                                <code id="code_here">
+                                </code>
+                              </pre>
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+              </form>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Kembali</button>
+              <button id="btn-simpan" type="button" class="btn btn-primary">Update dan Proses Ulang</button>
           </div>
       </div>
   </div>
@@ -148,16 +226,41 @@
             }
         },
         columns: [
-        { data: 'DT_RowIndex',
-          class: 'text-center', width: '30px', orderable: false, searchable: false
-        },
-        { data: 'pasien.nama'},
-        { data: 'pasien.nomor_rm', defaultContent: '', width: '120px' },
-        { data: 'pendaftaran.nomor_pendaftaran', width: '100px' },
-        { data: 'status_post' },
+        { data: 'DT_RowIndex', class: 'text-center', width: '40px', orderable: false, searchable: false},
+        { data: 'pasien.nama', width: '240px'},
+        { data: 'pasien.nomor_rm', defaultContent: '', class: 'text-center', width: '130px'},
+        { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
+        { data: 'status_post', class: 'text-center', width: '80px'},
         { data: 'response_bundle' },
+        { data: 'action', class: 'text-center', width: '50px', orderable: false, searchable: false }
         ]
     });
   };
+
+  $('#tabel-data').on('click', '#btn-edit', function(){
+      $('#overlay').show();
+      // $.ajax({
+      //   type:     'ajax',
+      //   method:   'get',
+      //   async:    true,
+      //   dataType: 'json',
+      //   success:  function(response){
+      //     $('#id_bahan').val(response.id_bahan);
+      //     $('#kode_bahan').val(response.kode_bahan);
+      //     $('#nama_bahan').val(response.nama_bahan);
+      //     $('#id_unit').val(response.id_unit).trigger('change');
+      //     $('.modal-title').html('Edit Data');
+      //     $('#form-data').parsley().validate();
+      //     $('#btn-save').attr('style', 'background-color: #ffc107; border-color: #ffc107;');
+          $('#modal-detail').modal('show');
+          $('#code_here').html('test;')
+          $('#overlay').hide();
+    //     },
+    //     error: function(){
+    //       swal("Error", "", "error");
+    //       $('#overlay').hide();
+    //     }
+    //   });
+    });
 </script>
 @endpush

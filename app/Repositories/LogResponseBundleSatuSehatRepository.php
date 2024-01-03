@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\LogResponBundleSatuSehat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class LogResponseBundleSatuSehatRepository
 {
@@ -32,8 +33,8 @@ class LogResponseBundleSatuSehatRepository
     {
         $awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
-        return LogResponBundleSatuSehat::where('log_respon_bundle_satu_sehat.created_at', '>=', $awal)
-            ->where('log_respon_bundle_satu_sehat.created_at', '<=', $akhir)
+        return LogResponBundleSatuSehat::where(DB::raw('LEFT(log_respon_bundle_satu_sehat.created_at, 10)'), '>=', $awal)
+            ->where(DB::raw('LEFT(log_respon_bundle_satu_sehat.created_at, 10)'), '<=', $akhir)
             ->where('log_respon_bundle_satu_sehat.status_post', 'like', '%' . $request->status . '%')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('pasien:id,nama,nomor_rm,alamat');
