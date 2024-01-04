@@ -123,6 +123,25 @@ return [
             'schema' => env('DB_LAMA_SCHEMA'),
             // 'sslmode' => 'prefer',
         ],
+        'mysql_rsigm_antrian' => [
+            'driver' => 'mysql',
+            'url' => env('DATABASE_ANTRIAN_URL'),
+            'host' => env('DB_ANTRIAN_HOST', '127.0.0.1'),
+            'port' => env('DB_ANTRIAN_PORT', '3306'),
+            'database' => env('DB_ANTRIAN_DATABASE', 'forge'),
+            'username' => env('DB_ANTRIAN_USERNAME', 'forge'),
+            'password' => env('DB_ANTRIAN_PASSWORD', ''),
+            'unix_socket' => env('DB_ANTRIAN_SOCKET', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_general_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
     ],
 
     /*

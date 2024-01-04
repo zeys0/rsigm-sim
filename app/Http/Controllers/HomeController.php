@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\AntreanOperasi;
 use App\LogKontrol;
 use Illuminate\Http\Request;
 use App\Pasien;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
@@ -14,11 +16,23 @@ class HomeController extends Controller
     public function index()
     {
         $data['kamar']  = DB::select(
-            "SELECT a.`type`,b.nomor,IFNULL(c.`status`,'Tersedia') as status_ketersediaan FROM kamar_type a
-            INNER JOIN kamar b ON a.id=b.kamar_type_id
-            LEFT JOIN log_rawat_inap c ON b.id=c.kamar_id AND c.`status`='Ready'
-            ORDER BY a.`type`,b.nomor;"
+            "SELECT kt.id, kt.`type`, kt.keterangan, COUNT(k.id) AS total, COUNT(lri.id) AS terpakai, (COUNT(k.id) - COUNT(lri.id)) AS tersedia
+            FROM kamar_type kt 
+            INNER JOIN kamar k ON k.kamar_type_id=kt.id
+            LEFT JOIN log_rawat_inap lri ON lri.kamar_id=k.id AND lri.`status`='Ready' 
+            WHERE kt.deleted_at IS NULL
+            GROUP BY kt.id, kt.`type`, kt.keterangan
+            ORDER BY kt.keterangan;"
         );
+        $awal = date('Y-m-d');
+        $akhir = date("Y-m-d", strtotime("$awal +1 month"));
+        $data['antreanOperasi'] = AntreanOperasi::query()
+            ->where('tanggaloperasi', '>=', $awal)
+            ->where('tanggaloperasi', '<=', $akhir)
+            ->orderBy('tanggaloperasi')
+            ->limit(10)
+            ->get();
+        
 
         $data['listPenyakit'] = DB::select(
             "SELECT count(a.diagnosa_id) as jumlah, c.diagnosa as diagnosa, c.kode_diagnosa as kode FROM log_odontogram_detail a

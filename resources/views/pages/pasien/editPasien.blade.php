@@ -42,7 +42,6 @@
                                             value="{{$pasien->nama}}" placeholder="Nama Pasien">
                                     </div>
                                 </div>
-                                @if($pasien->ktp != null)
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
                                     <div class="col-md-8 p-0">
@@ -50,7 +49,6 @@
                                             value="{{$pasien->ktp}}" placeholder="Nomor KTP">
                                     </div>
                                 </div>
-                                @endif
                                 @if($pasien->sim != null)
                                 <div class="form-group form-inline">
                                     <label class="col-md-4 col-form-label" style="text-align: left;">SIM</label>

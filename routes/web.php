@@ -1,6 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 
 Auth::routes();
 
@@ -43,7 +44,11 @@ Route::post('readNotification', 'NotificationController@read');
 Route::group(
     ['middleware' => 'auth'],
     function () {
-        // Route::get('labDental/{id}', 'LabDentalController@detailLabDental');
+        Route::prefix('select2')->group(
+            function () {
+                Route::get('pencarianObat', 'MasterObatController@select2');
+            }
+        );
 
         Route::prefix('logRekamMedis')->group(
             function () {
@@ -184,6 +189,29 @@ Route::group(
 
                 Route::get('home', 'HomeController@index');
                 Route::get('testForm', 'PendaftaranController@testForm');
+
+                Route::prefix('satusehat')->group(
+                    function () {
+                        Route::prefix('organisasi')->group(
+                            function () {
+                                Route::get('/', 'SatuSehatOrganisasiController@index');
+                                Route::post('store', 'SatuSehatOrganisasiController@store');
+                                Route::post('data', 'SatuSehatOrganisasiController@data');
+                                Route::put('update/{id}', 'SatuSehatOrganisasiController@update');
+                            }
+                        );
+
+                        Route::prefix('lokasi')->group(
+                            function () {
+                                Route::get('/', 'SatuSehatLocationController@index');
+                                Route::post('/getData','SatuSehatLocationController@getData');
+                                Route::post('store', 'SatuSehatLocationController@store');
+                                Route::post('update/{id}', 'SatuSehatLocationController@update');
+
+                            }
+                        );
+                    }
+                );
 
                 Route::prefix('admin')->group(
                     function () {
@@ -552,11 +580,11 @@ Route::group(
                     }
                 );
 
-                Route::prefix('satusehat')->group(
-                    function(){
-                        Route::get('/','SatusehatController@index');
-                    }
-                );
+                Route::prefix('log_satusehat')->group(function(){
+                    Route::get('/', 'SatuSehatController@getLogSatuSehat');
+                    Route::post('/list-log', 'SatuSehatController@getData');
+                });
+
 
                 Route::prefix('rawatInap')->group(
                     function () {
@@ -647,6 +675,13 @@ Route::group(
                         );
                     }
                 );
+            }
+        );
+
+        Route::prefix('satusehat')->group(
+            function(){
+                Route::get('/','SatuSehatController@index');
+                Route::put('update/waktuMulai/{id}', 'SatuSehatController@updateWaktuMulai');
             }
         );
 
@@ -813,6 +848,7 @@ Route::group(
                 Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
                 Route::get('poli-umum', 'Antrian\PoliUmumController@index');
                 Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
+                Route::get('cetakResep/{id}', 'FarmasiController@pdfResep');
 
                 Route::get('', 'SpesialisController@index');
                 Route::post('list', 'SpesialisController@list');
@@ -996,12 +1032,21 @@ Route::group(
             }
         );
 
+        Route::prefix('i-care')->group(
+            function () {
+                    Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
+            }
+        );
+
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');
         Route::post('insertTindakanTambahanLabDental', 'TindakanController@insertTindakanTambahanLabDental');
+        //Route Log Viewer
+        Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
     }
 );
 
 Route::get('/auth/google', 'AuthProviderController@authGoogle')->name('auth.google');
 Route::get('/auth/google/callback', 'AuthProviderController@authGoogleCallback')->name('auth.google.callback');
+

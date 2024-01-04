@@ -2,17 +2,14 @@
 
 namespace App\Services;
 
-
+use App\Condition;
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogKlinikIntegrasi;
-use App\LogOdontogram;
 use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
-use App\LogOdontogramDetail;
 use App\RiwayatPasien;
-use App\User;
 
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
@@ -20,15 +17,26 @@ use App\Models\StatusTransaksi;
 use App\Repositories\LogKlinikIntegrasiRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogTindakanRepository;
+use App\Repositories\IcdRepository;
 
+use App\Services\ResepService;
 use App\Services\OdontogramService;
 
-use App\Helpers\CustomHelpers;
-use App\Repositories\IcdRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use stdClass;
+use App\Helpers\CustomHelpers;
+use App\Karyawan;
+use App\Location;
+use App\LogPendaftaran;
+use App\Pasien;
+use App\Repositories\ConditionRepository;
+use App\Repositories\LogPendaftaranRepository;
+use App\Repositories\SatuSehatRepository;
+use App\SatuSehat;
+use Carbon\Carbon;
+use Ramsey\Uuid\Uuid;
+use Exception;
 
 class KlinikIntegrasiService
 {
@@ -39,6 +47,10 @@ class KlinikIntegrasiService
     protected $logTindakanRepository;
     protected $icdRepository;
     protected $logKontrolService;
+    protected $resepService;
+    protected $conditionRepository;
+    protected $logPendaftaranRepository;
+    protected $satuSehatRepository;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -47,7 +59,11 @@ class KlinikIntegrasiService
         NotificationService $notificationService,
         OdontogramService $odontogramService,
         IcdRepository $icdRepository,
-        LogKontrolService $logKontrolService
+        LogKontrolService $logKontrolService,
+        ResepService $resepService,
+        ConditionRepository $conditionRepository,
+        LogPendaftaranRepository $logPendaftaranRepository,
+        SatuSehatRepository $satuSehatRepository
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -57,6 +73,10 @@ class KlinikIntegrasiService
         $this->odontogramService = $odontogramService;
         $this->icdRepository = $icdRepository;
         $this->logKontrolService = $logKontrolService;
+        $this->resepService = $resepService;
+        $this->conditionRepository = $conditionRepository;
+        $this->logPendaftaranRepository = $logPendaftaranRepository;
+        $this->satuSehatRepository = $satuSehatRepository;
     }
 
     /**
@@ -103,7 +123,6 @@ class KlinikIntegrasiService
      */
     public function update(Request $request)
     {
-
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -113,6 +132,54 @@ class KlinikIntegrasiService
         DB::beginTransaction();
 
         try {
+            //simpan condition satu sehat
+            if(isset($request->clinical_status) && isset($request->category)){
+                if(empty($request->clinical_status) || empty($request->category)){
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+                    );
+                    return response()->json($response);
+                }
+                $conditionRepository = new ConditionRepository;
+                $logPendaftaranRepository = new LogPendaftaranRepository;
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+
+                if($logPendaftaran->uuid_satusehat == null){
+                    $location = Location::where('name', 'Instalasi Klinik Integrasi')->first();
+                    if ($location==null) {
+                        throw new Exception("Data Location tidak ditemukan");
+                    }
+                    $idLokasi = $location->reference_id;
+                    $namaLokasi = $location->name;
+                    $uuid = Uuid::uuid4()->toString();
+                    $waktuDatang = Carbon::now()->toIso8601String();
+                    $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+                    $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
+                    $nakes = Karyawan::where('id', $nakes_id)->first();
+                    if ($nakes==null) {
+                        throw new Exception("Data Nakes tidak ditemukan");
+                    }
+                    if ($nakes->nik==null) {
+                        throw new Exception("Data NIK Nakes masih kosong");
+                    }
+                    $namaNakes = $nakes->name;
+                    $ktpNakes = $nakes->nik;
+                    $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
+                    if($updateLogPendaftaran){
+                        $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
+                    }
+                }
+                $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+                $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+                $condition = Condition::where('log_satusehat_id', $logSatuSehat->id)->first();
+                if($condition){
+                    $conditionRepository->updateCondition($request);
+                }else{
+                    $conditionRepository->createCondition($request);
+                }
+            }
+
             $this->logKlinikIntegrasiRepository->update(
                 $spesialisId,
                 json_encode($information),
@@ -152,13 +219,13 @@ class KlinikIntegrasiService
 
             // Simpan data Bahan
             if (isset($request->id_bahan)) {
-                $idBahan            = $request->id_bahan;
-                $namaBahan          = $request->nama_bahan;
-                $kodeBahan         = $request->kode_bahan;
-                $hargaBeliBahan        = $request->harga_beli_bahan;
-                $hargaPokokBahan        = $request->harga_pokok_bahan;
-                $hargaJualBahan         = $request->harga_jual_bahan;
-                $jumlahBahan      = $request->jumlah_bahan;
+                $idBahan        = $request->id_bahan;
+                $namaBahan      = $request->nama_bahan;
+                $kodeBahan      = $request->kode_bahan;
+                $hargaBeliBahan = $request->harga_beli_bahan;
+                $hargaPokokBahan= $request->harga_pokok_bahan;
+                $hargaJualBahan = $request->harga_jual_bahan;
+                $jumlahBahan    = $request->jumlah_bahan;
 
                 LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
 
@@ -188,125 +255,7 @@ class KlinikIntegrasiService
             }
 
             // Simpan data Resep Obat
-            if (isset($request->id_obat)) {
-                $idObat             = $request->id_obat;
-                $namaObat           = $request->nama_obat;
-                $dosisObat          = $request->dosis_obat;
-                $jumlahObat         = $request->jumlah_obat;
-                $caraPemberianObat  = $request->cara_pemberian_obat;
-                $waktuPemberianObat = $request->waktu_pemberian_obat;
-                $hargaJualObat      = $request->harga_obat;
-                
-                if (isset($request->spesialis_dokterid)) {
-                    $dokterId = $request->spesialis_dokterid;
-                } else {
-                    $dokterId = LogKlinikIntegrasi::where('log_pendaftaran_id', '=', $log_pendaftaran_id)->first()->supervisor_id;
-                }
-
-                if ($dokterId==null) {
-                    throw new \Exception('Supervisor atau Dokter harus diisi!', 1);
-                }
-
-                DB::delete(
-                    "DELETE FROM log_resep_detail
-                    WHERE log_resep_id IN (
-                        SELECT id FROM log_resep
-                        WHERE log_type='Klinik Integrasi'
-                        AND log_id=$spesialisId
-                    );
-                    "
-                );
-
-                $logResep = LogResep::where('log_type', '=', 'Klinik Integrasi')
-                    ->where('log_id', '=', $spesialisId)
-                    ->where('log_table', '=', 'log_klinik_integrasi')
-                    ->first('id');
-
-
-                if ($logResep == null) {
-                    $logResep = LogResep::create(
-                        [
-                            'log_type'      => 'Klinik Integrasi',
-                            'log_table'     => 'log_klinik_integrasi',
-                            'log_id'        => $spesialisId,
-                            'user_id'       => Auth::user()->id,
-                            'dokter_id'     => $dokterId
-                        ]
-                    );
-
-                    $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)
-                        ->update(
-                            ['log_resep_id' => $logResep->id]
-                        );
-
-                    // Insert Notification
-                    if (!$this->notificationService->checkNotification($logResep['log_type'], $logResep['log_id'])) {
-                        $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->first();
-                        $dataToNotif = new stdClass();
-                        $dataToNotif->log_type = "Farmasi";
-                        $dataToNotif->log_id = $logFarmasiId->id;
-                        $dataToNotif->log_table = 'log_farmasi';
-                        $dataToNotif->title = "Klinik Integrasi #$spesialisId";
-                        $dataToNotif->deskripsi = "Resep baru ditambahkan";
-                        $dataToNotif->url = "/pendaftaran/$log_pendaftaran_id";
-
-                        $userFarmasi = User::where('users_groups_id', $this->notificationService::USER_GROUP_FARMASI)->get();
-
-                        foreach ($userFarmasi as $farmasi) {
-                            $dataToNotif->to_id = $farmasi->id;
-
-                            $this->notificationService->insert($dataToNotif);
-                        }
-                    }
-                }
-
-                $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $log_pendaftaran_id)->value('id');
-                DB::delete(
-                    "DELETE FROM log_farmasi_detail
-                    WHERE log_farmasi_id IN (
-                        SELECT id FROM log_farmasi
-                        WHERE id = '$logFarmasi'
-                    );
-                    "
-                );
-                for ($i=0; $i < count($idObat); $i++) {
-                    if ($idObat[$i]<>null) {
-                        LogResepDetail::create(
-                            [
-                                'log_resep_id'     => $logResep->id,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
-                            ]
-                        );
-
-                        LogFarmasiDetail::create(
-                            [
-                                'log_farmasi_id'   => $logFarmasi,
-                                'obat_id'          => $idObat[$i],
-                                'dosis'            => $dosisObat[$i],
-                                'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
-                                'cara_pemberian'   => $caraPemberianObat[$i],
-                                'waktu_pemberian'  => $waktuPemberianObat[$i],
-                                'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
-                                'nama_obat'        => $namaObat[$i]
-                            ]
-                        );
-                    }
-                }
-
-                RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                    ->where('log_type', '=', 'Farmasi')
-                    ->update(
-                        [
-                            'total_cost' => array_sum($request->harga_obat)
-                        ]
-                    );
-            }
+            $this->resepService->createLogResep($log_pendaftaran_id, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id, $request);
 
             if (isset($request->icd9id) || isset($request->icd10id)) {
                 $this->icdRepository->saveLogIcd($request);

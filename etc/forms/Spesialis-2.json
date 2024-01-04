@@ -234,49 +234,26 @@
       }
     ]
   },
-  "7. Pemeriksaan Fisik": {
+  "7. Satu Sehat": {
     "type": "normal",
     "content": [
       [
         {
-          "type": "column_title",
-          "label": "Pemeriksaan Fisik"
+          "type": "selects.clinicalStatus",
+          "label": "Clinical Status",
+          "name": "clinical_status",
+          "required": true
         },
         {
-          "type": "inputs.measurement",
-          "label": "TD",
-          "name": "td",
-          "unit": "mmHG"
+          "type": "selects.category",
+          "label": "Category",
+          "name": "category",
+          "required": true
         },
         {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "unit": "x/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "BB",
-          "name": "bb",
-          "unit": "kg"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "TB",
-          "name": "tb",
-          "unit": "cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Kesadaran",
-          "name": "kesadaran",
-          "unit": "GCS"
+          "type": "info_clinical_status",
+          "label": "info_clinical_status",
+          "name": "info_clinical_status"
         }
       ]
     ]
