@@ -202,6 +202,8 @@
     });
 
     function getTransaksi(id) {
+      $('#overlay').show();
+
         $.ajax({
             type:'POST',
             url: "{{ url('billing/transaksi/terakhir') }}/"+ id ,
@@ -222,21 +224,22 @@
                                 "<td class='text-right'>"+numeral(data.dataTransaksi[i].sisa_saldo).format('0,0')+"</td>"+
                                 "</tr>";
                     }
+                    $('#transaksi_terakhir').html(table);
+                    $('#table_transaksi').DataTable(
+                      {
+                        paginate: true,
+                        info: true,
+                        sort: true,
+                        processing: true,
+                        pageLength: 5
+                      }
+                    );
                 } else {
                     table = '<tr>' +
                         '<td colspan="6" style="text-align: center;">Belum ada data</td>' +
                         '</tr>';
+                    $('#transaksi_terakhir').html(table);
                 }
-                $('#transaksi_terakhir').html(table);
-                $('#table_transaksi').DataTable(
-                  {
-                    paginate: true,
-                    info: true,
-                    sort: true,
-                    processing: true,
-                    pageLength: 5
-                  }
-                );
                 $('#overlay').hide();
             }
         });
@@ -248,7 +251,6 @@
     });
 
     function detailMahasiswa(){
-        $('#overlay').show();
         $('#email_mahaiswa').val(hasil.email);
         $('#id').val(hasil.id);
         $('#saldo').val('0');

@@ -36,6 +36,7 @@ use App\Repositories\SatuSehatRepository;
 use App\SatuSehat;
 use Carbon\Carbon;
 use Ramsey\Uuid\Uuid;
+use Exception;
 
 class KlinikIntegrasiService
 {
@@ -146,15 +147,22 @@ class KlinikIntegrasiService
 
                 if($logPendaftaran->uuid_satusehat == null){
                     $location = Location::where('name', 'Instalasi Klinik Integrasi')->first();
+                    if ($location==null) {
+                        throw new Exception("Data Location tidak ditemukan");
+                    }
                     $idLokasi = $location->reference_id;
                     $namaLokasi = $location->name;
                     $uuid = Uuid::uuid4()->toString();
                     $waktuDatang = Carbon::now()->toIso8601String();
                     $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
-
-                    $info  = json_decode($logPendaftaran->information);
-                    $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $info->supervisor_id : $request->dokter_id;
+                    $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
                     $nakes = Karyawan::where('id', $nakes_id)->first();
+                    if ($nakes==null) {
+                        throw new Exception("Data Nakes tidak ditemukan");
+                    }
+                    if ($nakes->nik==null) {
+                        throw new Exception("Data NIK Nakes masih kosong");
+                    }
                     $namaNakes = $nakes->name;
                     $ktpNakes = $nakes->nik;
                     $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
