@@ -84,7 +84,7 @@
               <td style="width: 195px; vertical-align: top;"></td>
               <td style="width: 085px; vertical-align: top;">Berat Badan</td>
               <td style="width: 005px; vertical-align: top;">:</td>
-              <td style="width: 180px; vertical-align: top;"></td>
+              <td style="width: 180px; vertical-align: top;">{{ $info['bb'] }} Kg</td>
             </tr>
             <tr>
               <td style="width: 075px; vertical-align: top;">No. RM</td>
@@ -100,7 +100,7 @@
               <td style="width: 195px; vertical-align: top;">{{ $data->pendaftaran->pasien->nama }}</td>
               <td style="width: 085px; vertical-align: top;">Sumber Resep</td>
               <td style="width: 005px; vertical-align: top;">:</td>
-              <td style="width: 180px; vertical-align: top;"></td>
+              <td style="width: 180px; vertical-align: top;">{{ $data->pendaftaran->masterUnit->unit }}</td>
             </tr>
             <tr>
               <td style="width: 075px; vertical-align: top;">Tanggal Lahir</td>

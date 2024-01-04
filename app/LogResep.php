@@ -45,4 +45,10 @@ class LogResep extends Model
     {
         return $this->hasMany('App\LogResepDetail', 'log_resep_id', 'id');
     }
+
+    public function information()
+    {
+        return $this->belongsTo('App\LogRekamMedis', 'log_pendaftaran_id', 'log_pendaftaran_id')
+            ->where('unit_id', 21);
+    }
 }
