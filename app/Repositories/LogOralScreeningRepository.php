@@ -11,9 +11,9 @@ class LogOralScreeningRepository
      * Update data log OralScreening.
      *
      * @param int         $logOralScreeningId mencari logOralScreeningId
-     * @param string|null $information        informasi 
+     * @param string|null $information        informasi
      * @param string|null $status             status dari pasien
-     * 
+     *
      * @return none
      */
     public function update(int $logOralScreeningId, ?string $information, ?string $status)
@@ -31,12 +31,12 @@ class LogOralScreeningRepository
      * Ambil data log OralScreening
      *
      * @param int $logOralScreeningId mencari  logOralScreeningId
-     * 
+     *
      * @return mixed
      */
     public function get(int $logOralScreeningId)
     {
-        return LogOralScreening::where('id', '=', $logOralScreeningId)->first();
+        return LogOralScreening::where('id', '=', $logOralScreeningId)->withTrashed()->first();
     }
 
     public function getByDate()
@@ -53,7 +53,7 @@ class LogOralScreeningRepository
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran');
     }
-    
+
     public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $pasienId)
     {
         if ($status_finalisasi == 'All') {
@@ -64,7 +64,7 @@ class LogOralScreeningRepository
                 ->with('pendaftaran:id,nomor_pendaftaran')
                 ->with('dokter:id,name');
         }
-            
+
     }
 
 }
