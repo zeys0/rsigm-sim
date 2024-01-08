@@ -3,10 +3,12 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use App\LogTindakan;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class LogRekamMedis extends Model
 {
+    use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'log_rekam_medis';
 
