@@ -223,7 +223,13 @@ class FarmasiController extends Controller
     public function pdfResep($id)
     {
         $data['data']   = LogResep::where('log_pendaftaran_id', $id)->first();
-        $info = json_decode($data['data']->information->information, true);
+        if($data['data']==null) {
+            return '<h1>Data Resep belum ada.</h1>';
+        }
+        $info = null;
+        if ($data['data']->information->information != null) {
+            $info = json_decode($data['data']->information->information, true);
+        }
         $data['info']   = $info;
         $content        = view('pages.resep.pdf_resep', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(165, 215), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
