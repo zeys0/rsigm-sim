@@ -87,7 +87,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
-                                <select id="filter_pasien" name="filter_pasien" class="form-control select2">
+                                <select id="filter_pasien" name="filter_pasien" class="form-control select2" style="width: 100%;">
                                 </select>
                             </div>
                             <div class="form-group">
@@ -197,10 +197,10 @@
                 }
             },
             columns: [
-                { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'created_at', class: 'text-center', width: '110px' },
                 { data: 'pasien.nama' },
-                { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
+                { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
                 { data: 'pasien.tanggal_lahir',
                   render: function(data, type, row) {
                       const tgl_lahir = moment(data);
