@@ -1045,15 +1045,22 @@ class MasterPrintLaporanController extends Controller
 
         $number = 1;
         foreach ($data as $content) {
+            // Tanggal lahir
+            $tanggal_lahir = Carbon::parse($content->pasien->tanggal_lahir);
+            // Tanggal kunjungan
+            $tanggal_kunjungan = Carbon::parse($content->created_at);
+            // Hitung umur
+            $umur = $tanggal_lahir->diffInYears($tanggal_kunjungan);
+
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'))->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, $content->pasien->nama)->getStyle('C' . $row);
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('E' . $row, $umur . ' Tahun');
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
             if($content->logBilling){
-                $sheet->setCellValue('G' . $row, $content->logBilling->pembayaran_jenis)->getStyle('G' . $row)->getAlignment()->setHorizontal('center');
+                $sheet->setCellValue('G' . $row, $content->logBilling->pembayaran_jenis);
             }else{
                 $sheet->setCellValue('G' . $row, 'Belum ditentukan');
             }
