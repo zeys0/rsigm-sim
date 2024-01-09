@@ -211,19 +211,19 @@
                   }
                 },
                 { data: 'pasien.kelamin' },
-                { data: 'log_billing.pembayaran_jenis', defaultContent: '' },
+                { data: 'log_billing.pembayaran_jenis', defaultContent: '', orderable: false, searchable: false },
                 { data: 'pendaftaran.status_pasien' },
-                { data: 'data_icd10', render: function(data){
+                { data: 'data_icd10', orderable: false, searchable: false, render: function(data){
                     return data.map(icd10 => icd10.nama_icd10)
                   },
                 },
-                { data: 'data_icd9', render: function(data){
+                { data: 'data_icd9', orderable: false, searchable: false, render: function(data){
                     return data.map(icd9 => icd9.nama_icd9)
                   }
                 },
                 { data: 'mahasiswa.name' },
-                { data: 'get_dokter.name', defaultContent: '' },
-                { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
+                { data: 'get_dokter.name', orderable: false, searchable: false, defaultContent: '' },
+                { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
     }
