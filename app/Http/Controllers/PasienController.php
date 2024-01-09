@@ -491,12 +491,12 @@ class PasienController extends Controller
     public function getPasien(Request $request)
     {
         $data = [];
-        if ($request->unit_id) {
-            $pasienListId = LogSpesialis::distinct()->where('unit_id', '=', $request->unit_id)->get('pasien_id');
-            $pasien = Pasien::select('id', 'nama')->whereIn('id', $pasienListId)->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
-        } else {
-            $pasien = Pasien::select('id', 'nama')->where('nama', 'like', '%' . $request->q . '%')->get()->toArray();
-        }
+        $pasien = Pasien::select('id', 'nama')
+            ->where('nama', 'like', '%' . $request->q . '%')
+            ->orderBy('nama', 'asc')
+            ->limit(30)
+            ->get()
+            ->toArray();
         foreach ($pasien as $dataPasien) {
             $data[] = [
                 'id' => $dataPasien['id'],
