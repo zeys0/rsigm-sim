@@ -126,7 +126,8 @@ class PendaftaranService
 
         // get id nakes dan pasien satu sehat
         if ($request->ktp_old != '' && $request->ktp != $request->ktp_old) {
-            $pasien = Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
+            $updateNikPasien = Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
+            $pasien = Pasien::where('id', $pasienId)->first();
         }
 
         $namaPasien = $pasien->nama;

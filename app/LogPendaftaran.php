@@ -169,4 +169,12 @@ class LogPendaftaran extends Model
         return $this->hasMany('App\LogIcd9', 'log_pendaftaran_id', 'id')
             ->where('is_operasi', true);
     }
+
+    function logSatuSehat() {
+        return $this->belongsTo('App\SatuSehat', 'uuid_satusehat', 'uuid');
+    }
+
+    function logResponBundleSatuSehat() {
+        return $this->belongsTo('App\LogResponBundleSatuSehat', 'id', 'log_pendaftaran_id');
+    }
 }

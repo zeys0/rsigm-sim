@@ -25,4 +25,7 @@ class SatuSehat extends Model
         'tanggal_kunjungan'
     ];
 
+    function logPendaftaran() {
+        return $this->belongsTo('App\LogPendaftaran', 'uuid', 'uuid_satusehat');
+    }
 }

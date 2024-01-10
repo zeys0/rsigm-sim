@@ -222,21 +222,16 @@ class FarmasiController extends Controller
 
     public function pdfResep($id)
     {
-        // if ($temp != null) {
-        //     $data['data']       = LogPendaftaranTemp::where('id', '=', $request->id)->with('pasienTemp.pasien_pekerjaan')->first();
-        //     $template           = 'pasien.pdf_formulir_pendaftaran_pasien_temp';
-        // } else {
-        //     $data['data']       = LogPendaftaran::where('id', '=', $request->id)->first();
-        //     $template           = 'pasien.pdf_formulir_pendaftaran_pasien';
-        // }
-
-        // $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']   = LogResep::where('log_pendaftaran_id', $id)->first();
-        // $data['data']->printedBy        = Auth::user()->name;
-        // $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
-        // dd($data['data']);
+        if($data['data']==null) {
+            return '<h1>Data Resep belum ada.</h1>';
+        }
+        $info = null;
+        if ($data['data']->information->information != null) {
+            $info = json_decode($data['data']->information->information, true);
+        }
+        $data['info']   = $info;
         $content        = view('pages.resep.pdf_resep', $data)->render();
-        // $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         $html2pdf       = new Html2Pdf('P', array(165, 215), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
         ob_end_clean();
         $html2pdf->writeHTML($content);

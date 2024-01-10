@@ -181,41 +181,43 @@ class MasterPrintLaporanController extends Controller
 
     public function lapSpesialisToExcel(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
+        $data = [];
+
+        $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->chunk(5000, function($chunkdata) use (&$data, $request){
+            $data = $chunkdata;
+
+            if ($request->unit_id == "9") {
+                $nama_laporan   = "Laporan Poli Prosto";
+                $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "10") {
+                $nama_laporan   = "Laporan Poli Konservasi";
+                $filename       = 'Laporan_Spesialis_Poli_Konservasi_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "11") {
+                $nama_laporan   = "Laporan Poli Orto";
+                $filename       = 'Laporan_Spesialis_Poli_Orto_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "12") {
+                $nama_laporan   = "Laporan Poli Perio";
+                $filename       = 'Laporan_Spesialis_Poli_Perio_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "13") {
+                $nama_laporan   = "Laporan Poli Bedah Mulut";
+                $filename       = 'Laporan_Spesialis_Poli_Bedah_Mulut_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "14") {
+                $nama_laporan   = "Laporan Poli Anak";
+                $filename       = 'Laporan_Spesialis_Poli_Anak_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "15") {
+                $nama_laporan   = "Laporan Poli Prosto";
+                $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
+            } else if ($request->unit_id == "3") {
+                $nama_laporan   = "Laporan Poli Umum";
+                $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.pdf';
+            }
 
 
-        $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id)->get();
+            $template       = 'template_laporan_poli_spesialis.xlsx';
+            $data->request  = $request;
+            $this->exportExcelSpesialis($data, $filename, $template, $nama_laporan);
 
-
-        if ($request->unit_id == "9") {
-            $nama_laporan   = "Laporan Poli Prosto";
-            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "10") {
-            $nama_laporan   = "Laporan Poli Konservasi";
-            $filename       = 'Laporan_Spesialis_Poli_Konservasi_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "11") {
-            $nama_laporan   = "Laporan Poli Orto";
-            $filename       = 'Laporan_Spesialis_Poli_Orto_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "12") {
-            $nama_laporan   = "Laporan Poli Perio";
-            $filename       = 'Laporan_Spesialis_Poli_Perio_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "13") {
-            $nama_laporan   = "Laporan Poli Bedah Mulut";
-            $filename       = 'Laporan_Spesialis_Poli_Bedah_Mulut_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "14") {
-            $nama_laporan   = "Laporan Poli Anak";
-            $filename       = 'Laporan_Spesialis_Poli_Anak_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "15") {
-            $nama_laporan   = "Laporan Poli Prosto";
-            $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
-        } else if ($request->unit_id == "3") {
-            $nama_laporan   = "Laporan Poli Umum";
-            $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.pdf';
-        }
-
-
-        $template       = 'template_laporan_poli_spesialis.xlsx';
-        $data->request  = $request;
-        $this->exportExcelSpesialis($data, $filename, $template, $nama_laporan);
+        });
     }
 
 
@@ -408,7 +410,7 @@ class MasterPrintLaporanController extends Controller
         $data['dataDetail']             = json_encode($data);
 
         $content        = view('pages.printTemplate.' . $template, $data)->render();
-        $html2pdf       = new Html2Pdf('L', 'A3', 'en');
+        $html2pdf       = new Html2Pdf('L', 'A4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
@@ -1043,15 +1045,22 @@ class MasterPrintLaporanController extends Controller
 
         $number = 1;
         foreach ($data as $content) {
+            // Tanggal lahir
+            $tanggal_lahir = Carbon::parse($content->pasien->tanggal_lahir);
+            // Tanggal kunjungan
+            $tanggal_kunjungan = Carbon::parse($content->created_at);
+            // Hitung umur
+            $umur = $tanggal_lahir->diffInYears($tanggal_kunjungan);
+
             $row = 14 + $number;
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('Do MMMM YYYY'))->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, $content->pasien->nama)->getStyle('C' . $row);
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
-            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('E' . $row, $umur . ' Tahun');
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
             if($content->logBilling){
-                $sheet->setCellValue('G' . $row, $content->logBilling->pembayaran_jenis)->getStyle('G' . $row)->getAlignment()->setHorizontal('center');
+                $sheet->setCellValue('G' . $row, $content->logBilling->pembayaran_jenis);
             }else{
                 $sheet->setCellValue('G' . $row, 'Belum ditentukan');
             }
