@@ -227,8 +227,8 @@ class FarmasiController extends Controller
             return '<h1>Data Resep belum ada.</h1>';
         }
         $info = null;
-        if ($data['data']->information->information != null) {
-            $info = json_decode($data['data']->information->information, true);
+        if ($data['data']->getInformation != null) {
+            $info = json_decode($data['data']->getInformation->information, true);
         }
         $data['info']   = $info;
         $content        = view('pages.resep.pdf_resep', $data)->render();
