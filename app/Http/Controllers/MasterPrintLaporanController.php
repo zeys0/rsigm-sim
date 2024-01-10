@@ -37,16 +37,13 @@ class MasterPrintLaporanController extends Controller
     public function lapRadiologiToExcel(Request $request, LogRadiologiRepository $logRadiologiRepository)
     {
         if ($request->status_finalisasi == "All" && $request->jenis_pemeriksaan == "semua") {
-
             $data = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir);
-
+            $dataTotal = $logRadiologiRepository->getInrange($request->tanggal_awal, $request->tanggal_akhir)->get()->groupBy('teknik_radiologi.tindakan');
         } else if ($request->status_finalisasi == "All") {
             $data = $logRadiologiRepository->getInRangeWithStatusPemeriksaan($request->tanggal_awal, $request->tanggal_akhir, $request->jenis_pemeriksaan);
-
         }
 
         if ($request->jenis_pemeriksaan != 'semua') {
-
             $data->jenis_pemeriksaan = MasterTindakan::find($request->jenis_pemeriksaan)->tindakan;
         } else {
             $data->jenis_pemeriksaan = $request->jenis_pemeriksaan;
@@ -55,7 +52,7 @@ class MasterPrintLaporanController extends Controller
         $template       = 'template_laporan.xlsx';
         $filename       = 'Laporan_Radiologi_' . date('YmdHis') . '.xlsx';
         $data->request  = $request;
-        $this->exportExcel($data, $filename, $template);
+        $this->exportExcel($data, $filename, $template, $dataTotal);
     }
 
     /**
@@ -459,7 +456,7 @@ class MasterPrintLaporanController extends Controller
      *
      * @return mixed
      */
-    public function exportExcel($data, $filename, $template)
+    public function exportExcel($data, $filename, $template, $dataTotal=[])
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
@@ -485,7 +482,6 @@ class MasterPrintLaporanController extends Controller
                 'left' => [
                     'borderStyle' => Border::BORDER_THIN
                 ],
-
             ],
             'font' => [
                 'size' => '11px'
@@ -502,7 +498,7 @@ class MasterPrintLaporanController extends Controller
             $sheet->setCellValue('D' . $row, $content->pasien->nomor_rm)->getStyle('D' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, $content->teknik_radiologi->nama);
+            $sheet->setCellValue('G' . $row, $content->teknik_radiologi->tindakan);
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -511,6 +507,16 @@ class MasterPrintLaporanController extends Controller
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $number++;
+        }
+
+        if (count($dataTotal)>0) {
+            $sheet = $spreadsheet->setActiveSheetIndex(1);
+            $number = 2;
+            foreach($dataTotal as $jenisPemeriksaan => $key) {
+                $sheet->setCellValue('A' . $number, $jenisPemeriksaan);
+                $sheet->setCellValue('B' . $number, count($key));
+                $number++;
+            }
         }
 
         if (ob_get_contents()) ob_end_clean();
