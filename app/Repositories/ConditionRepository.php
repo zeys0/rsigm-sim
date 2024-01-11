@@ -23,8 +23,8 @@ class ConditionRepository
                 'clinicalStatus_display' => $data->clinical_status,
                 'category_code' => $pieces[0],
                 'category_display' => $pieces[1],
-                'icd10_code' => implode("",$data->icd10kode),
-                'icd10_display' => implode("",$data->icd10nama),
+                'icd10_code' => isset($data->icd10kode) ? implode("",$data->icd10kode) : '',
+                'icd10_display' => isset($data->icd10nama) ? implode("",$data->icd10nama) : '',
                 'rank' => '1'
             ]
         );
@@ -41,8 +41,8 @@ class ConditionRepository
             'clinicalStatus_display' => $data->clinical_status,
             'category_code' => $pieces[0],
             'category_display' => $pieces[1],
-            'icd10_code' => implode("",$data->icd10kode),
-            'icd10_display' => implode("",$data->icd10nama),
+            'icd10_code' => isset($data->icd10kode) ? implode("",$data->icd10kode) : '',
+            'icd10_display' => isset($data->icd10nama) ? implode("",$data->icd10nama) : '',
             'rank' => '1'
         ]);
     }
