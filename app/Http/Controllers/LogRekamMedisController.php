@@ -571,7 +571,7 @@ class LogRekamMedisController extends Controller
             $sheet->setCellValue('H' . $row, $content->no_rm);
             $sheet->setCellValue('I' . $row, $dentalRepo->getMasuk($content));
             $sheet->setCellValue('J' . $row, $dentalRepo->getJadi($content));
-            $sheet->setCellValue('K' . $row, ($dentalRepo->getIndikatorMutu($content) ? '✓' : ''));
+            $sheet->setCellValue('K' . $row, ($dentalRepo->getIndikatorMutuChecklist($content) ? '✓' : ''));
             $sheet->setCellValue('L' . $row, $content->total_lab_cost);
             $sheet->setCellValue('M' . $row, $content->total_biaya_tambahan);
             $sheet->setCellValue('N' . $row, $content->total_biaya_lab_dental);
