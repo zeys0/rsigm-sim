@@ -1284,7 +1284,7 @@
                             $('#overlay').hide();
                             swal({
                                 title: response.message,
-                                text: response.note,
+                                text: response.note + ' - ' + response.error,
                                 type: 'error',
                                 icon: 'error',
                             });
