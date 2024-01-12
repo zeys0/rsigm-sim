@@ -129,7 +129,7 @@ class SatuSehatController extends Controller
                     function ($data) {
                         if ($data->status === 'skip') {
                             $button = '<div class="btn-group">
-                                            <button class="btn btn-info btn-xs" id="btn-edit" disabled>
+                                            <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->logPendaftaran->id . '">
                                                 <i class="fas fa-sync-alt"></i>
                                             </button>
                                         </div>';
