@@ -132,6 +132,8 @@ class KunjunganController extends Controller
                         LogFarmasi::where('log_pendaftaran_id', $request->id)->delete();
                         break;
                     case 18: //IGD Umum
+                        LogIgd::where('log_pendaftaran_id', $request->id)->delete();
+                        break;
                     case MasterUnit::IGD_ID: //IGD Dental
                         LogIgd::where('log_pendaftaran_id', $request->id)->delete();
                         break;
