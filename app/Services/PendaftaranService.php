@@ -354,7 +354,7 @@ class PendaftaranService
                         $this->logTindakanRepository->simpanTindakan($tindakanInfo, 'Radiologi', 'log_radiologi', $log_id->log_id);
                     }
                 } else {
-                    dd('Tarif belum tersetting');
+                    throw new Exception("Tarif belum tersetting");
                 }
                 break;
 
