@@ -582,6 +582,8 @@ Route::group(
 
                 Route::prefix('log_satusehat')->group(function(){
                     Route::get('/', 'SatuSehatController@getLogSatuSehat');
+                    Route::get('/detail', 'SatuSehatController@dataDetail');
+                    Route::post('/update', 'SatuSehatController@update');
                     Route::post('/list-log', 'SatuSehatController@getData');
                 });
 
