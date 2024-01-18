@@ -72,7 +72,7 @@ class BillingController extends Controller
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $instalasiId = $logPendaftaran->instalasi_id;
 
-        if(isset($logPendaftaran->uuid_satusehat)){
+        if(isset($logPendaftaran->uuid_satusehat) && ($logPendaftaran->pasient_type == "pasien")){
 
             $uuid = $logPendaftaran->uuid_satusehat;
             $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
