@@ -46,7 +46,7 @@ class SatuSehatController extends Controller
             $curl = curl_init();
             $data = json_encode(array('uuid' => $request->uuid));
             curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://103.134.154.246:4000/api/retry",// your preferred url
+                CURLOPT_URL => "http://103.28.220.102:4000/api/retry",// your preferred url
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -127,20 +127,14 @@ class SatuSehatController extends Controller
                 ->addColumn(
                     'action',
                     function ($data) {
-                        if ($data->status_post=='Sukses') {
+                        if ($data->status === 'skip') {
                             $button = '<div class="btn-group">
-                                            <button class="btn btn-info btn-xs" id="btn-edit" disabled>
+                                            <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->logPendaftaran->id . '">
                                                 <i class="fas fa-sync-alt"></i>
                                             </button>
                                         </div>';
                             return $button;
                         }
-                        $button = '<div class="btn-group">
-                                        <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->log_pendaftaran_id . '">
-                                            <i class="fas fa-sync-alt"></i>
-                                        </button>
-                                    </div>';
-                        return $button;
                     }
                 )
             ->addIndexColumn()
