@@ -195,7 +195,7 @@
               { data: 'pasien.nomor_rm',               class: 'text-center', width: '100px' },
               { data: 'pasien.nama' },
               { data: 'pasien.kelamin' },
-              { data: 'dokter.nama', defaultContent: 'Belum ditentukan' },
+              { data: 'dokter.name', defaultContent: 'Belum ditentukan' },
               { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
