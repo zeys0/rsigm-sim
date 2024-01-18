@@ -9,7 +9,9 @@ class AuthProviderController extends Controller
 {
     public function authGoogle()
     {
-        return Socialite::driver('google')->with(["access_type" => "offline", "prompt" => "consent select_account"])->redirect();
+        return Socialite::driver('google')->setScopes([
+            'https://www.googleapis.com/auth/drive'
+        ])->with(["access_type" => "offline", "prompt" => "consent select_account"])->redirect();
     }
 
     public function authGoogleCallback()

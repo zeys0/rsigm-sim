@@ -127,20 +127,20 @@ class SatuSehatController extends Controller
                 ->addColumn(
                     'action',
                     function ($data) {
-                        if ($data->status_post=='Sukses') {
+                        if ($data->status === 'skip') {
                             $button = '<div class="btn-group">
-                                            <button class="btn btn-info btn-xs" id="btn-edit" disabled>
+                                            <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->logPendaftaran->id . '">
                                                 <i class="fas fa-sync-alt"></i>
                                             </button>
                                         </div>';
                             return $button;
                         }
-                        $button = '<div class="btn-group">
-                                        <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->log_pendaftaran_id . '">
-                                            <i class="fas fa-sync-alt"></i>
-                                        </button>
-                                    </div>';
-                        return $button;
+                        // $button = '<div class="btn-group">
+                        //                 <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->logPendaftaran->id . '">
+                        //                     <i class="fas fa-sync-alt"></i>
+                        //                 </button>
+                        //             </div>';
+                        // return $button;
                     }
                 )
             ->addIndexColumn()
