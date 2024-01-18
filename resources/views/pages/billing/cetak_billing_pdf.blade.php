@@ -129,7 +129,7 @@
             @if($logPendaftaran->unit_id == 6)
               <td style="width: 20px; text-align: center; padding: 5px;">1</td>
             @else
-            <td style="width: 20px; text-align: center; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataTindakan->jumlah) }}</td>
+              <td style="width: 20px; text-align: center; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataTindakan->jumlah) }}</td>
             @endif
             <td style="width: 80px; text-align: right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($hargaBruto * $dataTindakan->jumlah) }}</td>
           </tr>
@@ -203,32 +203,32 @@
           <td style="width: 150px; text-align: right; padding: 4px;">Total</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($totalHargaBruto) }}
+              {{ $isMhsNew ? 0 : number_format($totalHargaBruto) }}
           </td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Diskon RSIGM</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($totalDiskonLaba) }}</td>
+              {{ $isMhsNew ? 0 : number_format($totalDiskonLaba) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Diskon JasMed</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($totalDiskonJasaMedis) }}</td>
+              {{ $isMhsNew ? 0 : number_format($totalDiskonJasaMedis) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Total Tagihan</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
+              {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Total Pembayaran</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar) }}</td>
+              {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar) }}</td>
       </tr>
       <tr>
         <td style="width: 150px; text-align: right; padding: 4px;">Sisa Tagihan</td>
@@ -240,7 +240,7 @@
           <td style="width: 150px; text-align: right; padding: 4px;">Kembalian</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar - $logPendaftaran->logBilling->pembayaran_bersih < 0 ?? 0) }}
+              {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->total_bayar - $logPendaftaran->logBilling->pembayaran_bersih < 0 ?? 0) }}
           </td>
       </tr>
   </table>

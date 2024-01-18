@@ -108,6 +108,7 @@
                                   <th style="text-align: center; vertical-align: middle;">No.RM</th>
                                   <th style="text-align: center; vertical-align: middle;">No.Pendaftaran</th>
                                   <th style="text-align: center; vertical-align: middle;">Status</th>
+                                  <th style="text-align: center; vertical-align: middle;">Retried</th>
                                   <th style="text-align: center; vertical-align: middle;">Response</th>
                                   @if(@isset($columns))
                                   @foreach($columns as $column)
@@ -231,11 +232,12 @@
         },
         columns: [
         { data: 'DT_RowIndex', class: 'text-center', width: '40px', orderable: false, searchable: false},
-        { data: 'pendaftaran.log_satu_sehat.nama_pasien', width: '240px', orderable: false, searchable: false},
-        { data: 'pasien.nomor_rm', defaultContent: '', class: 'text-center', width: '130px'},
-        { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
-        { data: 'status_post', class: 'text-center', width: '80px'},
-        { data: 'response_bundle' },
+        { data: 'nama_pasien', width: '240px', orderable: false, searchable: false},
+        { data: 'log_pendaftaran.pasien.nomor_rm', defaultContent: '', class: 'text-center', width: '130px'},
+        { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
+        { data: 'status', class: 'text-center', width: '80px'},
+        { data: 'retried', class: 'text-center', width: '80px'},
+        { data: 'log_pendaftaran.log_respon_bundle_satu_sehat.response_bundle' },
         { data: 'action', class: 'text-center', width: '50px', orderable: false, searchable: false }
         ]
     });
