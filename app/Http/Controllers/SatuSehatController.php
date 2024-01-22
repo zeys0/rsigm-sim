@@ -11,9 +11,11 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 Use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+use App\Http\Traits\SatuSehatTraits;
 
 class SatuSehatController extends Controller
 {
+    use SatuSehatTraits;
     public function index()
     {
         $data['app'] = $this->app;
@@ -42,26 +44,7 @@ class SatuSehatController extends Controller
 
         if ($updated) {
 
-            // retry
-            $curl = curl_init();
-            $data = json_encode(array('uuid' => $request->uuid));
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://103.134.154.246:4000/api/retry",// your preferred url
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS => $data,
-                CURLOPT_HTTPHEADER => array(
-                    // Set here requred headers
-                    "content-type: application/json",
-                ),
-            ));
-            $response = curl_exec($curl);
-            curl_close($curl);
-
+            $this->retryService($request->uuid);
 
             return response()->json(
                 [
@@ -127,20 +110,14 @@ class SatuSehatController extends Controller
                 ->addColumn(
                     'action',
                     function ($data) {
-                        if ($data->status_post=='Sukses') {
+                        if ($data->status === 'skip') {
                             $button = '<div class="btn-group">
-                                            <button class="btn btn-info btn-xs" id="btn-edit" disabled>
+                                            <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->logPendaftaran->id . '">
                                                 <i class="fas fa-sync-alt"></i>
                                             </button>
                                         </div>';
                             return $button;
                         }
-                        $button = '<div class="btn-group">
-                                        <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->log_pendaftaran_id . '">
-                                            <i class="fas fa-sync-alt"></i>
-                                        </button>
-                                    </div>';
-                        return $button;
                     }
                 )
             ->addIndexColumn()
