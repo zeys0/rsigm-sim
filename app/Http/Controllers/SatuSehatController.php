@@ -11,9 +11,11 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 Use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+use App\Http\Traits\SatuSehatTraits;
 
 class SatuSehatController extends Controller
 {
+    use SatuSehatTraits;
     public function index()
     {
         $data['app'] = $this->app;
@@ -42,26 +44,7 @@ class SatuSehatController extends Controller
 
         if ($updated) {
 
-            // retry
-            $curl = curl_init();
-            $data = json_encode(array('uuid' => $request->uuid));
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://103.28.220.102:4000/api/retry",// your preferred url
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS => $data,
-                CURLOPT_HTTPHEADER => array(
-                    // Set here requred headers
-                    "content-type: application/json",
-                ),
-            ));
-            $response = curl_exec($curl);
-            curl_close($curl);
-
+            $this->retryService($request->uuid);
 
             return response()->json(
                 [
