@@ -34,7 +34,7 @@ class IcdRepository
             DB::beginTransaction();
             if (isset($request->icd9id) && count($request->icd9id) > 0) {
                 for ($index = 0; $index < count($request->icd9id); $index++) {
-                    LogIcd9::create(
+                    LogIcd9::updateOrCreate(
                         [
                             'log_pendaftaran_id' => $request->log_pendaftaran_id,
                             'icd9_id' => $request->icd9id[$index],
@@ -79,7 +79,7 @@ class IcdRepository
             DB::beginTransaction();
             if (isset($request->icd10id) && count($request->icd10id) > 0) {
                 for ($index = 0; $index < count($request->icd10id); $index++) {
-                    LogIcd10::create(
+                    LogIcd10::updateOrCreate(
                         [
                             'log_pendaftaran_id' => $request->log_pendaftaran_id,
                             'icd10_id' => $request->icd10id[$index],
