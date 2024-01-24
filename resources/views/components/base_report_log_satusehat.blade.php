@@ -182,6 +182,42 @@
                             </div>
                           </div>
                           <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Id Pasien di SatuSehat</label>
+                            <div class="col-md-7 p-0">
+                                <input type="text" id="id_pasien" class="form-control input-full" placeholder="Id Pasien" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Id Nakes di SatuSehat</label>
+                            <div class="col-md-7 p-0">
+                                <input type="text" id="id_nakes" class="form-control input-full" placeholder="Id Nakes" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Waktu Pendaftaran Pasien</label>
+                            <div class="col-md-7 p-0">
+                              <input type="text" id="waktu_datang" class="form-control input-full" placeholder="Waktu Datang" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Waktu Mulai Pelayanan</label>
+                            <div class="col-md-7 p-0">
+                              <input type="text" id="waktu_proses_mulai" class="form-control input-full" placeholder="Waktu Proses Mulai" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Waktu Pembayaran Billing</label>
+                            <div class="col-md-7 p-0">
+                              <input type="text" id="waktu_proses_selesai" class="form-control input-full" placeholder="Waktu Proses Selesai" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
+                            <label class="col-md-5 col-form-label" style="text-align: left;">Waktu Finalisasi</label>
+                            <div class="col-md-7 p-0">
+                              <input type="text" id="waktu_pulang" class="form-control input-full" placeholder="Waktu Pulang" readonly>
+                            </div>
+                          </div>
+                          <div class="form-group form-inline">
                             <div class="col-md-12 p-0">
                               <label class="col-md-12 col-form-label" style="text-align: left;">Error Log</label>
                               <pre>
@@ -262,6 +298,12 @@
         $('#id_satusehat_nakes').val(response.pendaftaran.log_satu_sehat.id_satusehat_nakes);
         $('#nama_nakes').val(response.pendaftaran.log_satu_sehat.nama_nakes);
         $('#ktp_nakes').val(response.pendaftaran.log_satu_sehat.ktp_nakes);
+        $('#id_pasien').val(response.pendaftaran.log_satu_sehat.id_satusehat_pasien);
+        $('#id_nakes').val(response.pendaftaran.log_satu_sehat.id_satusehat_nakes);
+        $('#waktu_datang').val(response.pendaftaran.log_satu_sehat.waktu_datang);
+        $('#waktu_proses_mulai').val(response.pendaftaran.log_satu_sehat.waktu_proses_mulai);
+        $('#waktu_proses_selesai').val(response.pendaftaran.log_satu_sehat.waktu_proses_selesai);
+        $('#waktu_pulang').val(response.pendaftaran.log_satu_sehat.waktu_pulang);
         $('#code_here').html(response.response_bundle);
         $('#form-detail').parsley().validate();
         $('#modal-detail').modal('show');
