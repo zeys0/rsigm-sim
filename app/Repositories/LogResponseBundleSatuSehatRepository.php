@@ -34,11 +34,17 @@ class LogResponseBundleSatuSehatRepository
     {
         $awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        // return LogResponBundleSatuSehat::where(DB::raw('LEFT(log_respon_bundle_satu_sehat.created_at, 10)'), '>=', $awal)
+        //     ->where(DB::raw('LEFT(log_respon_bundle_satu_sehat.created_at, 10)'), '<=', $akhir)
+        //     ->where('log_respon_bundle_satu_sehat.status_post', 'like', '%' . $request->status . '%')
+        //     ->with('pendaftaran:id,nomor_pendaftaran')
+        //     ->with('pasien:id,nama,nomor_rm,alamat')
+        //     ->with('pendaftaran.logSatuSehat');
+
         return SatuSehat::where(DB::raw('LEFT(created_at, 10)'), '>=', $awal)
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', $akhir)
             ->where('waktu_pulang', '!=', null)
             ->with('logPendaftaran.logResponBundleSatuSehat')
             ->with('logPendaftaran.pasien');
-
     }
 }

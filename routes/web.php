@@ -868,7 +868,6 @@ Route::group(
                 Route::post('delete_resep', 'KlinikIntegrasiController@deleteResep');
                 Route::get('/report', 'KlinikIntegrasiController@report');
                 Route::post('/list', 'KlinikIntegrasiController@list');
-
             }
         );
 

@@ -22,5 +22,6 @@
       "*.blade.php": "html"
   },
   "editor.wordWrap": "off",
-  "phpSniffer.autoDetect": true
+  "phpSniffer.autoDetect": true,
+  "php.version": "php7"
 }
