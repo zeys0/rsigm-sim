@@ -265,6 +265,12 @@ class PendaftaranController extends Controller
                     return $dataPendaftaranPasien->pasien->nomor_rm;
                 }
             )
+            ->addColumn(
+                'sep',
+                function ($dataPendaftaranPasien) {
+                    return ($dataPendaftaranPasien->bpjsSep!=null ? $dataPendaftaranPasien->bpjsSep->noSep : 'UMUM');
+                }
+            )
 
             ->addIndexColumn()
             ->rawColumns(['action', 'instalasi'])
