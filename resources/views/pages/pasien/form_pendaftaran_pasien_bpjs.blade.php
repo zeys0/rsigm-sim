@@ -714,8 +714,6 @@
     minimumResultsForSearch: Infinity
   });
 
-  // $('#kode_layanan').val('2').trigger('change');
-  // $('#tujuan_kunjungan').val('').trigger('change');
   $('#btn-simpan').on('click', function () {
       swal({
         title: "Simpan data pendaftaran?",

@@ -153,6 +153,7 @@
         <label class="col-md-4 col-form-label" style="text-align: left;">NIK</label>
         <div class="col-md-8 p-0">
           <input type="text" id="ktp" name="ktp" class="form-control input-full" value="" placeholder="NIK">
+          <input type="hidden" id="ktp_old" name="ktp_old" class="form-control input-full" value="" placeholder="NIK">
         </div>
       </div>
       <div class="form-group form-inline">
@@ -542,10 +543,15 @@
               $('#pasien_lama_pekerjaan').html(response.data.pasien.pasien_pekerjaan.pekerjaan);
               $('#pasien_lama_alergi').html(response.data.pasien.alergi);
 
+              $('#nama').val(response.data.pasien.nama);
+              $('#ktp').val(response.data.pasien.ktp);
+              $('#ktp_old').val(response.data.pasien.ktp);
+
               $('.form-pasien-lama').show();
             } else {
               $('#nama').val(peserta.nama);
               $('#ktp').val(peserta.nik);
+              $('#ktp_old').val(peserta.nik);
               $('#tanggal_lahir').val(create_tanggal_indo(peserta.tglLahir));
               $('#informasi_umur').html(peserta.umur.umurSekarang);
               $('.form-pasien-baru').show();
