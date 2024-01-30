@@ -259,6 +259,10 @@ class KlinikIntegrasiService
             // Simpan data Resep Obat
             $this->resepService->createLogResep($log_pendaftaran_id, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id, $request);
 
+            // ada atau tadak dihapus dulu, kendala awalnya ada tapi dihapus semua maka jika hapus ada di dalam kondisi maka tetap tidak ada action hapusnya
+            LogIcd9::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
+            LogIcd10::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();
+
             if (isset($request->icd9id) || isset($request->icd10id)) {
                 $this->icdRepository->saveLogIcd($request);
             }
