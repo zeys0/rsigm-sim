@@ -106,6 +106,7 @@
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                    <th style="text-align: center; vertical-align: middle;">BPJS</th>
                                     <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                                     </th>
@@ -321,6 +322,7 @@
                 { data: 'nomor_rm',    class: 'text-center', width: '110px' },
                 { data: 'created_at',         class: 'text-center', width: '140px' },
                 { data: 'pasien.nama'},
+                { data: 'sep' },
                 { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
