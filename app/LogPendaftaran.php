@@ -177,4 +177,8 @@ class LogPendaftaran extends Model
     function logResponBundleSatuSehat() {
         return $this->belongsTo('App\LogResponBundleSatuSehat', 'id', 'log_pendaftaran_id');
     }
+
+    function bpjsSep() {
+        return $this->belongsTo('App\BpjsSep', 'id', 'log_pendaftaran_id');
+    }
 }
