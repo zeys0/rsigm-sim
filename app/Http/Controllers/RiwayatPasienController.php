@@ -103,13 +103,26 @@ class RiwayatPasienController extends Controller
                 }
             )
             ->addColumn(
+                'radiologi',
+                function ($data) {
+                    $result = 'Tidak';
+                    foreach($data->pendaftaran->riwayat_pasien as $radiologi){
+                        if($radiologi->log_type == 'Radiologi'){
+                            $result = 'Ya';
+                        }
+                    }
+
+                    return $result;
+                }
+            )
+            ->addColumn(
                 'action',
                 function ($data) {
-                    return "<a href='". url('pendaftaran', $data->log_pendaftaran_id) ."' class='btn btn-info btn-xs'><i class='fas fa-search'></i></a>";
+                    return "<a href='". url('pendaftaran', $data->log_pendaftaran_id) ."' class='btn btn-info btn-xs' target='_blank'><i class='fas fa-search'></i></a>";
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action', 'assesment', 'planning','objective'])
+            ->rawColumns(['action', 'assesment', 'planning','objective','radiologi'])
             ->make(true);
     }
 }
