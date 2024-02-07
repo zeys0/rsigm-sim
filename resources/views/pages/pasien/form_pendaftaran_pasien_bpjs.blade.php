@@ -113,11 +113,10 @@
                     <div class="form-group form-inline" id="option_dokter">
                       <label for="dokter_id" class="col-md-4 col-form-label" style="text-align: left;">Nama Dokter</label>
                       <div class="col-md-8 p-0">
-                        <select id="dokter_id" name="dokter_id" class="form-control-sm select2" style="width: 100%">
-                          <option value="" selected>-- Pilih Dokter --</option>
-                          @foreach ($dokterList as $dokter)
-                            <option value="{{ $dokter->id }}">{{ $dokter->name }}</option>
-                          @endforeach
+                        <select id="dokter_id" name="dokter_id" class="form-control" style="width: 100%">
+                        @foreach ($dokterList as $dokter)
+                          <option value="{{ $dokter->id }}">{{ $dokter->name }}</option>
+                        @endforeach
                         </select>
                       </div>
                     </div>
@@ -1285,6 +1284,15 @@
       placeholder: '-- Pilih Poli --',
       minimumInputLength: 3
     });
+
+    $('#dokter_id').select2({
+        placeholder:{
+          text: '-- Pilih Dokter --',
+          allowClear: true
+        }
+      });
+
+    $('#dokter_id').val(null).trigger('change');
 
     $('#poli_bpjs').on('change', function() {
       var tanggal = new Date;
