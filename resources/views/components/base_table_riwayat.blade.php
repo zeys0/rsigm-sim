@@ -12,6 +12,7 @@
             <th>Assesment</th>
             <th>Planning</th>
             <th>Keterangan</th>
+            <th>Radiologi</th>
             <th class="text-center"><i class='icon-grid'></i></th>
         </thead>
     </table>
@@ -70,6 +71,10 @@
                 {
                     data: 'keterangan',
                     class: 'text-left'
+                },
+                {
+                    data: 'radiologi',
+                    class: 'text-center'
                 },
                 {
                     data: 'action',
