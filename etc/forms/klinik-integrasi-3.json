@@ -54,26 +54,7 @@
           "type": "textarea",
           "label": "Keterangan",
           "name": "keterangan"
-        }
-      ]
-    ]
-  },
-  "3. Tindakan": {
-    "type": "table",
-    "content": [
-      [
-        {
-          "type": "textarea",
-          "label": "Tindakan",
-          "name": "tindakan"
-        }
-      ]
-    ]
-  },
-  "4. Satu Sehat": {
-    "type": "normal",
-    "content": [
-      [
+        },
         {
           "type": "selects.clinicalStatus",
           "label": "Clinical Status",
@@ -94,11 +75,23 @@
       ]
     ]
   },
-  "5. Resep": {
+  "3. Tindakan": {
+    "type": "table",
+    "content": [
+      [
+        {
+          "type": "textarea",
+          "label": "Tindakan",
+          "name": "tindakan"
+        }
+      ]
+    ]
+  },
+  "4. Resep": {
     "type": "resep",
     "content": []
   },
-  "6. Jadwal Kontrol": {
+  "5. Jadwal Kontrol": {
     "type": "normal",
     "content": [
       [
