@@ -158,7 +158,7 @@
                           <div class="form-group form-inline">
                             <label class="col-md-5 col-form-label" style="text-align: left;">Nama Pasien</label>
                             <div class="col-md-7 p-0">
-                              <input type="hidden" id="id_satusehat_paeien" name="id_satusehat_paeien" value="">
+                              <input type="hidden" id="id_satusehat_pasien" name="id_satusehat_pasien" value="">
                               <input type="text" id="nama_pasien" name="nama_pasien" class="form-control input-full required" placeholder="Nama Pasien" required data-parsley-errors-messages-disabled>
                             </div>
                           </div>
