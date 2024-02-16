@@ -547,6 +547,7 @@ Route::group(
                 Route::prefix('pendaftaran')->group(
                     function () {
                         Route::get('/', 'PendaftaranController@index');
+                        Route::get('print/excel', 'PendaftaranController@pendaftaranPrintExcel');
                         Route::get('form', 'PendaftaranController@formPendaftaran');
                         Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
                         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
