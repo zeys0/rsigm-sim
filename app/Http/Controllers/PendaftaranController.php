@@ -54,6 +54,8 @@ use Illuminate\Support\Facades\Auth;
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class PendaftaranController extends Controller
@@ -275,6 +277,117 @@ class PendaftaranController extends Controller
             ->addIndexColumn()
             ->rawColumns(['action', 'instalasi'])
             ->make(true);
+    }
+
+    public function pendaftaranPrintExcel(Request $request)
+    {
+        $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $pasienType = $request->pasien_type;
+
+        if ($pasienType != 'all') {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
+                ->where('pasien_type', $pasienType)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
+                ->with('pasien')
+                ->with('master_instalasi');
+        } else {
+            $dataPendaftaranPasien = LogPendaftaran::whereDate('datetime', '>=', $tanggalAwal)
+                ->whereDate('datetime', '<=', $tanggalAkhir)
+                ->whereIn(
+                    'id',
+                    function ($query) {
+                        $query->select('log_pendaftaran_id')->from('riwayat_pasien');
+                    }
+                )
+                ->with('pasien')
+                ->with('master_instalasi');
+        }
+
+        $template       = 'template_pendaftaran.xls';
+        $filename       = 'Data_Pendaftaran_' . date('YmdHis') . '.xlsx';
+        $dataPendaftaranPasien->request  = $request;
+        try {
+            //code...
+            $this->exportExcel($dataPendaftaranPasien, $filename, $template);
+            dd("success");
+        } catch (\Throwable $th) {
+            dd($th);
+        }
+    }
+
+    public function exportExcel($data, $filename, $template, $dataTotal=[])
+    {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        // dd("test");
+        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+        $sheet = $spreadsheet->setActiveSheetIndex(0);
+        $sheet->setCellValue('C11', Carbon::parse($data->request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($data->request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+
+
+        $setStyle = [
+            'borders' => [
+                'top' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'right' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'bottom' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+                'left' => [
+                    'borderStyle' => Border::BORDER_THIN
+                ],
+            ],
+            'font' => [
+                'size' => '11px'
+            ]
+        ];
+
+
+        $number = 1;
+        foreach ($data->get() as $content) {
+            $row = 13 + $number;
+            $getRiwayatPasienList   = $content->riwayat_pasien;
+            $resultList             = [$content->master_instalasi->nama];
+            foreach ($getRiwayatPasienList as $riwayatPasienList) {
+                if ($riwayatPasienList->log_type <> 'Pendaftaran') {
+                    if ($riwayatPasienList->log_status !== 'Ready') {
+                        array_push($resultList, $riwayatPasienList->master_unit->unit)  ;
+                    }
+                }
+            }
+
+            $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('B' . $row, $content->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm)->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('D' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
+            $sheet->setCellValue('E' . $row, $content->pasien->nama);
+            $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
+            $sheet->setCellValue('G' . $row, implode(", ", $resultList));
+            $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('D' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $number++;
+        }
+
+        if (ob_get_contents()) ob_end_clean();
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
     }
 
     public function createPendaftaranPasien(PendaftaranRequest $request, PendaftaranService $pendaftaranService)

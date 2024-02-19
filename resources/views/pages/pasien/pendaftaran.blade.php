@@ -93,6 +93,7 @@
                         <div class="col-md-3">
                             <div class="form-group">
                                 <button type="button" id="filter_button" class="btn btn-success">Filter</button>
+                                <button type="button" id="export_button" class="ml-2 btn btn-success" onclick="export_excel()">Export</button>
                             </div>
                         </div>
                     </div>
@@ -106,6 +107,7 @@
                                     <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                     <th style="text-align: center; vertical-align: middle;">Tanggal</th>
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                                    <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
                                     <th style="text-align: center; vertical-align: middle;">BPJS</th>
                                     <th style="text-align: center; vertical-align: middle;">Instalasi</th>
                                     <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
@@ -322,6 +324,7 @@
                 { data: 'nomor_rm',    class: 'text-center', width: '110px' },
                 { data: 'created_at',         class: 'text-center', width: '140px' },
                 { data: 'pasien.nama'},
+                { data: 'pasien.kelamin' },
                 { data: 'sep' },
                 { data: 'instalasi',          width: '200px',       orderable: false, searchable: false },
                 { data: 'action',             class: 'text-center', width: '20px', orderable: false, searchable: false }
@@ -478,5 +481,16 @@
     $('#filter_button').on('click', function() {
         refresh_data();
     })
+
+    function export_excel() {
+        var tanggal_awal = $('#tanggal_awal').val();
+        var tanggal_akhir = $('#tanggal_akhir').val();
+        var pasien_type = $('#pasien_type').val();
+        var nama_laporan = 'Data Pendaftaran'
+
+        window.location = '{{ url("pendaftaran/print/excel?") }}' +
+            'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +'&nama_laporan=' + nama_laporan +
+            '&pasien_type=' + pasien_type;
+    }
 </script>
 @endpush
