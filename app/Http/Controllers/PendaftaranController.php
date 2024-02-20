@@ -310,7 +310,7 @@ class PendaftaranController extends Controller
                 ->with('master_instalasi');
         }
 
-        $template       = 'template_pendaftaran.xls';
+        $template       = 'template_pendaftaran.xlsx';
         $filename       = 'Data_Pendaftaran_' . date('YmdHis') . '.xlsx';
         $dataPendaftaranPasien->request  = $request;
         try {
