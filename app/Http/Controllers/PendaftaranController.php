@@ -357,23 +357,14 @@ class PendaftaranController extends Controller
         $number = 1;
         foreach ($data->get() as $content) {
             $row = 13 + $number;
-            $getRiwayatPasienList   = $content->riwayat_pasien;
-            $resultList             = [$content->master_instalasi->nama];
-            foreach ($getRiwayatPasienList as $riwayatPasienList) {
-                if ($riwayatPasienList->log_type <> 'Pendaftaran') {
-                    if ($riwayatPasienList->log_status !== 'Ready') {
-                        array_push($resultList, $riwayatPasienList->master_unit->unit)  ;
-                    }
-                }
-            }
-
             $sheet->setCellValue('A' . $row, $number)->getStyle('A' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('B' . $row, $content->nomor_pendaftaran)->getStyle('B' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('C' . $row, $content->pasien->nomor_rm)->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('D' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, implode(", ", $resultList));
+            $sheet->setCellValue('G' . $row, $content->bpjsSep!=null ? $content->bpjsSep->noSep : 'UMUM');
+            $sheet->setCellValue('H' . $row, $content->master_instalasi->nama);
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -381,6 +372,7 @@ class PendaftaranController extends Controller
             $sheet->getStyle('E' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
             $number++;
         }
 
