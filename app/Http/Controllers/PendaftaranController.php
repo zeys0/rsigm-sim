@@ -270,10 +270,15 @@ class PendaftaranController extends Controller
             ->addColumn(
                 'sep',
                 function ($dataPendaftaranPasien) {
-                    return ($dataPendaftaranPasien->bpjsSep!=null ? $dataPendaftaranPasien->bpjsSep->noSep : 'UMUM');
+                    return ($dataPendaftaranPasien->bpjsSep != null ? $dataPendaftaranPasien->bpjsSep->noSep : 'UMUM');
                 }
             )
-
+            ->addColumn(
+                'umur',
+                function ($dataPendaftaranPasien) {
+                    return Carbon::parse($dataPendaftaranPasien->pasien->tanggal_lahir)->age . " tahun";
+                }
+            )
             ->addIndexColumn()
             ->rawColumns(['action', 'instalasi'])
             ->make(true);
@@ -322,7 +327,7 @@ class PendaftaranController extends Controller
         }
     }
 
-    public function exportExcel($data, $filename, $template, $dataTotal=[])
+    public function exportExcel($data, $filename, $template, $dataTotal = [])
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
@@ -363,8 +368,9 @@ class PendaftaranController extends Controller
             $sheet->setCellValue('D' . $row, Carbon::parse($content->datetime)->locale('id')->isoFormat('Do MMMM YYYY, H:m'))->getStyle('C' . $row)->getAlignment()->setHorizontal('center');
             $sheet->setCellValue('E' . $row, $content->pasien->nama);
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
-            $sheet->setCellValue('G' . $row, $content->bpjsSep!=null ? $content->bpjsSep->noSep : 'UMUM');
-            $sheet->setCellValue('H' . $row, $content->master_instalasi->nama);
+            $sheet->setCellValue('G' . $row, Carbon::parse($content->pasien->tanggal_lahir)->age . " tahun");
+            $sheet->setCellValue('H' . $row, $content->bpjsSep != null ? $content->bpjsSep->noSep : 'UMUM');
+            $sheet->setCellValue('I' . $row, $content->master_instalasi->nama);
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -373,6 +379,7 @@ class PendaftaranController extends Controller
             $sheet->getStyle('F' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('I' . $row)->applyFromArray($setStyle);
             $number++;
         }
 
@@ -386,15 +393,14 @@ class PendaftaranController extends Controller
     {
         if (isset($request->pasien_id)) {
             $rules = [
-                    'ktp_old' => 'required|numeric|digits:16',
-                ];
-                $messages = [
-                    'ktp_old.required' => 'KTP wajib diisi',
-                    'ktp_old.numeric' => 'KTP harus berupa angka',
-                    'ktp_old.digits' => 'KTP harus terdiri dari 16 digit',
-                ];
-
-        }else{
+                'ktp_old' => 'required|numeric|digits:16',
+            ];
+            $messages = [
+                'ktp_old.required' => 'KTP wajib diisi',
+                'ktp_old.numeric' => 'KTP harus berupa angka',
+                'ktp_old.digits' => 'KTP harus terdiri dari 16 digit',
+            ];
+        } else {
             $rules = [
                 'ktp' => 'required|numeric|digits:16',
             ];
@@ -621,7 +627,7 @@ class PendaftaranController extends Controller
         LogFarmasiRepository $logFarmasiRepository,
         MasterDataService $masterDataService,
         RawatInapRepository $rawatInapRepository,
-        $tipe=null
+        $tipe = null
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
@@ -768,7 +774,7 @@ class PendaftaranController extends Controller
 
                 case LogType::BILLING:
                     $isMhsNew = $this->checkIsMhsBaru();
-                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi','isMhsNew'));
+                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi', 'isMhsNew'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
                 default:
@@ -776,7 +782,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe','isMhsBaru','logSatuSehat'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)
