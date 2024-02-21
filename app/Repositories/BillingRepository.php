@@ -131,10 +131,13 @@ class BillingRepository
      *
      * @return array
      */
-    public function getDataBilling()
+    public function getDataBilling($request)
     {
+        $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+
         return DB::select(
-            "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type,
+            "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, mu.unit,
                 p.nomor_rm, IF(STRCMP(p.nama, '~') != 0, p.nama, rm.pasien) as nama, p.kelamin, sum(lt.total_tarif) AS grand_total
             FROM log_billing lb
                 JOIN riwayat_pasien rp ON lb.log_pendaftaran_id = rp.log_pendaftaran_id
@@ -143,9 +146,12 @@ class BillingRepository
                 JOIN log_pendaftaran lp ON lp.id = lb.log_pendaftaran_id
                 JOIN pasien p ON p.id = lp.pasien_id
                 LEFT JOIN log_rekam_medis rm ON rm.log_pendaftaran_id = lb.log_pendaftaran_id
-            GROUP BY
+                LEFT JOIN master_unit mu ON mu.id = lp.unit_id
+                WHERE lp.datetime >= :start_date AND lp.datetime <= :end_date
+                GROUP BY
                 lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime,
-                lb.pasien_type, p.nomor_rm, p.nama, p.kelamin, rm.pasien"
+                lb.pasien_type, p.nomor_rm, p.nama, p.kelamin, rm.pasien, mu.unit",
+            ['start_date' => $tanggalAwal, 'end_date' => $tanggalAkhir]
         );
     }
 
