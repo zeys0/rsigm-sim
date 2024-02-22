@@ -72,24 +72,24 @@ class BillingController extends Controller
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $instalasiId = $logPendaftaran->instalasi_id;
 
-        if(isset($logPendaftaran->uuid_satusehat) && ($logPendaftaran->pasient_type == "pasien")){
+        if (isset($logPendaftaran->uuid_satusehat) && ($logPendaftaran->pasient_type == "pasien")) {
 
             $uuid = $logPendaftaran->uuid_satusehat;
             $logSatuSehat = SatuSehat::where('uuid', $uuid)->first();
             $idOrganisasiInduk = (config('app.env') == 'production' ? '100027835' : '90fcf928-a291-4fde-963c-6670ec5efc6b');
-            $paramsPasien = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_pasien;
+            $paramsPasien = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C' . $logSatuSehat->ktp_pasien;
             $getIdPasien = $this->requestGetSatuSehat('Patient', $paramsPasien);
-            if(empty($getIdPasien->entry)){
+            if (empty($getIdPasien->entry)) {
                 $idSatuSehatPasien = '';
-            }else{
+            } else {
                 $idSatuSehatPasien = $getIdPasien->entry[0]->resource->id;
             }
 
-            $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C'.$logSatuSehat->ktp_nakes;
+            $paramsNakes = 'identifier=https%3A%2F%2Ffhir.kemkes.go.id%2Fid%2Fnik%7C' . $logSatuSehat->ktp_nakes;
             $getIdNakes = $this->requestGetSatuSehat('Practitioner', $paramsNakes);
-            if(empty($getIdNakes->entry)){
+            if (empty($getIdNakes->entry)) {
                 $idSatuSehatNakes = '';
-            }else{
+            } else {
 
                 $idSatuSehatNakes = $getIdNakes->entry[0]->resource->id;
             }
@@ -103,199 +103,199 @@ class BillingController extends Controller
             $encounter = SatuSehat::where('uuid', $uuid)->first();
             $conditions = Condition::where('log_satusehat_id', $encounter->id)->first();
 
-        $postBody = array(
-            "resourceType" => "Bundle",
-            "type" => "transaction",
-            "entry" => array(
-                array(
-                    "fullUrl" => "urn:uuid:".$encounter->uuid,
-                    "resource" => array(
-                        "resourceType" => "Encounter",
-                        "status" => "finished",
-                        "class" => array(
-                            "system" => "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-                            "code" => "AMB",
-                            "display" => "ambulatory"
-                        ),
-                        "subject" => array(
-                            "reference" => "Patient/".$encounter->id_satusehat_pasien,
-                            "display" => $encounter->nama_pasien
-                        ),
-                        "participant" => array(
-                            array(
-                                "type" => array(
-                                    array(
-                                        "coding" => array(
-                                            array(
-                                                "system" => "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
-                                                "code" => "ATND",
-                                                "display" => "attender"
+            $postBody = array(
+                "resourceType" => "Bundle",
+                "type" => "transaction",
+                "entry" => array(
+                    array(
+                        "fullUrl" => "urn:uuid:" . $encounter->uuid,
+                        "resource" => array(
+                            "resourceType" => "Encounter",
+                            "status" => "finished",
+                            "class" => array(
+                                "system" => "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                                "code" => "AMB",
+                                "display" => "ambulatory"
+                            ),
+                            "subject" => array(
+                                "reference" => "Patient/" . $encounter->id_satusehat_pasien,
+                                "display" => $encounter->nama_pasien
+                            ),
+                            "participant" => array(
+                                array(
+                                    "type" => array(
+                                        array(
+                                            "coding" => array(
+                                                array(
+                                                    "system" => "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                                                    "code" => "ATND",
+                                                    "display" => "attender"
+                                                )
                                             )
                                         )
+                                    ),
+                                    "individual" => array(
+                                        "reference" => "Practitioner/" . $encounter->id_satusehat_nakes,
+                                        "display" => $encounter->nama_nakes
                                     )
-                                ),
-                                "individual" => array(
-                                    "reference" => "Practitioner/".$encounter->id_satusehat_nakes,
-                                    "display" => $encounter->nama_nakes
                                 )
-                            )
-                        ),
-                        "period" => array(
-                            "start" => $encounter->waktu_datang,
-                            "end" => $encounter->waktu_pulang
-                        ),
-                        "location" => array(
-                            array(
-                                "location" => array(
-                                    "reference" => "Location/".$encounter->id_lokasi,
-                                    "display" => $encounter->nama_lokasi
+                            ),
+                            "period" => array(
+                                "start" => $encounter->waktu_datang,
+                                "end" => $encounter->waktu_pulang
+                            ),
+                            "location" => array(
+                                array(
+                                    "location" => array(
+                                        "reference" => "Location/" . $encounter->id_lokasi,
+                                        "display" => $encounter->nama_lokasi
+                                    )
                                 )
-                            )
-                        ),
-                        "diagnosis" => array(
-                            array(
-                                "condition" => array(
-                                    "reference" => "urn:uuid:".($conditions->uuid ?? ''),
-                                    "display" => $conditions->icd10_display ?? ''
-                                ),
-                                "use" => array(
-                                    "coding" => array(
-                                        array(
-                                            "system" => "http://terminology.hl7.org/CodeSystem/diagnosis-role",
-                                            "code" => "DD",
-                                            "display" => "Discharge diagnosis"
+                            ),
+                            "diagnosis" => array(
+                                array(
+                                    "condition" => array(
+                                        "reference" => "urn:uuid:" . ($conditions->uuid ?? ''),
+                                        "display" => $conditions->icd10_display ?? ''
+                                    ),
+                                    "use" => array(
+                                        "coding" => array(
+                                            array(
+                                                "system" => "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                                                "code" => "DD",
+                                                "display" => "Discharge diagnosis"
+                                            )
                                         )
+                                    ),
+                                    "rank" => $conditions->rank ?? ''
+                                )
+                            ),
+                            "statusHistory" => array(
+                                array(
+                                    "status" => "arrived",
+                                    "period" => array(
+                                        "start" => $encounter->waktu_datang,
+                                        "end" => $encounter->waktu_datang
                                     )
                                 ),
-                                "rank" => $conditions->rank ?? ''
-                            )
-                        ),
-                        "statusHistory" => array(
-                            array(
-                                "status" => "arrived",
-                                "period" => array(
-                                    "start" => $encounter->waktu_datang,
-                                    "end" => $encounter->waktu_datang
-                                )
-                            ),
-                            array(
-                                "status" => "in-progress",
-                                "period" => array(
-                                    "start" => $encounter->waktu_proses_mulai,
-                                    "end" => $encounter->waktu_proses_selesai
-                                )
-                            ),
-                            array(
-                                "status" => "finished",
-                                "period" => array(
-                                    "start" => $encounter->waktu_pulang,
-                                    "end" => $encounter->waktu_pulang
-                                )
-                            )
-                        ),
-                        "serviceProvider" => array(
-                            "reference" => "Organization/".$idOrganisasiInduk
-                        ),
-                        "identifier" => array(
-                            array(
-                                "system" => "http://sys-ids.kemkes.go.id/encounter/".$idOrganisasiInduk,
-                                "value" => $logPendaftaran->nomor_pendaftaran
-                            )
-                        ),
-                    ),
-                    "request" => array(
-                        "method" => "POST",
-                        "url" => "Encounter"
-                    )
-                ),
-                array(
-                    "fullUrl" => "urn:uuid:".($conditions->uuid ?? ''),
-                    "resource" => array(
-                        "resourceType" => "Condition",
-                        "clinicalStatus" => array(
-                            "coding" => array (
                                 array(
-                                    "system" => "http://terminology.hl7.org/CodeSystem/condition-clinical",
-                                    "code" => $conditions->clinicalStatus_code ?? '',
-                                    "display" => $conditions->clinicalStatus_display ?? ''
-                                )
-                            )
-                        ),
-                        "category" => array(
-                            array(
-                                "coding" => array(
-                                    array(
-                                        "system" => "http://terminology.hl7.org/CodeSystem/condition-category",
-                                        "code" => $conditions->category_code ?? '',
-                                        "display" => $conditions->category_display ?? ''
+                                    "status" => "in-progress",
+                                    "period" => array(
+                                        "start" => $encounter->waktu_proses_mulai,
+                                        "end" => $encounter->waktu_proses_selesai
+                                    )
+                                ),
+                                array(
+                                    "status" => "finished",
+                                    "period" => array(
+                                        "start" => $encounter->waktu_pulang,
+                                        "end" => $encounter->waktu_pulang
                                     )
                                 )
-                            )
-                        ),
-                        "code" => array(
-                            "coding" => array(
+                            ),
+                            "serviceProvider" => array(
+                                "reference" => "Organization/" . $idOrganisasiInduk
+                            ),
+                            "identifier" => array(
                                 array(
-                                    "system" => "http://hl7.org/fhir/sid/icd-10",
-                                    "code" => $conditions->icd10_code ?? '',
-                                    "display" => $conditions->icd10_display ?? ''
+                                    "system" => "http://sys-ids.kemkes.go.id/encounter/" . $idOrganisasiInduk,
+                                    "value" => $logPendaftaran->nomor_pendaftaran
                                 )
-                            )
+                            ),
                         ),
-                        "subject" => array(
-                            "reference" => "Patient/".$encounter->id_satusehat_pasien,
-                            "display" => $encounter->nama_pasien
-                        ),
-                        "encounter" => array(
-                            "reference" => "urn:uuid:".$encounter->uuid,
-                            "display" => "Kunjungan ".$encounter->nama_pasien." di hari ".$encounter->tanggal_kunjungan
+                        "request" => array(
+                            "method" => "POST",
+                            "url" => "Encounter"
                         )
                     ),
-                    "request" => array(
-                        "method" => "POST",
-                        "url" => "Condition"
-                    )
-                ),
-            )
-        );
+                    array(
+                        "fullUrl" => "urn:uuid:" . ($conditions->uuid ?? ''),
+                        "resource" => array(
+                            "resourceType" => "Condition",
+                            "clinicalStatus" => array(
+                                "coding" => array(
+                                    array(
+                                        "system" => "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                                        "code" => $conditions->clinicalStatus_code ?? '',
+                                        "display" => $conditions->clinicalStatus_display ?? ''
+                                    )
+                                )
+                            ),
+                            "category" => array(
+                                array(
+                                    "coding" => array(
+                                        array(
+                                            "system" => "http://terminology.hl7.org/CodeSystem/condition-category",
+                                            "code" => $conditions->category_code ?? '',
+                                            "display" => $conditions->category_display ?? ''
+                                        )
+                                    )
+                                )
+                            ),
+                            "code" => array(
+                                "coding" => array(
+                                    array(
+                                        "system" => "http://hl7.org/fhir/sid/icd-10",
+                                        "code" => $conditions->icd10_code ?? '',
+                                        "display" => $conditions->icd10_display ?? ''
+                                    )
+                                )
+                            ),
+                            "subject" => array(
+                                "reference" => "Patient/" . $encounter->id_satusehat_pasien,
+                                "display" => $encounter->nama_pasien
+                            ),
+                            "encounter" => array(
+                                "reference" => "urn:uuid:" . $encounter->uuid,
+                                "display" => "Kunjungan " . $encounter->nama_pasien . " di hari " . $encounter->tanggal_kunjungan
+                            )
+                        ),
+                        "request" => array(
+                            "method" => "POST",
+                            "url" => "Condition"
+                        )
+                    ),
+                )
+            );
 
-        if ($instalasiId == 2 || $instalasiId == 4) {
-            $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postBody) ,json_encode(array()),'Gagal',env('SATUSEHAT_BASE_URL'));
-            // $postData = $this->requestPostSatuSehat('', $postBody);
-            // if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
-            // $response = array(
-            //     "entry" => array(
-            //         array(
-            //             "response" => array(
-            //                 "etag" => $postData->entry[0]->response->etag,
-            //                 "lastModified" => $postData->entry[0]->response->lastModified,
-            //                 "location" => $postData->entry[0]->response->location,
-            //                 "status" => $postData->entry[0]->response->status,
-            //                 "resourceType" => $postData->entry[0]->response->resourceType,
-            //                 "resourceID" => $postData->entry[0]->response->resourceID,
-            //             ),
-            //         ),
-            //         array(
-            //             "response" => array(
-            //                 "etag" => $postData->entry[1]->response->etag,
-            //                 "lastModified" => $postData->entry[1]->response->lastModified,
-            //                 "location" => $postData->entry[1]->response->location,
-            //                 "status" => $postData->entry[1]->response->status,
-            //                 "resourceType" => $postData->entry[1]->response->resourceType,
-            //                 "resourceID" => $postData->entry[1]->response->resourceID,
-            //             ),
-            //         ),
-            //     ),
-            //     "resourceType" => $postData->resourceType,
-            //     "type" => $postData->type,
-            //     "total" => $postData->total,
-            // );
-            // $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($response),'Sukses');
-            // }else{
-            //     $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postData),'Gagal');
-            // }
+            if ($instalasiId == 2 || $instalasiId == 4) {
+                $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postBody), json_encode(array()), 'Gagal', env('SATUSEHAT_BASE_URL'));
+                // $postData = $this->requestPostSatuSehat('', $postBody);
+                // if(!empty($getIdPasien->entry) && !empty($getIdNakes->entry)){
+                // $response = array(
+                //     "entry" => array(
+                //         array(
+                //             "response" => array(
+                //                 "etag" => $postData->entry[0]->response->etag,
+                //                 "lastModified" => $postData->entry[0]->response->lastModified,
+                //                 "location" => $postData->entry[0]->response->location,
+                //                 "status" => $postData->entry[0]->response->status,
+                //                 "resourceType" => $postData->entry[0]->response->resourceType,
+                //                 "resourceID" => $postData->entry[0]->response->resourceID,
+                //             ),
+                //         ),
+                //         array(
+                //             "response" => array(
+                //                 "etag" => $postData->entry[1]->response->etag,
+                //                 "lastModified" => $postData->entry[1]->response->lastModified,
+                //                 "location" => $postData->entry[1]->response->location,
+                //                 "status" => $postData->entry[1]->response->status,
+                //                 "resourceType" => $postData->entry[1]->response->resourceType,
+                //                 "resourceID" => $postData->entry[1]->response->resourceID,
+                //             ),
+                //         ),
+                //     ),
+                //     "resourceType" => $postData->resourceType,
+                //     "type" => $postData->type,
+                //     "total" => $postData->total,
+                // );
+                // $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($response),'Sukses');
+                // }else{
+                //     $this->logResponseBundleSatuSehatRepository->createLogResponse($log_pendaftaran_id, $logPendaftaran->pasien_id, json_encode($postData),'Gagal');
+                // }
 
+            }
         }
-    }
 
         if ($request->logtindakanid) {
             try {
@@ -333,7 +333,7 @@ class BillingController extends Controller
                     }
 
                     if (isset($request->cekDokterInterpretasi)) {
-                        if($request->cekDokterInterpretasi == 'false') {
+                        if ($request->cekDokterInterpretasi == 'false') {
                             $response = [
                                 'status' => false,
                                 'message' => 'Dokter interpretasi pada radiologi belum diisi'
@@ -342,7 +342,7 @@ class BillingController extends Controller
                         }
                     }
 
-                    if($request->finalize == 1) {
+                    if ($request->finalize == 1) {
                         $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                         foreach ($logType as $tipe_log) {
                             switch ($tipe_log->log_type) {
@@ -394,7 +394,7 @@ class BillingController extends Controller
                 ob_end_clean();
                 $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
                 $html2pdf->writeHTML($content);
-                $html2pdf->output(public_path('/pdf/'.$filename), 'F');
+                $html2pdf->output(public_path('/pdf/' . $filename), 'F');
 
                 // Send mail kami off kan karena terkendala auth emailnya
                 // if (isset($request->isFromKlinikIntegrasi)) {
@@ -428,9 +428,9 @@ class BillingController extends Controller
         } else {
             try {
                 DB::beginTransaction();
-                if($request->finalize == 1) {
+                if ($request->finalize == 1) {
                     if (isset($request->cekDokterInterpretasi)) {
-                        if($request->cekDokterInterpretasi == 'false') {
+                        if ($request->cekDokterInterpretasi == 'false') {
                             $response = [
                                 'status' => false,
                                 'message' => 'Dokter interpretasi pada radiologi belum diisi'
@@ -464,13 +464,13 @@ class BillingController extends Controller
                                 );
                                 break;
                             case "Billing":
-                                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                        [
-                                            'status' => 'Done',
-                                            'user_id' => Auth()->user()->id
-                                        ]
-                                    );
-                                    break;
+                                LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
+                                    [
+                                        'status' => 'Done',
+                                        'user_id' => Auth()->user()->id
+                                    ]
+                                );
+                                break;
                             default:
                         }
                     }
@@ -502,7 +502,7 @@ class BillingController extends Controller
      *
      * @return mixed
      */
-    public function cetakPDF( $dataLogId, $dataPendaftaranId )
+    public function cetakPDF($dataLogId, $dataPendaftaranId)
     {
         $dataLogId = explode(",", $dataLogId);
         $logFarmasiId = LogFarmasi::where('log_pendaftaran_id', '=', $dataPendaftaranId)->where('deleted_at', '=', null)->first();
@@ -550,7 +550,7 @@ class BillingController extends Controller
                         break;
                     case 'Radiologi':
                         $dokter_interpretasi = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('dokter_id');
-                        if($dokter_interpretasi == null){
+                        if ($dokter_interpretasi == null) {
                             $information = LogRadiologi::where('log_pendaftaran_id', $dataPendaftaranId)->pluck('information');
                             try {
                                 $dokterid[] = json_decode($information[0])->dokter_interpretasi;
@@ -583,9 +583,8 @@ class BillingController extends Controller
         }
 
         foreach ($dokterid as $dokter) {
-            foreach ($dokter as $idMahasiswa=>$idDokter){
-                if ($idMahasiswa != 0)
-                {
+            foreach ($dokter as $idMahasiswa => $idDokter) {
+                if ($idMahasiswa != 0) {
                     $mahasiswaName[] = Karyawan::where('id', '=', $idMahasiswa)->pluck('name');
                 }
                 $dokterName[] = Karyawan::where('id', '=', $idDokter)->pluck('name');
@@ -621,7 +620,7 @@ class BillingController extends Controller
         // $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
         $data['logPendaftaran'] = LogPendaftaran::where('id', $request->id)->first();
         $isMhsNew = $this->checkIsMhsBaru();
-        $content = view('pages.billing.cetak_billing_pdf',compact('isMhsNew'), $data)->render();
+        $content = view('pages.billing.cetak_billing_pdf', compact('isMhsNew'), $data)->render();
         $html2pdf   = new Html2Pdf('P', 'A4', 'en');
         $html2pdf->writeHTML($content);
         $html2pdf->output();
@@ -648,8 +647,7 @@ class BillingController extends Controller
      */
     public function getDataBilling(DatatableService $datatableService, BillingRepository $billingRepository, Request $request)
     {
-        $listDataBilling = $billingRepository->getDataBilling();
-
+        $listDataBilling = $billingRepository->getDataBilling($request);
         return Datatables::of($listDataBilling)
             ->addColumn(
                 'no_rm',
@@ -774,15 +772,15 @@ class BillingController extends Controller
                 $query->where('log_status', 'Done');
             }
         )
-        ->when(
-            $request->filter_pasien,
-            function ($query2) use ($request) {
-                $query2->where('pasien_id', $request->filter_pasien);
-            }
-        )
-        ->where(DB::raw('LEFT(created_at,10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
-        ->where(DB::raw('LEFT(created_at,10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
-        ->with(['logPendaftaran', 'pasien']);
+            ->when(
+                $request->filter_pasien,
+                function ($query2) use ($request) {
+                    $query2->where('pasien_id', $request->filter_pasien);
+                }
+            )
+            ->where(DB::raw('LEFT(created_at,10)'), '>=', date('Y-m-d', strtotime($request->tanggal_awal)))
+            ->where(DB::raw('LEFT(created_at,10)'), '<=', date('Y-m-d', strtotime($request->tanggal_akhir)))
+            ->with(['logPendaftaran', 'pasien']);
 
         return Datatables::of($data)
             ->addColumn(
@@ -1086,7 +1084,7 @@ class BillingController extends Controller
 
             $data = $this->billingRepository->insertBillingBayar($request);
 
-            if($instalasiId == 2 || $instalasiId == 4){
+            if ($instalasiId == 2 || $instalasiId == 4) {
                 $this->satuSehatRepository->updateWaktuSelesai(
                     $uuid,
                     $waktuSelesai
@@ -1113,8 +1111,12 @@ class BillingController extends Controller
 
     function checkIsMhsBaru()
     {
-        $batasMhsBaru = Carbon::parse('2022-10-01');
-        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
-        return $isMhsBaru;
+        if (Auth()->user()->tipe == 'Mahasiswa') {
+            $batasMhsBaru = Carbon::parse('2022-10-01');
+            $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+            return $isMhsBaru;
+        }
+
+        return false;
     }
 }

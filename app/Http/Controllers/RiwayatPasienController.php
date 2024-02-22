@@ -44,7 +44,7 @@ class RiwayatPasienController extends Controller
                 $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
             }
         }
-        // return response()->json($data);
+
         return Datatables::of($data)
 
             ->addColumn(
