@@ -773,8 +773,8 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::BILLING:
-                    $isMhsNew = $this->checkIsMhsBaru();
-                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi', 'isMhsNew'));
+                    $isMhsNew               = $this->checkIsMhsBaru();
+                    $form[]                 = View::make('pages.billing.form_billing', compact('logPendaftaran', 'idDokterInterpretasi','isMhsNew'));
                     $riwayatPasienList[]    = $riwayatPasien;
 
                 default:
@@ -922,8 +922,12 @@ class PendaftaranController extends Controller
 
     function checkIsMhsBaru()
     {
-        $batasMhsBaru = Carbon::parse('2022-10-01');
-        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
-        return $isMhsBaru;
+        if (Auth()->user()->tipe == 'Mahasiswa') {
+            $batasMhsBaru = Carbon::parse('2022-10-01');
+            $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+            return $isMhsBaru;
+        }
+
+        return false;
     }
 }
