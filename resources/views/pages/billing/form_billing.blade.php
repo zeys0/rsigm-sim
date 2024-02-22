@@ -59,7 +59,6 @@
                                       <tfoot>
                                         <tr>
                                           <th colspan="8" class="text-right" style="font-size: 20px; font-weight: bold;">SubTotal : </th>
-                                          <!-- <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ number_format($totDiskon) }}</th> -->
                                           <th class="text-right" style="font-size: 20px; font-weight: bold;">{{ $isMhsNew ? 0 : number_format($totTarif) }}</th>
                                         </tr>
                                       </tfoot>

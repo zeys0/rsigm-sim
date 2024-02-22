@@ -1113,8 +1113,12 @@ class BillingController extends Controller
 
     function checkIsMhsBaru()
     {
-        $batasMhsBaru = Carbon::parse('2022-10-01');
-        $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
-        return $isMhsBaru;
+        if (Auth()->user()->tipe == 'Mahasiswa') {
+            $batasMhsBaru = Carbon::parse('2022-10-01');
+            $isMhsBaru = Auth()->user()->created_at && Auth()->user()->created_at != null ? Carbon::parse(Auth()->user()->created_at)->gte($batasMhsBaru) : false;
+            return $isMhsBaru;
+        }
+
+        return false;
     }
 }
