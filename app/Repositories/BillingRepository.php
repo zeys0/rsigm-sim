@@ -10,6 +10,7 @@ use App\LogDeposit;
 use App\LogTindakan;
 use App\RiwayatPasien;
 use App\Users;
+use Carbon\Carbon;
 use Symfony\Component\HttpFoundation\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
@@ -134,7 +135,7 @@ class BillingRepository
     public function getDataBilling($request)
     {
         $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
-        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $tanggalAkhir = Carbon::parse($request->tanggal_akhir)->endOfDay()->format("Y-m-d H:i:s");
 
         return DB::select(
             "SELECT lb.log_pendaftaran_id, lp.nomor_pendaftaran, lp.datetime, lb.pasien_type, mu.unit,
