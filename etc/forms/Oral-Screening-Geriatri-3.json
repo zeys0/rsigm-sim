@@ -82,6 +82,17 @@
         },
         {
           "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "sistole",
+          "unit": "mmHG"
+        },
+        {
+          "type": "selects.observation_status",
+          "label": "Status Sistole",
+          "name": "status_sistole"
+        },
+        {
+          "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
           "unit": "C"
