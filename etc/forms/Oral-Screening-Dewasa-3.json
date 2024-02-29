@@ -94,6 +94,17 @@
         },
         {
           "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG"
+        },
+        {
+          "type": "selects.observation_status",
+          "label": "Status Diastole",
+          "name": "status_diastole"
+        },
+        {
+          "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
           "unit": "C"
