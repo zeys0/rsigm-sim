@@ -164,6 +164,9 @@
                     BPJS
                   </th>
                   <th style="text-align: center; vertical-align: middle">
+                    Jenis Pasien
+                  </th>
+                  <th style="text-align: center; vertical-align: middle">
                     Instalasi
                   </th>
                   <th style="text-align: center; vertical-align: middle">
@@ -440,6 +443,9 @@
         { data: "pasien.kelamin" },
         { data: "umur" },
         { data: "sep" },
+        {
+          data: "jenis_pasien",
+        },
         {
           data: "instalasi",
           width: "200px",
