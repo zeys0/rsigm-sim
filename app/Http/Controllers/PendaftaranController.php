@@ -203,7 +203,7 @@ class PendaftaranController extends Controller
                 ->with('pasien')
                 ->with('master_instalasi');
         }
-
+        
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
                 'created_at',
@@ -277,6 +277,12 @@ class PendaftaranController extends Controller
                 'umur',
                 function ($dataPendaftaranPasien) {
                     return Carbon::parse($dataPendaftaranPasien->pasien->tanggal_lahir)->age . " tahun";
+                }
+            )
+            ->addColumn(
+                'jenis_pasien',
+                function ($dataPendaftaranPasien) {
+                    return $dataPendaftaranPasien->status_pasien;
                 }
             )
             ->addIndexColumn()
@@ -370,7 +376,8 @@ class PendaftaranController extends Controller
             $sheet->setCellValue('F' . $row, $content->pasien->kelamin);
             $sheet->setCellValue('G' . $row, Carbon::parse($content->pasien->tanggal_lahir)->age . " tahun");
             $sheet->setCellValue('H' . $row, $content->bpjsSep != null ? $content->bpjsSep->noSep : 'UMUM');
-            $sheet->setCellValue('I' . $row, $content->master_instalasi->nama);
+            $sheet->setCellValue('I' . $row, $content->status_pasien);
+            $sheet->setCellValue('J' . $row, $content->master_instalasi->nama);
             $sheet->getStyle('A' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('B' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('C' . $row)->applyFromArray($setStyle);
@@ -380,6 +387,7 @@ class PendaftaranController extends Controller
             $sheet->getStyle('G' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('H' . $row)->applyFromArray($setStyle);
             $sheet->getStyle('I' . $row)->applyFromArray($setStyle);
+            $sheet->getStyle('J' . $row)->applyFromArray($setStyle);
             $number++;
         }
 
