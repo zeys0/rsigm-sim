@@ -444,7 +444,7 @@
         { data: "umur" },
         { data: "sep" },
         {
-          data: "jenis_pasien",
+          data: "status_pasien",
         },
         {
           data: "instalasi",
