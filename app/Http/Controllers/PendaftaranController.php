@@ -203,7 +203,7 @@ class PendaftaranController extends Controller
                 ->with('pasien')
                 ->with('master_instalasi');
         }
-        
+
         return Datatables::of($dataPendaftaranPasien)
             ->addColumn(
                 'created_at',
@@ -277,12 +277,6 @@ class PendaftaranController extends Controller
                 'umur',
                 function ($dataPendaftaranPasien) {
                     return Carbon::parse($dataPendaftaranPasien->pasien->tanggal_lahir)->age . " tahun";
-                }
-            )
-            ->addColumn(
-                'jenis_pasien',
-                function ($dataPendaftaranPasien) {
-                    return $dataPendaftaranPasien->status_pasien;
                 }
             )
             ->addIndexColumn()
