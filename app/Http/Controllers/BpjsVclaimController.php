@@ -436,10 +436,10 @@ class BpjsVclaimController extends Controller
     {
         $rujukan = null;
         $sep = $this->requestGetBpjs('SEP/' . $param);
-        $datas = LogPendaftaran::where('noSep',$param)->first();
-        if($datas != null){
-            $val = LogSpesialis::where("log_pendaftaran_id", $datas->id)->first();
-            $medis = LogRekamMedis::where("log_pendaftaran_id", $datas->id)->first();
+        $dataPendaftaran = LogPendaftaran::where('noSep',$param)->first();
+        if($dataPendaftaran != null){
+            $dataSpesialis = LogSpesialis::where("log_pendaftaran_id", $dataPendaftaran->id)->first();
+            $dataRekamMedis = LogRekamMedis::where("log_pendaftaran_id", $dataPendaftaran->id)->first();
         }
         if ($sep['code'] == '200') {
             $data = $sep['data'];
@@ -455,11 +455,11 @@ class BpjsVclaimController extends Controller
                 $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nama'];
                 $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
 
-                if(isset($val) && isset($medis)) {
-                    $info = json_decode($val->information);
-                    $fisik = json_decode($medis->information);
+                if(isset($dataSpesialis) && isset($dataRekamMedis)) {
+                    $info = json_decode($dataSpesialis->information);
+                    $fisik = json_decode($dataRekamMedis->information);
 
-                    $data['anamnesa'] = isset($info->subjective) ? wordwrap($info->subjective, 30, "<br>\n", true) : '';
+                    $data['anamnesa'] = isset($info->subjective) ? wordwrap($info->subjective, 30, true) : '';
                     $data['fisik'] = isset($fisik->td, $fisik->nadi, $fisik->suhu, $fisik->bb, $fisik->tb, $fisik->kesadaran) ? $fisik->td . 'mmHg' . ' <br> ' . $fisik->nadi . 'x/menit' . ' <br> ' . $fisik->suhu . '°C' . ' <br> ' . $fisik->bb . 'kg' . ' <br> ' . $fisik->tb . 'cm' . ' <br> ' . $fisik->kesadaran . 'GCS' : '';
                     if(isset($info->icd10id)){
                         for($i=0; $i < count($info->icd10id); $i++){
@@ -481,7 +481,7 @@ class BpjsVclaimController extends Controller
             $filename = "sep_" . $data['noSep'] . ".pdf";
             $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'F4', 'en');
-            ob_end_clean();
+            // ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {
