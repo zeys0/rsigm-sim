@@ -650,6 +650,7 @@
                     <option value="Deposit">Deposit</option>
                     <option value="JKN">JKN</option>
                     <option value="Asuransi">Asuransi</option>
+                    <option value="Klaim Yayasan">Klaim Yayasan</option>
                   </select>
                 </div>
               </div>
