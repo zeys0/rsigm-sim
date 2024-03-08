@@ -439,7 +439,9 @@ class BpjsVclaimController extends Controller
         $dataPendaftaran = LogPendaftaran::where('noSep',$param)->first();
         if($dataPendaftaran != null){
             $dataSpesialis = LogSpesialis::where("log_pendaftaran_id", $dataPendaftaran->id)->first();
-            $dataRekamMedis = LogRekamMedis::where("log_pendaftaran_id", $dataPendaftaran->id)->first();
+            $dataRekamMedis = LogRekamMedis::where("log_pendaftaran_id", $dataPendaftaran->id)
+                ->where('tipe', 'Pemeriksaan Fisik')
+                ->first();
         }
         if ($sep['code'] == '200') {
             $data = $sep['data'];
@@ -467,15 +469,17 @@ class BpjsVclaimController extends Controller
                             $icd10_nama = $info->icd10nama[$i];
                         }
                     }
-                $data['primer'] = isset($icd10_code) ?  $icd10_code. ' - ' .$icd10_nama . "<br>\n" : '';
-                $data['sekunder'] = '-';
+
+                    $data['primer'] = isset($icd10_code) ?  $icd10_code. ' - ' .$icd10_nama . "<br>\n" : '';
+                    $data['sekunder'] = '-';
+
                     if(isset($info->icd9id)){
                         for($i=0; $i < count($info->icd9id); $i++){
                             $icd9_code = $info->icd9kode[$i];
                             $icd9_nama = $info->icd9nama[$i];
                         }
                     }
-                $data['terapi'] = isset($icd9_code) ? $icd9_code. ' - ' .$icd9_nama . "<br>\n" : '';
+                    $data['terapi'] = isset($icd9_code) ? $icd9_code. ' - ' .$icd9_nama . "<br>\n" : '';
                 }
             }
             $filename = "sep_" . $data['noSep'] . ".pdf";
