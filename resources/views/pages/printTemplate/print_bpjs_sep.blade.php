@@ -169,7 +169,7 @@
     </tr>
     <tr>
       <td colspan="2" class="col-body">Anamnesa :</td>
-      <td>&nbsp;</td>
+      <td style="width: 200px;">&nbsp;{!! isset($anamnesa) ? $anamnesa : '' !!}</td>
     </tr>
     <tr>
       <td colspan="2" class="col-body">
@@ -178,7 +178,7 @@
         Rangkuman <br>
         Hasilnya
       </td>
-      <td>&nbsp;</td>
+      <td>&nbsp; {!! isset($fisik) ? $fisik : '' !!}</td>
     </tr>
     <tr>
       <td class="col-body" style="width: 300px; border-right: 0px solid #FFFFFF;">
@@ -188,19 +188,19 @@
         <input type="radio" name="case" /><span>Kasus Baru</span> <br>
         <input type="radio" name="case" /><span>Kasus Lama</span>
       </td>
-      <td>&nbsp;</td>
+      <td>&nbsp;{!! isset($primer) ? $primer : '' !!}</td>
     </tr>
     <tr>
-      <td colspan="2" class="col-body">
+      <td colspan="2" class="col-body" style="width: 300px;border-right: 0px solid #FFFFFF;">
         Diagnosa Sekunder :
       </td>
-      <td>&nbsp;</td>
+      <td>&nbsp; {{ isset($sekunder) ? $sekunder : '' }}</td>
     </tr>
     <tr>
       <td colspan="2" class="col-body">
         Terapi/Tindakan :
       </td>
-      <td>&nbsp;</td>
+      <td style="width: 200px;">&nbsp; {!! isset($terapi) ? $terapi : '' !!}</td>
     </tr>
     <tr>
       <td class="col-body" style="width: 300px;">
