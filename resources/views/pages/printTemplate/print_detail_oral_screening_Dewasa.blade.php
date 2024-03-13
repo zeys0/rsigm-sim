@@ -10,14 +10,14 @@
     }
 </style>
 
-<page backbottom="7mm" backtop="33mm" backleft="5mm" >
-    <page_header >
+<page backbottom="7mm" backleft="5mm" >
+    <!-- <page_header > -->
         <table cellpadding="0" cellspacing="0">
             <tr>
                 <td style="width: 90px; ">
                     <img src="assets/img/logo.png" style="width: 90px;">
                 </td>
-                <td style="width: 650px;"> 
+                <td style="width: 650px;">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -33,26 +33,29 @@
                         </tr>
                     </table>
                 </td>
-            </tr> 
-            <tr> 
+            </tr>
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
-    </page_header>
-    <table>
-        <tr>
+    <!-- </page_header> -->
+    <!-- <table> -->
+      <!-- <tr>
+        <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
+      </tr> -->
+        <!-- <tr>
             <td>Perhatian:<br>
             ~ Harap semua penulisan dilakukan dengan keterbacaan yang jelas, benar dan lengkap.<br>
             ~ Berilah tanda centang pada kotak yang disediakan.<br>
             ~ Berilah tanda lingkar pada pilihan yang disediakan.</td>
-        </tr>
-    </table>
+        </tr> -->
+    <!-- </table> -->
     <hr>
     <table cellpadding="0" cellspacing="0" width="100%">
         <tr>
             <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
         </tr>
-        <tr><td style="text-align: center;"><p>(Dilengkapi dalam waktu 2 jam pertama pasien datang)</p></td></tr>
+        <!-- <tr><td style="text-align: center;"><p>(Dilengkapi dalam waktu 2 jam pertama pasien datang)</p></td></tr> -->
     </table>
     <hr>
     <table cellspacing="0">
@@ -90,7 +93,7 @@
         </tr>
     </table>
     <table style="margin-top: 10px;">
-        <tr> 
+        <tr>
             <td colspan="2" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">A. DOKTER</b></td>
         </tr>
         <tr>
@@ -238,7 +241,7 @@
         </tr>
     </table>
     <table style="margin-top: 10px;">
-        <tr> 
+        <tr>
             <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PEMERIKSAAN FISIK</b></td>
         </tr>
         <tr>
@@ -335,7 +338,7 @@
         </tr>
     </table>
     <table style="margin-top: 10px;">
-        <tr> 
+        <tr>
             <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PEMERIKSAAN PENUNJANG</b></td>
         </tr>
         <tr>
@@ -434,7 +437,7 @@
         </tr>
     </table>
     <table style="margin-top: 20px;">
-        <tr> 
+        <tr>
             <td colspan="2" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">B. PERAWAT</b></td>
         </tr>
         <tr>
@@ -671,12 +674,111 @@
         </tr>
     </table>
 
+    <!-- <table>
+      <tr>
+        <td colspan="4" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI:</td>
+      </tr>
+      <tr>
+        <td>Status Psikologi</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['status_psikologi_tidak_ada_masalah'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Gangguan Jiwa</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['gangguan_jiwa'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Motivasi Menerima Informasi</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['motivasi_menerima_informasi'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Status Pernikahan</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['status_pernikahan'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Riwayat Kebiasaan</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['riwayat_kebiasaan'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Jenis dan Jumlah Perhari</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['jenis_dan_jumlah_perhari'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold;">Pengkajian Spiritual</td>
+      </tr>
+      <tr>
+        <td>Kemampuan Beribadah</td>
+        <td>:</td>
+        <td>{{ $information['baligh'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Thaharah</td>
+        <td>:</td>
+        <td style="padding: 10px 0;">
+            <img src="images/{{ (isset($information['berwudhu']) && $information['berwudhu'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Berwudhu
+        </td>
+        <td style="padding: 10px 0;">
+            <img src="images/{{ (isset($information['tayamum']) && $information['tayamum'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Tayamum
+        </td>
+      </tr>
+      <tr>
+        <td>Sholat</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['berdiri'] ? 'Berdiri' : 'Duduk' }}</td>
+      </tr>
+      <tr>
+        <td>Kebiasaan Teratur Beribadah</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['kebiasaan_teratur_beribadah'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Keyakinan dan Nilai Pribadi</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['keyakinan_dan_nilai_nilai_pribadi'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Dokter yang Melakukan Perawatan</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Menolak Perawatan Hari Tertentu</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['b_menolak_perawatan_hari_tertentu'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Menolak Pulang Hari Tertentu</td>
+        <td>:</td>
+        <td colspan="2">-</td>
+      </tr>
+      <tr>
+        <td>Menolak Makanan Tertentu</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['menolak_makanan_tertentu'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Bahasa Yang Diakui</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['bahasa_yang_diakui'] ?? '-' }}</td>
+      </tr>
+      <tr>
+        <td>Ekonomi</td>
+        <td>:</td>
+        <td colspan="2">{{ $information['ekonomi'] ?? '-' }}</td>
+      </tr>
+    </table> -->
+
     <table>
-        <tr> 
-            <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI</b></td>
+        <tr>
+            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI:</td>
         </tr>
         <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">STATUS PSIKOLOGI:</td>
+          <td colspan="3">Status Psikologi</td>
         </tr>
         <tr>
             <td><img src="images/{{ (isset($information['status_psikologi_marah']) && $information['status_psikologi_marah'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Marah</td>
@@ -847,7 +949,7 @@
             <td>{{ $information['kesadaran'] ?? '-' }} GCS</td>
         </tr>
     </table>
-    <table> 
+    <table>
         <tr>
             <td colspan="6" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PEMERIKSAAN LAIN:</td>
         </tr>
@@ -973,7 +1075,7 @@
             <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
         </tr>
     </table>
-    
+
     <!-- <page_footer>
         <table>
             <tr>
