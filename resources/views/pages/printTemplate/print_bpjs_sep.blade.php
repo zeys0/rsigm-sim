@@ -168,13 +168,13 @@
       <th class="col-head" style="width: 200px;">ICD CODE</th>
     </tr>
     <tr>
-      <td colspan="2" class="col-body">Anamnesa : <br>
+      <td colspan="2" class="col-body" style="width: 200px;">Anamnesa : <br>
         {!! isset($anamnesa) ? $anamnesa : '' !!}
       </td>
       <td style="width: 200px;">&nbsp;</td>
     </tr>
     <tr>
-      <td colspan="2" class="col-body">
+      <td colspan="2" class="col-body" style="width: 200px;">
         Pemeriksaan Fisik & : <br>
         Penunjang serta <br>
         Rangkuman <br>
