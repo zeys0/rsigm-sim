@@ -470,7 +470,8 @@ class BpjsVclaimController extends Controller
                         }
                     }
 
-                    $data['primer'] = isset($icd10_code) ?  $icd10_code. ' - ' .$icd10_nama . "<br>\n" : '';
+                    $data['primer_code'] = isset($icd10_code) ?  $icd10_code . "<br>\n" : '';
+                    $data['primer_name'] = isset($icd10_code) ? $icd10_nama . "<br>\n" : '';
                     $data['sekunder'] = '-';
 
                     if(isset($info->icd9id)){
@@ -479,7 +480,8 @@ class BpjsVclaimController extends Controller
                             $icd9_nama = $info->icd9nama[$i];
                         }
                     }
-                    $data['terapi'] = isset($icd9_code) ? $icd9_code. ' - ' .$icd9_nama . "<br>\n" : '';
+                    $data['terapi_code'] = isset($icd9_code) ? $icd9_code . "<br>\n" : '';
+                    $data['terapi_name'] = isset($icd9_code) ? $icd9_nama . "<br>\n" : '';
                 }
             }
             $filename = "sep_" . $data['noSep'] . ".pdf";
