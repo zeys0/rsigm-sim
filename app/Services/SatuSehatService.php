@@ -28,43 +28,43 @@ class SatuSehatService
     {
         DB::beginTransaction();
         try {
-            if($request->nadi && $request->status_nadi || true) {
+            if($request->nadi && $request->status_nadi) {
                 $this->observationRepository->create(
                     'nadi',
-                    $request->value ?? 90,
-                    $request->status ?? 'final',
+                    $request->nadi,
+                    $request->status_nadi,
                     $request->log_pendaftaran_id
                 );
             }
-            if($request->pernafasan && $request->status_pernafasan || true) {
+            if($request->pernafasan && $request->status_pernafasan) {
                 $this->observationRepository->create(
                     'pernafasan',
-                    $request->value ?? 90,
-                    $request->status ?? 'final',
+                    $request->pernafasan,
+                    $request->status_pernafasan,
                     $request->log_pendaftaran_id
                 );
             }
-            if($request->sistole && $request->status_sistole || true) {
+            if($request->sistole && $request->status_sistole) {
                 $this->observationRepository->create(
                     'sistole',
-                    $request->value ?? 90,
-                    $request->status ?? 'final',
+                    $request->sistole,
+                    $request->status_sistole,
                     $request->log_pendaftaran_id
                 );
             }
-            if($request->diastole && $request->status_diastole || true) {
+            if($request->diastole && $request->status_diastole) {
                 $this->observationRepository->create(
                     'diastole',
-                    $request->value ?? 90,
-                    $request->status ?? 'final',
+                    $request->diastole,
+                    $request->status_diastole,
                     $request->log_pendaftaran_id
                 );
             }
-            if($request->suhu && $request->status_suhu || true) {
+            if($request->suhu && $request->status_suhu) {
                 $this->observationRepository->create(
                     'suhu',
-                    $request->value ?? 36,
-                    $request->status ?? 'final',
+                    $request->suhu,
+                    $request->status_suhu,
                     $request->log_pendaftaran_id
                 );
             }
@@ -95,7 +95,7 @@ class SatuSehatService
             $this->compositionRepository->create(
                 $request->text_diet ?? 'text diet',
                 $request->status_text_diet ?? 'additional',
-                $request->status ?? 'final',
+                $request->status_diet,
                 $request->log_pendaftaran_id
             );
 
@@ -122,9 +122,9 @@ class SatuSehatService
     {
         DB::beginTransaction();
         try {
-            if ($request->status_diagnostic || true) {
+            if ($request->status_diagnostic) {
                 $this->procedureRepository->create(
-                    $request->status_diagnostic ?? 'completed',
+                    $request->status_diagnostic,
                     $request->log_pendaftaran_id
                 );
 
