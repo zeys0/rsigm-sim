@@ -181,7 +181,7 @@
         Hasilnya <br>
         {!! isset($fisik) ? $fisik : '' !!}
       </td>
-      <td>&nbsp;</td>
+      <td>&nbsp; {!! isset($fisik) ? $fisik : '' !!}</td>
     </tr>
     <tr>
       <td class="col-body" style="width: 300px; border-right: 0px solid #FFFFFF;">
