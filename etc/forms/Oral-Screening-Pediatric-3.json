@@ -110,53 +110,10 @@
           "unit": "x/mnt"
         },
         {
-          "type": "selects.observation_status",
-          "label": "Status Nadi",
-          "name": "status_nadi"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernafasan",
-          "name": "pernafasan",
-          "unit": "/min"
-        },
-        {
-          "type": "selects.observation_status",
-          "label": "Status Pernafasan",
-          "name": "status_pernafasan"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Sistole",
-          "name": "sistole",
-          "unit": "mmHG"
-        },
-        {
-          "type": "selects.observation_status",
-          "label": "Status Sistole",
-          "name": "status_sistole"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "unit": "mmHG"
-        },
-        {
-          "type": "selects.observation_status",
-          "label": "Status Diastole",
-          "name": "status_diastole"
-        },
-        {
           "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
           "unit": "C"
-        },
-        {
-          "type": "selects.observation_status",
-          "label": "Status Suhu",
-          "name": "status_suhu"
         },
         {
           "type": "inputs.measurement",
@@ -175,11 +132,6 @@
           "label": "Kesadaran",
           "name": "kesadaran",
           "unit": "GCS"
-        },
-        {
-          "type": "selects.procedure_status",
-          "label": "Status Diagnostic",
-          "name": "status_diagnostic"
         },
         {
           "label": "Pemeriksaan Lain",
@@ -1022,7 +974,15 @@
           "type": "radios.autocount",
           "name": "total_skor_assessment",
           "label": "Total Skor",
-          "items": ["usia","jenis_kelamin","diagnosis","gangguan_kognitif","faktor_lingkungan","pembedahan_sedasi_anestasi","penggunaan_medika_mentosa"]
+          "items": [
+            "usia",
+            "jenis_kelamin",
+            "diagnosis",
+            "gangguan_kognitif",
+            "faktor_lingkungan",
+            "pembedahan_sedasi_anestasi",
+            "penggunaan_medika_mentosa"
+          ]
         },
         {
           "type": "column_title",
