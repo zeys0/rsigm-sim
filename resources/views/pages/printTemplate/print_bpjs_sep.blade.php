@@ -168,27 +168,31 @@
       <th class="col-head" style="width: 200px;">ICD CODE</th>
     </tr>
     <tr>
-      <td colspan="2" class="col-body">Anamnesa :</td>
-      <td style="width: 200px;">&nbsp;{!! isset($anamnesa) ? $anamnesa : '' !!}</td>
+      <td colspan="2" class="col-body" style="width: 200px;">Anamnesa : <br>
+        {!! isset($anamnesa) ? $anamnesa : '' !!}
+      </td>
+      <td style="width: 200px;">&nbsp;</td>
     </tr>
     <tr>
-      <td colspan="2" class="col-body">
+      <td colspan="2" class="col-body" style="width: 200px;">
         Pemeriksaan Fisik & : <br>
         Penunjang serta <br>
         Rangkuman <br>
-        Hasilnya
+        Hasilnya <br>
+        {!! isset($fisik) ? $fisik : '' !!}
       </td>
       <td>&nbsp; {!! isset($fisik) ? $fisik : '' !!}</td>
     </tr>
     <tr>
       <td class="col-body" style="width: 300px; border-right: 0px solid #FFFFFF;">
-        Diagnosa Primer :
+        Diagnosa Primer : <br>
+        {!! isset($primer_name) ? $primer_name : '' !!}
       </td>
       <td style="width: 150px; border-left: 0px solid #FFFFFF; vertical-align: top;">
         <input type="radio" name="case" /><span>Kasus Baru</span> <br>
         <input type="radio" name="case" /><span>Kasus Lama</span>
       </td>
-      <td>&nbsp;{!! isset($primer) ? $primer : '' !!}</td>
+      <td>&nbsp;{!! isset($primer_code) ? $primer_code : '' !!}</td>
     </tr>
     <tr>
       <td colspan="2" class="col-body" style="width: 300px;border-right: 0px solid #FFFFFF;">
@@ -198,9 +202,10 @@
     </tr>
     <tr>
       <td colspan="2" class="col-body">
-        Terapi/Tindakan :
+        Terapi/Tindakan :<br>
+        {!! isset($terapi_name) ? $terapi_name : '' !!}
       </td>
-      <td style="width: 200px;">&nbsp; {!! isset($terapi) ? $terapi : '' !!}</td>
+      <td style="width: 200px;">&nbsp; {!! isset($terapi_code) ? $terapi_code : '' !!}</td>
     </tr>
     <tr>
       <td class="col-body" style="width: 300px;">

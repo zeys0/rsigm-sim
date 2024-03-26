@@ -35,6 +35,29 @@
           "label": "Status Pernafasan",
           "name": "status_pernafasan"
         },
+
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "sistole",
+          "unit": "mmHG"
+        },
+        {
+          "type": "selects.observation_status",
+          "label": "Status Sistole",
+          "name": "status_sistole"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG"
+        },
+        {
+          "type": "selects.observation_status",
+          "label": "Status Diastole",
+          "name": "status_diastole"
+        },
         {
           "type": "inputs.measurement",
           "label": "Suhu",
