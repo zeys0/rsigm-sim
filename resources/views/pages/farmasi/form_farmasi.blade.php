@@ -37,47 +37,40 @@
                                                         @endphp
                                                         @foreach($dataObat as $farmasi)
                                                         <tr>
-                                                            @php
-                                                                if ($farmasi->jumlah==0) {
-                                                                    $satuan = 0;
-                                                                } else {
-                                                                    $satuan = $farmasi->harga_jual / $farmasi->jumlah;
-                                                                }
-
-                                                                $total[]  = $farmasi->harga_jual;
-                                                                $TotalObat ++ ;
-                                                            @endphp
-                                                            <input type="hidden" name="id[]" value="{{ $farmasi->id}}">
-                                                            <input type="hidden" name="riwayatPasienId" value="{{ $riwayatPasien->id }}">
-                                                            <input type="hidden" name="log_farmasi_id" value="{{ $logFarmasi->id}}">
-                                                            <input type="hidden" name="old_obat_id[]" value="{{ $farmasi->obat_id}}">
-
-                                                            <td>
-                                                                <input type="text" class="form-control input-table" disabled value="{{ $loop->iteration }}">
-                                                            </td>
-                                                            <td>
-                                                                <select name="obat_id[]" class="form-control select2obat" style="width: 100%;" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                                    <option value="{{ $farmasi->obat_id }}" selected='selected'>{{ $farmasi->nama_obat }}</option>
-                                                                </select>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" min="0" class="form-control  rupiah" name="dosis[]" value="{{ $farmasi->dosis }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" min="0" class="form-control  rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control " name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control " name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" min= "0" class="form-control  rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control  rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual)}}">
-                                                            </td>
+                                                          @php
+                                                            $total[] = $farmasi->harga_jual *  $farmasi->jumlah;
+                                                            $TotalObat ++ ;
+                                                          @endphp
+                                                          <input type="hidden" name="id[]" value="{{ $farmasi->id}}">
+                                                          <input type="hidden" name="riwayatPasienId" value="{{ $riwayatPasien->id }}">
+                                                          <input type="hidden" name="log_farmasi_id" value="{{ $logFarmasi->id}}">
+                                                          <input type="hidden" name="old_obat_id[]" value="{{ $farmasi->obat_id}}">
+                                                          <td>
+                                                            <input type="text" class="form-control input-table" disabled value="{{ $loop->iteration }}">
+                                                          </td>
+                                                          <td>
+                                                            <select name="obat_id[]" class="form-control select2obat" style="width: 100%;" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                              <option value="{{ $farmasi->obat_id }}" selected='selected'>{{ $farmasi->nama_obat }}</option>
+                                                            </select>
+                                                          </td>
+                                                          <td>
+                                                            <input type="text" min="0" class="form-control  rupiah" name="dosis[]" value="{{ $farmasi->dosis }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          </td>
+                                                          <td>
+                                                            <input type="text" min="0" class="form-control  rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          </td>
+                                                          <td>
+                                                            <input type="text" class="form-control " name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          </td>
+                                                          <td>
+                                                            <input type="text" class="form-control " name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          </td>
+                                                          <td>
+                                                            <input type="text" min= "0" class="form-control  rupiah" name="harga[]" id="harga-{{$farmasi->id}}" value="{{ number_format($farmasi->harga_jual) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          </td>
+                                                          <td>
+                                                            <input type="text" class="form-control  rupiah" name="total[]" id="total-{{$farmasi->id}}" readonly value="{{ number_format($farmasi->harga_jual * $farmasi->jumlah)}}">
+                                                          </td>
                                                         </tr>
                                                         @endforeach
                                                         <tr>
