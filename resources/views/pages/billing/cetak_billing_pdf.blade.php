@@ -154,9 +154,10 @@
             <td style="width: 140px;text-align: left; font-weight: bold; padding: 4px;">Nama Obat</td>
             <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
             <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
-            <td style="width: 115px;text-align: center; font-weight: bold; padding: 4px;">Cara<br>Pemberian</td>
-            <td style="width: 115px;text-align: center; font-weight: bold; padding: 4px;">Waktu<br>Pemberian</td>
-            <td style="width: 80px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
+            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Cara<br>Pemberian</td>
+            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Waktu<br>Pemberian</td>
+            <td style="width: 60px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
+            <td style="width: 70px;text-align: right; font-weight: bold; padding: 4px;">Total</td>
           </tr>
           @php
             $subTotal = 0;
@@ -170,13 +171,14 @@
               <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
               <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
               <td style="text-align:right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataFarmasi->harga_jual) }}</td>
+              <td style="text-align:right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataFarmasi->harga_jual * $dataFarmasi->jumlah) }}</td>
             </tr>
             @php
-              $subTotal = $subTotal + $dataFarmasi->harga_jual;
+              $subTotal = $subTotal + ( $dataFarmasi->harga_jual * $dataFarmasi->jumlah);
             @endphp
           @endforeach
           <tr>
-            <td colspan="6" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal</td>
+            <td colspan="7" style="text-align: center; font-weight: bold; padding: 5px;">SubTotal</td>
             <td style="text-align: right; font-weight: bold; padding: 5px;">{{ $isMhsNew ? 0 : number_format($subTotal) }}</td>
           </tr>
         </table>

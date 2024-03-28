@@ -235,42 +235,37 @@
                                                     </thead>
                                                     <tbody>
                                                         @foreach($logPendaftaran->logFarmasi->logFarmasiDetail as $farmasi)
-                                                            <tr>
-                                                                @php
-                                                                    if ($farmasi->harga_jual>0) {
-                                                                        $satuan     = $farmasi->harga_jual / $farmasi->jumlah;
-                                                                    } else {
-                                                                        $satuan     = 0;
-                                                                    }
-                                                                    $totalFarmasi[] = $farmasi->harga_jual;
-                                                                @endphp
-                                                                <td class="text-center">{{ $loop->iteration }}</td>
-                                                                <td>{{ $farmasi->nama_obat }}</td>
-                                                                <td>
-                                                                    <input type="hidden" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
-                                                                    {{ $farmasi->dosis }}
-                                                                </td>
-                                                                <td style="text-align: right;">
-                                                                    <input type="hidden" min="0" class="form-control input-table rupiah" name="jumlah[]"  id="jumlah-{{$farmasi->id}}"  value="{{ number_format($farmasi->jumlah) }}">
-                                                                    {{ number_format($farmasi->jumlah) }}
-                                                                </td>
-                                                                <td>
-                                                                    <input type="hidden" class="form-control input-table"  name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
-                                                                    {{ $farmasi->cara_pemberian }}
-                                                                </td>
-                                                                <td>
-                                                                    <input type="hidden" class="form-control read input-table "  name="waktu_pemberian[]"  value="{{ $farmasi->waktu_pemberian }}">
-                                                                    {{ $farmasi->waktu_pemberian }}
-                                                                </td>
-                                                                <td style="text-align: right;">
-                                                                    <input type="hidden" min="0" class="form-control rupiah input-table" name="harga[]"  id="harga-{{$farmasi->id}}" value="{{ number_format($satuan) }}">
-                                                                    {{ number_format($satuan) }}
-                                                                </td>
-                                                                <td style="text-align: right;">
-                                                                    <input type="hidden" class="form-control rupiah input-table" name="total[]" id="total-{{$farmasi->id}}"  value="{{ number_format($farmasi->harga_jual)}}">
-                                                                    {{ number_format($farmasi->harga_jual) }}
-                                                                </td>
-                                                            </tr>
+                                                          <tr>
+                                                            @php
+                                                              $totalFarmasi[] = $farmasi->harga_jual * $farmasi->jumlah;
+                                                            @endphp
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td>{{ $farmasi->nama_obat }}</td>
+                                                            <td>
+                                                              <input type="hidden" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
+                                                              {{ $farmasi->dosis }}
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                              <input type="hidden" min="0" class="form-control input-table rupiah" name="jumlah[]"  id="jumlah-{{$farmasi->id}}"  value="{{ number_format($farmasi->jumlah) }}">
+                                                              {{ number_format($farmasi->jumlah) }}
+                                                            </td>
+                                                            <td>
+                                                              <input type="hidden" class="form-control input-table"  name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
+                                                              {{ $farmasi->cara_pemberian }}
+                                                            </td>
+                                                            <td>
+                                                              <input type="hidden" class="form-control read input-table "  name="waktu_pemberian[]"  value="{{ $farmasi->waktu_pemberian }}">
+                                                              {{ $farmasi->waktu_pemberian }}
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                              <input type="hidden" min="0" class="form-control rupiah input-table" name="harga[]"  id="harga-{{$farmasi->id}}" value="{{ number_format($farmasi->harga_jual) }}">
+                                                              {{ number_format($farmasi->harga_jual) }}
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                              <input type="hidden" class="form-control rupiah input-table" name="total[]" id="total-{{$farmasi->id}}"  value="{{ number_format($farmasi->harga_jual * $farmasi->jumlah)}}">
+                                                              {{ number_format($farmasi->harga_jual * $farmasi->jumlah) }}
+                                                            </td>
+                                                          </tr>
                                                         @endforeach
                                                     </tbody>
                                                     <tfoot>
