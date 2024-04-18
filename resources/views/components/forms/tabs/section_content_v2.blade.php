@@ -15,6 +15,7 @@
       'width' => $formItem['width'] ?? null,
       'height' => $formItem['height'] ?? null,
       'image' => $formItem['image'] ?? null,
+      'required'  => isset($formItem['required']) ? true : false,
 
     ])
   @endforeach
