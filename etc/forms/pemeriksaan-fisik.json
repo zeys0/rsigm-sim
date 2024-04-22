@@ -11,86 +11,101 @@
           "type": "inputs.measurement",
           "label": "TD",
           "name": "td",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Nadi",
           "name": "nadi",
-          "unit": "x/mnt"
+          "unit": "x/mnt",
+          "required": true
         },
         {
           "type": "selects.observation_status",
           "label": "Status Nadi",
-          "name": "status_nadi"
+          "name": "status_nadi",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Pernafasan",
           "name": "pernafasan",
-          "unit": "/min"
+          "unit": "/min",
+          "required": true
         },
         {
           "type": "selects.observation_status",
           "label": "Status Pernafasan",
-          "name": "status_pernafasan"
+          "name": "status_pernafasan",
+          "required": true
         },
 
         {
           "type": "inputs.measurement",
           "label": "Sistole",
           "name": "sistole",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "required": true
         },
         {
           "type": "selects.observation_status",
           "label": "Status Sistole",
-          "name": "status_sistole"
+          "name": "status_sistole",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Diastole",
           "name": "diastole",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "required": true
         },
         {
           "type": "selects.observation_status",
           "label": "Status Diastole",
-          "name": "status_diastole"
+          "name": "status_diastole",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
-          "unit": "C"
+          "unit": "C",
+          "required": true
         },
         {
           "type": "selects.observation_status",
           "label": "Status Suhu",
-          "name": "status_suhu"
+          "name": "status_suhu",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "BB",
           "name": "bb",
-          "unit": "kg"
+          "unit": "kg",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "TB",
           "name": "tb",
-          "unit": "cm"
+          "unit": "cm",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Kesadaran",
           "name": "kesadaran",
-          "unit": "GCS"
+          "unit": "GCS",
+          "required": true
         },
         {
           "type": "selects.procedure_status",
           "label": "Status Diagnostic",
-          "name": "status_diagnostic"
+          "name": "status_diagnostic",
+          "required": true
         }
       ]
     ]
