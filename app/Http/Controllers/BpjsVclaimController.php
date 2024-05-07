@@ -35,7 +35,7 @@ class BpjsVclaimController extends Controller
         $getRujukan = $this->requestGetBpjs('Rujukan/' . $param);
         $checkPasien = null;
         if ($getRujukan['code']=="200") {
-            $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);
+            $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik'], 'pasien');
             $response   = array(
                 'status'    => true,
                 'message'   => $getRujukan['message'],
@@ -48,7 +48,7 @@ class BpjsVclaimController extends Controller
         } else {
             $getRujukan = $this->requestGetBpjs('Rujukan/RS/' . $param);
             if ($getRujukan['code']=="200") {
-                $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);
+                $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik'], 'pasien');
                 $response   = array(
                     'status'    => true,
                     'message'   => $getRujukan['message'],
@@ -74,7 +74,7 @@ class BpjsVclaimController extends Controller
                 } else {
                     $getNik = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
                     if ($getNik['code']=="200") {
-                        $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik']);
+                        $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik'], 'pasien');
                         $response   = array(
                             'status'    => true,
                             'message'   => $getNik['message'],
@@ -87,7 +87,7 @@ class BpjsVclaimController extends Controller
                     } else {
                         $getSpri = $this->requestGetBpjs('RencanaKontrol/noSuratKontrol/' . $param);
                         if ($getSpri['code']=="200") {
-                            // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
+                            // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik'], 'pasien');
                             $response   = array(
                                 'status'    => true,
                                 'message'   => $getSpri['message'],
@@ -550,9 +550,12 @@ class BpjsVclaimController extends Controller
         return response()->json($response);
     }
 
-    public function checkPasienByNik($nik)
+    public function checkPasienByNik($nik, $jenisPasien = null)
     {
         $dataPasien = Pasien::where('ktp', $nik)
+            ->when($jenisPasien != null, function($query) use ($jenisPasien) {
+                $query->where('pasien_type', $jenisPasien);
+            })
             ->with(['ras', 'pasien_jenis', 'pasien_pendidikan', 'pasien_pekerjaan'])
             ->first();
         return $dataPasien;
