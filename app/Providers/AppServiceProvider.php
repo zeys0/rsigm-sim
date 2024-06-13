@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\MasterTarif;
-use App\MasterTindakan;
 use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\MahasiswaRepository;
@@ -16,9 +15,10 @@ use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 use App\PasienJenis;
-use App\Repositories\IcdRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,13 +39,19 @@ class AppServiceProvider extends ServiceProvider
         MasterDataRepository $masterDataRepository,
         MasterObatRepository $masterObatRepository,
         MasterJenisTarifRepository $masterJenisTarifRepository,
-        SidebarAuthRepository $sidebarAuthRepository,
-        IcdRepository $icdRepository
+        SidebarAuthRepository $sidebarAuthRepository
     ) {
         if(env('FORCE_HTTPS', true)==true) {
             // URL::forceScheme('https');
             $this->app['request']->server->set('HTTPS', true);
         }
+
+        DB::listen(function ($query) {
+            Log::channel('logDB')->info($query->time . ' milliseconds', [
+                "latency" => $query->time,
+                "query" => $query->sql
+            ]);
+        });
 
         View::composer(
             'components.forms.selects.dokter',
@@ -248,9 +254,6 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.tindakan.form_tindakan_lab_dental_rujukan',
             function ($view) {
-                // $listTindakan = MasterTindakan::whereHas('masterTarif', function($masterTarif) {
-                //     $masterTarif->where('lab_cost', '>', 0);
-                // })
                 $listTindakan = MasterTarif::where('lab_cost', '>', 0)->get();
                 $view->with('listTindakan', $listTindakan);
             }
