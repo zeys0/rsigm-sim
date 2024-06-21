@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 use App\PasienJenis;
 
@@ -194,22 +195,21 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(
             'components.admin.sidebar',
-            function ($view) use ($sidebarAuthRepository) {
-                Log::channel('logDB')->info('Before Rendering Sidebar');
-                $view->with('userMenuList',  $sidebarAuthRepository->getUsersMenu(Auth::id()));
+            function ($view) {
+                $view->with('userMenuList', Session::get('sidebarMenu'));
             }
         );
 
-        View::composer(
-            'components.admin.sidebar',
-            function ($view) use ($sidebarAuthRepository) {
-                foreach ($view->getData()['userMenuList'] as $users_menu_id) {
-                    Log::channel('logDB')->info('Before Rendering Sidebar Sub Menu');
-                    $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
-                }
-                $view->with('userSubMenuList', $dataUserMenuId);
-            }
-        );
+        // View::composer(
+        //     'components.admin.sidebar',
+        //     function ($view) use ($sidebarAuthRepository) {
+        //         foreach ($view->getData()['userMenuList'] as $users_menu_id) {
+        //             Log::channel('logDB')->info('Before Rendering Sidebar Sub Menu');
+        //             $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
+        //         }
+        //         $view->with('userSubMenuList', $dataUserMenuId);
+        //     }
+        // );
 
         View::composer(
             'components.forms.selects.obat',

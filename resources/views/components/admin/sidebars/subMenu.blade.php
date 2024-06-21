@@ -8,8 +8,8 @@
         <ul class="nav nav-collapse">
             @foreach($childs as $child)
             <li>
-                <a href="{{ $child->users_menu->menu_link }}">
-                    <span class="sub-item">{{ $child->users_menu->menu_name }}</span>
+                <a href="{{ $child->menu_link }}">
+                    <span class="sub-item">{{ $child->menu_name }}</span>
                 </a>
             </li>
             @endforeach
