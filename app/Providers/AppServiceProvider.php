@@ -195,6 +195,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
+                Log::channel('logDB')->info('Before Rendering Sidebar');
                 $view->with('userMenuList',  $sidebarAuthRepository->getUsersMenu(Auth::id()));
             }
         );
@@ -203,6 +204,7 @@ class AppServiceProvider extends ServiceProvider
             'components.admin.sidebar',
             function ($view) use ($sidebarAuthRepository) {
                 foreach ($view->getData()['userMenuList'] as $users_menu_id) {
+                    Log::channel('logDB')->info('Before Rendering Sidebar Sub Menu');
                     $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
                 }
                 $view->with('userSubMenuList', $dataUserMenuId);
