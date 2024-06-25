@@ -21,10 +21,16 @@ class AksesMenuMiddleware
         $getAccess      = 0;
         $listAksesMenu  = Session::get('sidebarMenu');
 
-        foreach ($listAksesMenu as $listAksesMenu) {
-            if (strpos($currentPath, (url("/") . $listAksesMenu->menu_link)) !== false) {
+        foreach ($listAksesMenu as $aksesMenu) {
+            if (strpos($currentPath, (url("/") . $aksesMenu->menu_link)) !== false) {
                 $getAccess++;
             }
+
+            foreach ($aksesMenu->usersMenuSub as $aksesSubMenu) {
+                if (strpos($currentPath, (url("/") . $aksesSubMenu->menu_link)) !== false) {
+                    $getAccess++;
+                }
+            };
         };
 
         if ($getAccess==0) {
