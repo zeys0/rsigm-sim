@@ -89,6 +89,12 @@ return [
             'driver' => 'errorlog',
             'level' => 'debug',
         ],
+
+        'logDB' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/db_access_' . date('Ymd') .'.log'),
+            'level' => 'debug',
+        ],
     ],
 
 ];

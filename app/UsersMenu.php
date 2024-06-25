@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class UsersMenu extends Model
 {
@@ -24,11 +25,24 @@ class UsersMenu extends Model
 
     public function users_groups_get_menu()
     {
-        return $this->hasMany('App\UsersGroupsGetMenu', 'id', 'users_groups_id');
+        return $this->hasMany('App\UsersGroupsGetMenu', 'users_menu_id', 'id');
     }
 
     public function users()
     {
         return $this->hasMany('App\Users', 'id', 'users_groups_id');
+    }
+
+    public function usersMenuSub()
+    {
+        return $this->hasMany('App\UsersMenu', 'menu_is_main', 'id')
+            ->whereHas(
+                'users_groups_get_menu',
+                function($query) {
+                    $query->where('users_groups_id', '=', Auth::user()->users_groups_id);
+                    $query->where('deleted_at', '=', null);
+                }
+            )
+            ->orderBy('menu_sort', 'asc');
     }
 }

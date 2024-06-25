@@ -30,11 +30,11 @@ class UsersGroups extends Model
         return $this->hasMany('App\UsersGroupsGetMenu', 'id', 'users_groups_id');
     }
 
-    public function users_groups_menu_default() 
+    public function users_groups_menu_default()
     {
         return $this->belongsTo('App\UsersGroupsGetMenu', 'id', 'users_groups_id')
             ->whereHas(
-                'users_menu', 
+                'users_menu',
                 function ($query) {
                     $query->where('menu_is_main', '=', 0);
                     $query->where('menu_sort', '=', 0);
