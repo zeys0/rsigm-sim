@@ -188,7 +188,6 @@ Route::group(
             function () {
 
                 Route::get('home', 'HomeController@index');
-                Route::get('testForm', 'PendaftaranController@testForm');
 
                 Route::prefix('satusehat')->group(
                     function () {
