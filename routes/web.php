@@ -183,6 +183,9 @@ Route::group(
             }
         );
 
+
+        Route::get('pendaftaran/{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
@@ -564,7 +567,7 @@ Route::group(
                         Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
                         Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
                         Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
-                        Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
+                        // Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
                         Route::post('billing/update', 'BillingController@saveBillingData');
                         Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
                         Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
