@@ -48,10 +48,12 @@ class AppServiceProvider extends ServiceProvider
         }
 
         DB::listen(function ($query) {
-            Log::channel('logDB')->info($query->time . ' milliseconds', [
-                "latency" => $query->time,
-                "query" => $query->sql
-            ]);
+            if ($query->time>100) {
+                Log::channel('logDB')->info($query->time . ' milliseconds', [
+                    "latency" => $query->time,
+                    "query" => $query->sql
+                ]);
+            }
         });
 
         View::composer(
