@@ -30,8 +30,7 @@ RUN docker-php-ext-configure gd \
     --with-png-dir \
     --with-zlib-dir \
     --with-xpm-dir \
-    --with-freetype-dir \
-    --enable-gd-native-ttf
+    --with-freetype-dir
 
 RUN docker-php-ext-install gd
 
