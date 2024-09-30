@@ -12,9 +12,8 @@
         "ext-json": "*",
         "barryvdh/laravel-cors": "*",
         "doctrine/dbal": "^2.10",
-        "fideloper/proxy": "^4.0",
         "intervention/image": "^2.5",
-        "laravel/framework": "9.*",
+        "laravel/framework": "10.*",
         "laravel/socialite": "*",
         "laravel/tinker": "*",
         "laravel/ui": "*",
@@ -24,8 +23,8 @@
         "riskihajar/terbilang": "^1.2",
         "spatie/laravel-permission": "*",
         "spipu/html2pdf": "^5.2",
-        "tymon/jwt-auth": "dev-develop",
-        "yajra/laravel-datatables-oracle": "~9.0"
+        "tymon/jwt-auth": "*",
+        "yajra/laravel-datatables-oracle": "*"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.6",
