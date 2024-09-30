@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 class LogRadiologi extends Model
 {
@@ -50,7 +51,7 @@ class LogRadiologi extends Model
 
     public function getDatetime()
     {
-        return $this->datetime->format('d M Y');
+        return Carbon::parse($this->datetime)->format('d M Y');
     }
 }
 
