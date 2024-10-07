@@ -1,8 +1,14 @@
-<div class="form-group form-inline form-check mb-3">
+<div class="form-group form-inline form-check">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD10' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
     <select id="icd10select" name="icd10select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
     </select>
+  </div>
+</div>
+<div class="form-group form-inline form-check mb-3">
+  <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+  <div class="col-md-8">
+    <textarea name="assesment_freetext" id="assesment_freetext" rows="3" class="form-control input-full" placeholder="Assesment">{{ (isset($data['assesment_freetext']) ? $data['assesment_freetext'] : '') }}</textarea>
   </div>
 </div>
 <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">

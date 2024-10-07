@@ -42,6 +42,7 @@
           [
             'label' => $formItem['label'] ?? null,
             'required' => isset($formItem['required']) ? true : false,
+            'data' => $data,
           ]
         )
         @break
@@ -51,6 +52,7 @@
           [
             'label' => $formItem['label'] ?? null,
             'required' => isset($formItem['required']) ? true : false,
+            'data' => $data,
           ]
         )
         @break
