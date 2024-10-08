@@ -71,6 +71,11 @@
           "type": "info_clinical_status",
           "label": "info_clinical_status",
           "name": "info_clinical_status"
+        },
+        {
+          "type": "button",
+          "label": "Cetak CPPT",
+          "name": "cppt_klinik_integrasi"
         }
       ]
     ]
