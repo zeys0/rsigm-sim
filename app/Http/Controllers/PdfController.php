@@ -23,7 +23,7 @@ class PdfController extends Controller
         // Code Here
     }
 
-    public function cpptKlinikIntegrasi($idPendaftaran)
+    public function cpptKlinikIntegrasi($idPendaftaran, $namaFile)
     {
         $template = 'pdf.pdf_cppt_klinik_integrasi';
         $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
