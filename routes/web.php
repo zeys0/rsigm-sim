@@ -151,6 +151,7 @@ Route::group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+                Route::post('count10PenyakitBesar', 'DashboardController@sepuluhPenyakitBesar');
             }
         );
 
