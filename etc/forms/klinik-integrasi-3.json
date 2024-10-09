@@ -42,13 +42,31 @@
         },
         {
           "type": "icd10",
-          "label": "Assesment",
+          "label": "Assesment/Diagnosa",
           "name": "assesment"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosa Utama",
+          "name": "assesment_freetext",
+          "placeholder": "Diagnosa Utama Free Text"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosa Tambahan",
+          "name": "assesment_freetext_2",
+          "placeholder": "Diagnosa Tambahan Free Text"
         },
         {
           "type": "icd9",
           "label": "Planning",
           "name": "planning"
+        },
+        {
+          "type": "textarea",
+          "label": "Planning",
+          "name": "planning_freetext",
+          "placeholder": "Planning Free Text"
         },
         {
           "type": "textarea",
