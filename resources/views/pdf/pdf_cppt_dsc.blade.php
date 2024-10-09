@@ -39,42 +39,27 @@
     vertical-align: bottom;
   }
 </style>
-<page backbottom="5mm" backtop="40mm" style="font-size: 14px;">
+<page backbottom="5mm" backtop="25mm" style="font-size: 14px;">
   <page_header>
     <table cellpadding="0" cellspacing="0">
       <tr>
-        <td style="width: 90px; ">
-          <img src="assets/img/logo.png" style="width: 90px; margin: 10px;">
+        <td style="width: 200px; ">
+          <img src="assets/img/logo_rsi.png" style="width: 200px; margin: 10px;">
         </td>
-        <td style="width: 630px; ">
+        <td style="width: 480px; ">
           <table>
             <tr>
-              <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 18px;">
-                RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG
+              <td style="text-align: center; width: 480px; font-weight: bold; font-size: 18px;">
+                Catatan Perkembangan Pasien Terintegrasi
               </td>
             </tr>
             <tr>
-              <td style="text-align: center; width: 630px; font-weight: bold; color:#059555; font-size: 18px; ">
-                UNIVERSITAS ISLAM SULTAN AGUNG (UNISSULA)
-              </td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 630px; font-size: 16px;">
-                JL. Raya Kaligawe Km.4 50112 Telp. (024) 6581803
-              </td>
-            </tr>
-            <tr>
-              <td style="text-align: center; width: 630px; font-size: 14px;">
-                email : <u style="color: blue;">rsigm@unissula.ac.id</u>  web : rsigm.unissula.ac.id
+              <td style="text-align: center; width: 480px; font-weight: bold; font-size: 18px;">
+                RSIGM Sultan Agung Semarang
               </td>
             </tr>
           </table>
         </td>
-      </tr>
-    </table>
-    <table style="margin-bottom: 10px;">
-      <tr>
-        <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 690px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
       </tr>
     </table>
   </page_header>
@@ -167,29 +152,64 @@
     <tr>
       <td style="width: 430px; padding: 4px 10px;">
         Diagnosa Primer :<br>
+        @foreach($data->icd10 as $icd10)
+          @if($icd10->tipe_icd10 == 'primer')
+            <div style="text-align: justify; padding-left: 10px;">
+              {{ $icd10->nama_icd10 }}<br>
+            </div>
+          @endif
+        @endforeach
         <div style="text-align: justify; padding-left: 10px;">
           {{ $data->informationDsc->assesment_freetext ?? '' }}
         </div>
       </td>
-      <td style="width: 200px; padding: 4px;"></td>
+      <td style="width: 200px; padding: 4px; text-align: center;">
+        @foreach($data->icd10 as $icd10)
+          @if($icd10->tipe_icd10 == 'primer')
+            <b>{{ $icd10->kode_icd10 }}</b>
+          @endif
+        @endforeach
+      </td>
     </tr>
     <tr>
       <td style="width: 430px; padding: 4px 10px;">
         Diagnosa Sekunder :<br>
+        @foreach($data->icd10 as $icd10)
+          @if($icd10->tipe_icd10 == 'sekunder')
+            <div style="text-align: justify; padding-left: 10px;">
+              {{ $icd10->nama_icd10 }}<br>
+            </div>
+          @endif
+        @endforeach
         <div style="text-align: justify; padding-left: 10px;">
-          {{ $data->informationDsc->assesment_freetext_2 }}
+          {{ $data->informationDsc->assesment_freetext_2 ?? '' }}
         </div>
       </td>
-      <td style="width: 200px; padding: 4px;"></td>
+      <td style="width: 200px; padding: 4px; text-align: center;">
+        @foreach($data->icd10 as $icd10)
+          @if($icd10->tipe_icd10 == 'sekunder')
+            <b>{{ $icd10->kode_icd10 }}</b>
+          @endif
+        @endforeach
+      </td>
     </tr>
     <tr>
       <td style="width: 430px; padding: 4px 10px;">
         Terapi/Tindakan :<br>
+        @foreach($data->icd9 as $icd9)
+          <div style="text-align: justify; padding-left: 10px;">
+            {{ $icd9->nama_icd9 }}<br>
+          </div>
+        @endforeach
         <div style="text-align: justify; padding-left: 10px;">
-          {{ $data->informationDsc->planning_freetext }}
+          {{ $data->informationDsc->planning_freetext ?? '' }}
         </div>
       </td>
-      <td style="width: 200px; padding: 4px;"></td>
+      <td style="width: 200px; padding: 4px; text-align: center;">
+        @foreach($data->icd9 as $icd9)
+          <b>{{ $icd9->kode_icd9 }}</b><br>
+        @endforeach
+      </td>
     </tr>
     <tr>
       <td style="width: 430px; padding: 4px 10px;"></td>
