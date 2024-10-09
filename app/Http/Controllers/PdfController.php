@@ -25,12 +25,14 @@ class PdfController extends Controller
 
     public function cpptKlinikIntegrasi($idPendaftaran)
     {
-        $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
         $template = 'pdf.pdf_cppt_klinik_integrasi';
-
+        $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
         $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']->printedBy = Auth::user()->name;
         $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+
+        $data['data']->informationKlinikIntegrasi = json_decode($data['data']->log_klinik_integrasi->information);
+
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
         ob_end_clean();

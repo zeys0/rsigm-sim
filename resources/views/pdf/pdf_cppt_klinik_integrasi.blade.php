@@ -163,27 +163,33 @@
   <div class="content">
     <div class="content-title">SUBJECTIVE</div>
     <div class="content-value">
-      px ingin mencabutkan giginya yang sisa akar dan berlubang
+      {{ $data->informationKlinikIntegrasi->subjective }}
     </div>
   </div>
   <div class="content">
     <div class="content-title">OBJECTIVE</div>
     <div class="content-value">
-      gigi 38 sisa akar, gigi 36 karies p[rofunda, goyang derajat 2
+      {{ $data->informationKlinikIntegrasi->objective }}
     </div>
   </div>
   <div class="content">
     <div class="content-title">ASSESMENT/DIAGNOSA</div>
     <div class="content-value">
-      A04.0 Enteropathogenic Escherichia coli infection<br>
-      Diagnosa Free Text muncul disini
+      @foreach($data->icd10 as $icd10)
+        <b>{{ $icd10->kode_icd10 }}</b> - {{ $icd10->nama_icd10 }}<br>
+      @endforeach
+      <br>
+      {{ $data->informationKlinikIntegrasi->assesment_freetext }}
     </div>
   </div>
   <div class="content">
     <div class="content-title">PLANNING</div>
     <div class="content-value">
-      A04.0 Enteropathogenic Escherichia coli infection<br>
-      Planning Free Text muncul disini
+      @foreach($data->icd9 as $icd9)
+        <b>{{ $icd9->kode_icd9 }}</b> - {{ $icd9->nama_icd9 }}<br>
+      @endforeach
+      <br>
+      {{ $data->informationKlinikIntegrasi->planning_freetext }}
     </div>
   </div>
 
