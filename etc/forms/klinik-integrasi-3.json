@@ -75,7 +75,8 @@
         {
           "type": "button",
           "label": "Cetak CPPT",
-          "name": "cppt_klinik_integrasi"
+          "name": "cppt_klinik_integrasi",
+          "url":"/pdf/cpptKlinikIntegrasi/"
         }
       ]
     ]
