@@ -39,7 +39,7 @@
     vertical-align: bottom;
   }
 </style>
-<page backbottom="7mm" backtop="40mm" backleft="5mm" style="font-size: 14px;">
+<page backbottom="5mm" backtop="40mm" style="font-size: 14px;">
   <page_header>
     <table cellpadding="0" cellspacing="0">
       <tr>
@@ -74,12 +74,11 @@
     </table>
     <table style="margin-bottom: 10px;">
       <tr>
-        <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 5px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
+        <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 690px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
       </tr>
     </table>
   </page_header>
-
-  <table>
+  <table style="margin-left: 20px;">
     <tr>
       <td>Perhatian:</td>
     </tr>
