@@ -42,7 +42,7 @@ class PasienRepository
                 'pasien_type' => $request->pasienType,
                 'nomor_rm' => $this->createNewNomorRm(),
                 'alamat' => $request->alamat,
-                'agama' => $request->agama,
+                'agama' => (!empty($request->custom_agama) ? $request->custom_agama : $request->agama),
                 'golongan_darah' => $request->golongan_darah,
                 'tanggal_lahir' => date('Y-m-d', strtotime($request->tanggal_lahir)),
                 'kelamin' => $request->kelamin,

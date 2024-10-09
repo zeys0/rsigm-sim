@@ -174,18 +174,26 @@
         </div>
       </div>
     </div>
-    <div class="form-group form-inline">
-      <label class="col-md-4 col-form-label" style="text-align: left;">Agama</label>
+    <div class="form-group form-inline form-pasien-baru">
+      <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Agama</label>
       <div class="col-md-8 p-0">
-        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-          <option value="Islam" selected>Islam</option>
-          <option value="Kristen">Kristen</option>
-          <option value="Khatolik">Khatolik</option>
-          <option value="Hindu">Hindu</option>
-          <option value="Budha">Budha</option>
-        </select>
+          <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+              <option value="Islam" selected>Islam</option>
+              <option value="Kristen">Kristen</option>
+              <option value="Khatolik">Khatolik</option>
+              <option value="Hindu">Hindu</option>
+              <option value="Budha">Budha</option>
+              <option value="Khonghucu">Khonghucu</option>
+              <option value="Lainnya">Lainnya</option>
+          </select>
       </div>
-    </div>
+  </div>
+  <div class="form-group form-inline form-pasien-baru" id="custom-religion-group" >
+      <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Agama (Custom)</label>
+      <div class="col-md-8 p-0">
+          <input type="text" id="custom_agama" name="custom_agama" class="form-control input-full" placeholder="Masukkan Agama">
+      </div>
+  </div>
   </div>
   <div class="col-md-6">
     <div class="form-group form-inline">
@@ -287,4 +295,19 @@
     </div>
   </div>
 </div>
+
+@push('javascript')
+
+<script type="text/javascript">
+  $('#agama').on('change', function() {
+    if ($(this).val() === 'Lainnya') {
+        $('#custom-religion-group').show(); // Show custom religion input
+    } else {
+        $('#custom-religion-group').hide(); // Hide custom religion input
+        $('#custom_agama').val(''); // Clear custom religion input
+    }
+});
+</script>
+@endpush
+
 @endif
