@@ -1,8 +1,8 @@
 <style>
   .content {
     width: 100%;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: 8px;
+    margin-bottom: 8px;
   }
 
   .content-title {
@@ -26,7 +26,7 @@
 
   .box-title {
     width: 100px;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: bold;
     text-align: center;
     margin-top: 5px;
@@ -34,7 +34,7 @@
 
   .box-content {
     width: 100px;
-    height: 70px;
+    height: 60px;
     text-align: center;
     vertical-align: bottom;
   }
@@ -107,7 +107,7 @@
           <tr>
             <td style="width: 110px; font-weight: bold; vertical-align: top;">Nama Pasien</td>
             <td style="width: 10px; vertical-align: top;">:</td>
-            <td style="width: 250px; vertical-align: top;">{{ $data->pasien->nama }}</td>
+            <td style="width: 250px; vertical-align: top;">{{ $data->inisialPasien }}</td>
           </tr>
           <tr>
             <td style="width: 110px; font-weight: bold; vertical-align: top;">NIK</td>
@@ -129,22 +129,17 @@
       <td style="width: 350px; vertical-align: top;">
         <table cellpadding="0" cellspacing="0">
           <tr>
-            <td style="width: 110px; font-weight: bold; vertical-align: top;">No. Pendaftaran</td>
-            <td style="width: 10px; vertical-align: top;">:</td>
-            <td style="width: 250px; vertical-align: top;">{{ $data->nomor_pendaftaran }}</td>
-          </tr>
-          <tr>
             <td style="width: 110px; font-weight: bold; vertical-align: top;">Tgl. Kunjungan</td>
             <td style="width: 10px; vertical-align: top;">:</td>
             <td style="width: 250px; vertical-align: top;">{{ Carbon\Carbon::create(date('Y-m-d', strtotime($data->datetime)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
           </tr>
           <tr>
-            <td style="width: 110px; font-weight: bold; vertical-align: top;">Nama DGM</td>
+            <td style="width: 110px; font-weight: bold; vertical-align: top;">Mahasiswa</td>
             <td style="width: 10px; vertical-align: top;">:</td>
             <td style="width: 250px; vertical-align: top;">{{ $data->log_klinik_integrasi->mahasiswa->name }}</td>
           </tr>
           <tr>
-            <td style="width: 110px; font-weight: bold; vertical-align: top;">Nama DPJP</td>
+            <td style="width: 110px; font-weight: bold; vertical-align: top;">Nama Dokter</td>
             <td style="width: 10px; vertical-align: top;">:</td>
             <td style="width: 250px; vertical-align: top;">{{ ($data->log_klinik_integrasi->dokter != null ?  $data->log_klinik_integrasi->dokter->name : '~')}}</td>
           </tr>
@@ -157,29 +152,41 @@
       </td>
     </tr>
   </table>
-  <div style="width: 100%; background-color:#009b4d; color: white; font-size: 16px; font-weight: bold; margin: 15px 0px; padding: 10px;">
+  <div style="width: 100%; background-color:#009b4d; color: white; font-size: 16px; font-weight: bold; margin: 10px 0px; padding: 10px;">
     A. SOAP
   </div>
   <div class="content">
     <div class="content-title">SUBJECTIVE</div>
     <div class="content-value">
-      {{ $data->informationKlinikIntegrasi->subjective }}
+      {{ $data->informationKlinikIntegrasi->subjective ?? '' }}
     </div>
   </div>
   <div class="content">
     <div class="content-title">OBJECTIVE</div>
     <div class="content-value">
-      {{ $data->informationKlinikIntegrasi->objective }}
+      {{ $data->informationKlinikIntegrasi->objective ?? '' }}
     </div>
   </div>
   <div class="content">
-    <div class="content-title">ASSESMENT/DIAGNOSA</div>
+    <div class="content-title">DIAGNOSA PRIMER</div>
     <div class="content-value">
       @foreach($data->icd10 as $icd10)
-        <b>{{ $icd10->kode_icd10 }}</b> - {{ $icd10->nama_icd10 }}<br>
+        @if($icd10->tipe_icd10 == 'primer')
+          <b>{{ $icd10->kode_icd10 }}</b> - {{ $icd10->nama_icd10 }}<br>
+        @endif
       @endforeach
-      <br>
-      {{ $data->informationKlinikIntegrasi->assesment_freetext }}
+      {{ $data->informationKlinikIntegrasi->assesment_freetext ?? '' }}
+    </div>
+  </div>
+  <div class="content">
+    <div class="content-title">DIAGNOSA SEKUNDER</div>
+    <div class="content-value">
+      @foreach($data->icd10 as $icd10)
+        @if($icd10->tipe_icd10 == 'sekunder')
+          <b>{{ $icd10->kode_icd10 }}</b> - {{ $icd10->nama_icd10 }}<br>
+        @endif
+      @endforeach
+      {{ $data->informationKlinikIntegrasi->assesment_freetext_2 ?? '' }}
     </div>
   </div>
   <div class="content">
@@ -188,21 +195,43 @@
       @foreach($data->icd9 as $icd9)
         <b>{{ $icd9->kode_icd9 }}</b> - {{ $icd9->nama_icd9 }}<br>
       @endforeach
-      <br>
-      {{ $data->informationKlinikIntegrasi->planning_freetext }}
+      {{ $data->informationKlinikIntegrasi->planning_freetext ?? '' }}
     </div>
   </div>
 
   <table style="margin-top: 10px;">
     <tr>
-      <td class="box-ttd">
-        <div class="box-title">[  ] OK 1</div>
-        <div class="box-content">Paraf DPJP</div>
-      </td>
-      <td class="box-ttd">
-        <div class="box-title">[  ] OK 2</div>
-        <div class="box-content">Paraf DPJP</div>
-      </td>
+      @if(($data->informationKlinikIntegrasi->persetujuan_klinik_integrasi_ok1 ?? '') == 'on')
+        <td class="box-ttd">
+          <div class="box-title">
+            <img src="images/check.png" style="width: 15px; margin-right: 5px;">OK 1
+          </div>
+          <div class="box-content">Paraf DPJP</div>
+        </td>
+      @else
+        <td class="box-ttd">
+          <div class="box-title">
+            <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">OK 1
+          </div>
+          <div class="box-content">Paraf DPJP</div>
+        </td>
+      @endif
+
+      @if(($data->informationKlinikIntegrasi->persetujuan_klinik_integrasi_ok2 ?? '') == 'on')
+        <td class="box-ttd">
+          <div class="box-title">
+            <img src="images/check.png" style="width: 15px; margin-right: 5px;">OK 2
+          </div>
+          <div class="box-content">Paraf DPJP</div>
+        </td>
+      @else
+        <td class="box-ttd">
+          <div class="box-title">
+            <img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">OK 2
+          </div>
+          <div class="box-content">Paraf DPJP</div>
+        </td>
+      @endif
     </tr>
   </table>
   <page_footer>

@@ -30,13 +30,37 @@ class PdfController extends Controller
         $data['dataDetail'] = json_decode($data['data']->information);
         $data['data']->printedBy = Auth::user()->name;
         $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
-
         $data['data']->informationKlinikIntegrasi = json_decode($data['data']->log_klinik_integrasi->information);
+        $data['data']->inisialPasien = $this->getInitialPasien($data['data']->pasien->nama);
+        $content = view($template, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
+    public function cpptDsc($idPendaftaran, $namaFile)
+    {
+        $template = 'pdf.pdf_cppt_dsc';
+        $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy = Auth::user()->name;
+        $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->informationDsc = json_decode($data['data']->log_spesialis[0]->information);
 
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
+    }
+
+    function getInitialPasien($pasien) {
+        $initials = explode(' ', $pasien);
+        $initials = array_map(function($word) {
+            return strtoupper($word[0]);
+        }, $initials);
+        $initials = implode('', $initials);
+        return $initials;
     }
 }
