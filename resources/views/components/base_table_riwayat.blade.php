@@ -13,6 +13,7 @@
             <th>Planning</th>
             <th>Keterangan</th>
             <th>Radiologi</th>
+            <th>Resep</th>
             <th class="text-center"><i class='icon-grid'></i></th>
         </thead>
     </table>
@@ -74,6 +75,10 @@
                 },
                 {
                     data: 'radiologi',
+                    class: 'text-center'
+                },
+                {
+                    data: 'resep',
                     class: 'text-center'
                 },
                 {

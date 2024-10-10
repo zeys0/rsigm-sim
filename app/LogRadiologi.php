@@ -52,5 +52,10 @@ class LogRadiologi extends Model
     {
         return $this->datetime->format('d M Y');
     }
+
+    public function radiologiImages()
+    {
+        return $this->hasMany('App\RadiologiImage', 'id', 'log_radiologi_id');
+    }
 }
 

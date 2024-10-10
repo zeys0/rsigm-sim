@@ -99,6 +99,11 @@ class LogPendaftaran extends Model
         return $this->belongsTo('App\LogFarmasi', 'id', 'log_pendaftaran_id');
     }
 
+    public function logResep()
+    {
+        return $this->belongsTo('App\LogResep', 'id', 'log_pendaftaran_id');
+    }
+
     public function logBilling()
     {
         return $this->belongsTo('App\LogBilling', 'id', 'log_pendaftaran_id');

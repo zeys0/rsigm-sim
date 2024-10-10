@@ -96,10 +96,23 @@ class RiwayatPasienController extends Controller
             ->addColumn(
                 'radiologi',
                 function ($data) {
-                    $result = 'Tidak';
-                    foreach($data->riwayat_pasien as $radiologi){
-                        if($radiologi->log_type == 'Radiologi'){
-                            $result = 'Ya';
+                    $result = '';
+                    foreach($data->log_radiologi as $radiologi) {
+                        foreach($radiologi->radiologiImages as $image) {
+                            $result .= 'File : '. $image->image . '<br>';
+                        }
+                    }
+
+                    return $result;
+                }
+            )
+            ->addColumn(
+                'resep',
+                function ($data) {
+                    $result = '';
+                    if (isset($data->logResep->resep_detail)) {
+                        foreach ($data->logResep->resep_detail as $resepDetail){
+                            $result .= $resepDetail->nama_obat . '<br>';
                         }
                     }
 
