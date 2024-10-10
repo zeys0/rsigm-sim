@@ -58,6 +58,12 @@ class LogResepRepository
         return $checkAvailable;
     }
 
+    public function getDataObat($log_resep_id)
+    {
+        $getResepObat = LogResepDetail::where('log_resep_id', $log_resep_id)->get();
+        return $getResepObat;
+    }
+
     public function createLogResepDetail($idResep, Request $request)
     {
         $idObat             = $request->id_obat;
