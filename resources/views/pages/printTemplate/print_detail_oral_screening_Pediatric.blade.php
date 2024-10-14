@@ -17,7 +17,7 @@
                 <td style="width: 90px; ">
                     <img src="assets/img/logo.png" style="width: 90px;">
                 </td>
-                <td style="width: 650px;"> 
+                <td style="width: 650px;">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -33,8 +33,8 @@
                         </tr>
                     </table>
                 </td>
-            </tr> 
-            <tr> 
+            </tr>
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
@@ -90,7 +90,7 @@
         </tr>
     </table>
     <table style="margin-top: 10px;">
-        <tr> 
+        <tr>
             <td colspan="2" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">A. DOKTER</b></td>
         </tr>
         <tr>
@@ -238,7 +238,7 @@
         </tr>
     </table>
     <table style="margin-top: 10px;">
-        <tr> 
+        <tr>
             <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PEMERIKSAAN FISIK</b></td>
         </tr>
         <tr>
@@ -335,7 +335,7 @@
         </tr>
     </table>
     <table style="margin-top: 10px;">
-        <tr> 
+        <tr>
             <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PEMERIKSAAN PENUNJANG</b></td>
         </tr>
         <tr>
@@ -434,7 +434,7 @@
         </tr>
     </table>
     <table style="margin-top: 20px;">
-        <tr> 
+        <tr>
             <td colspan="2" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">B. PERAWAT</b></td>
         </tr>
         <tr>
@@ -713,11 +713,11 @@
     </table>
 
     <table>
-        <tr> 
+        <tr>
             <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI</b></td>
         </tr>
         <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">STATUS PSIKOLOGI:</td>
+            <td colspan="3">Status Psikologi</td>
         </tr>
         <tr>
             <td><img src="images/{{ (isset($information['status_psikologi_marah']) && $information['status_psikologi_marah'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Marah</td>
@@ -888,7 +888,7 @@
             <td>{{ $information['kesadaran'] ?? '-' }} GCS</td>
         </tr>
     </table>
-    <table> 
+    <table>
         <tr>
             <td colspan="6" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PEMERIKSAAN LAIN:</td>
         </tr>
@@ -1014,7 +1014,7 @@
             <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
         </tr>
     </table>
-    
+
     <!-- <page_footer>
         <table>
             <tr>
