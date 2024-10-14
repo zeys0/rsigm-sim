@@ -111,9 +111,11 @@ class RiwayatPasienController extends Controller
                 function ($data) {
                     $result = '';
                     if (isset($data->logResep->resep_detail)) {
+                        $result .= '<ul>';
                         foreach ($data->logResep->resep_detail as $resepDetail){
-                            $result .= $resepDetail->nama_obat . '<br>';
+                            $result .= '<li>' . $resepDetail->nama_obat . '</li>';
                         }
+                        $result .= '</ul>';
                     }
 
                     return $result;
@@ -126,7 +128,7 @@ class RiwayatPasienController extends Controller
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action', 'assesment', 'planning','objective','radiologi'])
+            ->rawColumns(['action', 'assesment', 'planning', 'objective', 'radiologi', 'resep'])
             ->make(true);
     }
 }
