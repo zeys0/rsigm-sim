@@ -66,7 +66,7 @@ class LogPendaftaran extends Model
 
     public function log_radiologi()
     {
-        return $this->hasMany('App\LogRadiologi', 'log_pendaftaran_id', 'id')->select('status');
+        return $this->hasMany('App\LogRadiologi', 'log_pendaftaran_id', 'id');
     }
 
     public function log_spesialis()

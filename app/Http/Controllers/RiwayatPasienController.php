@@ -99,7 +99,7 @@ class RiwayatPasienController extends Controller
                     $result = '';
                     foreach($data->log_radiologi as $radiologi) {
                         foreach($radiologi->radiologiImages as $image) {
-                            $result .= 'File : '. $image->image . '<br>';
+                            $result .= '<button onclick="window.open(\'' . asset('images/radiologi/full/full-' . $image->image) . '\')" type="button" class="btn btn-grey btn-xs"><i class="fa fa-image"></i></button>';
                         }
                     }
 
