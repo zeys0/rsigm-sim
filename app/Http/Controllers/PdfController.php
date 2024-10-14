@@ -47,6 +47,7 @@ class PdfController extends Controller
         $data['data']->printedBy = Auth::user()->name;
         $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->informationDsc = json_decode($data['data']->log_spesialis[0]->information);
+        $data['data']->pemeriksaanFisik = $this->getPemeriksaanFisik($data['data']);
 
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
@@ -62,5 +63,21 @@ class PdfController extends Controller
         }, $initials);
         $initials = implode('', $initials);
         return $initials;
+    }
+
+    function getPemeriksaanFisik($data) {
+        $getData = $data->logRekamMedis()->where('tipe', '=', 'Pemeriksaan Fisik')->first();
+        $result = '';
+        if($getData != null) {
+            $getInformation = json_decode($getData->information);
+
+            $result .= 'TD : ' . ($getInformation->td ?? '-'). ' mmHG, ';
+            $result .= 'Nadi : ' . ($getInformation->nadi ?? '-') . ' x/mnt, ';
+            $result .= 'Suhu : ' . ($getInformation->suhu ?? '-') . ' C, ';
+            $result .= 'BB : ' . ($getInformation->bb ?? '-') . ' kg, ';
+            $result .= 'TB : ' . ($getInformation->tb ?? '-') . ' cm, ';
+            $result .= 'Kesadaran : ' . ($getInformation->kesadaran ?? '-') . ' GCS';
+        }
+        return $result;
     }
 }
