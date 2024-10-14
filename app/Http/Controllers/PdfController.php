@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\LogPendaftaran;
+use Illuminate\Support\Facades\Auth;
+
+use Carbon\Carbon;
+use Spipu\Html2Pdf\Html2Pdf;
+use ZipStream\Bigint;
+
+class PdfController extends Controller
+{
+    public function __construct()
+    {
+        parent::__construct();
+        // Code Here
+    }
+
+    public function index(Request $request)
+    {
+        // Code Here
+    }
+
+    public function cpptKlinikIntegrasi($idPendaftaran, $namaFile)
+    {
+        $template = 'pdf.pdf_cppt_klinik_integrasi';
+        $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy = Auth::user()->name;
+        $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->informationKlinikIntegrasi = json_decode($data['data']->log_klinik_integrasi->information);
+        $data['data']->inisialPasien = $this->getInitialPasien($data['data']->pasien->nama);
+        $content = view($template, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
+    public function cpptDsc($idPendaftaran, $namaFile)
+    {
+        $template = 'pdf.pdf_cppt_dsc';
+        $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy = Auth::user()->name;
+        $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->informationDsc = json_decode($data['data']->log_spesialis[0]->information);
+        $data['data']->pemeriksaanFisik = $this->getPemeriksaanFisik($data['data']);
+
+        $content = view($template, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
+    function getInitialPasien($pasien) {
+        $initials = explode(' ', $pasien);
+        $initials = array_map(function($word) {
+            return strtoupper($word[0]);
+        }, $initials);
+        $initials = implode('', $initials);
+        return $initials;
+    }
+
+    function getPemeriksaanFisik($data) {
+        $getData = $data->logRekamMedis()->where('tipe', '=', 'Pemeriksaan Fisik')->first();
+        $result = '';
+        if($getData != null) {
+            $getInformation = json_decode($getData->information);
+
+            $result .= 'TD : ' . ($getInformation->td ?? '-'). ' mmHG, ';
+            $result .= 'Nadi : ' . ($getInformation->nadi ?? '-') . ' x/mnt, ';
+            $result .= 'Suhu : ' . ($getInformation->suhu ?? '-') . ' C, ';
+            $result .= 'BB : ' . ($getInformation->bb ?? '-') . ' kg, ';
+            $result .= 'TB : ' . ($getInformation->tb ?? '-') . ' cm, ';
+            $result .= 'Kesadaran : ' . ($getInformation->kesadaran ?? '-') . ' GCS';
+        }
+        return $result;
+    }
+}

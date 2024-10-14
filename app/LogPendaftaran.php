@@ -72,7 +72,8 @@ class LogPendaftaran extends Model
 
     public function log_spesialis()
     {
-        return $this->hasMany('App\LogSpesialis', 'log_pendaftaran_id', 'id')->select('status');
+        // return $this->hasMany('App\LogSpesialis', 'log_pendaftaran_id', 'id')->select('status');
+        return $this->hasMany('App\LogSpesialis', 'log_pendaftaran_id', 'id');
     }
 
     public function log_igd()

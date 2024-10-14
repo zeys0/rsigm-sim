@@ -1,33 +1,21 @@
-version: "3.1"
-services: 
-    mysql:
-        image: mysql:8
-        container_name: rsigm-mysql
-        working_dir: /app
-        restart: unless-stopped
-        volumes: 
-            - db-rsigm:/var/lib/mysql
-        environment: 
-            - MYSQL_ALLOW_EMPTY_PASSWORD=false
-            # - MYSQL_ROOT_PASSWORD=rsigm-pass21
-            - MYSQL_DATABASE=rsigm
-            - MYSQL_USER=rsigm
-            - MYSQL_PASSWORD=rsigm-pass21
-        ports: 
-            - 6033:3306
-        command: ['sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION',' --default-authentication-plugin=mysql_native_password']
-    php-apache:
-        build: docker/apache
-        container_name: rsigm-php-apache
-        image: rsigm-php-apache
-        restart: unless-stopped
-        ports:
-            - 80:80
-        volumes: 
-            - ./:/var/www/html
-            - ./docker/apache/error.log:/var/log/apache2/error.log
-            - ./docker/apache/access.log:/var/log/apache2/access.log
-            - ./docker/apache/php.ini-production:/usr/local/etc/php/php.ini
-volumes:
-    db-rsigm:
-        driver: local
+version: '3.7'
+
+services:
+  rsigm-sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rsigm-sim
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - ./docker/apache:/etc/apache2/sites-enabled
+    ports:
+      - 8080:80
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge

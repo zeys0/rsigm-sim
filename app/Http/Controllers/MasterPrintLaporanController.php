@@ -206,7 +206,7 @@ class MasterPrintLaporanController extends Controller
             $filename       = 'Laporan_Spesialis_Poli_Prosto_' . date('YmdHis') . '.xlsx';
         } else if ($request->unit_id == "3") {
             $nama_laporan   = "Laporan Poli Umum";
-            $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.pdf';
+            $filename       = 'Laporan_Spesialis_Poli_Umum_' . date('YmdHis') . '.xlsx';
         }
 
 

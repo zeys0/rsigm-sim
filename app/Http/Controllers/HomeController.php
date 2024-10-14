@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use App\AntreanOperasi;
 use App\LogKontrol;
+
 use Illuminate\Http\Request;
-use App\Pasien;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
@@ -17,9 +16,9 @@ class HomeController extends Controller
     {
         $data['kamar']  = DB::select(
             "SELECT kt.id, kt.`type`, kt.keterangan, COUNT(k.id) AS total, COUNT(lri.id) AS terpakai, (COUNT(k.id) - COUNT(lri.id)) AS tersedia
-            FROM kamar_type kt 
+            FROM kamar_type kt
             INNER JOIN kamar k ON k.kamar_type_id=kt.id
-            LEFT JOIN log_rawat_inap lri ON lri.kamar_id=k.id AND lri.`status`='Ready' 
+            LEFT JOIN log_rawat_inap lri ON lri.kamar_id=k.id AND lri.`status`='Ready'
             WHERE kt.deleted_at IS NULL
             GROUP BY kt.id, kt.`type`, kt.keterangan
             ORDER BY kt.keterangan;"
@@ -32,7 +31,7 @@ class HomeController extends Controller
             ->orderBy('tanggaloperasi')
             ->limit(10)
             ->get();
-        
+
 
         $data['listPenyakit'] = DB::select(
             "SELECT count(a.diagnosa_id) as jumlah, c.diagnosa as diagnosa, c.kode_diagnosa as kode FROM log_odontogram_detail a
@@ -41,13 +40,6 @@ class HomeController extends Controller
             LIMIT 10;"
         );
         return view('dashboard', $data);
-    }
-
-    public function testForm(Request $request)
-    {
-        $data['pasien'] = Pasien::where('id', '=', $request->id)->first();
-
-        return view('pages.pasien.form_kunjungan_pasien', $data);
     }
 
     public function home()
@@ -59,7 +51,7 @@ class HomeController extends Controller
         }
     }
 
-    public function listRencanaKontrol(Request $request)
+    public function listRencanaKontrol()
     {
         $data = LogKontrol::where('tanggal_rencana_kontrol', '>=', date('Y-m-d'))
             ->with(['dokter', 'unit', 'pasien']);
