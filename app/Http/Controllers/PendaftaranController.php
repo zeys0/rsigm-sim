@@ -43,6 +43,7 @@ use App\LogRadiologi;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\MasterAgama;
 use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
@@ -155,11 +156,12 @@ class PendaftaranController extends Controller
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
         $rasList                = MasterRas::get();
+        $agamaList              = MasterAgama::get();
         $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
         if ($request->id == 'BPJS') {
-            return view('pages.pasien.form_pendaftaran_pasien_bpjs', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList'));
+            return view('pages.pasien.form_pendaftaran_pasien_bpjs', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList', 'agamaList'));
         } else {
-            return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList'));
+            return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList', 'agamaList'));
         }
     }
 

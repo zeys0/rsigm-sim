@@ -75,7 +75,7 @@
       <div class="col-md-8 p-0">
         <select id="pasien_jenis_id" name="pasien_jenis_id" class="form-group input-full required select2" style="width: 100%;">
           @foreach($dataPasienJenis as $pasienJenis)
-            <option value="{{ $pasienJenis->id }}">{{ $pasienJenis->nama_pasien_jenis }}</option>
+          <option value="{{ $pasienJenis->id }}">{{ $pasienJenis->nama_pasien_jenis }}</option>
           @endforeach
         </select>
       </div>
@@ -177,23 +177,13 @@
     <div class="form-group form-inline form-pasien-baru">
       <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Agama</label>
       <div class="col-md-8 p-0">
-          <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
-              <option value="Islam" selected>Islam</option>
-              <option value="Kristen">Kristen</option>
-              <option value="Khatolik">Khatolik</option>
-              <option value="Hindu">Hindu</option>
-              <option value="Budha">Budha</option>
-              <option value="Khonghucu">Khonghucu</option>
-              <option value="Lainnya">Lainnya</option>
-          </select>
+        <select id="agama" name="agama" class="form-group input-full required select2" style="width: 100%;">
+          @foreach($agamaList as $agama)
+          <option value="{{ $agama->agama }}">{{ $agama->agama }}</option>
+          @endforeach
+        </select>
       </div>
-  </div>
-  <div class="form-group form-inline form-pasien-baru" id="custom-religion-group" >
-      <label class="col-md-4 col-form-label pl-0" style="text-align: left;">Agama (Custom)</label>
-      <div class="col-md-8 p-0">
-          <input type="text" id="custom_agama" name="custom_agama" class="form-control input-full" placeholder="Masukkan Agama">
-      </div>
-  </div>
+    </div>
   </div>
   <div class="col-md-6">
     <div class="form-group form-inline">
@@ -262,7 +252,7 @@
       <div class="col-md-8 p-0">
         <select id="ras_id" name="ras_id" class="form-group input-full required select2" style="width: 100%;">
           @foreach($rasList as $ras)
-            <option value="{{ $ras->id }}">{{ $ras->ras }}</option>
+          <option value="{{ $ras->id }}">{{ $ras->ras }}</option>
           @endforeach
         </select>
       </div>
@@ -272,7 +262,7 @@
       <div class="col-md-8 p-0">
         <select id="pendidikan_id" name="pendidikan_id" class="form-group input-full required select2" style="width: 100%;">
           @foreach($pendidikanList as $pendidikan)
-            <option value="{{ $pendidikan->id }}">{{ $pendidikan->pendidikan }}</option>
+          <option value="{{ $pendidikan->id }}">{{ $pendidikan->pendidikan }}</option>
           @endforeach
         </select>
       </div>
@@ -282,7 +272,7 @@
       <div class="col-md-8 p-0">
         <select id="pekerjaan_id" name="pekerjaan_id" class="form-group input-full required select2" style="width: 100%;">
           @foreach($pekerjaanList as $pekerjaan)
-            <option value="{{ $pekerjaan->id }}">{{ $pekerjaan->pekerjaan }}</option>
+          <option value="{{ $pekerjaan->id }}">{{ $pekerjaan->pekerjaan }}</option>
           @endforeach
         </select>
       </div>
@@ -301,12 +291,12 @@
 <script type="text/javascript">
   $('#agama').on('change', function() {
     if ($(this).val() === 'Lainnya') {
-        $('#custom-religion-group').show(); // Show custom religion input
+      $('#custom-religion-group').show(); // Show custom religion input
     } else {
-        $('#custom-religion-group').hide(); // Hide custom religion input
-        $('#custom_agama').val(''); // Clear custom religion input
+      $('#custom-religion-group').hide(); // Hide custom religion input
+      $('#custom_agama').val(''); // Clear custom religion input
     }
-});
+  });
 </script>
 @endpush
 
