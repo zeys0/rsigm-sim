@@ -773,8 +773,7 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::FARMASI:
-                    // $dataObat               = $logFarmasiRepository->getDataObat($logFarmasi->id);
-                    $dataObat               = $logResepRepository->getDataObat($logResep->id);
+                    $dataObat               = $logFarmasiRepository->getDataObat($logFarmasi->id);
                     $form[]                 = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
