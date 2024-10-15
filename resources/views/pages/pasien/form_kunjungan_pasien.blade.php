@@ -108,6 +108,10 @@
               </div>
               <div class="col-md-4 col-12">
                 <span>
+                  {{ strtoupper($logPendaftaran->pasien->agama) }}
+                </span>
+                <br>
+                <span>
                   <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logPendaftaran->pasien->telp }}
                 </span>
                 <br>
