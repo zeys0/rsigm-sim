@@ -83,7 +83,7 @@ class MasterAgamaController extends Controller
                                     <button id="btn-hapus" class="btn btn-xs btn-danger"
                                         data-id="'    . $data->id               . '"
                                         data-agama="'    . $data->agama   . '"
-                                        ><i class="icon-tagamah"></i></button>
+                                        ><i class="icon-trash"></i></button>
                                 </div>';
                     }
                 )
