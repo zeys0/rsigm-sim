@@ -194,6 +194,21 @@
                       </select>
                     </div>
                   </div>
+                  <div class="form-group form-inline">
+                    <label for="tipe_pasien" class="col-md-4 col-form-label" style="text-align: left;">Tipe Pasien</label>
+                    <div class="col-md-8 p-0">
+                      <select id="tipe_pasien" name="tipe_pasien" class="form-control-sm select2" style="width: 100%">
+                          <option value="UMUM" selected>UMUM</option>
+                          <option value="BPJS">BPJS</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group form-inline">
+                    <label class="col-md-4 col-form-label" style="text-align: left;">SEP BPJS</label>
+                    <div class="col-md-8 p-0">
+                      <input type="text" id="noSep" name="noSep" class="form-control input-full" value="" placeholder="SEP BPJS">
+                    </div>
+                  </div>
                   <div class="form-group form-inline form-check">
                     <label class="col-12 form-check-label float-left">
                       <input type="checkbox" id="oral_screening" name="oral_screening" class="form-check-input">
@@ -988,7 +1003,6 @@
     $('#btn-simpan').on('click', function () {
         swal({
             title: "Simpan data pendaftaran?",
-            // text: "Simpan data pendaftaran?",
             type: "info",
             icon: "info",
             showCancelButton: true,
