@@ -26,6 +26,11 @@ class LogPendaftaranRepository
      */
     public function create($pasienId, int $instalasiId, int $unitId, array $information, string $status_pasien, int $referensi_id = null, string $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null, $uuid = null, $noSep = null, $noKartu = null)
     {
+        $tipe = 'UMUM';
+        if ($noSep != null) {
+            $tipe = 'BPJS';
+        }
+
         return LogPendaftaran::create(
             [
                 'nomor_pendaftaran' => $this->createNomorPendaftaran(),
@@ -43,7 +48,8 @@ class LogPendaftaranRepository
                 'noSep' => $noSep,
                 'noKartu' => $noKartu,
                 'status_pasien' => $status_pasien,
-                'uuid_satusehat' => $uuid
+                'uuid_satusehat' => $uuid,
+                'tipe' => $tipe
             ]
         );
     }
