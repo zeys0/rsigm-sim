@@ -60,6 +60,9 @@
                                                           <td>
                                                             <input type="text" min="0" class="form-control  rupiah" name="jumlah[]" id="jumlah-{{$farmasi->id}}" value="{{ number_format($farmasi->jumlah) }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                           </td>
+                                                          <input type="hidden" name="cara_pemberian[]" value="{{ $farmasi->cara_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          <input type="hidden" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
+                                                          <input type="hidden" name="satuan_id[]" value="{{ $farmasi->satuan_id }}">
                                                           <td>
                                                             <input type="text" class="form-control " name="nama_satuan[]" value="{{ $farmasi->nama_satuan }}" @if($riwayatPasien->log_status == 'Done') disabled='disabled' @endif>
                                                           </td>

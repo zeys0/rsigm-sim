@@ -774,12 +774,6 @@ class PendaftaranController extends Controller
 
                 case LogType::FARMASI:
                     $dataObat               = $logFarmasiRepository->getDataObat($logFarmasi->id);
-                    $dataObatWithDetails    = $logResepRepository->getDataObat($logResep->id);
-                    foreach ($dataObat as $key => $obat) {
-                        $dataObat[$key]->etiket = $dataObatWithDetails[$key]->etiket ?? null;
-                        $dataObat[$key]->keterangan = $dataObatWithDetails[$key]->keterangan ?? null;
-                        $dataObat[$key]->nama_satuan = $dataObatWithDetails[$key]->nama_satuan ?? null;
-                    }
                     $form[]                 = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
