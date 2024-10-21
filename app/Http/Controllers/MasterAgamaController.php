@@ -15,54 +15,89 @@ class MasterAgamaController extends Controller
 
     public function store(Request $request, MasterAgamaService $masterAgamaService)
     {
-        $store = $masterAgamaService->store($request);
+        try {
+            $this->validate(
+                $request,
+                [
+                    'agama'            => 'required',
+                ]
+            );
 
-        if ($store) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Tambah data sukses.'
-            );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Tambah data gagal.'
-            );
+            $store = $masterAgamaService->store($request);
+
+            if ($store) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Tambah data sukses.'
+                );
+            } else {
+                throw new \Exception('Gagal menyimpan data.');
+            }
+
+            return response()->json($response);
+        } catch(\Exception $e){
+            $response = [
+                'status' => false,
+                'message' => $e->getMessage()
+            ];
         }
         return response()->json($response);
     }
 
     public function update(Request $request, MasterAgamaService $masterAgamaService)
     {
-        $store = $masterAgamaService->update($request);
+        try {
+            $this->validate(
+                $request,
+                [
+                    'agama'            => 'required',
+                ]
+            );
 
-        if ($store) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Update data sukses.'
-            );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Update data gagal.'
-            );
+            $store = $masterAgamaService->update($request);
+
+            if ($store) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Update data sukses.'
+                );
+            } else {
+                throw new \Exception('Update data gagal.');
+            }
+        } catch(\Exception $e){
+            $response = [
+                'status' => false,
+                'message' => $e->getMessage()
+            ];
         }
         return response()->json($response);
     }
 
     public function delete(Request $request, MasterAgamaService $masterAgamaService)
     {
-        $store = $masterAgamaService->delete($request);
+        try {
+            $this->validate(
+                $request,
+                [
+                    'id'            => 'required',
+                ]
+            );
 
-        if ($store) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Hapus data sukses.'
-            );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Hapus data gagal.'
-            );
+            $delete = $masterAgamaService->delete($request);
+
+            if ($delete) {
+                $response   = array(
+                    'status'    => true,
+                    'message'   => 'Hapus data sukses.'
+                );
+            } else {
+                throw new \Exception('Menghapus data gagal.');
+            }
+        } catch (\Exception $e) {
+            $response = [
+                'status' => false,
+                'message' => $e->getMessage()
+            ];
         }
         return response()->json($response);
     }

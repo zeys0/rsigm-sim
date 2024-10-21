@@ -59,7 +59,7 @@
                                     <input type="hidden" name="_method" value="POST" id="ajax-method">
                                     <input id="id" name="id" type="hidden">
                                     <input type="text" id="agama" name="agama"
-                                        class="form-control input-full required" placeholder="Agama" required
+                                        class="form-control input-full required" placeholder="Masukkan nama agama" required
                                         data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
@@ -110,10 +110,9 @@
             $('#form-detail')[0].reset();
             $('#ajax-method').val('POST')
             $('#form-detail').parsley().validate();
-            $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
+            $('#agama').select();
+            $('#agama').focus();
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
@@ -122,17 +121,14 @@
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("admin/agama/update") }}' + '/' + $(this)
-                .data(
-                    'id'), );
+            $('#form-detail').attr('action', '{{ url("admin/agama/update") }}' + '/' + $(this).data('id'));
             $('#ajax-method').val('PUT');
             $('#id').val($(this).data('id'));
             $('#agama').val($(this).data('agama'));
-            $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
-            $('#nama').select();
-            $('#nama').focus();
+            $('#agama').select();
+            $('#agama').focus();
         });
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
@@ -220,20 +216,6 @@
                         $('#overlay').hide();
                     }
                 }).submit();
-            }
-        });
-
-        $('#form-detail').on('keyup', function () {
-            var kosong = 0;
-            $('.required').each(function (i, obj) {
-                if ($(this).val() == '') {
-                    kosong = kosong + 1;
-                }
-            });
-            if (kosong > 0) {
-                $('#btn-simpan').attr('disabled', 'disabled');
-            } else {
-                $('#btn-simpan').removeAttr('disabled');
             }
         });
     });

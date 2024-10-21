@@ -42,15 +42,26 @@ class MasterAgamaService
 
     public function delete($request)
     {
-        return MasterAgama::where('id', $request->id)->delete();
+        try {
+            MasterAgama::where('id', $request->id)->delete();
+            return true;
+        } catch (\Exception $e) {
+            throw new \Exception("Gagal menghapus data agama.");
+        }
     }
 
     private function _checkMasterAgamaExists($agama, $except = null)
     {
         if ($except == null) {
-            return (MasterAgama::where('agama', $agama)->count() == 0) ? true : false;
+            if (MasterAgama::where('agama', $agama)->count() > 0) {
+                throw new \Exception("Agama sudah ada.");
+            }
+            return true;
         } else {
-            return (MasterAgama::where('agama', $agama)->whereNotIn('id', [$except])) ? true : false;
+            if (MasterAgama::where('agama', $agama)->whereNotIn('id', [$except])->count() > 0) {
+                throw new \Exception("Agama sudah ada.");
+            }
+            return true;
         }
     }
 }
