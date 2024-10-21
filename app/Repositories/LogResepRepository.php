@@ -124,6 +124,10 @@ class LogResepRepository
                         'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
                         'cara_pemberian'   => $caraPemberianObat[$i],
                         'waktu_pemberian'  => $waktuPemberianObat[$i],
+                        'satuan_id'         => $idSatuan[$i],
+                        'nama_satuan'       => $namaSatuan[$i],
+                        'etiket'            => $eTiket[$i],
+                        'keterangan'        => $keteranganResep[$i],
                         'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
                         'nama_obat'        => $namaObat[$i]
                     ]
