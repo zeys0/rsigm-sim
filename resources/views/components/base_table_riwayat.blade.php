@@ -13,6 +13,7 @@
             <th>Planning</th>
             <th>Keterangan</th>
             <th>Radiologi</th>
+            <th>Resep</th>
             <th class="text-center"><i class='icon-grid'></i></th>
         </thead>
     </table>
@@ -49,32 +50,29 @@
                     class: 'text-center'
                 },
                 {
-                    data: 'unit',
-                    class: 'text-left'
+                    data: 'unit'
                 },
                 {
-                    data: 'subjective',
-                    class: 'text-left'
+                    data: 'subjective'
                 },
                 {
-                    data: 'objective',
-                    class: 'text-left'
+                    data: 'objective'
                 },
                 {
-                    data: 'assesment',
-                    class: 'text-left'
+                    data: 'assesment'
                 },
                 {
-                    data: 'planning',
-                    class: 'text-left'
+                    data: 'planning'
                 },
                 {
-                    data: 'keterangan',
-                    class: 'text-left'
+                    data: 'keterangan'
                 },
                 {
                     data: 'radiologi',
                     class: 'text-center'
+                },
+                {
+                    data: 'resep',
                 },
                 {
                     data: 'action',
