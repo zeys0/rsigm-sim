@@ -24,13 +24,22 @@ class LogPendaftaranRepository
      *
      * @return mixed
      */
-    public function create($pasienId, int $instalasiId, int $unitId, array $information, string $status_pasien, int $referensi_id = null, string $pasienType = 'pasien', $dokterEksternal = null, $faskesEksternal = null, $uuid = null, $noSep = null, $noKartu = null)
+    public function create(
+        $pasienId,
+        int $instalasiId,
+        int $unitId,
+        array $information,
+        string $status_pasien,
+        int $referensi_id = null,
+        string $pasienType = 'pasien',
+        $dokterEksternal = null,
+        $faskesEksternal = null,
+        $uuid = null,
+        $noSep = null,
+        $noKartu = null,
+        $tipe = 'UMUM'
+    )
     {
-        $tipe = 'UMUM';
-        if ($noSep != null) {
-            $tipe = 'BPJS';
-        }
-
         return LogPendaftaran::create(
             [
                 'nomor_pendaftaran' => $this->createNomorPendaftaran(),

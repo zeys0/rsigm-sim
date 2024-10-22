@@ -106,7 +106,7 @@
                 @endif
                 <br>
               </div>
-              <div class="col-md-4 col-12">
+              <div class="col-md-8 col-12">
                 <span>
                   <i class="icon-phone"></i>&nbsp;&nbsp;{{ $logPendaftaran->pasien->telp }}
                 </span>
@@ -124,6 +124,17 @@
                     {{$logPendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
                     {{$logPendaftaran->pasien->kota_nama ?? ''}},&nbsp;
                     {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
+                  @endif
+                </span>
+                <br>
+                <span>
+                  <i class="fa fa-id-card" aria-hidden="true"></i></i>&nbsp;&nbsp;
+                  Tipe Pasien : {{ $logPendaftaran->tipe }}
+                  @if($logPendaftaran->noSep != '')
+                    <br>
+                    <a href="{{ url('/bpjsService/printSep/' . $logPendaftaran->noSep) }}" target="_blank">
+                      No.SEP : {{ $logPendaftaran->noSep }}
+                    </a>
                   @endif
                 </span>
                 @if($logPendaftaran->logKontrol!=null)
