@@ -270,12 +270,6 @@ class PendaftaranController extends Controller
                 }
             )
             ->addColumn(
-                'sep',
-                function ($dataPendaftaranPasien) {
-                    return ($dataPendaftaranPasien->bpjsSep != null ? $dataPendaftaranPasien->bpjsSep->noSep : 'UMUM');
-                }
-            )
-            ->addColumn(
                 'umur',
                 function ($dataPendaftaranPasien) {
                     return Carbon::parse($dataPendaftaranPasien->pasien->tanggal_lahir)->age . " tahun";

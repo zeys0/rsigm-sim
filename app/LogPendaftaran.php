@@ -16,6 +16,7 @@ class LogPendaftaran extends Model
         'id',
         'nomor_pendaftaran',
         'pasien_type',
+        'tipe',
         'pasien_id',
         'nomor_rm',
         'datetime',

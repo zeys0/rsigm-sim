@@ -76,6 +76,7 @@ class LogRekamMedisController extends Controller
             unset($information['_token']);
             unset($information['_method']);
 
+            // TODO: Harusnya cukup 1 yaitu di LogPendaftaranRepository saja
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
