@@ -64,7 +64,7 @@ class LogRadiologiRepository implements LogRepository
             ->whereNull('log_radiologi.deleted_at')
             ->orderBy('log_radiologi.datetime', 'desc')
             ->with('pasien:id,nama,tanggal_lahir,nomor_rm,kelamin')
-            ->with('pendaftaran:id,nomor_pendaftaran,datetime')
+            ->with('pendaftaran:id,nomor_pendaftaran,datetime,tipe')
             ->with('teknik_radiologi:id,tindakan');
     }
 
@@ -89,7 +89,7 @@ class LogRadiologiRepository implements LogRepository
             ->where('status', $status_finalisasi)
             ->orderBy('log_radiologi.datetime', 'asc')
             ->with('pasien:id,nama,tanggal_lahir,nomor_rm,kelamin')
-            ->with('pendaftaran:id,nomor_pendaftaran,datetime')
+            ->with('pendaftaran:id,nomor_pendaftaran,datetime,tipe')
             ->with('teknik_radiologi:id,tindakan');
     }
 
@@ -97,7 +97,7 @@ class LogRadiologiRepository implements LogRepository
     {
         return LogRadiologi::orderBy('log_radiologi.datetime', 'desc')
             ->with('pasien:id,nama,tanggal_lahir,nomor_rm,kelamin')
-            ->with('pendaftaran:id,nomor_pendaftaran,datetime')
+            ->with('pendaftaran:id,nomor_pendaftaran,datetime,tipe')
             ->with('teknik_radiologi:id,tindakan')->get();
     }
 
@@ -106,7 +106,7 @@ class LogRadiologiRepository implements LogRepository
         return LogRadiologi::where('status', $status_finalisasi)
             ->orderBy('log_radiologi.datetime', 'desc')
             ->with('pasien:id,nama,tanggal_lahir,nomor_rm,kelamin')
-            ->with('pendaftaran:id,nomor_pendaftaran,datetime')
+            ->with('pendaftaran:id,nomor_pendaftaran,datetime,tipe')
             ->with('teknik_radiologi:id,tindakan')->get();
     }
 
