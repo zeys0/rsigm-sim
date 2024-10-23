@@ -52,64 +52,75 @@
 </head>
 
 <body class="login_page">
-    <div class="wrapper">
-        <div id="overlay"></div>
-        <center>
-            <div class="box_login" style="max-width: 400px;">
-                <form id="form-login" method="post" action="{{ url('login') }}">
-                    {{ csrf_field() }} {{ method_field('POST') }}
-                    <div>
-                        <center>
-                            <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
-                            <br>
-                            <span style="font-size: 20px;">RSIGM Sultan Agung</span>
-                            <br>
-                        </center>
-                    </div>
-                    <div class="form-group">
-                        <div class="input-icon">
-                            <span class="input-icon-addon">
-                                <i class="icon-user"></i>
-                            </span>
-                            <input id="email" type="email"
-                                class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
-                                value="{{ $email ?? old('email') }}" required autofocus readonly>
+  <div class="wrapper">
+    <div id="overlay"></div>
+    <center>
+      <div class="box_login" style="max-width: 400px;">
+        <form id="form-login" method="post" action="{{ url('password/reset_password_proses') }}">
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <div>
+            <center>
+              <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
+              <br>
+              <span style="font-size: 20px;">RSIGM Sultan Agung</span>
+              <br>
+            </center>
+            @if (session()->has('errors'))
+            <div class="alert alert-danger">
+              {{ session('errors')->first('token') }}
+            </div>
+            @endif
+          </div>
+          <input type="hidden" name="token" value="{{ request()->token }}">
+          <div class="form-group">
+            <div class="input-icon">
+              <span class="input-icon-addon">
+                <i class="icon-user"></i>
+              </span>
+              <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}"
+                name="email" value="{{ $email ?? old('email') }}" required autofocus readonly>
 
-                            @if ($errors->has('email'))
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('email') }}</strong>
-                            </span>
-                            @endif
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="input-icon">
-                            <span class="input-icon-addon">
-                                <i class="icon-key"></i>
-                            </span>
-                            <input id="password" type="password"
-                                class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
-                                placeholder="Ketik Password Baru" required>
+              @if ($errors->has('email'))
+              <span class="invalid-feedback" role="alert">
+                <strong>{{ $errors->first('email') }}</strong>
+              </span>
+              @endif
+            </div>
+          </div>
 
-                            @if ($errors->has('password'))
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('password') }}</strong>
-                            </span>
-                            @endif
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="input-icon">
-                            <span class="input-icon-addon">
-                                <i class="icon-key"></i>
-                            </span>
-                            <input id="password-confirm" type="password" class="form-control"
-                                name="password_confirmation" placeholder="Konfirmasi Password Baru" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <button type="submit" class="btn form-control btn-success btn-round">Reset Password</button>
-                    </div>
+          <div class="form-group">
+            <div class="input-icon">
+              <span class="input-icon-addon">
+                <i class="icon-key"></i>
+              </span>
+              <input id="password" type="password"
+                class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
+                placeholder="Ketik Password Baru" required>
+
+              @if ($errors->has('password'))
+              <span class="invalid-feedback" role="alert">
+                <strong>{{ $errors->first('password') }}</strong>
+              </span>
+              @endif
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="input-icon">
+              <span class="input-icon-addon">
+                <i class="icon-key"></i>
+              </span>
+              <input id="confirmPassword" type="password" class="form-control" name="confirmPassword"
+                placeholder="Konfirmasi Password Baru" required>
+                @if ($errors->has('confirmPassword'))
+              <span class="invalid-feedback" role="alert">
+                <strong>{{ $errors->first('confirmPassword') }}</strong>
+              </span>
+              @endif
+            </div>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn form-control btn-success btn-round">Reset Password</button>
+          </div>
 
                 </form>
             </div>

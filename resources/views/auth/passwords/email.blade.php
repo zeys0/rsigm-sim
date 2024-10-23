@@ -77,6 +77,12 @@
                                 class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email"
                                 value="{{ old('email') }}" required>
 
+
+                            @if (session('status'))
+                            <span role="alert">
+                              <strong>{{ session('status') }}</strong>
+                            </span>
+                            @endif
                             @error('email')
                             <span class="invalid-feedback" role="alert">
                                 <strong>{{ $message }}</strong>

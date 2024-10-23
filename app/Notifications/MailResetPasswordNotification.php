@@ -10,11 +10,14 @@ class MailResetPasswordNotification extends Notification
 {
     use Queueable;
 
+    protected $token;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($token)
     {
+        $this->token = $token;
     }
 
     /**
@@ -42,7 +45,7 @@ class MailResetPasswordNotification extends Notification
             ->subject('Aplikasi SIM RSIGM - Reset Password')
             ->greeting('Hello')
             ->line('Anda menerima email ini karena kami menerima permintaan reset password untuk akun anda.')
-            ->action('Reset Password', url(config('app.url').route('password.reset', $this->token, false)))
+            ->action('Reset Password', url(config('app.url').route('password.reset', ['token' => $this->token, 'email' => $notifiable->email], false)))
             ->line('Jika anda tidak mengirimkan permintaan untuk reset password, abaikan email ini.')
             ->salutation('Terima Kasih,')
             ->salutation('Aplikasi SIM RSIGM');

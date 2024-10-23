@@ -77,6 +77,11 @@
                         <br>
                         <span>Silahkan login untuk mengakses aplikasi</span>
                         <br>
+                        @if (session()->has('status'))
+                            <div class="alert alert-success">
+                                {{ session('status') }}
+                            </div>
+                        @endif
                         </center>
                     </div>
                     <div class="form-group">
@@ -128,8 +133,8 @@
                     <div>
                         <div>SIM RSIGM Sultan Agung - © 2019</div>
                         <div>Version 0.4.4</div>
-                        <div>Tampilan Terbaik Gunakan 
-                            <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a> 
+                        <div>Tampilan Terbaik Gunakan
+                            <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a>
                             Terbaru
                         </div>
                     </div>

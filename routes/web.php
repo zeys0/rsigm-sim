@@ -34,6 +34,13 @@ Route::prefix('wilayah')->group(
     }
 );
 
+
+Route::prefix('password')->group(
+    function () {
+        Route::post('reset_password_proses', 'UserController@resetPasswordProses');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 

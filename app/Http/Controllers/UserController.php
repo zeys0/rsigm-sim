@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 use App\Users;
+use App\User;
 
 class UserController extends Controller
 {
@@ -41,5 +44,59 @@ class UserController extends Controller
         Session::flush();
 
         return redirect('/');
+    }
+
+    public function resetPasswordProses(Request $request)
+    {
+        $validatedData = $request->validate(
+            [
+            'token' => 'required',
+            'email' => 'required',
+            'password' => 'required|min:6',
+            'confirmPassword' => 'required|same:password',
+            ], [
+            'confirmPassword.same' => 'Passwords must match.',
+            ]
+        );
+
+
+        $tokenData = DB::table('password_resets')->where('email', $request->email)->first();
+        if (!$tokenData) {
+            return redirect()->back()->withErrors(['token' => 'Link tidak valid atau telah kadaluarsa.']);
+        }
+
+        $tokenValid = Hash::check($request->input('token'), $tokenData->token) ? true : false;
+
+        $currentTime = Carbon::now();
+        $tokenTime = Carbon::createFromTimestamp(strtotime($tokenData->created_at));
+        $tokenDuration = $currentTime->diffInMinutes($tokenTime);
+
+        if ($tokenDuration > 60) {
+            return redirect()->back()->withErrors(['token' => 'Link telah kadaluarsa.']);
+        }
+
+        if (!$tokenValid) {
+            return redirect()->back()->withErrors(['token' => 'Link tidak valid atau telah kadaluarsa.']);
+        }
+
+        $password = $request->input('password');
+
+        if (!empty($request->input('password'))) {
+            $password = bcrypt($request->input('password'));
+        }
+
+        $user = User::where('email', $request->email)->firstOrFail();
+        $user->update(
+            [
+                'password' => $password,
+            ]
+        );
+
+        if ($user) {
+            DB::table('password_resets')->where('email', $request->email)->delete();
+            return redirect()->route('login')->with('status', 'Password berhasil diubah.');
+        } else {
+            return redirect()->back()->withErrors(['token' => 'Token tidak valid atau telah kadaluarsa.']);
+        }
     }
 }
