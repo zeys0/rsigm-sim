@@ -48,358 +48,48 @@
             </tr>
         </table>
     </page_header>
-    <table>
-        <tr>
-            <td>Perhatian:<br>
-            ~ Harap semua penulisan dilakukan dengan keterbacaan yang jelas, benar dan lengkap.<br>
-            ~ Berilah tanda centang pada kotak yang disediakan.<br>
-            ~ Berilah tanda lingkar pada pilihan yang disediakan.</td>
-        </tr>
-    </table>
-    <hr>
-    <table cellpadding="0" cellspacing="0" width="100%">
-        <tr>
-            <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
-        </tr>
-        <tr><td style="text-align: center;"><p>(Dilengkapi dalam waktu 2 jam pertama pasien datang)</p></td></tr>
+    <table cellpadding="0" cellspacing="0" width="100%" style="margin-top: 10px;">
+      <tr>
+        <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
+      </tr>
     </table>
     <hr>
     <table cellspacing="0">
         <tr>
             <td style="width: 250px;"><b>Tanggal Kunjungan:</b> {{ \Carbon\Carbon::parse($data->datetime)->format('d-m-Y') }}</td>
             <td style="width: 200px;"><b>Pukul:</b> {{ \Carbon\Carbon::parse($data->datetime)->format('H:i:s') }}</td>
-            <td><b>Instalasi/ Unit:</b> ____________</td>
+            <td>
+              <b>Instalasi/ Unit:</b> ____________
+            </td>
         </tr>
     </table>
     <hr>
     <table cellpadding="1" cellspacing="2" style=" margin-top: 5px;" width="100%">
         <tr>
-            <td style="font-size: 14px; width: 100px;">No. RM</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px; width: 300px;">{{ $data->pasien->nomor_rm }}</td>
-            <td style="font-size: 14px; width: 100px;">Tanggal Lahir</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ \Carbon\Carbon::parse($data->pasien->tanggal_lahir)->format('d-m-Y') }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">No. RM</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 200px;">{{ $data->pasien->nomor_rm }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Tanggal Lahir</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 310px;">{{ \Carbon\Carbon::parse($data->pasien->tanggal_lahir)->format('d-m-Y') }}</td>
         </tr>
         <tr>
-            <td style="font-size: 14px; width: 100px;">Nama Pasien</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ $data->pasien->nama }}</td>
-            <td style="font-size: 14px; width: 100px;">Tipe Pasien</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ $data->tipe_pasien }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Nama Pasien</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 200px;">{{ $data->pasien->nama }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Tipe Pasien</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 310px;">{{ $data->tipe_pasien }}</td>
         </tr>
         <tr>
-            <td style="font-size: 14px; width: 100px;">Jenis Kelamin</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ $data->pasien->kelamin }}</td>
-            <td style="font-size: 14px; width: 100px;" valign="top">Alamat</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;" valign="top">:</td>
-            <td style="font-size: 14px;" valign="top" rowspan="2">{{ $data->pasien->alamat }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Jenis Kelamin</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 200px;">{{ $data->pasien->kelamin }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;" valign="top">Alamat</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;" valign="top">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 310px;" valign="top" rowspan="2">{{ $data->pasien->alamat }}</td>
         </tr>
     </table>
-
-    <table>
-      <tr>
-        <td colspan="2">MUKOSA MULUT</td>
-      </tr>
-      <tr>
-        <td colspan="2">
-          <div style="width: 720px; height: 400px; text-align: center; position: relative;">
-            <img src="images/mukosa.jpg" style="width: 550px;">
-            <div class="mukosa-number" style="left: 120px; top: 145px;">1</div>
-            <div class="mukosa-number" style="left: 170px; top: 145px;">2</div>
-            <div class="mukosa-number" style="left: 350px; top: 145px;">3</div>
-            <div class="mukosa-number" style="left: 400px; top: 145px;">4</div>
-            <div class="mukosa-number" style="left: 260px; top: 032px;">5</div>
-            <div class="mukosa-number" style="left: 508px; top: 295px;">6</div>
-            <div class="mukosa-number" style="left: 217px; top: 070px;">7</div>
-            <div class="mukosa-number" style="left: 260px; top: 047px;">8</div>
-            <div class="mukosa-number" style="left: 302px; top: 072px;">9</div>
-            <div class="mukosa-number" style="left: 459px; top: 260px;">10</div>
-            <div class="mukosa-number" style="left: 508px; top: 281px;">11</div>
-            <div class="mukosa-number" style="left: 558px; top: 265px;">12</div>
-            <div class="mukosa-number" style="left: 219px; top: 094px;">13</div>
-            <div class="mukosa-number" style="left: 245px; top: 058px;">14</div>
-            <div class="mukosa-number" style="left: 304px; top: 100px;">15</div>
-            <div class="mukosa-number" style="left: 456px; top: 235px;">16</div>
-            <div class="mukosa-number" style="left: 495px; top: 265px;">17</div>
-            <div class="mukosa-number" style="left: 558px; top: 235px;">18</div>
-            <div class="mukosa-number" style="left: 230px; top: 122px;">19</div>
-            <div class="mukosa-number" style="left: 260px; top: 072px;">20</div>
-            <div class="mukosa-number" style="left: 290px; top: 122px;">21</div>
-            <div class="mukosa-number" style="left: 466px; top: 213px;">22</div>
-            <div class="mukosa-number" style="left: 522px; top: 250px;">23</div>
-            <div class="mukosa-number" style="left: 551px; top: 213px;">24</div>
-            <div class="mukosa-number" style="left: 485px; top: 225px;">25</div>
-            <div class="mukosa-number" style="left: 508px; top: 235px;">26</div>
-            <div class="mukosa-number" style="left: 530px; top: 225px;">27</div>
-            <div class="mukosa-number" style="left: 495px; top: 160px;">28</div>
-            <div class="mukosa-number" style="left: 520px; top: 160px;">29</div>
-            <div class="mukosa-number" style="left: 475px; top: 137px;">30</div>
-            <div class="mukosa-number" style="left: 225px; top: 267px;">30</div>
-            <div class="mukosa-number" style="left: 295px; top: 267px;">31</div>
-            <div class="mukosa-number" style="left: 541px; top: 137px;">31</div>
-            <div class="mukosa-number" style="left: 260px; top: 303px;">32</div>
-            <div class="mukosa-number" style="left: 508px; top: 100px;">32</div>
-            <div class="mukosa-number" style="left: 250px; top: 240px;">33</div>
-            <div class="mukosa-number" style="left: 270px; top: 240px;">34</div>
-            <div class="mukosa-number" style="left: 260px; top: 192px;">35</div>
-            <div class="mukosa-number" style="left: 250px; top: 094px;">36</div>
-            <div class="mukosa-number" style="left: 270px; top: 094px;">37</div>
-            <div class="mukosa-number" style="left: 250px; top: 140px;">38</div>
-            <div class="mukosa-number" style="left: 270px; top: 140px;">39</div>
-            <div class="mukosa-number" style="left: 217px; top: 168px;">40</div>
-            <div class="mukosa-number" style="left: 304px; top: 168px;">41</div>
-            <div class="mukosa-number" style="left: 260px; top: 014px;">42</div>
-            <div class="mukosa-number" style="left: 508px; top: 315px;">43</div>
-          </div>
-        </td>
-      </tr>
-      <tr>
-        <td>Nomor</td>
-        <td>Keterangan</td>
-      </tr>
-      @foreach($data->mukosa->odontogram_detail as $mukosa)
-        <tr>
-          <td>{{ $mukosa->posisi_gigi }}</td>
-          <td>{{ $mukosa->keterangan_odontogram_detail }}</td>
-        </tr>
-      @endforeach
-    </table>
-    <div style="width: 500px; height: 210px; padding: 0px 100px; margin-top: 10px;">
-      <table style="border-collapse: collapse; border-spacing: 0px;">
-        <tr>
-          <td style="border-bottom: solid 1px grey; border-right: solid 1px grey;">
-            <table>
-              <tr>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas',['number' => 18, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 17, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 16, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 15, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 14, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 13, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 12, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 11, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <!-- kosong -->
-                </td>
-                <td>
-                  <!-- kosong -->
-                </td>
-                <td>
-                  <!-- kosong -->
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 55, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 54, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 53, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 52, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 51, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-              </tr>
-            </table>
-          </td>
-          <td style="border-bottom: solid 1px grey; border-left: solid 1px grey;">
-            <table>
-              <tr>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 21, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 22, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 23, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 24, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 25, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 26, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 27, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 28, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 61, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 62, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_atas', [ 'number' => 63, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 64, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_atas', [ 'number' => 65, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  <!-- kosong  -->
-                </td>
-                <td>
-                  <!-- kosong  -->
-                </td>
-                <td>
-                  <!-- kosong  -->
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td style="border-top: solid 1px grey; border-right: solid 1px grey;">
-            <table>
-              <tr>
-                <td>
-                  <!-- kosong -->
-                </td>
-                <td>
-                  <!-- kosong -->
-                </td>
-                <td>
-                  <!-- kosong -->
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 85, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 84, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 83, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 82, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 81, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 48, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 47, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 46, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 45, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 44, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 43, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 42, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 41, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-              </tr>
-            </table>
-          </td>
-          <td style="border-top: solid 1px grey; border-left: solid 1px grey;">
-            <table>
-              <tr>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 71, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 72, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 73, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 74, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 75, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  <!-- kosong  -->
-                </td>
-                <td>
-                  <!-- kosong  -->
-                </td>
-                <td>
-                  <!-- kosong  -->
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 31, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 42, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_taring_bawah', [ 'number' => 33, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 34, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 35, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 36, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 37, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-                <td>
-                  @include('pages.printTemplate.gigi_geraham_bawah', [ 'number' => 38, 'data' => $data->odontogram->odontogram_detail->pluck('posisi_gigi')->toArray()])
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-      </table>
-    </div>
-
     <table style="margin-top: 10px;">
         <tr>
             <td colspan="2" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">A. DOKTER</b></td>
@@ -597,7 +287,27 @@
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">MUKOSA MULUT</td>
         </tr>
         <tr>
+          <td>
+            @include(
+              'pages.printTemplate.mukosa_mulut',
+              [
+                'data' => $data->mukosa->odontogram_detail
+              ]
+            )
+          </td>
+        </tr>
+        <tr>
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">ODONTOGRAM:</td>
+        </tr>
+        <tr>
+          <td>
+            @include(
+              'pages.printTemplate.odontogram',
+              [
+                'data' => $data->odontogram->odontogram_detail
+              ]
+            )
+          </td>
         </tr>
         <tr>
             <td style="width: 130px;">Oklusi</td>
