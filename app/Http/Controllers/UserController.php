@@ -55,7 +55,7 @@ class UserController extends Controller
             'password' => 'required|min:6',
             'confirmPassword' => 'required|same:password',
             ], [
-            'confirmPassword.same' => 'Passwords must match.',
+            'confirmPassword.same' => 'Password dan Konfirmasi Password Harus sama.',
             ]
         );
 

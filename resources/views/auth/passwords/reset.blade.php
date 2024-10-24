@@ -68,6 +68,9 @@
             @if (session()->has('errors'))
             <div class="alert alert-danger">
               {{ session('errors')->first('token') }}
+              {{ session('errors')->first('confirmPassword') }}
+              {{ session('errors')->first('email') }}
+              {{ session('errors')->first('password') }}
             </div>
             @endif
           </div>
@@ -79,12 +82,6 @@
               </span>
               <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}"
                 name="email" value="{{ $email ?? old('email') }}" required autofocus readonly>
-
-              @if ($errors->has('email'))
-              <span class="invalid-feedback" role="alert">
-                <strong>{{ $errors->first('email') }}</strong>
-              </span>
-              @endif
             </div>
           </div>
 
@@ -96,12 +93,6 @@
               <input id="password" type="password"
                 class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password"
                 placeholder="Ketik Password Baru" required>
-
-              @if ($errors->has('password'))
-              <span class="invalid-feedback" role="alert">
-                <strong>{{ $errors->first('password') }}</strong>
-              </span>
-              @endif
             </div>
           </div>
           <div class="form-group">
@@ -111,11 +102,6 @@
               </span>
               <input id="confirmPassword" type="password" class="form-control" name="confirmPassword"
                 placeholder="Konfirmasi Password Baru" required>
-                @if ($errors->has('confirmPassword'))
-              <span class="invalid-feedback" role="alert">
-                <strong>{{ $errors->first('confirmPassword') }}</strong>
-              </span>
-              @endif
             </div>
           </div>
           <div class="form-group">
