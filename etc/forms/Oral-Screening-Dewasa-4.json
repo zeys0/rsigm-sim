@@ -622,6 +622,26 @@
               "name": "catatan_gigi_anomali"
             },
             {
+              "label": "Pasien Menggunakan Gigi Palsu",
+              "type": "radio",
+              "name": "pasien_menggunakan_gigi_palsu",
+              "options": [
+                {
+                  "value": "pasien_menggunakan_gigi_palsu_ada",
+                  "label": "Ada"
+                },
+                {
+                  "value": "pasien_menggunakan_gigi_palsu_tidak_ada",
+                  "label": "Tidak Ada"
+                }
+              ]
+            },
+            {
+              "type": "textarea",
+              "label": "Catatan Pasien Menggunakan Gigi Palsu",
+              "name": "catatan_pasien_menggunakan_gigi_palsu"
+            },
+            {
               "type": "textarea",
               "label": "Catatan Lain-lain",
               "name": "mukosa_mulut_catatan_lain_lain"
