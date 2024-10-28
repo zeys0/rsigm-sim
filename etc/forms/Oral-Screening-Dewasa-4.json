@@ -107,22 +107,127 @@
           ]
         },
         {
-          "label": "Haemophilia",
+          "label": "Hipertensi",
           "type": "radio",
-          "name": "haemophilia",
+          "name": "hipertensi",
           "options": [
             {
-              "value": "haemophilia_ada",
+              "value": "hipertensi_ada",
               "label": "Ada"
             },
             {
-              "value": "haemophilia_tidak_ada",
+              "value": "hipertensi_tidak_ada",
               "label": "Tidak Ada"
             }
           ]
         },
         {
-          "label": "Hepatitis",
+          "label": "Penyakit Kulit",
+          "type": "radio",
+          "name": "penyakit_kulit",
+          "options": [
+            {
+              "value": "penyakit_kulit_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "penyakit_kulit_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Penyakit Pernafasan",
+          "type": "radio",
+          "name": "penyakit_pernafasan",
+          "options": [
+            {
+              "value": "penyakit_pernafasan_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "penyakit_pernafasan_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Penyakit Ginjal",
+          "type": "radio",
+          "name": "penyakit_ginjal",
+          "options": [
+            {
+              "value": "penyakit_ginjal_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "penyakit_ginjal_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Kelainan Darah",
+          "type": "radio",
+          "name": "kelainan_darah",
+          "options": [
+            {
+              "value": "kelainan_darah_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "kelainan_darah_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Penyakit Pencernaan",
+          "type": "radio",
+          "name": "penyakit_pencernaan",
+          "options": [
+            {
+              "value": "penyakit_pencernaan_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "penyakit_pencernaan_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Epilepsi",
+          "type": "radio",
+          "name": "epilepsi",
+          "options": [
+            {
+              "value": "epilepsi_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "epilepsi_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Kelainan Kelenjar Ludah",
+          "type": "radio",
+          "name": "kelainan_kelenjar_ludah",
+          "options": [
+            {
+              "value": "kelainan_kelenjar_ludah_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "kelainan_kelenjar_ludah_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Hepatitis A/B/C/D",
           "type": "radio",
           "name": "hepatitis",
           "options": [
@@ -136,7 +241,36 @@
             }
           ]
         },
-
+        {
+          "label": "Kontrasepsi",
+          "type": "radio",
+          "name": "kontrasepsi",
+          "options": [
+            {
+              "value": "kontrasepsi_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "kontrasepsi_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Hamil",
+          "type": "radio",
+          "name": "hamil",
+          "options": [
+            {
+              "value": "hamil_ada",
+              "label": "Ada"
+            },
+            {
+              "value": "hamil_tidak_ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
         {
           "label": "Penyakit Lainnya",
           "type": "radio",
@@ -155,8 +289,12 @@
         },
         {
           "type": "input",
-          "label": "Catatan Penyakit Lainnya (isi jika ada penyakit lainnya)",
+          "label": "Catatan Penyakit Lainnya",
           "name": "penyakit_lainnya_catatan"
+        },
+        {
+          "label": "Riwayat Alergi",
+          "type": "column_title"
         },
         {
           "label": "Alergi terhadap obat - obatan",
@@ -175,7 +313,7 @@
         },
         {
           "type": "input",
-          "label": "Catatan Alergi terhadap obat - obatan (isi jika ada alergi)",
+          "label": "Catatan Alergi terhadap obat - obatan",
           "name": "alergi_terhadap_obat_obatan_catatan"
         },
         {
@@ -199,21 +337,9 @@
           "name": "alergi_terhadap_makanan_catatan"
         },
         {
-          "label": "Pasien menggunakan gigi palsu",
-          "type": "radio",
-          "name": "pasien_menggunakan_gigi_palsu",
-          "options": [
-            {
-              "value": "pasien_menggunakan_gigi_palsu_ada",
-              "label": "Ada"
-            },
-            {
-              "value": "pasien_menggunakan_gigi_palsu_tidak_ada",
-              "label": "Tidak Ada"
-            }
-          ]
+          "label": "",
+          "type": "column_title"
         },
-
         {
           "type": "textarea",
           "label": "Alloanamnesa",
@@ -221,13 +347,8 @@
         },
         {
           "type": "textarea",
-          "label": "Riwayat Kesehatan",
+          "label": "Riwayat Kesehatan dan Penggunaan Obat",
           "name": "riwayat_kesehatan"
-        },
-        {
-          "type": "textarea",
-          "label": "Riwayat Penggunaan Obat",
-          "name": "riwayat_penggunaan_obat"
         }
       ]
     ]
