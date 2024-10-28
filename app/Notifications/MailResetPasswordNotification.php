@@ -42,13 +42,14 @@ class MailResetPasswordNotification extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage())
-            ->subject('Aplikasi SIM RSIGM - Reset Password')
-            ->greeting('Hello')
-            ->line('Anda menerima email ini karena kami menerima permintaan reset password untuk akun anda.')
-            ->action('Reset Password', url(config('app.url').route('password.reset', ['token' => $this->token, 'email' => $notifiable->email], false)))
-            ->line('Jika anda tidak mengirimkan permintaan untuk reset password, abaikan email ini.')
-            ->salutation('Terima Kasih,')
-            ->salutation('Aplikasi SIM RSIGM');
+            ->view(
+                'mail.forgotPassword',
+                ['token' => $this->token,
+                 'email' => $notifiable->email,
+                ]
+            )
+            ->from(env('MAIL_USERNAME', 'admin@rsigm.com'), env('MAIL_DISPLAYNAME', 'SIM-RSIGM'))
+            ->subject('Aplikasi SIM RSIGM - Reset Password');
     }
 
     /**
