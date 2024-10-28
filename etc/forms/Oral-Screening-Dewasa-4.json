@@ -934,36 +934,6 @@
           ]
         },
         {
-          "label": "Status Fungsional",
-          "type": "radio",
-          "name": "status_fungsional",
-          "options": [
-            {
-              "value": "Mandiri",
-              "label": "Mandiri"
-            },
-            {
-              "value": "Perlu bantuan, Sebutkan",
-              "label": "Perlu bantuan, Sebutkan"
-            },
-            {
-              "value": "Ketergantungan total, dilaporkan kedokter pukul",
-              "label": "Ketergantungan total, dilaporkan kedokter pukul"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Status Fungsional (isi jika anda memilih Perlu bantuan, Sebutkan)",
-          "name": "status_fungsional_catatan"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Ketergantungan Total dilaporkan pada pukul (isi jika terjadi ketergantungan total)",
-          "name": "status_fungsional_pukul",
-          "unit": "WIB"
-        },
-        {
           "type": "column_title",
           "label": "Assessment Nyeri"
         },
@@ -998,7 +968,37 @@
         },
         {
           "type": "column_title",
-          "label": "Assessment Resiko Jatuh"
+          "label": "Assessment Fungsional dan Resiko Jatuh"
+        },
+        {
+          "label": "Status Fungsional",
+          "type": "radio",
+          "name": "status_fungsional",
+          "options": [
+            {
+              "value": "Mandiri",
+              "label": "Mandiri"
+            },
+            {
+              "value": "Perlu bantuan, Sebutkan",
+              "label": "Perlu bantuan, Sebutkan"
+            },
+            {
+              "value": "Ketergantungan total, dilaporkan kedokter pukul",
+              "label": "Ketergantungan total, dilaporkan kedokter pukul"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Status Fungsional (isi jika anda memilih Perlu bantuan, Sebutkan)",
+          "name": "status_fungsional_catatan"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Ketergantungan Total dilaporkan pada pukul (isi jika terjadi ketergantungan total)",
+          "name": "status_fungsional_pukul",
+          "unit": "WIB"
         },
         {
           "name": "riwayat_jatuh",
@@ -1113,14 +1113,14 @@
           ]
         },
         {
-          "type": "image_description",
-          "src": "/images/tingkat_resiko_oral_screening_dewasa.png"
-        },
-        {
           "type": "radios.autocount",
           "name": "total_skor_assessment",
           "label": "Total Skor",
           "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
+        },
+        {
+          "type": "image_description",
+          "src": "/images/tingkat_resiko_oral_screening_dewasa.png"
         },
         {
           "type": "column_title",
