@@ -77,11 +77,6 @@
                         <br>
                         <span>Silahkan login untuk mengakses aplikasi</span>
                         <br>
-                        @if (session()->has('status'))
-                            <div class="alert alert-success">
-                                {{ session('status') }}
-                            </div>
-                        @endif
                         </center>
                     </div>
                     <div class="form-group">

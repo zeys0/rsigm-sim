@@ -48,21 +48,13 @@ class UserController extends Controller
 
     public function resetPasswordProses(Request $request)
     {
-        $validatedData = $request->validate(
-            [
-            'token' => 'required',
-            'email' => 'required',
-            'password' => 'required|min:6',
-            'confirmPassword' => 'required|same:password',
-            ], [
-            'confirmPassword.same' => 'Password dan Konfirmasi Password Harus sama.',
-            ]
-        );
-
-
         $tokenData = DB::table('password_resets')->where('email', $request->email)->first();
         if (!$tokenData) {
-            return redirect()->back()->withErrors(['token' => 'Link tidak valid atau telah kadaluarsa.']);
+            $response = [
+                'status' => false,
+                'message' => 'Link tidak valid atau telah kadaluarsa.'
+            ];
+            return response()->json($response);
         }
 
         $tokenValid = Hash::check($request->input('token'), $tokenData->token) ? true : false;
@@ -72,11 +64,19 @@ class UserController extends Controller
         $tokenDuration = $currentTime->diffInMinutes($tokenTime);
 
         if ($tokenDuration > 60) {
-            return redirect()->back()->withErrors(['token' => 'Link telah kadaluarsa.']);
+            $response = [
+                'status' => false,
+                'message' => 'Link telah kadaluarsa.'
+            ];
+            return response()->json($response);
         }
 
         if (!$tokenValid) {
-            return redirect()->back()->withErrors(['token' => 'Link tidak valid atau telah kadaluarsa.']);
+            $response = [
+                'status' => false,
+                'message' => 'Link tidak valid atau telah kadaluarsa.'
+            ];
+            return response()->json($response);
         }
 
         $password = $request->input('password');
@@ -94,9 +94,17 @@ class UserController extends Controller
 
         if ($user) {
             DB::table('password_resets')->where('email', $request->email)->delete();
-            return redirect()->route('login')->with('status', 'Password berhasil diubah.');
+            $response = [
+                'status' => true,
+                'message' => 'Password berhasil diubah.'
+            ];
         } else {
-            return redirect()->back()->withErrors(['token' => 'Token tidak valid atau telah kadaluarsa.']);
+            $response = [
+                'status' => false,
+                'message' => 'Password berhasil diubah.'
+            ];
         }
+
+        return response()->json($response);
     }
 }

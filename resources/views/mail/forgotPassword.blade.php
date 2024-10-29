@@ -24,7 +24,7 @@
       text-align: left;
     }
 
-    a {
+    p>a {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
       box-sizing: border-box;
       border-radius: 3px;
@@ -50,7 +50,7 @@
 
 <body>
   <div class="isi">
-    <h1>Dear,</h1>
+    <h1>Dear {{$email}},</h1>
     <p>Anda menerima email ini karena kami menerima permintaan reset password untuk akun anda.</p>
     <p>
       <a href="{{ url(config('app.url').route('password.reset', ['token' => $token, 'email' => $email], false)) }}">
