@@ -71,16 +71,6 @@
       </div>
     </div>
     <div class="form-group form-inline">
-      <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Pasien</label>
-      <div class="col-md-8 p-0">
-        <select id="pasien_jenis_id" name="pasien_jenis_id" class="form-group input-full required select2" style="width: 100%;">
-          @foreach($dataPasienJenis as $pasienJenis)
-          <option value="{{ $pasienJenis->id }}">{{ $pasienJenis->nama_pasien_jenis }}</option>
-          @endforeach
-        </select>
-      </div>
-    </div>
-    <div class="form-group form-inline">
       <label for="" class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
       <div class="col-md-8 p-0">
         <input type="text" id="ktp" name="ktp" class="form-control input-full" value="" placeholder="33221803********">
@@ -90,16 +80,11 @@
     <div class="form-group form-inline">
       <div class="col-md-4" style="padding-left: 10px; padding-right: 10px;">
         <select id="identitas" class="input-full" style="height: 42px; color: #495057; font-weight: bold; border: transparent;" onChange="identitasOption();">
-          <!-- <option value="KTP" selected>KTP</option> -->
           <option value="SIM">SIM</option>
           <option value="Passport">Passport</option>
         </select>
       </div>
       <div class="col-md-8 p-0">
-        <!-- <div class="input-icon" id="identitas-ktp">
-          <input type="pokok" id="ktp" name="ktp" class="form-control input-full" placeholder="33221803********" value="">
-          <span id="ktp_icon" class="input-icon-addon"></span>
-        </div> -->
         <div class="input-icon" id="identitas-sim">
           <input type="text" id="sim" name="sim" class="form-control input-full" placeholder="970214******" value="">
           <span id="sim_icon" class="input-icon-addon"></span>
