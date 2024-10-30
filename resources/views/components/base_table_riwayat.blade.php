@@ -1,8 +1,8 @@
 <div class="col-md-12 mb-3">
     <h3>Riwayat pelayanan</h3>
-    @if(auth()->user()->kode_dokter_bpjs != null)
+    @if(auth()->user()->kode_dokter_bpjs != null AND ( $data->noKartu != null OR $data->pasien->no_bpjs != null ))
     <div style="display: flex;">
-      <button id="btn-icare" class="btn btn-success" data-nama-pasien="{{ $data->pasien->nama }}" data-no-kartu="{{ $data->noKartu }}" data-id="{{ $data->noSep }}" onclick="openIcare(this);">
+      <button id="btn-icare" class="btn btn-success" data-nama-pasien="{{ $data->pasien->nama }}" data-no-kartu="{{ $data->noKartu ?? $data->pasien->no_bpjs }}" data-id="{{ $data->noSep }}" onclick="openIcare(this);">
         icare
       </button>
       <div style="margin-left: 10px;">
