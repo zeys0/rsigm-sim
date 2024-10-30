@@ -974,7 +974,15 @@
           "type": "radios.autocount",
           "name": "total_skor_assessment",
           "label": "Total Skor",
-          "items": ["usia","jenis_kelamin","diagnosis","gangguan_kognitif","faktor_lingkungan","pembedahan_sedasi_anestasi","penggunaan_medika_mentosa"]
+          "items": [
+            "usia",
+            "jenis_kelamin",
+            "diagnosis",
+            "gangguan_kognitif",
+            "faktor_lingkungan",
+            "pembedahan_sedasi_anestasi",
+            "penggunaan_medika_mentosa"
+          ]
         },
         {
           "type": "column_title",

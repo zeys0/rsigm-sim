@@ -1,5 +1,15 @@
 <div class="col-md-12 mb-3">
     <h3>Riwayat pelayanan</h3>
+    @if(auth()->user()->kode_dokter_bpjs != null AND ( $data->noKartu != null OR $data->pasien->no_bpjs != null ))
+    <div style="display: flex;">
+      <button id="btn-icare" class="btn btn-success" data-nama-pasien="{{ $data->pasien->nama }}" data-no-kartu="{{ $data->noKartu ?? $data->pasien->no_bpjs }}" data-id="{{ $data->noSep }}" onclick="openIcare(this);">
+        icare
+      </button>
+      <div style="margin-left: 10px;">
+        Riwayat pelayanan pasien yang dilakukan<br>Faskes lain yang bekerjasama dengan BPJS
+      </div>
+    </div>
+    @endif
 </div>
 <div class="col-md-12">
     <table class="table table-bordered table-striped" id="riwayatdatatable" style="width: 100%;">
@@ -13,6 +23,7 @@
             <th>Planning</th>
             <th>Keterangan</th>
             <th>Radiologi</th>
+            <th>Resep</th>
             <th class="text-center"><i class='icon-grid'></i></th>
         </thead>
     </table>
@@ -49,32 +60,29 @@
                     class: 'text-center'
                 },
                 {
-                    data: 'unit',
-                    class: 'text-left'
+                    data: 'unit'
                 },
                 {
-                    data: 'subjective',
-                    class: 'text-left'
+                    data: 'subjective'
                 },
                 {
-                    data: 'objective',
-                    class: 'text-left'
+                    data: 'objective'
                 },
                 {
-                    data: 'assesment',
-                    class: 'text-left'
+                    data: 'assesment'
                 },
                 {
-                    data: 'planning',
-                    class: 'text-left'
+                    data: 'planning'
                 },
                 {
-                    data: 'keterangan',
-                    class: 'text-left'
+                    data: 'keterangan'
                 },
                 {
                     data: 'radiologi',
                     class: 'text-center'
+                },
+                {
+                    data: 'resep',
                 },
                 {
                     data: 'action',

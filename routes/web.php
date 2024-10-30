@@ -151,6 +151,7 @@ Route::group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+                Route::post('count10PenyakitBesar', 'DashboardController@sepuluhPenyakitBesar');
             }
         );
 
@@ -212,7 +213,7 @@ Route::group(
             }
         );
 
-
+        Route::get('oralScreening/print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -673,7 +674,7 @@ Route::group(
                         Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
                         Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf');
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
-                        Route::get('print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
+                        // Route::get('print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
                     }
                 );
 
@@ -1078,6 +1079,13 @@ Route::group(
         Route::prefix('i-care')->group(
             function () {
                     Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
+            }
+        );
+
+        Route::prefix('pdf')->group(
+            function () {
+                Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
+                Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
             }
         );
 

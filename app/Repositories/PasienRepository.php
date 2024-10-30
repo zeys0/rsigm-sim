@@ -52,6 +52,7 @@ class PasienRepository
                 'ktp' => ((!empty($request->ktp)) ? $request->ktp : ''),
                 'sim' => ((!empty($request->sim)) ? $request->sim : ''),
                 'passport' => ((!empty($request->passport)) ? $request->passport : ''),
+                'no_bpjs' => ($request->noPeserta ?? null),
                 'alergi' => $request->alergi,
                 'kelurahan_id' => $request->kelurahan_id,
                 'kelurahan_nama' => $request->kelurahan_nama,
@@ -64,40 +65,6 @@ class PasienRepository
                 'pekerjaan_id' => $request->pekerjaan_id,
                 'pendidikan_id' => $request->pendidikan_id,
                 'ras_id' => $request->ras_id,
-            ]
-        );
-    }
-
-    public function createV2( String $nama, String $pasienType, String $alamat, String $agama, String $golongan_darah, String $tanggal_lahir, String $kelamin, String $status_pernikahan, String $pekerjaan, String $telp, String $ktp, String $sim, String $passport, String $alergi, String $kelurahan_id, String $kelurahan_nama, String $kecamatan_id, String $kecamatan_nama, String $kota_id, String $kota_nama, String $provinsi_id, String $provinsi_nama, String $pekerjaan_id, String $pendidikan_id, String $ras_id )
-    {
-        return Pasien::create(
-            [
-                'nama'              => $nama,
-                'pasien_type'       => $pasienType,
-                'nomor_rm'          => $this->createNewNomorRm(),
-                'alamat'            => $alamat,
-                'agama'             => $agama,
-                'golongan_darah'    => $golongan_darah,
-                'tanggal_lahir'     => date('Y-m-d', strtotime($tanggal_lahir)),
-                'kelamin'           => $kelamin,
-                'status_pernikahan' => $status_pernikahan,
-                'pekerjaan'         => $pekerjaan,
-                'telp'              => $telp,
-                'ktp'               => ((!empty($ktp)) ? $ktp : ''),
-                'sim'               => ((!empty($sim)) ? $sim : ''),
-                'passport'          => ((!empty($passport)) ? $passport : ''),
-                'alergi'            => $alergi,
-                'kelurahan_id'      => $kelurahan_id,
-                'kelurahan_nama'    => $kelurahan_nama,
-                'kecamatan_id'      => $kecamatan_id,
-                'kecamatan_nama'    => $kecamatan_nama,
-                'kota_id'           => $kota_id,
-                'kota_nama'         => $kota_nama,
-                'provinsi_id'       => $provinsi_id,
-                'provinsi_nama'     => $provinsi_nama,
-                'pekerjaan_id'      => $pekerjaan_id,
-                'pendidikan_id'     => $pendidikan_id,
-                'ras_id'            => $ras_id,
             ]
         );
     }
