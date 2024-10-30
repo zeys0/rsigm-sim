@@ -50,6 +50,7 @@ class SpesialisService
     protected $conditionRepository;
     protected $logPendaftaranRepository;
     protected $satuSehatRepository;
+    protected $satuSehatService;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
@@ -61,7 +62,8 @@ class SpesialisService
         ResepService $resepService,
         ConditionRepository $conditionRepository,
         LogPendaftaranRepository $logPendaftaranRepository,
-        SatuSehatRepository $satuSehatRepository
+        SatuSehatRepository $satuSehatRepository,
+        SatuSehatService $satuSehatService
     )
     {
         $this->notificationService = $notificationService;
@@ -74,6 +76,7 @@ class SpesialisService
         $this->conditionRepository = $conditionRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->satuSehatRepository = $satuSehatRepository;
+        $this->satuSehatService = $satuSehatService;
     }
 
     /**
@@ -83,7 +86,6 @@ class SpesialisService
      */
     public function update(Request $request)
     {
-
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -150,9 +152,11 @@ class SpesialisService
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
+                // create composition
+                $this->satuSehatService->createComposition($request);
+
                 Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
                     if(isset($request->icd10id)){
-
                         $conditionRepository->createCondition($request);
                     }
             }
