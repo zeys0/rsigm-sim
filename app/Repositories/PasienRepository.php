@@ -52,6 +52,7 @@ class PasienRepository
                 'ktp' => ((!empty($request->ktp)) ? $request->ktp : ''),
                 'sim' => ((!empty($request->sim)) ? $request->sim : ''),
                 'passport' => ((!empty($request->passport)) ? $request->passport : ''),
+                'no_bpjs' => ($request->noPeserta ?? null),
                 'alergi' => $request->alergi,
                 'kelurahan_id' => $request->kelurahan_id,
                 'kelurahan_nama' => $request->kelurahan_nama,
