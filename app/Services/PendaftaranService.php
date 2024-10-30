@@ -107,7 +107,8 @@ class PendaftaranService
         if ($fromOld == true) {
             $pasienId = $this->pasienRepository->createWithOld($request)->id;
         } else {
-            $pasienId   = $request->pasien_id;
+            $pasienId = $request->pasien_id;
+            $pasien = Pasien::where('id', $request->pasien_id)->first();
         }
 
         if (empty($pasienId) || $pasienId == null) {
@@ -128,6 +129,11 @@ class PendaftaranService
         if ($request->ktp_old != '' && $request->ktp != $request->ktp_old) {
             $updateNikPasien = Pasien::where('id', $request->pasien_id)->update(['ktp' => $request->ktp_old]);
             $pasien = Pasien::where('id', $pasienId)->first();
+        }
+
+        // check noPeserta BPJS
+        if ($pasien->no_bpjs == null AND isset($request->noPeserta) AND $request->noPeserta != null) {
+            $updateBpjsPasien = Pasien::where('id', $request->pasien_id)->update(['no_bpjs' => $request->noPeserta]);
         }
 
         $namaPasien = $pasien->nama;
