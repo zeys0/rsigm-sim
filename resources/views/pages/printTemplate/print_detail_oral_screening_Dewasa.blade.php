@@ -8,6 +8,15 @@
     table tr td {
         font-size: 12px;
     }
+
+    .mukosa-number {
+      position: absolute;
+      color: blue;
+      font-weight: bold;
+      font-size: 10px;
+      width: 15px;
+      text-align: center;
+    }
 </style>
 
 <page backbottom="7mm" backleft="5mm" >
@@ -38,58 +47,47 @@
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
-    <!-- </page_header> -->
-    <!-- <table> -->
-      <!-- <tr>
-        <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
-      </tr> -->
-        <!-- <tr>
-            <td>Perhatian:<br>
-            ~ Harap semua penulisan dilakukan dengan keterbacaan yang jelas, benar dan lengkap.<br>
-            ~ Berilah tanda centang pada kotak yang disediakan.<br>
-            ~ Berilah tanda lingkar pada pilihan yang disediakan.</td>
-        </tr> -->
-    <!-- </table> -->
-    <hr>
-    <table cellpadding="0" cellspacing="0" width="100%">
-        <tr>
-            <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
-        </tr>
-        <!-- <tr><td style="text-align: center;"><p>(Dilengkapi dalam waktu 2 jam pertama pasien datang)</p></td></tr> -->
+    </page_header>
+    <table cellpadding="0" cellspacing="0" width="100%" style="margin-top: 10px;">
+      <tr>
+        <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 690px;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
+      </tr>
     </table>
     <hr>
     <table cellspacing="0">
         <tr>
             <td style="width: 250px;"><b>Tanggal Kunjungan:</b> {{ \Carbon\Carbon::parse($data->datetime)->format('d-m-Y') }}</td>
             <td style="width: 200px;"><b>Pukul:</b> {{ \Carbon\Carbon::parse($data->datetime)->format('H:i:s') }}</td>
-            <td><b>Instalasi/ Unit:</b> ____________</td>
+            <td>
+              <b>Instalasi/ Unit:</b> ____________
+            </td>
         </tr>
     </table>
     <hr>
     <table cellpadding="1" cellspacing="2" style=" margin-top: 5px;" width="100%">
         <tr>
-            <td style="font-size: 14px; width: 100px;">No. RM</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px; width: 300px;">{{ $data->pasien->nomor_rm }}</td>
-            <td style="font-size: 14px; width: 100px;">Tanggal Lahir</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ \Carbon\Carbon::parse($data->pasien->tanggal_lahir)->format('d-m-Y') }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">No. RM</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 200px;">{{ $data->pasien->nomor_rm }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Tanggal Lahir</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 310px;">{{ \Carbon\Carbon::parse($data->pasien->tanggal_lahir)->format('d-m-Y') }}</td>
         </tr>
         <tr>
-            <td style="font-size: 14px; width: 100px;">Nama Pasien</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ $data->pasien->nama }}</td>
-            <td style="font-size: 14px; width: 100px;">Tipe Pasien</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ $data->tipe_pasien }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Nama Pasien</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 200px;">{{ $data->pasien->nama }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Tipe Pasien</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 310px;">{{ $data->tipe_pasien }}</td>
         </tr>
         <tr>
-            <td style="font-size: 14px; width: 100px;">Jenis Kelamin</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;">:</td>
-            <td style="font-size: 14px;">{{ $data->pasien->kelamin }}</td>
-            <td style="font-size: 14px; width: 100px;" valign="top">Alamat</td>
-            <td style="font-size: 14px; text-align: center; width: 10px;" valign="top">:</td>
-            <td style="font-size: 14px;" valign="top" rowspan="2">{{ $data->pasien->alamat }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;">Jenis Kelamin</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 200px;">{{ $data->pasien->kelamin }}</td>
+            <td style="vertical-align: top; font-size: 14px; width: 090px;" valign="top">Alamat</td>
+            <td style="vertical-align: top; font-size: 14px; text-align: center; width: 10px;" valign="top">:</td>
+            <td style="vertical-align: top; font-size: 14px; width: 310px;" valign="top" rowspan="2">{{ $data->pasien->alamat }}</td>
         </tr>
     </table>
     <table style="margin-top: 10px;">
@@ -289,7 +287,27 @@
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">MUKOSA MULUT</td>
         </tr>
         <tr>
+          <td>
+            @include(
+              'pages.printTemplate.mukosa_mulut',
+              [
+                'data' => $data->mukosa->odontogram_detail
+              ]
+            )
+          </td>
+        </tr>
+        <tr>
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">ODONTOGRAM:</td>
+        </tr>
+        <tr>
+          <td>
+            @include(
+              'pages.printTemplate.odontogram',
+              [
+                'data' => $data->odontogram->odontogram_detail
+              ]
+            )
+          </td>
         </tr>
         <tr>
             <td style="width: 130px;">Oklusi</td>
@@ -676,7 +694,7 @@
 
     <table>
         <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI:</td>
+            <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI</b></td>
         </tr>
         <tr>
           <td colspan="3">Status Psikologi</td>
@@ -942,7 +960,7 @@
             <td><img src="images/{{ (isset($information['pasien_dengan_diagnosis_khusus']) && $information['pasien_dengan_diagnosis_khusus'] == 'Ya') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Iya <img src="images/{{ (isset($information['pasien_dengan_diagnosis_khusus']) && $information['pasien_dengan_diagnosis_khusus'] == 'Tidak') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;margin-left: 45px;"> Tidak</td>
         </tr>
         <tr>
-            <td colspan="2"><b>Total skor</b> : {{ $information['total_skor'] ?? 0 }}</td>
+            <td colspan="2"><b>Total skor</b> : {{ ($information['total_skor'] ?? '0')}}</td>
         </tr>
     </table>
     <table border="0.5" cellspacing="0" cellpadding="0" style="margin-top: 20px;">
@@ -976,7 +994,6 @@
             <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
         </tr>
     </table>
-
     <!-- <page_footer>
         <table>
             <tr>
