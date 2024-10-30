@@ -95,7 +95,8 @@
             'multiple'        => $formItem['multiple'] ?? null,
             'class'           => $formItem['class'] ?? null,
             'src'             => $formItem['src'] ?? null,
-            'notAllowed'      => $formItem['notAllowed'] ?? null
+            'notAllowed'      => $formItem['notAllowed'] ?? null,
+            'information'     => $formItem['information'] ?? null
           ]
         )
     @endswitch

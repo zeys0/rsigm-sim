@@ -17,4 +17,7 @@
     {{ isset($required) && $required ? 'required' : '' }}
     data-parsley-errors-messages-disabled
   />
+  @if($information != null)
+    <span>{!! $information !!}</span>
+  @endif
 @endcomponent
