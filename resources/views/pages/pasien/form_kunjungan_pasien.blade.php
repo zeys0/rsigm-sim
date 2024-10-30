@@ -276,7 +276,8 @@
             @include(
               'components.base_table_riwayat',
               [
-                'pasien_id' => $logPendaftaran->pasien->id
+                'pasien_id' => $logPendaftaran->pasien->id,
+                'data'      => $logPendaftaran
               ]
             )
           </div>
@@ -510,6 +511,28 @@
   </div>
 </div>
 <!-- Edit Alergi Modal -->
+
+<!-- History Modal -->
+  <div class="modal" id="history-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div id="header-modal" class="modal-header" style="background-color: #31CE36;color: #fff;">
+          <h4 class="modal-title" id="modal-title">Riwayat Pasien [Nama Pasien]</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true" class="text-white">×</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="watermarked" data-watermark="RSIGM Sultan Agung • {{auth()->user()->nama_dokter_bpjs ?? "Nama Dokter Belum Diatur"}} • {{date("d F Y")}}">
+            <iframe src="" id="icare-iframe"
+              frameborder="0" width="100%" style="height: 75vh;" id="riwayat-pasien"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- History Modal -->
+
 @endsection
 
 @push('javascript')
@@ -988,5 +1011,33 @@
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
     $(this).parent().remove();
   })
+
+  function openIcare(propData) {
+    $('#overlay').show();
+    $('#icare-iframe').attr("src", "")
+    $.ajax({
+      url: "{{action('ICareController@getBPJSUrl')}}",
+      type: 'GET',
+      data: {
+        no_kartu : $(propData).data('no-kartu')
+      },
+      success: (res) => {
+        if (res.code != 200) {
+          return swal({
+            title: "Gagal membuka I-Care",
+            text: res.message,
+            icon: 'error'
+          })
+        }
+        $('#icare-iframe').attr("src", res.data.url)
+        $('#modal-title').text(`History Pasien ${$(propData).data('nama-pasien')}`)
+        $('#history-modal').modal('show')
+      },
+      error: (err) => {
+        console.log(err);
+      },
+      complete: () => $('#overlay').hide()
+    });
+  }
 </script>
 @endpush
