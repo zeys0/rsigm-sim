@@ -170,19 +170,19 @@ Route::group(
         Route::post('listRencanaKontrol', 'HomeController@listRencanaKontrol');
 
         // untuk aplicares
-        Route::prefix('aplicares')->group(
-            function () {
-                Route::get('/', 'AplicaresController@indextt');
-                Route::get('dataref', 'AplicaresController@index');
-                Route::get('/dataRefAplicares', 'AplicaresController@getData');
-                Route::post('/dataketersediaantt', 'AplicaresController@data');
-                Route::post('/update', 'AplicaresController@update');
-                Route::post('/create', 'AplicaresController@create');
-                Route::post('/delete', 'AplicaresController@destroy');
-                Route::get('/gens', 'AplicaresController@generateSignatur');
-                Route::get('/dev/getref', 'AplicarestestController@index');
-            }
-        );
+        // Route::prefix('aplicares')->group(
+        //     function () {
+        //         Route::get('/', 'AplicaresController@indextt');
+        //         Route::get('dataref', 'AplicaresController@index');
+        //         Route::get('/dataRefAplicares', 'AplicaresController@getData');
+        //         Route::post('/dataketersediaantt', 'AplicaresController@data');
+        //         Route::post('/update', 'AplicaresController@update');
+        //         Route::post('/create', 'AplicaresController@create');
+        //         Route::post('/delete', 'AplicaresController@destroy');
+        //         Route::get('/gens', 'AplicaresController@generateSignatur');
+        //         Route::get('/dev/getref', 'AplicarestestController@index');
+        //     }
+        // );
 
         Route::prefix('pendaftaran')->group(
             function () {
@@ -246,7 +246,6 @@ Route::group(
 
                 Route::prefix('admin')->group(
                     function () {
-
                         Route::prefix('users')->group(
                             function () {
                                 Route::get('/', 'UsersController@index');
@@ -516,6 +515,16 @@ Route::group(
                                 Route::delete('delete', 'MasterRasController@delete');
                                 Route::post('data', 'MasterRasController@data');
                                 Route::put('update/{id}', 'MasterRasController@update');
+                            }
+                        );
+
+                        Route::prefix('agama')->group(
+                            function () {
+                                Route::get('/', 'MasterAgamaController@index');
+                                Route::post('store', 'MasterAgamaController@store');
+                                Route::delete('delete', 'MasterAgamaController@delete');
+                                Route::post('data', 'MasterAgamaController@data');
+                                Route::put('update/{id}', 'MasterAgamaController@update');
                             }
                         );
 
