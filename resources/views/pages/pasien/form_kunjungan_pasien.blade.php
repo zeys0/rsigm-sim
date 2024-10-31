@@ -157,6 +157,85 @@
             </div>
           </div>
 
+          <!-- modal rujukan internal -->
+          <div class="modal" id="modal-rujukan-internal">
+            <div class="modal-dialog" style="min-width: 650px;">
+              <div class="modal-content">
+                <div class="modal-header card-success">
+                  <div class="modal-title" style="font-size: 20px;">
+                    Rujukan Internal
+                  </div>
+                </div>
+                <div id="modal-body">
+                  <form id="form-rujukan-internal" method="POST" action="{{ url('rujukan/create') }}" data-parsley-validate>
+                    {{ csrf_field() }} {{ method_field('POST') }}
+                    <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
+                    <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
+                    <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+                    <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id" value="">
+                    <input type="hidden" id="rujukan_jenis_tarif_id" name="rujukan_jenis_tarif_id" value="">
+                    <input type="hidden" id="rujukan_jenis_tarif_nama" name="rujukan_jenis_tarif_nama" value="">
+                    <div class="form-group form-inline" style="display: none;">
+                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
+                      <div class="col-md-7 col-12 p-0">
+                        <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
+                          @foreach($dokterList as $dokter)
+                            <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <!-- TODO -->
+                    <div class="form-group form-inline">
+                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Rujukan Ke</label>
+                      <div class="col-md-7 col-12 p-0">
+                        <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
+                          @foreach($rujukanInternal as $unit)
+                            <option value="{{$unit->id}}">{{$unit->unit}}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
+                      <div class="col-md-12" style="display:flex; padding-left: 0px;">
+                        <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                        <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
+                          <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
+                          </select>
+                        </div>
+                        <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline" id="field-pemeriksaan-radiologi">
+                    </div>
+                    <div class="form-group form-inline" style="display: none;">
+                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
+                      <div class="col-md-7 col-12 p-0">
+                        <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
+                          @foreach($dokterList as $dokter)
+                            <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                          @endforeach
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline">
+                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
+                      <div class="col-md-7 col-12 p-0">
+                        <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
+                      </div>
+                    </div>
+                    <div class="form-group form-inline float-right">
+                      <div class="btn-group">
+                        <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+                        <button id="btn-tambah-kunjungan" type="button" class="btn btn-success" onclick="simpan_rujukan_internal();">Simpan</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="modal" id="modal-rujukan">
             <div class="modal-dialog" style="min-width: 650px;">
               <div class="modal-content">
@@ -450,44 +529,6 @@
   </div>
 </div>
 
-<!-- modal rujukan internal -->
-<div class="modal fade" id="modal-rujukan-internal">
-  <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-          <div class="modal-header card-success">
-              <div class="modal-title" style="font-size: 20px;">
-                  Rujukan Internal
-              </div>
-          </div>
-          <div id="modal-body" class="modal-body">
-              <form id="form-rujukan-internal" method="POST" action="{{ action('RujukanController@createRujukanLabDental') }}" data-parsley-validate>
-                  {{ csrf_field() }} {{ method_field('POST') }}
-                  <!-- TODO Next MR Tambah Form Input   -->
-                  <input type="hidden" name="log_pendaftaran_id" value="{{$logPendaftaran->id}}">
-                  <input type="hidden" name="pasien_id" value="{{$logPendaftaran->pasien->id}}">
-                  <div class="form-group form-inline">
-                    <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Rujukan Ke</label>
-                    <div class="col-md-7 col-12 p-0">
-                      <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
-                        @foreach($rujukanInternal as $unit)
-                          <option value="{{$unit->id}}">{{$unit->unit}}</option>
-                        @endforeach
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="form-group form-inline float-right">
-                      <div class="btn-group">
-                          <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                          <button id="btn-tambah-dental" type="button" class="btn btn-success" onclick="">Simpan</button>
-                      </div>
-                  </div>
-              </form>
-          </div>
-      </div>
-  </div>
-</div>
-
 <!-- Kunjungan Reset Modal -->
 <div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
@@ -653,7 +694,16 @@
   // modal rujukan internal TODO
   function open_modal_rujukan_internal(a) {
     $('#form-rujukan-internal')[0].reset();
-    $('.modal-title').html('Rujukan Internal');
+    $('#dokter_asal_id').val(null).trigger('change');
+    $('#unit_id').val(null).trigger('change');
+    $('#teknik_radiologi_id').val(null).trigger('change');
+    $('#dokter_id').val(null).trigger('change');
+    $('#rujukan_dari_unit_id').val($(a).data('rujukan_dari_unit_id'));
+    $('#rujukan_jenis_tarif_id').val($(a).data('rujukan_jenis_tarif_id'));
+    $('#rujukan_jenis_tarif_nama').val($(a).data('rujukan_jenis_tarif_nama'));
+    $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
+    $('#rujukan_riwayat_pasien_asal_id').val($(a).data('riwayat_pasien_id'));
+    setListPemeriksaanRadiologi($('#rujukan_jenis_tarif_id').val());
     $('#modal-rujukan-internal').modal('show');
   };
 
@@ -691,6 +741,57 @@
         if (Confirm) {
           $('#overlay').show();
           $('#form-rujukan').ajaxForm({
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                location.reload();
+              } else {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: 'Transaksi Error',
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    }
+  };
+
+  function simpan_rujukan_internal() {
+    if ($('#form-rujukan-internal').parsley().validate()==true){
+      swal({
+        title: "Simpan Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
+          }
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-rujukan-internal').ajaxForm({
             success: function (response) {
               $('#overlay').hide();
               if (response.status == true) {
