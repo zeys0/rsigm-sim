@@ -4,12 +4,12 @@
         <div class="card mt-5">
             <div class="card-header-custom">
                 Rawat Inap
-                <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}"
+                <a href="{{ url('rujukanEksternal/add/' . $riwayatPasien->log_pendaftaran_id) }}"
+                  data-riwayat_pasien_id="{{$riwayatPasien->id}}"
                   data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"
-                  log_type="Rawat Inap"
-                  class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal_rujukan_eksternal(this);">
+                  class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
                   <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
-                </button>
+                </a>
                 <button type="button" data-riwayat_pasien_id="{{$riwayatPasien->id}}"
                   data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"
                   class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal_rujukan_internal(this);">
