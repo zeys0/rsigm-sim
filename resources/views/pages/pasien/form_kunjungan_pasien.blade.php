@@ -459,7 +459,7 @@
                   Rujukan Eksternal
               </div>
           </div>
-          <div id="modal-body" class="modal-body">
+          <div id="modal-body" class="modal-body" style="max-height: 70vh; overflow-y: auto;">
             <div class="col-12">
               <div class="row">
                   <div class="col-12">
@@ -736,7 +736,7 @@
                   <div class="form-group form-inline">
                     <div class="btn-group" style="margin-top: 20px;">
                       <button id="btn-batal" type="button" class="btn btn-lg btn-warning">Batal</button>
-                      <button id="btn-simpan" type="button" class="btn btn-lg btn-success">Simpan</button>
+                      <button id="btn-simpan-rujukan-eksternal" type="button" class="btn btn-lg btn-success">Simpan</button>
                       <!-- <button id="btn-cetak" type="button" class="btn btn-lg btn-primary">Cetak</button> -->
                     </div>
                   </div>
@@ -1039,14 +1039,13 @@
   // modal rujukan internal TODO
   function open_modal_rujukan_internal(a) {
     $('#form-rujukan-internal')[0].reset();
-    $('.modal-title').html('Rujukan Internal Dari : ' + $(a).data('log_type'));
+    $('.modal-title').html('Rujukan Internal');
     $('#modal-rujukan-internal').modal('show');
   };
 
-  // modal rujukan ekternal TODO
   function open_modal_rujukan_eksternal(a) {
     $('#form-rujukan-eksternal')[0].reset();
-    $('.modal-title').html('Rujukan Eksternal Dari : ' + $(a).data('log_type'));
+    $('.modal-title').html('Rujukan Eksternal');
     $('#modal-rujukan-eksternal').modal('show');
   }
 
@@ -1435,7 +1434,7 @@
     $('#modal-detail-monitoring').modal('show');
   })
 
-  $('#btn-simpan').on('click', function () {
+  $('#btn-simpan-rujukan-eksternal').on('click', function () {
     swal({
       title: "Simpan Data?",
       type: "info",
@@ -1456,7 +1455,7 @@
     }).then((Confirm) => {
       if (Confirm) {
         $('#overlay').show();
-        var dataForm = $("#form_pendaftaran").serialize();
+        var dataForm = $("#form-rujukan-eksternal").serialize();
         $.ajax({
           headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
           url: "{{ url('rujukanEksternal/create') }}",
@@ -1525,6 +1524,7 @@
   }
   }
   }).then((Confirm) => {
+  //  TODO
     if(Confirm){
   location.replace('{{ url("rujukanEksternal") }}');
     }
