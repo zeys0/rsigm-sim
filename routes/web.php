@@ -706,6 +706,14 @@ Route::group(
                         );
                     }
                 );
+
+                Route::prefix('morbiditas')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@index');
+                        Route::post('datatable', 'MorbiditasController@datatable');
+                        Route::get('exportExcel', 'MorbiditasController@exportExcel');
+                    }
+                );
             }
         );
 
