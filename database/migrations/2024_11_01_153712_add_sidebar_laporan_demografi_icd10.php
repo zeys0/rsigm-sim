@@ -31,6 +31,6 @@ class AddSidebarLaporanDemografiIcd10 extends Migration
      */
     public function down()
     {
-        DB::statement('DELETE FROM users_menu WHERE menu_name = "Morbiditas Pasien Rajal"');
+        DB::statement("DELETE FROM users_menu WHERE menu_name = 'Morbiditas Pasien Rajal';");
     }
 }
