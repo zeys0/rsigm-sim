@@ -17,6 +17,12 @@ class MorbiditasController extends Controller
         return view('pages.morbiditas.morbiditas', $data);
     }
 
+    public function rawatInap(Request $request)
+    {
+        $data['app'] = $this->app;
+        return view('pages.morbiditas.rincian_rawat_inap', $data);
+    }
+
     public function data()
     {
         $data = DB::select(
@@ -145,6 +151,40 @@ class MorbiditasController extends Controller
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
+    }
+
+    public function dataRawatInap(Request $request)
+    {
+        $tanggalAwal = date("Y-m-d", strtotime($request->tanggal_awal));
+        $tanggalAkhir = date("Y-m-d", strtotime($request->tanggal_akhir));
+
+        $query = "SELECT
+                result.keterangan, COUNT(result.keterangan) AS jumlah_pasien,
+                SUM(hari_perawatan) AS total_hari_perawatan
+            FROM (
+                SELECT
+                    c.keterangan, b.nomor,
+                    TIMESTAMPDIFF(DAY, a.`datetime`, a.updated_at) AS hari_perawatan
+                FROM log_rawat_inap a
+                    INNER JOIN kamar b ON a.kamar_id=b.id
+                    INNER JOIN kamar_type c ON b.kamar_type_id=c.id
+                WHERE
+                    a.deleted_at IS NULL AND
+                    cast(a.`datetime` as DATE)>='$tanggalAwal' AND
+                    cast(a.`datetime` as DATE)<='$tanggalAkhir'
+                ) result
+            GROUP BY result.keterangan
+            ORDER BY result.keterangan;";
+        $data['rawatInap'] = DB::select($query);
+
+        $data['sumPasien'] = 0;
+        $data['sumHari'] = 0;
+        foreach($data['rawatInap'] as $eachData) {
+            $data['sumPasien'] =  $data['sumPasien'] + $eachData->jumlah_pasien;
+            $data['sumHari'] = $data['sumHari'] + $eachData->total_hari_perawatan;
+        }
+
+        return view('pages.morbiditas.result_rawat_inap', $data);
     }
 }
 

@@ -714,6 +714,13 @@ Route::group(
                         Route::get('exportExcel', 'MorbiditasController@exportExcel');
                     }
                 );
+
+                Route::prefix('/rincianRanap')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@rawatInap');
+                        Route::post('data', 'MorbiditasController@dataRawatInap');
+                    }
+                );
             }
         );
 
