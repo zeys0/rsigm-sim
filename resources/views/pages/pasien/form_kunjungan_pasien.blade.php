@@ -452,7 +452,7 @@
 
 <!-- Modal rujukan internal -->
 <div class="modal" id="modal-internal">
-  <div class="modal-dialog" style="min-width: 650px;">
+  <div class="modal-dialog modal-lg" style="min-width: 650px;">
     <div class="modal-content">
       <div class="modal-header card-success">
         <div class="modal-title" style="font-size: 20px;">
@@ -468,8 +468,8 @@
           <input type="hidden" id="rujukan_dari_unit_id_internal" name="rujukan_dari_unit_id" value="">
           <input type="hidden" id="rujukan_jenis_tarif_id_internal" name="rujukan_jenis_tarif_id" value="">
           <input type="hidden" id="rujukan_jenis_tarif_nama_internal" name="rujukan_jenis_tarif_nama" value="">
-          <div class="form-group form-inline" style="display: none;">
-            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
+          <div class="form-group form-inline">
+            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">DPJP Utama</label>
             <div class="col-md-7 col-12 p-0">
               <select id="dokter_asal_id_internal" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
                 @foreach($dokterList as $dokter)
@@ -478,16 +478,12 @@
               </select>
             </div>
           </div>
-          <!-- TODO -->
-          <div class="form-group form-inline">
-            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Rujukan Ke</label>
-            <div class="col-md-7 col-12 p-0">
-              <select id="unit_id_internal" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
-                  @foreach($rujukanInternal as $unit)
-                    <option value="{{$unit->id}}" class="rujukan-internal" >{{$unit->unit}}</option>
-                  @endforeach
-              </select>
-            </div>
+          <div>
+            <select name="" id="">
+              @foreach($dokterList as $dokter)
+                  <option key="{{$dokter->id}}" value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                @endforeach
+            </select>
           </div>
           <div class="form-group form-inline">
             <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
