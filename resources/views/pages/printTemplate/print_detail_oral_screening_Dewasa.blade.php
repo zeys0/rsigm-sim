@@ -261,9 +261,9 @@
             <td>{{ $information['bibir_simetris'] ?? '-' }}</td>
         </tr>
         <tr>
-            <td style="width: 10px;">Limfenodu</td>
+            <td style="width: 10px;">Limfonodi</td>
             <td style="width: 5px; text-align: center;">:</td>
-            <td>{{ $information['limfenodi_teraba'] ?? '-' }}</td>
+            <td>{{ $information['limfonodi_teraba'] ?? '-' }}</td>
         </tr>
         <tr>
             <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">INTRA ORAL (IO):</td>
