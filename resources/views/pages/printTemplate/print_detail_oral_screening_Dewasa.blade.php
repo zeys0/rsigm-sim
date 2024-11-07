@@ -17,6 +17,10 @@
       width: 15px;
       text-align: center;
     }
+
+    .page-break {
+      page-break-before: always;
+    }
 </style>
 
 <page backbottom="7mm" backtop="33mm" backleft="10mm" backright="10mm">
@@ -91,6 +95,32 @@
         <td style="vertical-align: top; font-size: 14px; width: 55mm;" valign="top" rowspan="2">{{ $data->pasien->alamat }}</td>
       </tr>
     </table>
+
+    <div style="background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; padding: 6px; width: 177mm; margin-top: 10px;">
+      <b style="margin-left: 10px;">A. DOKTER</b>
+    </div>
+
+    @foreach ($format as $title => $contents)
+      @if($contents['type'] == 'normal')
+        @include(
+          'pages.printTemplate.components.header',
+          [
+            'title' => $title ?? ''
+          ]
+        )
+        @foreach ($contents['content'] as $content)
+          @include(
+            'pages.printTemplate.components.' . $content['type'],
+            [
+              'content' => $content ?? [],
+              'data' => $information
+            ]
+          )
+        @endforeach
+      @elseif($contents['type'] == 'break')
+        <div class="page-break"></div>
+      @endif
+    @endforeach
     <table style="margin-top: 10px;">
         <tr>
           <td colspan="2" style="background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; padding: 6px; width: 173mm;">

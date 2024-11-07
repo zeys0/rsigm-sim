@@ -1,0 +1,231 @@
+{
+  "KELUHAN UTAMA :" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "name" : "keluhan_utama",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  },
+  "RIWAYAT PENYAKIT SISTEMIK" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "type": "input",
+        "label": "Golongan Darah",
+        "name": "golongan_darah"
+      },
+      {
+        "label": "Gas Tritis",
+        "type": "input",
+        "name": "gastritis",
+        "keterangan": {
+          "name": "gastritis_keterangan"
+        }
+      },
+      {
+        "label": "HIV",
+        "type": "input",
+        "name": "hiv",
+        "keterangan": {
+          "name": "gastritis_keterangan"
+        }
+      },
+      {
+        "label": "Penyakit Jantung",
+        "type": "input",
+        "name": "penyakit_jantung",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Diabetes",
+        "type": "input",
+        "name": "diabetes",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Hipertensi",
+        "type": "input",
+        "name": "hipertensi",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Penyakit Kulit",
+        "type": "input",
+        "name": "penyakit_kulit",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Penyakit Pernafasan",
+        "type": "input",
+        "name": "penyakit_pernafasan",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Penyakit Ginjal",
+        "type": "input",
+        "name": "penyakit_ginjal",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Kelainan Darah",
+        "type": "input",
+        "name": "kelainan_darah",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Penyakit Pencernaan",
+        "type": "input",
+        "name": "penyakit_pencernaan",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Epilepsi",
+        "type": "input",
+        "name": "epilepsi",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Kelainan Kelenjar Ludah",
+        "type": "input",
+        "name": "kelainan_kelenjar_ludah",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Hepatitis A/B/C/D",
+        "type": "input",
+        "name": "hepatitis",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Kontrasepsi",
+        "type": "input",
+        "name": "kontrasepsi",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Hamil",
+        "type": "input",
+        "name": "hamil",
+        "keterangan": {
+          "name": "penyakit_jantung_keterangan"
+        }
+      },
+      {
+        "label": "Penyakit Lainnya",
+        "type": "input",
+        "name": "penyakit_lainnya",
+        "keterangan": {
+          "name": "penyakit_lainnya_catatan"
+        }
+      }
+    ]
+  },
+  "RIWAYAT ALERGI" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "label": "Alergi terhadap obat - obatan",
+        "type": "input",
+        "name": "alergi_terhadap_obat_obatan",
+        "keterangan": {
+          "name": "alergi_terhadap_obat_obatan_catatan"
+        }
+      },
+      {
+        "label": "Alergi terhadap makanan",
+        "type": "input",
+        "name": "alergi_terhadap_makanan",
+        "keterangan": {
+          "name": "alergi_terhadap_makanan_catatan"
+        }
+      }
+    ]
+  },
+  "ALLOANAMNESA :" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "name" : "alloanamnesa",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  },
+  "RIWAYAT KESEHATAN DAN PENGGUNAAN OBAT" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "name" : "riwayat_kesehatan",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  },
+  "BREAK 1" : {
+    "type" : "break",
+    "content" : [
+      {
+        "name" : "riwayat_kesehatan",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  },
+  "ALLOANAMNESA 2 :" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "name" : "alloanamnesa",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  },
+  "RIWAYAT KESEHATAN DAN PENGGUNAAN OBAT 2" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "name" : "riwayat_kesehatan",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  },
+  "BREAK 2" : {
+    "type" : "break",
+    "content" : [
+      {
+        "name" : "riwayat_kesehatan",
+        "type" : "value",
+        "label" : ""
+      }
+    ]
+  }
+}

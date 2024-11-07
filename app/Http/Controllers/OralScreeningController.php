@@ -227,10 +227,10 @@ class OralScreeningController extends Controller
         $data['information'] = json_decode($data['data']->information, true);
         $data['data']->printDate = date('d-m-Y');
         $data['data']->printedBy = Auth()->user()->name;
-
-        $content        = view('pages.printTemplate.' . 'print_detail_oral_screening_' . $data['data']->tipe_pasien, $data)->render();
-        $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        // ob_end_clean();
+        $format = file_get_contents(base_path("etc/forms/Oral-Screening-" . $data['data']->tipe_pasien ."-4-print-pdf.json"));
+        $data['format'] = json_decode($format, true);
+        $content = view('pages.printTemplate.' . 'print_detail_oral_screening_' . $data['data']->tipe_pasien, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'A4', 'en');
         if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output('oral-screening-' . $data['data']->id . '.pdf');
