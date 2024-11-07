@@ -606,7 +606,7 @@
             <td colspan="3" style="border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;width: 700px;"> <b style="margin-left: 10px;">PSIKO-SOSIO-SPIRITUAL-EKONOMI</b></td>
         </tr>
         <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;width: 700px;">STATUS PSIKOLOGI:</td>
+          <td colspan="3">Status Psikologi</td>
         </tr>
         <tr>
             <td><img src="images/{{ (isset($information['status_psikologi_marah']) && $information['status_psikologi_marah'] == 'on') ? 'check' : 'uncheck' }}.png" style="width: 15px; margin-right: 5px;"> Marah</td>
