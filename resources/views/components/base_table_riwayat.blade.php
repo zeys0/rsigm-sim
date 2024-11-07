@@ -1,87 +1,87 @@
 <div class="col-md-12 mb-3">
-    <h3>Riwayat pelayanan</h3>
+  <h3>Riwayat pelayanan</h3>
 </div>
 <div class="col-md-12">
-    <table class="table table-bordered table-striped" id="riwayatdatatable" style="width: 100%;">
-        <thead>
-            <th>No</th>
-            <th>Tanggal</th>
-            <th>Unit</th>
-            <th>Subjective</th>
-            <th>Objective</th>
-            <th>Assesment</th>
-            <th>Planning</th>
-            <th>Keterangan</th>
-            <th>Radiologi</th>
-            <th>Resep</th>
-            <th class="text-center"><i class='icon-grid'></i></th>
-        </thead>
-    </table>
+  <table class="table table-bordered table-striped" id="riwayatdatatable" style="width: 100%;">
+    <thead>
+      <th>No</th>
+      <th>Tanggal</th>
+      <th>Unit</th>
+      <th>Subjective</th>
+      <th>Objective</th>
+      <th>Assesment</th>
+      <th>Planning</th>
+      <th>Keterangan</th>
+      <th>Radiologi</th>
+      <th>Resep</th>
+      <th class="text-center"><i class='icon-grid'></i></th>
+    </thead>
+  </table>
 </div>
 <script>
-    $(document).ready(function() {
-        $('#riwayatdatatable').DataTable({
-            destroy: true,
-            paginate: true,
-            sort: true,
-            processing: true,
-            serverSide: true,
-            lengthMenu: [5,10,25],
-            pageLength: 5,
-            oredr:[],
-            ajax: {
-                headers: {'X-CSRF-TOKEN': "{{ csrf_token() }}"},
-                url: "{{ url('master/getRiwayatPelayanan') }}",
-                method: 'POST',
-                data: {
-                    'pasien_id': "{{ $pasien_id }}"
-                }
-            },
-            columns: [
-                {
-                    data: 'DT_RowIndex',
-                    class: 'text-center',
-                    width: '40px',
-                    orderable: false,
-                    searchable: false,
-                },
-                {
-                    data: 'tanggal',
-                    class: 'text-center'
-                },
-                {
-                    data: 'unit'
-                },
-                {
-                    data: 'subjective'
-                },
-                {
-                    data: 'objective'
-                },
-                {
-                    data: 'assesment'
-                },
-                {
-                    data: 'planning'
-                },
-                {
-                    data: 'keterangan'
-                },
-                {
-                    data: 'radiologi',
-                    class: 'text-center'
-                },
-                {
-                    data: 'resep',
-                },
-                {
-                    data: 'action',
-                    class: 'text-center',
-                    width: '50px',
-                    orderable: false,
-                    searchable: false,
-                }
-            ]
-        })
-    })
+  $(document).ready(function() {
+    $('#riwayatdatatable').DataTable({
+      destroy: true,
+      paginate: true,
+      sort: true,
+      processing: true,
+      serverSide: true,
+      lengthMenu: [5,10,25],
+      pageLength: 5,
+      oredr:[],
+      ajax: {
+        headers: {'X-CSRF-TOKEN': "{{ csrf_token() }}"},
+        url: "{{ url('master/getRiwayatPelayanan') }}",
+        method: 'POST',
+        data: {
+          'pasien_id': "{{ $pasien_id }}"
+        }
+      },
+      columns: [
+        {
+          data: 'DT_RowIndex',
+          class: 'text-center',
+          width: '40px',
+          orderable: false,
+          searchable: false,
+        },
+        {
+          data: 'tanggal',
+          class: 'text-center'
+        },
+        {
+          data: 'unit'
+        },
+        {
+          data: 'subjective'
+        },
+        {
+          data: 'objective'
+        },
+        {
+          data: 'assesment'
+        },
+        {
+          data: 'planning'
+        },
+        {
+          data: 'keterangan'
+        },
+        {
+          data: 'radiologi',
+          class: 'text-center'
+        },
+        {
+          data: 'resep',
+        },
+        {
+          data: 'action',
+          class: 'text-center',
+          width: '50px',
+          orderable: false,
+          searchable: false,
+        }
+      ]
+    });
+  });
 </script>
