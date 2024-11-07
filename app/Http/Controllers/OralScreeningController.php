@@ -230,7 +230,8 @@ class OralScreeningController extends Controller
 
         $content        = view('pages.printTemplate.' . 'print_detail_oral_screening_' . $data['data']->tipe_pasien, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        // ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output('oral-screening-' . $data['data']->id . '.pdf');
     }
