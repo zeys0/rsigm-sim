@@ -3,10 +3,10 @@
     <td colspan="2">
       <div style="width: 176mm; text-align: center; position: relative;">
         <img src="images/mukosa.jpg" style="width: 120mm;">
-        <div class="mukosa-number" style="left: 35mm; top: 31mm;">1</div>
-        <div class="mukosa-number" style="left: 45mm; top: 31mm;">2</div>
-        <div class="mukosa-number" style="left: 97mm; top: 31mm;">3</div>
-        <div class="mukosa-number" style="left: 87mm; top: 31mm;">4</div>
+        <div class="mukosa-number" style="left: 35mm; top: 31.5mm;">1</div>
+        <div class="mukosa-number" style="left: 45mm; top: 31.5mm;">2</div>
+        <div class="mukosa-number" style="left: 97mm; top: 31.5mm;">3</div>
+        <div class="mukosa-number" style="left: 87mm; top: 31.5mm;">4</div>
         <div class="mukosa-number" style="left: 66mm; top: 6.5mm;">5</div>
         <div class="mukosa-number" style="left: 120mm; top: 64.5mm;">6</div>
         <div class="mukosa-number" style="left: 56.5mm; top: 15mm;">7</div>

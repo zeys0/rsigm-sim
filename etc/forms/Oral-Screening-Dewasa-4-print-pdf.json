@@ -1,8 +1,4 @@
 {
-  "MUKOSA MULUT" : {
-    "type" : "mukosa",
-    "content" : []
-  },
   "KELUHAN UTAMA :" : {
     "type" : "normal",
     "content" : [
@@ -218,6 +214,10 @@
   },
   "BREAK 2" : {
     "type" : "break",
+    "content" : []
+  },
+  "MUKOSA MULUT" : {
+    "type" : "mukosa",
     "content" : []
   },
   "ODONTOGRAM" : {
