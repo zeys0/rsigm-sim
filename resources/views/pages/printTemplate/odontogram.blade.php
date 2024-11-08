@@ -235,7 +235,7 @@
   </table>
 </div>
 
-<table style="border-collapse: collapse; border-spacing: 0px;">
+<table style="border-collapse: collapse; border-spacing: 0px; margin-bottom: 10px;">
   <tr>
     <td style="font-weight: bold;">Element - Lokasi</td>
     <td style="font-weight: bold;">Diagnosis</td>

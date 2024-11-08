@@ -134,14 +134,25 @@
             ]
           )
           @break
-
-        @default
+        @case('table_inline')
           @include(
-            'pages.printTemplate.components.header',
+            'pages.printTemplate.components.table_inline',
             [
-              'title' => $title ?? ''
+              'contents' => $contents['content'] ?? [],
+              'data' => $information
             ]
           )
+          @break
+
+        @default
+          @if($contents['type'] == 'normal')
+            @include(
+              'pages.printTemplate.components.header',
+              [
+                'title' => $title ?? ''
+              ]
+            )
+          @endif
           @foreach ($contents['content'] as $content)
             @include(
               'pages.printTemplate.components.' . $content['type'],

@@ -30,7 +30,7 @@
         "type": "input",
         "name": "hiv",
         "keterangan": {
-          "name": "gastritis_keterangan"
+          "name": "hiv_keterangan"
         }
       },
       {
@@ -46,7 +46,7 @@
         "type": "input",
         "name": "diabetes",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "diabetes_keterangan"
         }
       },
       {
@@ -54,7 +54,7 @@
         "type": "input",
         "name": "hipertensi",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "hipertensi_keterangan"
         }
       },
       {
@@ -62,7 +62,7 @@
         "type": "input",
         "name": "penyakit_kulit",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "penyakit_kulit_keterangan"
         }
       },
       {
@@ -70,7 +70,7 @@
         "type": "input",
         "name": "penyakit_pernafasan",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "penyakit_pernafasan_keterangan"
         }
       },
       {
@@ -78,7 +78,7 @@
         "type": "input",
         "name": "penyakit_ginjal",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "penyakit_ginjal_keterangan"
         }
       },
       {
@@ -86,7 +86,7 @@
         "type": "input",
         "name": "kelainan_darah",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "kelainan_darah_keterangan"
         }
       },
       {
@@ -94,7 +94,7 @@
         "type": "input",
         "name": "penyakit_pencernaan",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "penyakit_pencernaan_keterangan"
         }
       },
       {
@@ -102,7 +102,7 @@
         "type": "input",
         "name": "epilepsi",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "epilepsi_keterangan"
         }
       },
       {
@@ -110,7 +110,7 @@
         "type": "input",
         "name": "kelainan_kelenjar_ludah",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "kelainan_kelenjar_ludah_keterangan"
         }
       },
       {
@@ -118,7 +118,7 @@
         "type": "input",
         "name": "hepatitis",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "hepatitis_keterangan"
         }
       },
       {
@@ -126,7 +126,7 @@
         "type": "input",
         "name": "kontrasepsi",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "kontrasepsi_keterangan"
         }
       },
       {
@@ -134,7 +134,7 @@
         "type": "input",
         "name": "hamil",
         "keterangan": {
-          "name": "penyakit_jantung_keterangan"
+          "name": "hamil_keterangan"
         }
       },
       {
@@ -192,29 +192,92 @@
     "type" : "break",
     "content" : []
   },
-  "ALLOANAMNESA 2 :" : {
+  "PEMERIKSAAN FISIK" : {
     "type" : "normal",
     "content" : [
       {
-        "name" : "alloanamnesa",
-        "type" : "value",
-        "label" : ""
-      }
-    ]
-  },
-  "RIWAYAT KESEHATAN DAN PENGGUNAAN OBAT 2" : {
-    "type" : "normal",
-    "content" : [
+        "type": "input",
+        "label": "Sistole",
+        "name": "td",
+        "unit": "mmHG",
+        "required": true
+      },
       {
-        "name" : "riwayat_kesehatan",
-        "type" : "value",
-        "label" : ""
+        "type": "input",
+        "label": "Diastole",
+        "name": "diastole",
+        "unit": "mmHG",
+        "required": true
+      },
+      {
+        "type": "input",
+        "label": "Denyut Jantung",
+        "name": "nadi",
+        "unit": "/mnt",
+        "required": true
+      },
+      {
+        "type": "input",
+        "label": "Pernapasan",
+        "name": "pernapasan",
+        "unit": "/mnt",
+        "required": true
+      },
+      {
+        "type": "input",
+        "label": "Suhu",
+        "name": "suhu",
+        "unit": "C",
+        "required": true
+      },
+      {
+        "type": "input",
+        "label": "BB",
+        "name": "bb",
+        "unit": "kg"
+      },
+      {
+        "type": "input",
+        "label": "TB",
+        "name": "tb",
+        "unit": "cm"
+      },
+      {
+        "type": "input",
+        "label": "Kesadaran",
+        "name": "kesadaran",
+        "unit": "GCS"
       }
     ]
   },
   "BREAK 2" : {
     "type" : "break",
     "content" : []
+  },
+  "PEMERIKSAAN EO (EKSTRA ORAL)" : {
+    "type" : "normal",
+    "content" : [
+      {
+        "label": "Wajah",
+        "type": "input",
+        "name": "wajah_simetris"
+      },
+      {
+        "label": "Pipi",
+        "type": "input",
+        "name": "pipi_simetris"
+      },
+      {
+        "label": "Bibir",
+        "type": "input",
+        "name": "bibir_simetris"
+      },
+      {
+        "label": "Limfonodi",
+        "type": "input",
+        "name": "limfonodi_teraba"
+      }
+    ]
   },
   "MUKOSA MULUT" : {
     "type" : "mukosa",
@@ -223,6 +286,95 @@
   "ODONTOGRAM" : {
     "type" : "odontogram",
     "content" : []
+  },
+  " " : {
+    "type" : "no_header",
+    "content" : [
+      {
+        "label": "Oklusi",
+        "type": "input",
+        "name": "oklusi"
+      },
+      {
+        "label": "Torus Palatinus",
+        "type": "input",
+        "name": "torus_palatinus"
+      },
+      {
+        "label": "Torus Mandibularis",
+        "type": "input",
+        "name": "torus_mandibularis"
+      },
+      {
+        "label": "Palatum",
+        "type": "input",
+        "name": "palatum"
+      },
+      {
+        "label": "Diastema",
+        "type": "input",
+        "name": "diastema",
+        "keterangan": {
+          "name": "catatan_diastema"
+        }
+      },
+      {
+        "label": "Gigi Anomali",
+        "type": "input",
+        "name": "gigi_anomali",
+        "keterangan": {
+          "name": "catatan_gigi_anomali"
+        }
+      },
+      {
+        "label": "Pasien Menggunakan Gigi Palsu",
+        "type": "input",
+        "name": "pasien_menggunakan_gigi_palsu",
+        "keterangan": {
+          "name": "catatan_pasien_menggunakan_gigi_palsu"
+        }
+      },
+      {
+        "type": "input",
+        "label": "Catatan Lain-lain",
+        "name": "mukosa_mulut_catatan_lain_lain"
+      }
+    ]
+  },
+  "  " : {
+    "type" : "table_inline",
+    "content" : [
+      {
+        "type": "input",
+        "label": "D :",
+        "name": "d"
+      },
+      {
+        "type": "input",
+        "label": "M :",
+        "name": "m"
+      },
+      {
+        "type": "input",
+        "label": "F :",
+        "name": "f"
+      },
+      {
+        "type": "input",
+        "label": "d :",
+        "name": "d"
+      },
+      {
+        "type": "input",
+        "label": "e :",
+        "name": "m"
+      },
+      {
+        "type": "input",
+        "label": "f :",
+        "name": "f"
+      }
+    ]
   },
   "BREAK 3" : {
     "type" : "break",
