@@ -2,7 +2,7 @@
   $dataOdontogram = $data->pluck('posisi_gigi')->toArray();
 @endphp
 
-<div style="width: 500px; height: 210px; padding: 0px 100px; margin-top: 10px;">
+<div style="width: 450px; height: 210px; padding: 0px 75px; margin-top: 10px;">
   <table style="border-collapse: collapse; border-spacing: 0px;">
     <tr>
       <td style="border-bottom: solid 1px grey; border-right: solid 1px grey;">
