@@ -1,4 +1,8 @@
 {
+  "MUKOSA MULUT" : {
+    "type" : "mukosa",
+    "content" : []
+  },
   "KELUHAN UTAMA :" : {
     "type" : "normal",
     "content" : [
@@ -190,13 +194,7 @@
   },
   "BREAK 1" : {
     "type" : "break",
-    "content" : [
-      {
-        "name" : "riwayat_kesehatan",
-        "type" : "value",
-        "label" : ""
-      }
-    ]
+    "content" : []
   },
   "ALLOANAMNESA 2 :" : {
     "type" : "normal",
@@ -220,12 +218,14 @@
   },
   "BREAK 2" : {
     "type" : "break",
-    "content" : [
-      {
-        "name" : "riwayat_kesehatan",
-        "type" : "value",
-        "label" : ""
-      }
-    ]
+    "content" : []
+  },
+  "ODONTOGRAM" : {
+    "type" : "odontogram",
+    "content" : []
+  },
+  "BREAK 3" : {
+    "type" : "break",
+    "content" : []
   }
 }

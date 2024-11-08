@@ -13,7 +13,7 @@
       position: absolute;
       color: blue;
       font-weight: bold;
-      font-size: 10px;
+      font-size: 8px;
       width: 15px;
       text-align: center;
     }
@@ -101,25 +101,57 @@
     </div>
 
     @foreach ($format as $title => $contents)
-      @if($contents['type'] == 'normal')
-        @include(
-          'pages.printTemplate.components.header',
-          [
-            'title' => $title ?? ''
-          ]
-        )
-        @foreach ($contents['content'] as $content)
+      @switch($contents['type'])
+        @case('break')
+          <div class="page-break"></div>
+          @break
+
+        @case('mukosa')
           @include(
-            'pages.printTemplate.components.' . $content['type'],
+            'pages.printTemplate.components.header',
             [
-              'content' => $content ?? [],
-              'data' => $information
+              'title' => $title ?? ''
             ]
           )
-        @endforeach
-      @elseif($contents['type'] == 'break')
-        <div class="page-break"></div>
-      @endif
+          @include(
+            'pages.printTemplate.mukosa_mulut',
+            [
+              'data' => $data->mukosa->odontogram_detail
+            ]
+          )
+          @break
+        @case('odontogram')
+          @include(
+            'pages.printTemplate.components.header',
+            [
+              'title' => $title ?? ''
+            ]
+          )
+          @include(
+            'pages.printTemplate.odontogram',
+            [
+              'data' => $data->odontogram->odontogram_detail
+            ]
+          )
+          @break
+
+        @default
+          @include(
+            'pages.printTemplate.components.header',
+            [
+              'title' => $title ?? ''
+            ]
+          )
+          @foreach ($contents['content'] as $content)
+            @include(
+              'pages.printTemplate.components.' . $content['type'],
+              [
+                'content' => $content ?? [],
+                'data' => $information
+              ]
+            )
+          @endforeach
+      @endswitch
     @endforeach
     <table style="margin-top: 10px;">
         <tr>
@@ -221,32 +253,6 @@
             <td>Mukosa Dasar Mulut</td>
             <td style="width: 5px; text-align: center;">:</td>
             <td>{{ $information['mukosa_dasar_mulut'] ?? '-' }}</td>
-        </tr>
-        <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">MUKOSA MULUT</td>
-        </tr>
-        <tr>
-          <td>
-            @include(
-              'pages.printTemplate.mukosa_mulut',
-              [
-                'data' => $data->mukosa->odontogram_detail
-              ]
-            )
-          </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="font-weight: bold; padding: 10px 0; border-bottom: solid 1px #009b4d;">ODONTOGRAM:</td>
-        </tr>
-        <tr>
-          <td>
-            @include(
-              'pages.printTemplate.odontogram',
-              [
-                'data' => $data->odontogram->odontogram_detail
-              ]
-            )
-          </td>
         </tr>
         <tr>
             <td style="width: 130px;">Oklusi</td>

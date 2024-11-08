@@ -13,7 +13,7 @@
       position: absolute;
       color: blue;
       font-weight: bold;
-      font-size: 10px;
+      font-size: 9px;
       width: 15px;
       text-align: center;
     }
