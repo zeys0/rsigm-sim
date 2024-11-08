@@ -1,9 +1,14 @@
+@php
+  $widthLabel = $width ?? 50;
+  $widthContent = 170 - 2 - $widthLabel;
+@endphp
+
 <div style="padding-left: 10px;">
   <table>
     <tr>
-      <td style="width: 50mm;">{{ $content['label'] }}</td>
+      <td style="width: {{ $widthLabel }}mm;">{{ $content['label'] }}</td>
       <td style="width: 02mm;">:</td>
-      <td style="width: 118mm;">
+      <td style="width: {{ $widthContent }}mm;">
         {{ $data[$content['name']] ?? '' }}
         {{ $content['unit'] ?? '' }}
         @php
