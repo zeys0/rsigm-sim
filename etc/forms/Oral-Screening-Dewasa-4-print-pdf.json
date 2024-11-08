@@ -372,6 +372,10 @@
       }
     ]
   },
+  "BREAK 2" : {
+    "type" : "break",
+    "content" : []
+  },
   "PEMERIKSAAN PENUNJANG" : {
     "type" : "normal",
     "content" : [
