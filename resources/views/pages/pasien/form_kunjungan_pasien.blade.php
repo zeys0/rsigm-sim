@@ -469,26 +469,125 @@
           <input type="hidden" id="rujukan_jenis_tarif_id_internal" name="rujukan_jenis_tarif_id" value="">
           <input type="hidden" id="rujukan_jenis_tarif_nama_internal" name="rujukan_jenis_tarif_nama" value="">
           <div class="form-group form-inline">
-            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">DPJP Utama</label>
-            <div class="col-md-7 col-12 p-0">
+            <label class="col-4" style="text-align: left;">DPJP Utama</label>
+            <div class="col-8 p-0">
               <select id="dokter_asal_id_internal" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
                 @foreach($dokterList as $dokter)
-                  <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                  <option value="{{$dokter->id}}">{{$dokter->name}}</option>
                 @endforeach
               </select>
             </div>
           </div>
-          <div>
-            <select name="" id="">
-              @foreach($dokterList as $dokter)
-                  <option key="{{$dokter->id}}" value="{{$dokter->id}}">{{$dokter->nama}}</option>
-                @endforeach
-            </select>
+          <div class="form-check form-inline">
+            <label class="col-4">Form Order</label>
+            <div class="col-8 form-inline pl-0">
+              <label class="form-radio-label">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;">Asuransi</span>
+              </label>
+              <label class="form-radio-label ml-3">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;"> BPJS</span>
+              </label>
+              <label class="form-radio-label ml-3">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;"> Umum</span>
+              </label>
+            </div>
           </div>
+          <hr>
           <div class="form-group form-inline">
-            <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
-            <div class="col-md-7 col-12 p-0">
-              <textarea id="description_internal" name="description" class="form-control input-full" placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
+            <label class="col-4" style="text-align: left;">Assesment/Diagnosa utama</label>
+            <div class="col-8 p-0">
+              <select id="icd10select" name="icd10select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
+              </select>
+            </div>
+          </div>
+          <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">
+            <table class="table table-striped table-bordered" style="width: 100%">
+              <thead>
+                <tr>
+                  <th>Kode ICD10</th>
+                  <th>Nama ICD10</th>
+                  <th>Tipe ICD10</th>
+                  <th class="text-center"><i class="icon-grid"></i></th>
+                </tr>
+              </thead>
+              <tbody id="tableicd10data">
+                @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
+                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
+                <tr id="{{ $data['icd10kode'][$icd10DataIndex] }}" style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
+                  <td>
+                    <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
+                    <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
+                    {{ $data["icd10kode"][$icd10DataIndex] }}
+                  </td>
+                  <td>
+                    <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
+                    {{ $data["icd10nama"][$icd10DataIndex] }}
+                    @php
+                    $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
+                    @endphp
+                  </td>
+                  <td width="50px">
+                    <select name="icd10tipe[]" class="form-control">
+                      <option value="primer" @if($data['icd10tipe'][$icd10DataIndex] == 'primer') selected="'selected" @endif>Primer</option>
+                      <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
+                    </select>
+                  </td>
+                  <td width="20px" style="vertical-align: middle !important;">
+                    <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                @endfor
+                @endif
+              </tbody>
+            </table>
+          </div>
+          <div class="form-check form-inline">
+            <label class="col-4">Anamnesa</label>
+            <div class="col-8 form-inline pl-0">
+              <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+            </div>
+          </div>
+          <div class="form-check form-inline">
+            <label class="col-4">Keperluan</label>
+            <div class="col-8 form-inline pl-0">
+              <label class="form-radio-label">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;">Konsultasi</span>
+              </label>
+              <label class="form-radio-label ml-3">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;">Rawat Bersama</span>
+              </label>
+              <label class="form-radio-label ml-3">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;">Alih Rawat</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-check form-inline">
+            <label class="col-4">Intruksi</label>
+            <div class="col-8 form-inline pl-0">
+              <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+            </div>
+          </div>
+          <hr/>
+          <div class="form-group form-inline">
+            <label class="col-4" style="text-align: left;">DPJP Konsultan</label>
+            <div class="col-8 p-0">
+              <select id="dokter_asal_id_internal" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
+                @foreach($dokterList as $dokter)
+                  <option value="{{$dokter->id}}">{{$dokter->name}}</option>
+                @endforeach
+              </select>
+            </div>
+          </div>
+          <div class="form-check form-inline">
+            <label class="col-4">Jawaban Konsultasi (Jika Ada)</label>
+            <div class="col-8 form-inline pl-0">
+              <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <div class="form-group form-inline float-right">
@@ -1097,194 +1196,75 @@
     $(this).parent().remove();
   })
 
-  $('.tanggal').datepicker({
-    format: "dd-mm-yyyy",
-    autoclose: true
-  });
-
-  $('.select2').select2({
-    placeholder: {
-      text: 'Select an option',
-      allowClear: true
-    }
-  });
-
-  $('.select2').val(null).trigger('change');
-
-  $('#btn-tambah').on('click', function () {
-    $('#modal-detail-monitoring').modal('show');
-  })
-
-  $('#btn-simpan-rujukan-eksternal').on('click', function () {
-    swal({
-      title: "Simpan Data?",
-      type: "info",
-      icon: "info",
-      showCancelButton: true,
-      showLoaderOnConfirm: true,
-      buttons: {
-        cancel: {
-          visible: true,
-          text: 'Tidak',
-          className: 'btn btn-warning'
+  $(document).ready(function() {
+    checkIfTableIcd10Empty();
+    $('#icd10select').select2({
+      ajax: {
+        url: '{{ url("dataIcd/getIcd10") }}',
+        dataType: 'json',
+        type: 'GET',
+        delay: 500,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: params.page || 30
+          };
         },
-        confirm: {
-          text: 'Simpan',
-          className: 'btn btn-success'
-        }
-      }
-    }).then((Confirm) => {
-      if (Confirm) {
-        $('#overlay').show();
-        var dataForm = $("#form-rujukan-eksternal").serialize();
-        $.ajax({
-          headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-          url: "{{ url('rujukanEksternal/create') }}",
-          type: "post",
-          data: dataForm,
-          success: function (response) {
-            if (response.status == true) {
-              $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: "success",
-                icon: "success",
-                showCancelButton: false,
-                showLoaderOnConfirm: true,
-                buttons: {
-                  confirm: {
-                    text: 'Ok',
-                    className: 'btn btn-info'
-                  }
-                }
-              }).then((Confirm) => {
-                if (Confirm) {
-                  $('#overlay').hide();
-                  location.replace(`{{ url("rujukanEksternal") }}`);
-                }
-              });
-            } else {
-              $('#overlay').hide();
-            }
-          },
-          error: function (jqXHR, textStatus, errorThrown) {
-            if (jqXHR.status == 422) {
-              $('#overlay').hide();
-              swal({
-                title: jqXHR.responseJSON.message,
-                text: Object.values(jqXHR.responseJSON.errors).map(error => error[0]).join('\n'),
-                type: 'error',
-                icon: 'error'
-              });
-            }
+        processResults: function (data, params) {
+          return {
+            results: data
           }
-        });
-      } else {
-        $('#overlay').hide();
-        swal.close();
-      }
+        },
+        cache: true
+      },
+      placeholder: "Pilih ICD10",
+      minimumInputLength: 2,
+      allowClear: true
     });
-  });
-
-  $('#btn-batal').on('click', function () {
-  swal({
-  title: 'Apakah anda yakin?',
-  text: 'Data yang belum disimpan akan hilang',
-  icon: 'info',
-  showCancelButton: true,
-  showLoaderOnConfirm: true,
-  buttons: {
-  confirm: {
-  text: 'Ok',
-  className: 'btn btn-success'
-  },
-  cancel: {
-  visible: true,
-  text: 'Batal',
-  className: 'btn btn-warning'
-  }
-  }
-  }).then((Confirm) => {
-  //  TODO
-    if(Confirm){
-  location.replace('{{ url("rujukanEksternal") }}');
-    }
   })
-  });
 
-  $('#pasien_id').select2({
-    ajax: {
-      url: '{{ url("master/optionPasien") }}',
-      dataType: 'json',
-      delay: 500,
-      data: function (params) {
-        return {
-          q: params.term, // search term
-          page: 30
-        };
-      },
-      processResults: function (data, params) {
-        params.page = params.page || 1;
+  $('#icd10select').on('change', function () {
+    checkIfTableIcd10Empty();
+    let val = $(this).val().split('|');
+    let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    let element = `<tr id="${val[1]}" style='background: ${background}'>
+        <td>
+          <input type='hidden' name='icd10id[]' value='${val[0]}'>
+          <input type='hidden' name='icd10kode[]' value='${val[1]}'>
+          ${val[1]}
+        </td>
+        <td>
+          <input type='hidden' name='icd10nama[]' value='${val[2]}'>
+          ${val[2]}
+        </td>
+        <td width="50px">
+          <select name="icd10tipe[]" class="form-control">
+            <option value="primer">Primer</option>
+            <option value="sekunder">Sekunder</option>
+          </select>
+        </td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button></td>
+      </tr>`
+    $('#tableicd10data').append(element);
+    $('#icd10select').val(null);
+  })
 
-        return {
-          results: data.items,
-          pagination: {
-            more: (params.page * 30) < data.total_count
-          }
-        };
-      },
-      cache: true
-    },
-    placeholder: '-- Pilih Nama Pasien --',
-    minimumInputLength: 0,
-    templateResult: formatRepo,
-    templateSelection: formatRepoSelection
-  });
+  function removeIcd10(r) {
+    var i = r.parentNode.parentNode;
+    i.remove();
+    checkIfTableIcd10Empty();
+  }
 
-  function formatRepo(repo) {
-    if (repo.loading) {
-      return repo.text;
+  function checkIfTableIcd10Empty() {
+    let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    if ($('#tableicd10data').children().length == 0) {
+      let element = `<tr id="icd10nodata" style='background: ${background}'>
+        <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
+      </tr>`
+      $('#tableicd10data').append(element);
+    } else {
+      $('#icd10nodata').remove();
     }
-
-    var $container = $(
-      "<div class='select2-result-repository clearfix'>" +
-      "<div class='select2-result-repository__meta'>" +
-      "<div class='select2-result-repository__title' style='font-weight: bold;'></div>" +
-      "<div class='select2-result-repository__statistics'>" +
-      "<div class='select2-result-repository__address'><i class='icon-map'></i> </div>" +
-      "<div class='select2-result-repository__birthday'><i class='icon-present'></i> </div>" +
-      "<div class='select2-result-repository__phone'><i class='icon-note'></i> </div>" +
-      "</div>" +
-      "</div>" +
-      "</div>"
-    );
-
-    $container.find(".select2-result-repository__title").text(repo.nama);
-    $container.find(".select2-result-repository__address").append(repo.alamat);
-    $container.find(".select2-result-repository__birthday").append(create_tanggal_indo(repo.tanggal_lahir));
-    $container.find(".select2-result-repository__phone").append(repo.nomor_rm);
-
-    return $container;
-  }
-
-  function formatRepoSelection(repo) {
-    return repo.nama || repo.nama;
-  }
-
-  function addListIntoTable() {
-    $addItem  = '<tr>' +
-                  '<td><input type="hidden" name="status_transfer[]" value="' + $('#status_transfer').val() + '">' + $('#status_transfer').val() + '</td>' +
-                  '<td><input type="hidden" name="keadaan_umum[]" value="' + $('#keadaan_umum').val() + '">' + $('#keadaan_umum').val() + '</td>' +
-                  '<td><input type="hidden" name="td[]" value="' + $('#td').val() + '">' + $('#td').val() + '</td>' +
-                  '<td><input type="hidden" name="nadi[]" value="' + $('#nadi').val() + '">' + $('#nadi').val() + '</td>' +
-                  '<td><input type="hidden" name="pernapasan[]" value="' + $('#pernapasan').val() + '">' + $('#pernapasan').val() + '</td>' +
-                  '<td><input type="hidden" name="suhu[]" value="' + $('#suhu').val() + '">' + $('#suhu').val() + '</td>' +
-                  '<td><input type="hidden" name="nyeri[]" value="' + $('#nyeri').val() + '">' + $('#nyeri').val() + '</td>' +
-                  '<td><input type="hidden" name="spo2[]" value="' + $('#spo2').val() + '">' + $('#spo2').val() + '</td>' +
-                  '<td><input type="hidden" name="keterangan[]" value="' + $('#keterangan').val() + '">' + $('#keterangan').val() + '</td>' +
-                  '<td><button class="btn btn-xs btn-danger" onClick="$(this).parents(\'tr\').remove();"><i class="icon-trash"></i></button></td>' +
-                '</tr>';
-    $('#tabel-data-detail').append($addItem);
   }
 </script>
 @endpush
