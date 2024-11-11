@@ -166,19 +166,21 @@
       @endswitch
     @endforeach
 
-    <table style="margin-top: 20px;">
-        <tr>
-            <td style="width: 350px;text-align: center;">Jam: ............. WIB, TTD & NAMA</td>
-            <td style="width: 350px;text-align: center;">Jam: ............. WIB, TTD & NAMA</td>
-        </tr>
-        <tr>
-            <td style="text-align: center;">Perawat</td>
-            <td style="text-align: center;">Dokter</td>
-        </tr>
-        <tr>
-            <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
-            <td style="text-align: center; padding-top: 60px;" valign="end">(.................................)</td>
-        </tr>
+    <table style="margin-top: 20px;" cellspacing="0" cellpadding="0">
+      <tr>
+        <td style="width: 72mm; border: solid 1px; text-align: center; padding: 16px;">
+          Tanggal/Jam WIB<br>
+          Perawat<br><br><br><br><br>
+          (.......................................)<br>
+          Nama & Tanda Tangan
+        </td>
+        <td style="width: 72mm; border: solid 1px; text-align: center; padding: 16px;">
+          Tanggal/Jam WIB<br>
+          DPJP<br><br><br><br><br>
+          (.......................................)<br>
+          Nama & Tanda Tangan
+        </td>
+      </tr>
     </table>
 </page>
 

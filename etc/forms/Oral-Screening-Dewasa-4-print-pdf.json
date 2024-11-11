@@ -250,6 +250,10 @@
       }
     ]
   },
+  "BREAK 2" : {
+    "type" : "break",
+    "content" : []
+  },
   "PEMERIKSAAN EO (EKSTRA ORAL)" : {
     "type" : "normal",
     "content" : [
@@ -372,7 +376,7 @@
       }
     ]
   },
-  "BREAK 2" : {
+  "BREAK 3" : {
     "type" : "break",
     "content" : []
   },
@@ -504,6 +508,10 @@
       }
     ]
   },
+  "BREAK 4" : {
+    "type" : "break",
+    "content" : []
+  },
   "ASSESSMENT KEPERAWATAN" : {
     "type" : "normal",
     "content" : [
@@ -633,6 +641,10 @@
     "type" : "normal",
     "content" : [
       {
+        "name": "assessment_nyeri",
+        "type": "assessment_nyeri"
+      },
+      {
         "type": "input",
         "label": "P (Provoke)",
         "name": "p"
@@ -692,6 +704,10 @@
         "label": "Ketergantungan Total dilaporkan pada pukul (isi jika terjadi ketergantungan total)",
         "name": "status_fungsional_pukul",
         "unit": "WIB"
+      },
+      {
+        "type": "label_bold",
+        "label": "Berdasarkan Penilaian Skala Jatuh Morse / Morse Falls Scale (Mfs)"
       },
       {
         "name": "riwayat_jatuh",
@@ -810,6 +826,12 @@
         "name": "total_skor_assessment",
         "label": "Total Skor",
         "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
+      },
+      {
+        "type": "image",
+        "name": "image",
+        "source": "images/tingkat_resiko_oral_screening_dewasa.png",
+        "width": 120
       }
     ]
   },
@@ -919,6 +941,10 @@
         "name": "kebutuhan_edukasi_pasien_catatan_lainnya_khusus"
       }
     ]
+  },
+  "BREAK 5" : {
+    "type" : "break",
+    "content" : []
   },
   "PSIKO-SOSIO-SPIRITUAL-EKONOMI" : {
     "type" : "normal",
@@ -1312,6 +1338,10 @@
         ]
       }
     ]
+  },
+  "BREAK 6" : {
+    "type" : "break",
+    "content" : []
   },
   "SKRINING GIGI BERDASARKAN NUTRISIONAL" : {
     "type" : "normal",
