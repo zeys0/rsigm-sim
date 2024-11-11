@@ -499,7 +499,7 @@
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Assesment/Diagnosa utama</label>
             <div class="col-8 p-0">
-              <select id="icd10select" name="icd10select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
+              <select id="icd10select" name="icd10select" class="form-control icd10select input-full" style="width: 100%" data-parsley-errors-messages-disabled>
               </select>
             </div>
           </div>
@@ -513,7 +513,7 @@
                   <th class="text-center"><i class="icon-grid"></i></th>
                 </tr>
               </thead>
-              <tbody id="tableicd10data">
+              <tbody id="tableicd10data" class="tableicd10data">
                 @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
                 @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
                 <tr id="{{ $data['icd10kode'][$icd10DataIndex] }}" style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
@@ -657,6 +657,82 @@
 
 @push('javascript')
 <!-- javascript body here -->
+
+<script>
+  $(document).ready(function() {
+    checkIfTableIcd10Empty();
+    $('.icd10select').select2({
+      ajax: {
+        url: '{{ url("dataIcd/getIcd10") }}',
+        dataType: 'json',
+        type: 'GET',
+        delay: 500,
+        data: function (params) {
+          return {
+            q: params.term,
+            page: params.page || 30
+          };
+        },
+        processResults: function (data, params) {
+          return {
+            results: data
+          }
+        },
+        cache: true
+      },
+      dropdownParent: $('#modal-internal'),
+      placeholder: "Pilih ICD10",
+      minimumInputLength: 2,
+      allowClear: true
+    });
+  })
+
+  $('.icd10select').on('change', function () {
+    checkIfTableIcd10Empty();
+    let val = $(this).val().split('|');
+    let background = $('.tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    let element = `<tr id="${val[1]}" style='background: ${background}'>
+        <td>
+          <input type='hidden' name='icd10id[]' value='${val[0]}'>
+          <input type='hidden' name='icd10kode[]' value='${val[1]}'>
+          ${val[1]}
+        </td>
+        <td>
+          <input type='hidden' name='icd10nama[]' value='${val[2]}'>
+          ${val[2]}
+        </td>
+        <td width="50px">
+          <select name="icd10tipe[]" class="form-control">
+            <option value="primer">Primer</option>
+            <option value="sekunder">Sekunder</option>
+          </select>
+        </td>
+        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button></td>
+      </tr>`
+    $('.tableicd10data').append(element);
+    $('.icd10select').val(null);
+  })
+
+  function removeIcd10(r) {
+    var i = r.parentNode.parentNode;
+    i.remove();
+    checkIfTableIcd10Empty();
+  }
+
+  function checkIfTableIcd10Empty() {
+    let background = $('.tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    if ($('.tableicd10data').children().length == 0) {
+      let element = `<tr class="icd10nodata" style='background: ${background}'>
+        <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
+      </tr>`
+      $('.tableicd10data').append(element);
+    } else {
+      $('.icd10nodata').remove();
+    }
+  }
+</script>
+
+
 
 @if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
       <script>
@@ -1195,76 +1271,5 @@
   $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
     $(this).parent().remove();
   })
-
-  $(document).ready(function() {
-    checkIfTableIcd10Empty();
-    $('#icd10select').select2({
-      ajax: {
-        url: '{{ url("dataIcd/getIcd10") }}',
-        dataType: 'json',
-        type: 'GET',
-        delay: 500,
-        data: function (params) {
-          return {
-            q: params.term,
-            page: params.page || 30
-          };
-        },
-        processResults: function (data, params) {
-          return {
-            results: data
-          }
-        },
-        cache: true
-      },
-      placeholder: "Pilih ICD10",
-      minimumInputLength: 2,
-      allowClear: true
-    });
-  })
-
-  $('#icd10select').on('change', function () {
-    checkIfTableIcd10Empty();
-    let val = $(this).val().split('|');
-    let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
-    let element = `<tr id="${val[1]}" style='background: ${background}'>
-        <td>
-          <input type='hidden' name='icd10id[]' value='${val[0]}'>
-          <input type='hidden' name='icd10kode[]' value='${val[1]}'>
-          ${val[1]}
-        </td>
-        <td>
-          <input type='hidden' name='icd10nama[]' value='${val[2]}'>
-          ${val[2]}
-        </td>
-        <td width="50px">
-          <select name="icd10tipe[]" class="form-control">
-            <option value="primer">Primer</option>
-            <option value="sekunder">Sekunder</option>
-          </select>
-        </td>
-        <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button></td>
-      </tr>`
-    $('#tableicd10data').append(element);
-    $('#icd10select').val(null);
-  })
-
-  function removeIcd10(r) {
-    var i = r.parentNode.parentNode;
-    i.remove();
-    checkIfTableIcd10Empty();
-  }
-
-  function checkIfTableIcd10Empty() {
-    let background = $('#tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
-    if ($('#tableicd10data').children().length == 0) {
-      let element = `<tr id="icd10nodata" style='background: ${background}'>
-        <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
-      </tr>`
-      $('#tableicd10data').append(element);
-    } else {
-      $('#icd10nodata').remove();
-    }
-  }
 </script>
 @endpush
