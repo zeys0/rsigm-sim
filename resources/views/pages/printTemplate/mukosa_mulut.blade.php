@@ -1,3 +1,4 @@
+
 @php
   $dataMukosa = $data->pluck('posisi_gigi')->toArray();
   $check = (in_array('39', $dataMukosa)) ? 'color: red !important;' : '';
@@ -57,15 +58,15 @@
     </td>
   </tr>
 </table>
-<table>
+<table cellpadding="0" cellspacing="0">
   <tr>
-    <td style="font-weight: bold; width: 200px;">Nomor</td>
-    <td style="font-weight: bold; width: 500px;">Keterangan</td>
+    <td style="font-weight: bold; width: 20mm; border: solid 1px; padding: 4px 10px; text-align: center;">Nomor</td>
+    <td style="font-weight: bold; width: 136mm; border: solid 1px; padding: 4px 10px;">Keterangan</td>
   </tr>
   @foreach($data as $mukosa)
-    <tr>
-      <td>{{ $mukosa->posisi_gigi }}</td>
-      <td>{{ $mukosa->keterangan_odontogram_detail }}</td>
+    <tr style="background-color: {{ $loop->odd ? '#d6d6d6' : '#ffffff' }};">
+      <td style="width: 20mm; border: solid 1px; padding: 4px 10px; text-align: center;">{{ $mukosa->posisi_gigi }}</td>
+      <td style="width: 136mm; border: solid 1px; padding: 4px 10px;">{{ $mukosa->keterangan_odontogram_detail }}</td>
     </tr>
   @endforeach
 </table>

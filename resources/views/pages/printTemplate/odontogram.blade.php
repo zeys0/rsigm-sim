@@ -237,13 +237,13 @@
 
 <table style="border-collapse: collapse; border-spacing: 0px; margin-bottom: 10px;">
   <tr>
-    <td style="font-weight: bold;">Element - Lokasi</td>
-    <td style="font-weight: bold;">Diagnosis</td>
+    <td style="font-weight: bold; width: 40mm; border: solid 1px; padding: 4px 10px; text-align: center;">Element - Lokasi</td>
+    <td style="font-weight: bold; width: 116mm; border: solid 1px; padding: 4px 10px;">Diagnosis</td>
   </tr>
   @foreach($data as $item)
-    <tr>
-      <td style="width: 200px;">{{ $item->posisi_gigi }}</td>
-      <td style="width: 500px;">{{ $item->kode_diagnosa . ' - ' . $item->diagnosa }}</td>
+    <tr style="background-color: {{ $loop->odd ? '#d6d6d6' : '#ffffff' }};">
+      <td style="width: 40mm; border: solid 1px; padding: 4px 10px; text-align: center;">{{ $item->posisi_gigi }}</td>
+      <td style="width: 116mm; border: solid 1px; padding: 4px 10px;">{{ $item->kode_diagnosa . ' - ' . $item->diagnosa }}</td>
     </tr>
   @endforeach
 </table>

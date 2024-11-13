@@ -279,6 +279,10 @@
       }
     ]
   },
+  "PEMERIKSAAN IO (INTRA ORAL)" : {
+    "type" : "normal",
+    "content" : []
+  },
   "MUKOSA MULUT" : {
     "type" : "mukosa",
     "content" : []
@@ -431,7 +435,7 @@
       },
       {
         "type": "input",
-        "label": "Catatan Lainnya Khusus Radiologi",
+        "label": "Catatan Lainnya Radiologi",
         "name": "radiologi_catatan_lainnya_khusus"
       },
       {
@@ -457,7 +461,7 @@
       },
       {
         "type": "input",
-        "label": "Catatan Lainnya Khusus Laboratorium",
+        "label": "Catatan Lainnya Laboratorium",
         "name": "laboratorium_catatan_lainnya_khusus"
       },
       {
@@ -516,7 +520,7 @@
     "type" : "normal",
     "content" : [
       {
-        "label": "Perawat Skrining Nyeri",
+        "label": "Skrining Nyeri",
         "type": "input",
         "name": "perawat_skrining_nyeri",
         "options": [
@@ -696,7 +700,7 @@
       },
       {
         "type": "input",
-        "label": "Catatan Status Fungsional (isi jika anda memilih Perlu bantuan, Sebutkan)",
+        "label": "Catatan Status Fungsional (Jika anda memilih perlu bantuan)",
         "name": "status_fungsional_catatan"
       },
       {
@@ -825,6 +829,7 @@
         "type": "input",
         "name": "total_skor_assessment",
         "label": "Total Skor",
+        "style": "font-weight: bold;",
         "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
       },
       {
@@ -855,7 +860,7 @@
       },
       {
         "type": "input",
-        "label": "Catatan Lainnya Khusus Bahasa Sehari-hari",
+        "label": "Catatan Bahasa Lainnya",
         "name": "bahasa_seharihari_catatan_lainnya_khusus"
       },
       {
@@ -1013,7 +1018,7 @@
       },
       {
         "type": "input",
-        "label": "Keterangan Khusus Gangguan Jiwa:",
+        "label": "Keterangan Gangguan Jiwa:",
         "name": "keterangan_khusus_gangguan_jiwa"
       },
       {
@@ -1042,25 +1047,7 @@
       {
         "label": "Status Pernikahan",
         "type": "input",
-        "name": "status_pernikahan",
-        "options": [
-          {
-            "value": "status_pernikahan_lajang",
-            "label": "Lajang"
-          },
-          {
-            "value": "status_pernikahan_menikah",
-            "label": "Menikah"
-          },
-          {
-            "value": "status_pernikahan_cerai_tinggal",
-            "label": "Cerai, tinggal Bersama Keluarga"
-          },
-          {
-            "value": "status_pernikahan_cerai_tidak",
-            "label": "Cerai, tidak tinggal Bersama Keluarga"
-          }
-        ]
+        "name": "status_pernikahan"
       },
       {
         "type": "input",
@@ -1070,29 +1057,11 @@
       {
         "label": "Riwayat Kebiasaan",
         "type": "input",
-        "name": "riwayat_kebiasaan",
-        "options": [
-          {
-            "value": "riwayat_kebiasaan_merokok",
-            "label": "Merokok"
-          },
-          {
-            "value": "riwayat_kebiasaan_alkohol",
-            "label": "Alkohol"
-          },
-          {
-            "value": "riwayat_kebiasaan_lainnya",
-            "label": "Lainnya"
-          },
-          {
-            "value": "riwayat_kebiasaan_tidak_ada",
-            "label": "Tidak Ada"
-          }
-        ]
+        "name": "riwayat_kebiasaan"
       },
       {
         "type": "input",
-        "label": "Catatan Lainnya Khusus Riwayat Kebiasaan",
+        "label": "Catatan Lainnya Riwayat Kebiasaan",
         "name": "riwayat_kebiasaan_catatan_lainnya_khusus"
       },
       {
@@ -1103,40 +1072,12 @@
       {
         "label": "Hambatan Fisik",
         "type": "input",
-        "name": "hambatan_fisik",
-        "options": [
-          {
-            "value": "hambatan_fisik_pendengaran",
-            "label": "Pendengaran"
-          },
-          {
-            "value": "hambatan_fisik_bicara",
-            "label": "Bicara"
-          },
-          {
-            "value": "hambatan_fisik_penglihatan",
-            "label": "Penglihatan"
-          },
-          {
-            "value": "hambatan_fisik_tidak_ada",
-            "label": "Tidak Ada"
-          }
-        ]
+        "name": "hambatan_fisik"
       },
       {
         "label": "Hambatan Kognitif",
         "type": "input",
-        "name": "hambatan_kognitif",
-        "options": [
-          {
-            "value": "hambatan_kognitif_ada",
-            "label": "Ada"
-          },
-          {
-            "value": "hambatan_kognitif_tidak_ada",
-            "label": "Tidak Ada"
-          }
-        ]
+        "name": "hambatan_kognitif"
       },
       {
         "type": "input",
@@ -1233,65 +1174,37 @@
       {
         "label": "Kebiasaan teratur beribadah",
         "type": "input",
-        "name": "kebiasaan_teratur_beribadah",
-        "options": [
-          {
-            "value": "kebiasaan_teratur_beribadah_ya",
-            "label": "Ya"
-          },
-          {
-            "value": "kebiasaan_teratur_beribadah_tidak",
-            "label": "Tidak"
-          }
-        ]
+        "name": "kebiasaan_teratur_beribadah"
       },
       {
         "label": "Keyakinan dan  nilai - nilai pribadi",
         "type": "input",
-        "name": "keyakinan_dan_nilai_nilai_pribadi",
-        "options": [
-          {
-            "value": "Tidak ada kebutuhan khusus"
-          },
-          {
-            "value": "Ada kebutuhan khusus terkait (tandai pilihan)"
-          }
-        ]
+        "name": "keyakinan_dan_nilai_nilai_pribadi"
       },
       {
         "label": "Perawatan dilakukan oleh dokter berjenis kelamin",
         "type": "input",
-        "name": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin",
-        "options": [
-          {
-            "value": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_perempuan",
-            "label": "Perempuan"
-          },
-          {
-            "value": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin_laki",
-            "label": "Laki - laki"
-          }
-        ]
+        "name": "a_perawatan_dilakukan_oleh_dokter_berjenis_kelamin"
       },
       {
         "label": "Menolak perawatan hari tertentu",
         "type": "input",
-        "name": "b_menolak_perawatan_hari_tertentu",
-        "options": [
-          {
-            "value": "b_menolak_perawatan_hari_tertentu_ya",
-            "label": "Ya (sebutkan hari)"
-          },
-          {
-            "value": "b_menolak_perawatan_hari_tertentu_tidak",
-            "label": "Tidak"
-          }
-        ]
+        "name": "b_menolak_perawatan_hari_tertentu"
       },
       {
         "type": "input",
         "label": "Catatan Sebutkan Hari",
         "name": "catatan_sebutkan_hari"
+      },
+      {
+        "label": "Menolak pulang hari tertentu",
+        "type": "input",
+        "name": "b_menolak_pulang_hari_tertentu"
+      },
+      {
+        "type": "input",
+        "label": "Catatan Sebutkan Hari",
+        "name": "catatan_pulang_sebutkan_hari"
       },
       {
         "label": "Menolak makanan tertentu",
@@ -1354,70 +1267,33 @@
       {
         "label": "Apakah pasien mengalami penurunan BB yang tidak diinginkan dalam 6 bulan terakhir ?",
         "type": "input",
-        "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir",
-        "options": [
-          {
-            "value": "Tidak ada penurunan berat badan = Skor 0",
-            "score": 0
-          },
-          {
-            "value": "Tidak yakin = Skor 2",
-            "score": 2
-          },
-          {
-            "value": "Tidak tahu = Skor 2",
-            "score": 2
-          },
-          {
-            "value": "Terasa baju lebih longgar = Skor 2",
-            "score": 2
-          }
-        ]
+        "name": "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir"
       },
       {
         "label": "Jika ya, berapa penurunan berat badan tersebut",
         "type": "input",
-        "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut",
-        "options": [
-          {
-            "value": "1 - 5 = Skor 1",
-            "score": 1
-          },
-          {
-            "value": "6 - 10 = Skor 2",
-            "score": 2
-          },
-          {
-            "value": "11 - 15 = Skor 3",
-            "score": 3
-          },
-          {
-            "value": "16 = Skor 4",
-            "score": 4
-          }
-        ]
+        "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut"
+      },
+      {
+        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
+        "type": "input",
+        "name": "pasien_asupan_makan_berkurang"
+      },
+      {
+        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
+        "type": "input",
+        "name": "pasien_asupan_makan_berkurang"
       },
       {
         "label": "Pasien dengan diagnosis khusus",
         "type": "input",
-        "name": "pasien_dengan_diagnosis_khusus",
-        "options": [
-          {
-            "value": "Ya"
-          },
-          {
-            "value": "Tidak"
-          }
-        ]
+        "name": "pasien_dengan_diagnosis_khusus"
       },
       {
         "type": "input",
         "name": "total_skor_gizi",
         "label": "Total Skor",
-        "items": [
-          "Jika_ya_berapa_penurunan_berat_badan_tersebut",
-          "apakah_pasien_mengalami_penurunan_BB_yang_tidak_diinginkan_dalam_6_bulan_terakhir"
-        ]
+        "style": "font-weight: bold;"
       },
       {
         "label": "Masalah Keperawatan",
@@ -1472,7 +1348,7 @@
       },
       {
         "type": "input",
-        "label": "Catatan Masalah Keperawatan",
+        "label": "Catatan Lainnya Masalah Keperawatan",
         "name": "catatan_masalah_keperawatan"
       },
       {

@@ -627,11 +627,11 @@
               "name": "pasien_menggunakan_gigi_palsu",
               "options": [
                 {
-                  "value": "pasien_menggunakan_gigi_palsu_ada",
+                  "value": "Ada",
                   "label": "Ada"
                 },
                 {
-                  "value": "pasien_menggunakan_gigi_palsu_tidak_ada",
+                  "value": "Tidak Ada",
                   "label": "Tidak Ada"
                 }
               ]
@@ -1566,11 +1566,11 @@
           "name": "b_menolak_perawatan_hari_tertentu",
           "options": [
             {
-              "value": "b_menolak_perawatan_hari_tertentu_ya",
+              "value": "Ya",
               "label": "Ya (sebutkan hari)"
             },
             {
-              "value": "b_menolak_perawatan_hari_tertentu_tidak",
+              "value": "Tidak",
               "label": "Tidak"
             }
           ]
@@ -1579,6 +1579,26 @@
           "type": "input",
           "label": "Catatan Sebutkan Hari",
           "name": "catatan_sebutkan_hari"
+        },
+        {
+          "label": "Menolak pulang hari tertentu",
+          "type": "radio",
+          "name": "b_menolak_pulang_hari_tertentu",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya (sebutkan hari)"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Sebutkan Hari",
+          "name": "catatan_pulang_sebutkan_hari"
         },
         {
           "label": "Menolak makanan tertentu",
@@ -1682,6 +1702,19 @@
             {
               "value": "16 = Skor 4",
               "score": 4
+            }
+          ]
+        },
+        {
+          "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
+          "type": "radio",
+          "name": "pasien_asupan_makan_berkurang",
+          "options": [
+            {
+              "value": "Ya"
+            },
+            {
+              "value": "Tidak"
             }
           ]
         },

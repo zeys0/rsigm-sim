@@ -6,7 +6,7 @@
 <div style="padding-left: 10px;">
   <table>
     <tr>
-      <td style="width: {{ $widthLabel }}mm;">{{ $content['label'] }}</td>
+      <td style="width: {{ $widthLabel }}mm; {{ ($content['style'] ?? '') }}">{{ $content['label'] }}</td>
       <td style="width: 02mm;">:</td>
       <td style="width: {{ $widthContent }}mm;">
         {{ $data[$content['name']] ?? '' }}

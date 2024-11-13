@@ -53,6 +53,19 @@
       </table>
     </page_header>
 
+    <page_footer>
+      <table cellpadding="0" cellspacing="0" style="margin-left: 10mm;">
+        <tr>
+          <td style="width: 100mm;">
+            <p>Dicetak tanggal: {{ $data->printDate }}, Halaman [[page_cu]] Dari [[page_nb]]</p>
+          </td>
+          <td style="width: 76mm; text-align: right;">
+            <p>No. RM : {{ $data->pasien->nomor_rm }}</p>
+          </td>
+        </tr>
+      </table>
+    </page_footer>
+
     <table cellpadding="0" cellspacing="0" style="margin-top: 10px;">
       <tr>
         <td style="padding: 0; font-size: 16px; font-weight: bold; text-align: center; width: 176mm;">ASESMEN AWAL GIGI DAN MULUT ({{ strtoupper($data->tipe_pasien) }})</td>
