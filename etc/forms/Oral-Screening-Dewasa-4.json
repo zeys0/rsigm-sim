@@ -42,11 +42,11 @@
           "name": "gastritis",
           "options": [
             {
-              "value": "gastritis_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "gastritis_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -62,11 +62,11 @@
           "name": "hiv",
           "options": [
             {
-              "value": "hiv_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "hiv_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -77,11 +77,11 @@
           "name": "penyakit_jantung",
           "options": [
             {
-              "value": "penyakit_jantung_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "penyakit_jantung_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -97,11 +97,11 @@
           "name": "diabetes",
           "options": [
             {
-              "value": "diabetes_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "diabetes_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -112,11 +112,11 @@
           "name": "hipertensi",
           "options": [
             {
-              "value": "hipertensi_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "hipertensi_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -127,11 +127,11 @@
           "name": "penyakit_kulit",
           "options": [
             {
-              "value": "penyakit_kulit_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "penyakit_kulit_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -142,11 +142,11 @@
           "name": "penyakit_pernafasan",
           "options": [
             {
-              "value": "penyakit_pernafasan_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "penyakit_pernafasan_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -157,11 +157,11 @@
           "name": "penyakit_ginjal",
           "options": [
             {
-              "value": "penyakit_ginjal_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "penyakit_ginjal_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -172,11 +172,11 @@
           "name": "kelainan_darah",
           "options": [
             {
-              "value": "kelainan_darah_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "kelainan_darah_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -187,11 +187,11 @@
           "name": "penyakit_pencernaan",
           "options": [
             {
-              "value": "penyakit_pencernaan_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "penyakit_pencernaan_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -202,11 +202,11 @@
           "name": "epilepsi",
           "options": [
             {
-              "value": "epilepsi_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "epilepsi_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -217,11 +217,11 @@
           "name": "kelainan_kelenjar_ludah",
           "options": [
             {
-              "value": "kelainan_kelenjar_ludah_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "kelainan_kelenjar_ludah_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -232,11 +232,11 @@
           "name": "hepatitis",
           "options": [
             {
-              "value": "hepatitis_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "hepatitis_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -247,11 +247,11 @@
           "name": "kontrasepsi",
           "options": [
             {
-              "value": "kontrasepsi_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "kontrasepsi_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -262,11 +262,11 @@
           "name": "hamil",
           "options": [
             {
-              "value": "hamil_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "hamil_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -302,11 +302,11 @@
           "name": "alergi_terhadap_obat_obatan",
           "options": [
             {
-              "value": "alergi_terhadap_obat_obatan_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "alergi_terhadap_obat_obatan_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -322,11 +322,11 @@
           "name": "alergi_terhadap_makanan",
           "options": [
             {
-              "value": "alergi_terhadap_makanan_ada",
+              "value": "Ada",
               "label": "Ada"
             },
             {
-              "value": "alergi_terhadap_makanan_tidak_ada",
+              "value": "Tidak Ada",
               "label": "Tidak Ada"
             }
           ]
@@ -627,11 +627,11 @@
               "name": "pasien_menggunakan_gigi_palsu",
               "options": [
                 {
-                  "value": "pasien_menggunakan_gigi_palsu_ada",
+                  "value": "Ada",
                   "label": "Ada"
                 },
                 {
-                  "value": "pasien_menggunakan_gigi_palsu_tidak_ada",
+                  "value": "Tidak Ada",
                   "label": "Tidak Ada"
                 }
               ]
@@ -1566,11 +1566,11 @@
           "name": "b_menolak_perawatan_hari_tertentu",
           "options": [
             {
-              "value": "b_menolak_perawatan_hari_tertentu_ya",
+              "value": "Ya",
               "label": "Ya (sebutkan hari)"
             },
             {
-              "value": "b_menolak_perawatan_hari_tertentu_tidak",
+              "value": "Tidak",
               "label": "Tidak"
             }
           ]
@@ -1579,6 +1579,26 @@
           "type": "input",
           "label": "Catatan Sebutkan Hari",
           "name": "catatan_sebutkan_hari"
+        },
+        {
+          "label": "Menolak pulang hari tertentu",
+          "type": "radio",
+          "name": "b_menolak_pulang_hari_tertentu",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya (sebutkan hari)"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Sebutkan Hari",
+          "name": "catatan_pulang_sebutkan_hari"
         },
         {
           "label": "Menolak makanan tertentu",
@@ -1682,6 +1702,19 @@
             {
               "value": "16 = Skor 4",
               "score": 4
+            }
+          ]
+        },
+        {
+          "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
+          "type": "radio",
+          "name": "pasien_asupan_makan_berkurang",
+          "options": [
+            {
+              "value": "Ya"
+            },
+            {
+              "value": "Tidak"
             }
           ]
         },
