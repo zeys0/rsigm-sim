@@ -35,7 +35,7 @@
                     <tr>
                         <td>Poli/Unit</td>
                         <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->master_unit->unit }}</td>
                     </tr>
                     <tr>
                         <td>Keterangan</td>

@@ -642,6 +642,16 @@ class PendaftaranController extends Controller
 
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
         $unitList           = MasterUnit::where('deleted_at', '=', null)->whereNotIn('id', $checkUnitTerpakai)->where('rujukan', '=', 'Aktif')->get();
+        $pemeriksaanPenunjangUnitList = MasterUnit::where('deleted_at', null)
+            ->whereNotIn('id', $checkUnitTerpakai)
+            ->where('rujukan', 'Aktif')
+            ->whereIn('log_type', ['Lab Klinik', 'Radiologi'])
+            ->get();
+        $rujukanInternal = MasterUnit::where('deleted_at', null)
+            ->whereNotIn('id', $checkUnitTerpakai)
+            ->where('rujukan', 'Aktif')
+            ->whereIn('log_type', ['Spesialis', 'Poli Umum'])
+            ->get();
 
         $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $form               = array();
@@ -784,7 +794,7 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat'));
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'pemeriksaanPenunjangUnitList', 'rujukanInternal', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)
