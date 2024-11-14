@@ -161,21 +161,36 @@ class SpesialisService
                 $spesialisId,
                 json_encode($information),
                 $request->dokter_id,
-                isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
+                isset($request->finalize) ? ($request->finalize == 1 ? StatusTransaksi::DONE : StatusTransaksi::READY ) : StatusTransaksi::READY
             );
 
             if (isset($request->finalize)) {
-                if (empty($request->nama_obat)) {
+                if ($request->finalize=='1') {
+                    if (empty($request->nama_obat)) {
+                        DB::update(
+                            "UPDATE riwayat_pasien SET log_status='Done'
+                            WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                        );
+                    }
+
                     DB::update(
                         "UPDATE riwayat_pasien SET log_status='Done'
-                        WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                        WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
+                    );
+                } else {
+                    if (empty($request->nama_obat)) {
+                        DB::update(
+                            "UPDATE riwayat_pasien SET log_status='Ready'
+                            WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                        );
+                    }
+
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Ready'
+                        WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
                     );
                 }
 
-                DB::update(
-                    "UPDATE riwayat_pasien SET log_status='Done'
-                    WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
-                );
             }
 
             // Simpan Tindakan

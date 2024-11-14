@@ -795,9 +795,19 @@
     $('#kunjungan-finalize-modal-' + riwayatId).modal('show');
   };
 
+  function open_reactive_modal(riwayatId) {
+    $('#kunjungan-reactive-modal-' + riwayatId).modal('show');
+  };
+
   function finalize(formNameId) {
     submit_form(formNameId, {
       finalize: 1
+    });
+  }
+
+  function reactive(formNameId) {
+    submit_form(formNameId, {
+      finalize: 0
     });
   }
 
