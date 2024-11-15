@@ -95,7 +95,7 @@
 <!-- javascript body here -->
 
 <script type="text/javascript">
-    
+
 
     $(document).ready(function () {
         refresh_data();
@@ -122,26 +122,26 @@
                 }
             },
             columns: [
-                { data: 'DT_RowIndex',                   class: 'text-center',  width: '20px', orderable: false, searchable: false },
+                { data: 'DT_RowIndex', class: 'text-center',  width: '20px', orderable: false, searchable: false },
                 { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center',  width: '130px' },
-                { data: 'created_at',                    class: 'text-center',  width: '100px' },
-                { data: 'pasien.nomor_rm',               class: 'text-center',  width: '100px' },
+                { data: 'created_at', class: 'text-center',  width: '100px' },
+                { data: 'pasien.nomor_rm', class: 'text-center',  width: '100px' },
                 { data: 'pasien.nama' },
                 { data: 'pasien.kelamin' },
                 @if(@isset($datas))
-                @foreach($datas as $data) 
-                { data: '{{ $data }}' },
-                @endforeach
-                @endif 
-                { data: 'action',                        class: 'text-center',  width: '20px', orderable: false, searchable: false }
+                  @foreach($datas as $data)
+                    { data: '{{ $data }}' },
+                  @endforeach
+                @endif
+                { data: 'action',class: 'text-center',  width: '20px', orderable: false, searchable: false }
             ],
-            
+
             columnDefs: [
                 { targets: 5, visible: '{{ $title }}' != 'Antrian Klinik Integrasi' }
             ]
         });
     }
 
-    
+
 </script>
 @endpush
