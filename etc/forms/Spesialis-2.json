@@ -45,8 +45,20 @@
         },
         {
           "type": "icd10",
-          "label": "Assesment / Diagnosa Utama",
+          "label": "Assesment/Diagnosa",
           "name": "assesment"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosa Utama",
+          "name": "assesment_freetext",
+          "placeholder": "Diagnosa Utama Free Text"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosa Tambahan",
+          "name": "assesment_freetext_2",
+          "placeholder": "Diagnosa Tambahan Free Text"
         },
         {
           "type": "icd9",
@@ -55,8 +67,31 @@
         },
         {
           "type": "textarea",
+          "label": "Planning",
+          "name": "planning_freetext",
+          "placeholder": "Planning Free Text"
+        },
+        {
+          "type": "textarea",
           "label": "Keterangan",
           "name": "keterangan"
+        },
+        {
+          "type": "selects.statusDiet",
+          "label": "Status Diet",
+          "name": "status_diet"
+        },
+        {
+          "type": "selects.statusTextDiet",
+          "label": "Status Text Diet",
+          "name": "status_text_diet",
+          "required": true
+        },
+        {
+          "type": "textarea",
+          "label": "Text Diet",
+          "name": "text_diet",
+          "required": true
         },
         {
           "type": "selects.clinicalStatus",
@@ -74,6 +109,12 @@
           "type": "info_clinical_status",
           "label": "info_clinical_status",
           "name": "info_clinical_status"
+        },
+        {
+          "type": "button",
+          "label": "Cetak CPPT",
+          "name": "cppt_dsc",
+          "url":"/pdf/cpptDsc/"
         }
       ]
     ]

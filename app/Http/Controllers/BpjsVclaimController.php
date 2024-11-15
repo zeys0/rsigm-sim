@@ -10,14 +10,12 @@ use App\Services\BpjsVclaimService;
 
 use App\Pasien;
 use App\BpjsSep;
-use App\LogKlinikIntegrasi;
 use App\LogPendaftaran;
-use App\LogRekamMedis;
-use App\LogSpesialis;
-use App\Models\LogType;
+
 use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
-use Symfony\Component\VarDumper\Cloner\Data;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\PdfController;
 
 class BpjsVclaimController extends Controller
 {
@@ -432,17 +430,10 @@ class BpjsVclaimController extends Controller
         return response()->json($response);
     }
 
-    public function printSep($param)
+    public function printSep($param, PdfController $pdfController)
     {
         $rujukan = null;
         $sep = $this->requestGetBpjs('SEP/' . $param);
-        $dataPendaftaran = LogPendaftaran::where('noSep',$param)->first();
-        if($dataPendaftaran != null){
-            $dataSpesialis = LogSpesialis::where("log_pendaftaran_id", $dataPendaftaran->id)->first();
-            $dataRekamMedis = LogRekamMedis::where("log_pendaftaran_id", $dataPendaftaran->id)
-                ->where('tipe', 'Pemeriksaan Fisik')
-                ->first();
-        }
         if ($sep['code'] == '200') {
             $data = $sep['data'];
             $data['rujukan'] = $rujukan;
@@ -484,9 +475,20 @@ class BpjsVclaimController extends Controller
                     $data['terapi_name'] = isset($icd9_code) ? $icd9_nama . "<br>\n" : '';
                 }
             }
-            $filename = "sep_" . $data['noSep'] . ".pdf";
-            $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
-            $html2pdf       = new Html2Pdf('P', 'F4', 'en');
+
+            $dataPendaftaran = LogPendaftaran::where('noSep', $param)->first();
+            if ($dataPendaftaran != null){
+                $data['pendaftaran'] = $dataPendaftaran;
+                $data['pendaftaranDetail'] = json_decode($data['pendaftaran']->information);
+                $data['pendaftaran']->printedBy = Auth::user()->name;
+                $data['pendaftaran']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+                $data['pendaftaran']->informationDsc = json_decode($data['pendaftaran']->log_spesialis[0]->information);
+                $data['pendaftaran']->pemeriksaanFisik = $pdfController->getPemeriksaanFisik($data['pendaftaran']);
+            }
+
+            $filename   = "sep_" . $data['noSep'] . ".pdf";
+            $content    = view('pages.printTemplate.print_bpjs_sep', $data)->render();
+            $html2pdf   = new Html2Pdf('P', 'F4', 'en');
             // ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);

@@ -305,9 +305,9 @@
               ]
             },
             {
-              "label": "Limfenodi",
+              "label": "Limfonodi",
               "type": "radio",
-              "name": "limfenodi_teraba",
+              "name": "limfonodi_teraba",
               "options": [
                 {
                   "value": "Teraba",
@@ -935,7 +935,14 @@
           "type": "radios.autocount",
           "name": "total_skor_assessment",
           "label": "Total Skor",
-          "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
+          "items": [
+            "riwayat_jatuh",
+            "penyakit_peserta",
+            "alat_bantu_jalan",
+            "pemakaian_infus",
+            "cara_berjalan",
+            "status_mental"
+          ]
         },
         {
           "type": "column_title",

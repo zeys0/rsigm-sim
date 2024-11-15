@@ -14,15 +14,29 @@ class LogFarmasiDetail extends Model
         'log_farmasi_id',
         'obat_id',
         'nama_obat',
+        'satuan_id',
+        'nama_satuan',
         'dosis',
         'jumlah',
         'cara_pemberian',
         'waktu_pemberian',
-        'harga_jual'
+        'harga_jual',
+        'etiket',
+        'keterangan'
     ];
 
     public function logFarmasi()
     {
         return $this->belongsTo('App\LogFarmasi');
+    }
+
+    public function master_obat()
+    {
+        return $this->belongsTo('App\MasterObat', 'obat_id', 'id');
+    }
+
+    public function master_satuan()
+    {
+        return $this->belongsTo('App\MasterObatSatuan', 'satuan_id', 'id');
     }
 }
