@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use App\Helpers\CustomHelpers;
-
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
 
@@ -20,14 +18,9 @@ use App\LogFarmasiDetail;
 use App\RiwayatPasien;
 use App\LogResep;
 use App\LogResepDetail;
-use App\LogIgd;
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-
-use Datatables;
-use stdClass;
 
 class IgdService
 {
