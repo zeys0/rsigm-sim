@@ -15,11 +15,9 @@ use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\RiwayatPasien;
-use App\User;
 use App\LogIcd9;
 use App\LogIcd10;
 use App\LogPendaftaran;
-use App\Pasien;
 use App\Repositories\ConditionRepository;
 use App\Repositories\IcdRepository;
 use App\Repositories\LogPendaftaranRepository;
@@ -30,7 +28,6 @@ use App\SatuSehat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use stdClass;
 
 use App\Services\OdontogramService;
 use App\Services\LogKontrolService;
@@ -190,7 +187,6 @@ class SpesialisService
                         WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
                     );
                 }
-
             }
 
             // Simpan Tindakan

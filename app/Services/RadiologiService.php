@@ -2,17 +2,12 @@
 
 namespace App\Services;
 
-use App\LogTindakan;
 use App\MasterTarif;
-use App\LogTindakanKaryawan;
-use App\Repositories\LogRadiologiRepository;
-use Illuminate\Http\Request;
 use App\RadiologiImage;
 use App\Models\StatusTransaksi;
-use App\RiwayatPasien;
-use Image;
-use DB;
-use Illuminate\Support\Facades\Log;
+use App\Repositories\LogRadiologiRepository;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RadiologiService
 {
@@ -41,14 +36,21 @@ class RadiologiService
             $radiologiId,
             json_encode($information),
             $request->dokter_interpretasi,
-            isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
+            isset($request->finalize) ? ($request->finalize == 1 ? StatusTransaksi::DONE : StatusTransaksi::READY ) : StatusTransaksi::READY
         );
 
         if (isset($request->finalize)) {
-            DB::update(
-                "UPDATE riwayat_pasien SET log_status='Done'
-                WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
-            );
+            if ($request->finalize=='1') {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Done'
+                    WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
+                );
+            } else {
+                DB::update(
+                    "UPDATE riwayat_pasien SET log_status='Ready'
+                    WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
+                );
+            }
         }
 
         //Upload Image Multiple
