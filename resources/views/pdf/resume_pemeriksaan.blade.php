@@ -11,8 +11,12 @@
       </div>
     </td>
     <td style="width: 200px; padding: 4px;">
-      <img src="images/radio-uncheck.png" style="width: 15px; margin-right: 5px;"> Kasus Baru<br>
-      <img src="images/radio-uncheck.png" style="width: 15px; margin-right: 5px;"> Kasus Lama
+      <div style="vertical-align: top;">
+        <img src="images/radio-uncheck.png" style="width: 10px; margin-top: 5px; margin-left: 5px;"> Kasus Baru
+      </div>
+      <div>
+        <img src="images/radio-uncheck.png" style="width: 10px; margin-top: 5px; margin-left: 5px;"> Kasus Lama
+      </div>
     </td>
   </tr>
   <tr>
