@@ -48,9 +48,15 @@ class LogRadiologi extends Model
         return $this->belongsTo('App\MasterTindakan', 'teknik_radiologi_id', 'id');
     }
 
+    public function radiologiImages()
+    {
+        return $this->hasMany('App\RadiologiImage', 'log_radiologi_id', 'id');
+    }
+
     public function getDatetime()
     {
         return $this->datetime->format('d M Y');
     }
+
 }
 
