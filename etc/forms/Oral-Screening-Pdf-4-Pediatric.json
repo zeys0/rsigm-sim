@@ -755,128 +755,204 @@
         "name": "status_fungsional_pukul",
         "unit": "WIB"
       },
+
       {
         "type": "label_bold",
-        "label": "Berdasarkan Penilaian Skala Jatuh Morse / Morse Falls Scale (Mfs)"
+        "label": "Berdasaran Penilaian Skala Jatuh Humpty Dumpty"
       },
       {
-        "name": "riwayat_jatuh",
+        "name": "riwayat_jatuh_usia",
         "type": "input",
-        "label": "Riwayat jatuh (baru-baru ini atau dalam 3 bulan terakhir)",
+        "label": "Usia",
+        "options": [
+            {
+              "value": "< 3 tahun",
+              "label": "< 3 tahun",
+              "score": 4
+            },
+            {
+              "value": "3 - 7 tahun",
+              "label": "3 - 7 tahun",
+              "score": 3
+            },
+            {
+              "value": "7 - 13 tahun",
+              "label": "7 - 13 tahun",
+              "score": 2
+            },
+            {
+              "value": "13 tahun",
+              "label": "13 tahun",
+              "score": 1
+            }
+          ]
+      },
+      {
+        "name": "riwayat_jatuh_kelamin",
+        "type": "input",
+        "label": "Jenis Kelamin",
         "options": [
           {
-            "value": "Tidak Pernah",
-            "label": "Tidak Pernah",
-            "score": 0
+            "value": "Laki-laki",
+            "label": "Laki-laki",
+            "score": 2
           },
           {
-            "value": "Pernah",
-            "label": "Pernah",
-            "score": 0
+            "value": "Perempuan",
+            "label": "Perempuan",
+            "score": 1
           }
         ]
       },
       {
-        "name": "penyakit_peserta",
+        "name": "riwayat_penyakit_diagnosis",
         "type": "input",
-        "label": "Penyakit penyerta (Diagnosis Sekunder)",
+        "label": "Diagnosis",
         "options": [
           {
-            "value": "Ada",
-            "label": "Ada",
-            "score": 0
+            "value": "Diagnosis neurologi",
+            "label": "Diagnosis neurologi",
+            "score": 4
           },
           {
-            "value": "Tidak",
-            "label": "Tidak",
-            "score": 0
+            "value": "Perubahan oksigen (diagnosis respiratorik, dehidrasi, anemia, anoreksia, sinkop, pusing, dll)",
+            "label": "Perubahan oksigen (diagnosis respiratorik, dehidrasi, anemia, anoreksia, sinkop, pusing, dll)",
+            "score": 3
+          },
+          {
+            "value": "Gangguan perilaku/psikiatri",
+            "label": "Gangguan perilaku/psikiatri",
+            "score": 2
+          },
+          {
+            "value": "Diagnosis lainnya",
+            "label": "Diagnosis lainnya",
+            "score": 1
           }
         ]
       },
       {
-        "name": "alat_bantu_jalan",
+        "name": "gangguan_kognitif",
         "type": "input",
-        "label": "Alat bantu jalan",
+        "label": "Gangguan kognitif",
         "options": [
           {
-            "value": "Tanpa alat bantu",
-            "label": "Tanpa alat bantu",
-            "score": 0
+            "value": "Tidak menyadari keterbatasan lainnya",
+            "label": "Tidak menyadari keterbatasan lainnya",
+            "score": 3
           },
           {
-            "value": "Tongkat penyangga",
-            "label": "Tongkat penyangga (crutch), walker",
-            "score": 15
+            "value": "Lupa akan adanya keterbatasan",
+            "label": "Lupa akan adanya keterbatasan",
+            "score": 2
           },
           {
-            "value": "Kursi",
-            "label": "Kursi",
-            "score": 30
+            "value": "Orientasi baik terhadap diri sendiri",
+            "label": "Orientasi baik terhadap diri sendiri",
+            "score": 1
           }
         ]
       },
       {
-        "name": "pemakaian_infus",
+        "name": "faktor_lingkungan",
         "type": "input",
-        "label": "Pemakaian infus intravena / heparin",
+        "label": "Faktor lingkungan",
         "options": [
           {
-            "value": "Ya",
-            "label": "Ya",
-            "score": 20
+            "value": "Riwayat jatuh / bayi diletakkan di tempat tidur dewasa",
+            "label": "Riwayat jatuh / bayi diletakkan di tempat tidur dewasa",
+            "score": 4
           },
           {
-            "value": "Tidak",
-            "label": "Tidak",
-            "score": 0
+            "value": "Pasien menggunakan alat bantu bayi diletakkan di dalam tempat tidur bayi / perabot rumah",
+            "label": "Pasien menggunakan alat bantu bayi diletakkan di dalam tempat tidur bayi / perabot rumah",
+            "score": 3
+          },
+          {
+            "value": "Pasien diletakkan pada tempat tidur",
+            "label": "Pasien diletakkan pada tempat tidur",
+            "score": 2
+          },
+          {
+            "value": "Area diluar rumah sakit",
+            "label": "Area diluar rumah sakit",
+            "score": 1
           }
         ]
       },
       {
-        "name": "cara_berjalan",
+        "name": "pembedahan_sedasi_anestasi",
         "type": "input",
-        "label": "Cara Berjalan",
+        "label": "Pembedahan / sedasi / anestasi",
         "options": [
           {
-            "value": "Normal",
-            "label": "Normal",
-            "score": 0
+            "value": "Dalam 24 jam",
+            "label": "Dalam 24 jam",
+            "score": 3
           },
           {
-            "value": "Lemah",
-            "label": "Lemah",
-            "score": 10
+            "value": "Dalam 48 jam",
+            "label": "Dalam 48 jam",
+            "score": 2
           },
           {
-            "value": "Terganggu",
-            "label": "Terganggu",
-            "score": 20
+            "value": "48 jam dan tidak menjalani pembedahan/sedasi/anestasi",
+            "label": "48 jam dan tidak menjalani pembedahan/sedasi/anestasi",
+            "score": 1
           }
         ]
       },
       {
-        "name": "status_mental",
+        "name": "penggunaan_medika_sentosa",
         "type": "input",
-        "label": "Status Mental",
+        "label": "Penggunaan medika sentosa",
         "options": [
           {
-            "value": "Menyadari Kelemahannya",
-            "label": "Menyadari Kelemahannya",
-            "score": 0
+            "value": "Penggunaan multiple sedative, obat hypnosis, barbiturate, fenotiazi, antidepresan, pencahqr, dueretic, narkose",
+            "label": "Penggunaan multiple sedative, obat hypnosis, barbiturate, fenotiazi, antidepresan, pencahqr, dueretic, narkose",
+            "score": 3
           },
           {
-            "value": "Tidak menyadari kelemahannya",
-            "label": "Tidak menyadari kelemahannya",
-            "score": 15
+            "value": "Penggunaan obat salah satu di atas",
+            "label": "Penggunaan obat salah satu di atas",
+            "score": 2
+          },
+          {
+            "value": "Penggunaan medikasi lainnya tidak ada medikasi",
+            "label": "Penggunaan medikasi lainnya tidak ada medikasi",
+            "score": 1
           }
         ]
       },
       {
+        "type": "radios.autocount",
+        "name": "total_riwayat_jatuh",
+        "label": "Total Skor",
+        "items": [
+          "riwayat_jatuh_usia",
+          "riwayat_jatuh_kelamin",
+          "riwayat_penyakit_diagnosis",
+          "gangguan_kognitif",
+          "faktor_lingkungan",
+          "pembedahan_sedasi_anestasi",
+          "penggunaan_medika_sentosa"
+        ],
+        "information" : "<b>Skor Penilaian Riwayat Jatuh (Skor minimum - dan maksimum 25)<br>- 7 - 11 = Risiko Rendah<br>- Skor >= 12 Risiko Tinggi</b>"
+      },
+      {
         "type": "input",
-        "name": "total_skor_assessment",
+        "name": "total_riwayat_jatuh",
         "label": "Total Skor",
         "style": "font-weight: bold;",
-        "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
+        "items": [
+          "riwayat_jatuh_usia",
+          "riwayat_jatuh_kelamin",
+          "riwayat_penyakit_diagnosis",
+          "gangguan_kognitif",
+          "faktor_lingkungan",
+          "pembedahan_sedasi_anestasi",
+          "penggunaan_medika_sentosa"
+        ]
       },
       {
         "type": "image",
@@ -1243,11 +1319,6 @@
         "name": "catatan_sebutkan_hari"
       },
       {
-        "label": "Menolak pulang hari tertentu",
-        "type": "input",
-        "name": "b_menolak_pulang_hari_tertentu"
-      },
-      {
         "type": "input",
         "label": "Catatan Sebutkan Hari",
         "name": "catatan_pulang_sebutkan_hari"
@@ -1319,16 +1390,6 @@
         "label": "Jika ya, berapa penurunan berat badan tersebut",
         "type": "input",
         "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut"
-      },
-      {
-        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
-        "type": "input",
-        "name": "pasien_asupan_makan_berkurang"
-      },
-      {
-        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
-        "type": "input",
-        "name": "pasien_asupan_makan_berkurang"
       },
       {
         "label": "Pasien dengan diagnosis khusus",
