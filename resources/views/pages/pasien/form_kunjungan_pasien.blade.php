@@ -210,7 +210,7 @@
                     <div class="form-group form-inline" style="display: none;">
                       <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
                       <div class="col-md-7 col-12 p-0">
-                        <select id="dokter_id" name="dokter_id" class="form-group input-full select2" style="width: 100%;">
+                        <select id="dokter_id" name="dokter_tujuan_id" class="form-group input-full select2" style="width: 100%;">
                           @foreach($dokterList as $dokter)
                             <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                           @endforeach
@@ -460,14 +460,12 @@
         </div>
       </div>
       <div id="modal-body">
-        <form id="form-internal" method="POST" action="{{ url('rujukan/create') }}" data-parsley-validate>
+        <form id="form-internal" method="POST" action="{{ url('rujukanInternal/create') }}" data-parsley-validate>
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
           <input type="hidden" id="rujukan_riwayat_pasien_asal_id_internal" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
           <input type="hidden" id="rujukan_pasien_id_internal" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
           <input type="hidden" id="rujukan_dari_unit_id_internal" name="rujukan_dari_unit_id" value="">
-          <input type="hidden" id="rujukan_jenis_tarif_id_internal" name="rujukan_jenis_tarif_id" value="">
-          <input type="hidden" id="rujukan_jenis_tarif_nama_internal" name="rujukan_jenis_tarif_nama" value="">
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Utama</label>
             <div class="col-8 p-0">
