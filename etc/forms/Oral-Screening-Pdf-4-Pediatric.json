@@ -927,22 +927,7 @@
       {
         "type": "input",
         "name": "total_riwayat_jatuh",
-        "label": "Total Skor",
-        "items": [
-          "riwayat_jatuh_usia",
-          "riwayat_jatuh_kelamin",
-          "riwayat_penyakit_diagnosis",
-          "gangguan_kognitif",
-          "faktor_lingkungan",
-          "pembedahan_sedasi_anestasi",
-          "penggunaan_medika_sentosa"
-        ],
-        "information" : "<b>Skor Penilaian Riwayat Jatuh (Skor minimum - dan maksimum 25)<br>- 7 - 11 = Risiko Rendah<br>- Skor >= 12 Risiko Tinggi</b>"
-      },
-      {
-        "type": "input",
-        "name": "total_riwayat_jatuh",
-        "label": "Total Skor",
+        "label": "Total Skor Humpty Dumpty",
         "style": "font-weight: bold;",
         "items": [
           "riwayat_jatuh_usia",
@@ -957,7 +942,7 @@
       {
         "type": "image",
         "name": "image",
-        "source": "images/tingkat_resiko_oral_screening_dewasa.png",
+        "source": "images/tingkat_resiko_oral_screening_pediatric.png",
         "width": 120
       }
     ]
