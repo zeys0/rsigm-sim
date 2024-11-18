@@ -122,22 +122,6 @@
         }
       },
       {
-        "label": "Kontrasepsi",
-        "type": "input",
-        "name": "kontrasepsi",
-        "keterangan": {
-          "name": "kontrasepsi_keterangan"
-        }
-      },
-      {
-        "label": "Hamil",
-        "type": "input",
-        "name": "hamil",
-        "keterangan": {
-          "name": "hamil_keterangan"
-        }
-      },
-      {
         "label": "Penyakit Lainnya",
         "type": "input",
         "name": "penyakit_lainnya",
@@ -711,73 +695,21 @@
       },
       {
         "type": "label_bold",
-        "label": "Berdasarkan Penilaian Skala Jatuh Morse / Morse Falls Scale (Mfs)"
+        "label": "Berdasarkan Penilaian Skala Jatuh Ontario Modified Sratify – Sydney Scoring"
       },
       {
-        "name": "riwayat_jatuh",
-        "type": "input",
-        "label": "Riwayat jatuh (baru-baru ini atau dalam 3 bulan terakhir)",
-        "options": [
-          {
-            "value": "Tidak Pernah",
-            "label": "Tidak Pernah",
-            "score": 0
-          },
-          {
-            "value": "Pernah",
-            "label": "Pernah",
-            "score": 0
-          }
-        ]
+        "type": "label_bold",
+        "label": "Riwayat Jatuh"
       },
       {
-        "name": "penyakit_peserta",
+        "name": "kerumah_sakit_karena_jatuh",
         "type": "input",
-        "label": "Penyakit penyerta (Diagnosis Sekunder)",
-        "options": [
-          {
-            "value": "Ada",
-            "label": "Ada",
-            "score": 0
-          },
-          {
-            "value": "Tidak",
-            "label": "Tidak",
-            "score": 0
-          }
-        ]
-      },
-      {
-        "name": "alat_bantu_jalan",
-        "type": "input",
-        "label": "Alat bantu jalan",
-        "options": [
-          {
-            "value": "Tanpa alat bantu",
-            "label": "Tanpa alat bantu",
-            "score": 0
-          },
-          {
-            "value": "Tongkat penyangga",
-            "label": "Tongkat penyangga (crutch), walker",
-            "score": 15
-          },
-          {
-            "value": "Kursi",
-            "label": "Kursi",
-            "score": 30
-          }
-        ]
-      },
-      {
-        "name": "pemakaian_infus",
-        "type": "input",
-        "label": "Pemakaian infus intravena / heparin",
+        "label": "Apakah Pasien datang ke rumah sakit karena jatuh?",
         "options": [
           {
             "value": "Ya",
             "label": "Ya",
-            "score": 20
+            "score": 0
           },
           {
             "value": "Tidak",
@@ -787,41 +719,204 @@
         ]
       },
       {
-        "name": "cara_berjalan",
+        "name": "riwayat_jatuh",
         "type": "input",
-        "label": "Cara Berjalan",
+        "label": "Jika tidak, apakah pasien mengalami jatuh dalam 2 bulan terakhir ini?",
         "options": [
           {
-            "value": "Normal",
-            "label": "Normal",
+            "value": "Ya",
+            "label": "Ya",
             "score": 0
           },
           {
-            "value": "Lemah",
-            "label": "Lemah",
-            "score": 10
-          },
-          {
-            "value": "Terganggu",
-            "label": "Terganggu",
-            "score": 20
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
           }
         ]
       },
       {
-        "name": "status_mental",
+        "type": "label_bold",
+        "label": "Status Mental"
+      },
+      {
+        "name": "apakah_pasien_delirium",
         "type": "input",
-        "label": "Status Mental",
+        "label": "Apakah pasien delirium? (tidak dapat membuat keputusan, pola pikir yang tidak terorganisir, gangguan daya ingat)",
         "options": [
           {
-            "value": "Menyadari Kelemahannya",
-            "label": "Menyadari Kelemahannya",
+            "value": "Ya",
+            "label": "Ya",
             "score": 0
           },
           {
-            "value": "Tidak menyadari kelemahannya",
-            "label": "Tidak menyadari kelemahannya",
-            "score": 15
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "apakah_pasien_disorientasi",
+        "type": "input",
+        "label": "Apakah pasien disorientasi? (salah menyebutkan waktu, tempat atau orang)",
+        "options": [
+          {
+            "value": "Ya",
+            "label": "Ya",
+            "score": 0
+          },
+          {
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "apakah_pasien_agitasi",
+        "type": "input",
+        "label": "Apakah pasien mengalami agitasi? (ketakutan, gelisah dan cemas)",
+        "options": [
+          {
+            "value": "Ya",
+            "label": "Ya",
+            "score": 0
+          },
+          {
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "type": "label_bold",
+        "label": "Penglihatan"
+      },
+      {
+        "name": "apakah_pasien_memakai_kacamata",
+        "type": "input",
+        "label": "Apakah pasien memakai kacamata?",
+        "options": [
+          {
+            "value": "Ya",
+            "label": "Ya",
+            "score": 0
+          },
+          {
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "apakah_pasien_mengeluh_buram",
+        "type": "input",
+        "label": "Apakah pasien mengeluh adanya penglihatan buram?",
+        "options": [
+          {
+            "value": "Ya",
+            "label": "Ya",
+            "score": 0
+          },
+          {
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "apakah_pasien_glaukoma",
+        "type": "input",
+        "label": "Apakah pasien mempunyai glaukoma, katarak atau degenerasi makula?",
+        "options": [
+          {
+            "value": "Ya",
+            "label": "Ya",
+            "score" : 0
+          },
+          {
+            "value": "Tidak",
+            "label": "Tidak",
+            "score" : 0
+          }
+        ]
+      },
+      {
+        "type": "label_bold",
+        "label": "Kebiasaan berkemih"
+      },
+      {
+        "name": "apakah_pasien_terdapat_perubahan_berkemih",
+        "type": "input",
+        "label": "Apakah terdapat perubahan perilaku berkemih? (frekuensi, urgensi, inkontinensia, nokturia)",
+        "options": [
+          {
+            "value": "Ya",
+            "label": "Ya",
+            "score": 0
+          },
+          {
+            "value": "Tidak",
+            "label": "Tidak",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "transfer",
+        "type": "input",
+        "label": "Transfer (dari tempat tidur ke kursi dan kembali ke tempat tidur)",
+        "options": [
+          {
+            "value": "Mandiri",
+            "label": "Mandiri (boleh menggunakan alat bantu)",
+            "score": 0
+          },
+          {
+            "value": "Bantuan_1_orang",
+            "label": "Memerlukan sedikit bantuan (1 orang) / dalam pengawasan",
+            "score": 0
+          },
+          {
+            "value": "Bantuan_2_orang",
+            "label": "Memerlukan bantuan yang nyata (2 orang)",
+            "score": 0
+          },
+          {
+            "value": "Bantuan_total",
+            "label": "Tidak dapat duduk dengan seimbang, perlu bantuan total",
+            "score": 0
+          }
+        ]
+      },
+      {
+        "name": "Mobilitas",
+        "type": "input",
+        "label": "Mobilitas",
+        "options": [
+          {
+            "value": "mandiri",
+            "label": "Mandiri (boleh menggunakan alat bantu)",
+            "score": 0
+          },
+          {
+            "value": "bantuan_1_orang",
+            "label": "Berjalan dengan bantuan 1 orang (verbal/fisik)",
+            "score": 0
+          },
+          {
+            "value": "kursi_roda",
+            "label": "Menggunakan kursi roda",
+            "score": 0
+          },
+          {
+            "value": "imobilisasi",
+            "label": "Imobilisasi",
+            "score": 0
           }
         ]
       },
@@ -830,12 +925,12 @@
         "name": "total_skor_assessment",
         "label": "Total Skor",
         "style": "font-weight: bold;",
-        "items": ["riwayat_jatuh","penyakit_peserta","alat_bantu_jalan","pemakaian_infus","cara_berjalan","status_mental"]
+        "items": ["kerumah_sakit_karena_jatuh","apakah_pasien_delirium","apakah_pasien_disorientasi","apakah_pasien_agitasi","apakah_pasien_memakai_kacamata","apakah_pasien_mengeluh_buram","apakah_pasien_glaukoma","apakah_pasien_terdapat_perubahan_berkemih","transfer","Mobilitas"]
       },
       {
         "type": "image",
         "name": "image",
-        "source": "images/tingkat_resiko_oral_screening_dewasa.png",
+        "source": "images/tingkat_resiko_oral_screening_geriatri.png",
         "width": 120
       }
     ]
@@ -1197,16 +1292,6 @@
         "name": "catatan_sebutkan_hari"
       },
       {
-        "label": "Menolak pulang hari tertentu",
-        "type": "input",
-        "name": "b_menolak_pulang_hari_tertentu"
-      },
-      {
-        "type": "input",
-        "label": "Catatan Sebutkan Hari",
-        "name": "catatan_pulang_sebutkan_hari"
-      },
-      {
         "label": "Menolak makanan tertentu",
         "type": "input",
         "name": "menolak_makanan_tertentu",
@@ -1273,16 +1358,6 @@
         "label": "Jika ya, berapa penurunan berat badan tersebut",
         "type": "input",
         "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut"
-      },
-      {
-        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
-        "type": "input",
-        "name": "pasien_asupan_makan_berkurang"
-      },
-      {
-        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
-        "type": "input",
-        "name": "pasien_asupan_makan_berkurang"
       },
       {
         "label": "Pasien dengan diagnosis khusus",
