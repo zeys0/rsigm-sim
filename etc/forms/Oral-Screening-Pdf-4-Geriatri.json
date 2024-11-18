@@ -1292,16 +1292,6 @@
         "name": "catatan_sebutkan_hari"
       },
       {
-        "label": "Menolak pulang hari tertentu",
-        "type": "input",
-        "name": "b_menolak_pulang_hari_tertentu"
-      },
-      {
-        "type": "input",
-        "label": "Catatan Sebutkan Hari",
-        "name": "catatan_pulang_sebutkan_hari"
-      },
-      {
         "label": "Menolak makanan tertentu",
         "type": "input",
         "name": "menolak_makanan_tertentu",
@@ -1368,16 +1358,6 @@
         "label": "Jika ya, berapa penurunan berat badan tersebut",
         "type": "input",
         "name": "Jika_ya_berapa_penurunan_berat_badan_tersebut"
-      },
-      {
-        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
-        "type": "input",
-        "name": "pasien_asupan_makan_berkurang"
-      },
-      {
-        "label": "Apakah asupan makan berkurang karena tidak nafsu makan?",
-        "type": "input",
-        "name": "pasien_asupan_makan_berkurang"
       },
       {
         "label": "Pasien dengan diagnosis khusus",
