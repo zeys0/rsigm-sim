@@ -925,7 +925,7 @@
         ]
       },
       {
-        "type": "radios.autocount",
+        "type": "input",
         "name": "total_riwayat_jatuh",
         "label": "Total Skor",
         "items": [
