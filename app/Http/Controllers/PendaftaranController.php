@@ -794,7 +794,8 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'pemeriksaanPenunjangUnitList', 'rujukanInternal', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat'));
+        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'pemeriksaanPenunjangUnitList', 'rujukanInternal', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat', 'dokterList'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)
