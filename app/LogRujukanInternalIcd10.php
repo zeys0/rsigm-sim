@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class LogRujukanInternalIcd10 extends Model
 {
+    protected $connection   = 'mysql';
+    protected $table        = 'log_rujukan_internal_icd10';
+
     protected $fillable = [
         'id',
         'log_rujukan_internal_id',

@@ -73,10 +73,10 @@
                 <span>
                   <strong>
                     @if($logPendaftaran->pasien_type == 'pasien')
-                      <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
-                      {{$logPendaftaran->pasien->nomor_rm}}
+                    <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                    {{$logPendaftaran->pasien->nomor_rm}}
                     @else
-                      Pasien Luar
+                    Pasien Luar
                     @endif
                   </strong>
                 </span>
@@ -86,23 +86,24 @@
                 </span>
                 <br>
                 <span>
-                  <i class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}(
+                  <i class="icon-present"></i>&nbsp;&nbsp;{{ Carbon\Carbon::create(date('Y-m-d',
+                  strtotime($logPendaftaran->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}(
                   {{ Carbon\Carbon::parse(date('Y-m-d', strtotime($logPendaftaran->pasien->tanggal_lahir)))->age }}
                   Tahun )
                 </span>
                 <br>
                 @if($logPendaftaran->pasien->kelamin=='Laki-laki')
-                  <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
+                <span><i class="icon-symbol-male"></i>&nbsp;&nbsp;Laki-laki</span>
                 @else
-                  <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
+                <span><i class="icon-symbol-female"></i>&nbsp;&nbsp;Perempuan</span>
                 @endif
                 <br>
                 @if($logPendaftaran->pasien_type == 'pasien')
-                  @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
-                    <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
-                  @else
-                    <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
-                  @endif
+                @if($logPendaftaran->pasien->status_pernikahan=='Belum Menikah')
+                <span><i class="flaticon-like-1"></i>&nbsp;&nbsp;Belum Menikah</span>
+                @else
+                <span><i class="fas fa-heart" style="color: red;"></i>&nbsp;&nbsp;Menikah</span>
+                @endif
                 @endif
                 <br>
               </div>
@@ -115,23 +116,25 @@
                   <i class="icon-map"></i>&nbsp;&nbsp;
                   {{$logPendaftaran->pasien->alamat}},&nbsp;
                   @if($logPendaftaran->pasien->kelurahan_nama == null)
-                    {{$logPendaftaran->pasien->wilayah_kelurahan->nama ?? ''}},&nbsp;
-                    {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama ?? ''}},&nbsp;
-                    {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama ?? ''}},&nbsp;
-                    {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama ?? ''}}
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->nama ?? ''}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->nama ?? ''}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->nama ?? ''}},&nbsp;
+                  {{$logPendaftaran->pasien->wilayah_kelurahan->wilayah_kecamatan->wilayah_kota->wilayah_provinsi->nama
+                  ?? ''}}
                   @else
-                    {{$logPendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
-                    {{$logPendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
-                    {{$logPendaftaran->pasien->kota_nama ?? ''}},&nbsp;
-                    {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
+                  {{$logPendaftaran->pasien->kelurahan_nama ?? ''}},&nbsp;
+                  {{$logPendaftaran->pasien->kecamatan_nama ?? ''}},&nbsp;
+                  {{$logPendaftaran->pasien->kota_nama ?? ''}},&nbsp;
+                  {{$logPendaftaran->pasien->provinsi_nama ?? ''}}
                   @endif
                 </span>
                 @if($logPendaftaran->logKontrol!=null)
-                  <br>
-                  <button class="btn btn-grey mt-3">
-                    <i class="fas fa-calendar-check"></i>
-                    Jadwal Kontrol : {{ date('d-m-Y', strtotime($logPendaftaran->logKontrol->tanggal_rencana_kontrol)) }} jam {{ $logPendaftaran->logKontrol->jam_rencana_kontrol }}
-                  </button>
+                <br>
+                <button class="btn btn-grey mt-3">
+                  <i class="fas fa-calendar-check"></i>
+                  Jadwal Kontrol : {{ date('d-m-Y', strtotime($logPendaftaran->logKontrol->tanggal_rencana_kontrol)) }}
+                  jam {{ $logPendaftaran->logKontrol->jam_rencana_kontrol }}
+                </button>
                 @endif
                 <br>
               </div>
@@ -157,7 +160,7 @@
             </div>
           </div>
 
-           <div class="modal" id="modal-rujukan">
+          <div class="modal" id="modal-rujukan">
             <div class="modal-dialog" style="min-width: 650px;">
               <div class="modal-content">
                 <div class="modal-header card-success">
@@ -168,18 +171,23 @@
                 <div id="modal-body">
                   <form id="form-rujukan" method="POST" action="{{ url('rujukan/create') }}" data-parsley-validate>
                     {{ csrf_field() }} {{ method_field('POST') }}
-                    <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
-                    <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
-                    <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+                    <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id"
+                      value="{{ $logPendaftaran->id }}">
+                    <input type="hidden" id="rujukan_riwayat_pasien_asal_id" name="riwayat_pasien_asal_id"
+                      value="{{ $logPendaftaran->id }}">
+                    <input type="hidden" id="rujukan_pasien_id" name="pasien_id"
+                      value="{{ $logPendaftaran->pasien->id }}">
                     <input type="hidden" id="rujukan_dari_unit_id" name="rujukan_dari_unit_id" value="">
                     <input type="hidden" id="rujukan_jenis_tarif_id" name="rujukan_jenis_tarif_id" value="">
                     <input type="hidden" id="rujukan_jenis_tarif_nama" name="rujukan_jenis_tarif_nama" value="">
                     <div class="form-group form-inline" style="display: none;">
-                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Merujuk</label>
+                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang
+                        Merujuk</label>
                       <div class="col-md-7 col-12 p-0">
-                        <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
+                        <select id="dokter_asal_id" name="dokter_asal_id" class="form-group input-full select2"
+                          style="width: 100%;">
                           @foreach($dokterList as $dokter)
-                            <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                          <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                           @endforeach
                         </select>
                       </div>
@@ -188,31 +196,37 @@
                     <div class="form-group form-inline">
                       <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Rujukan Ke</label>
                       <div class="col-md-7 col-12 p-0">
-                        <select id="unit_id" name="unit_id" class="form-group input-full required select2" style="width: 100%;" required data-parsley-errors-messages-disabled>
-                            @foreach($pemeriksaanPenunjangUnitList as $unit)
-                              <option value="{{$unit->id}}" class="pemeriksaan-penunjang" >{{$unit->unit}}</option>
-                            @endforeach
+                        <select id="unit_id" name="unit_id" class="form-group input-full required select2"
+                          style="width: 100%;" required data-parsley-errors-messages-disabled>
+                          @foreach($pemeriksaanPenunjangUnitList as $unit)
+                          <option value="{{$unit->id}}" class="pemeriksaan-penunjang">{{$unit->unit}}</option>
+                          @endforeach
                         </select>
                       </div>
                     </div>
                     <div class="form-group form-inline" id="option_teknik_radiologi" style="display: none;">
                       <div class="col-md-12" style="display:flex; padding-left: 0px;">
-                        <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
+                        <label for="teknik_radiologi" class="col-md-5 col-12 col-form-label p-0"
+                          style="text-align: left;">Jenis Pemeriksaan Radiologi</label>
                         <div class="col-md-6 col-12 p-0" style="margin-left: 6px;">
-                          <select id="teknik_radiologi_id" name="teknik_radiologi_id[]" class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
+                          <select id="teknik_radiologi_id" name="teknik_radiologi_id[]"
+                            class="form-control input-full select2 teknik_radiologi required" style="width: 100%">
                           </select>
                         </div>
-                        <button id="btn-tambah-new-pemeriksaan-radiologi" type="button" class="btn btn-sm btn-success ml-2"  style="height: 42px;"><i class="fas fa-plus"></i></button>
+                        <button id="btn-tambah-new-pemeriksaan-radiologi" type="button"
+                          class="btn btn-sm btn-success ml-2" style="height: 42px;"><i class="fas fa-plus"></i></button>
                       </div>
                     </div>
                     <div class="form-group form-inline" id="field-pemeriksaan-radiologi">
                     </div>
                     <div class="form-group form-inline" style="display: none;">
-                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang Dirujuk</label>
+                      <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang
+                        Dirujuk</label>
                       <div class="col-md-7 col-12 p-0">
-                        <select id="dokter_id" name="dokter_tujuan_id" class="form-group input-full select2" style="width: 100%;">
+                        <select id="dokter_id" name="dokter_tujuan_id" class="form-group input-full select2"
+                          style="width: 100%;">
                           @foreach($dokterList as $dokter)
-                            <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
+                          <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
                           @endforeach
                         </select>
                       </div>
@@ -220,13 +234,15 @@
                     <div class="form-group form-inline">
                       <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
                       <div class="col-md-7 col-12 p-0">
-                        <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
+                        <textarea id="description" name="description" class="form-control input-full"
+                          placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
                       </div>
                     </div>
                     <div class="form-group form-inline float-right">
                       <div class="btn-group">
                         <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                        <button id="btn-tambah-kunjungan" type="button" class="btn btn-success" onclick="simpan_rujukan();">Simpan</button>
+                        <button id="btn-tambah-kunjungan" type="button" class="btn btn-success"
+                          onclick="simpan_rujukan();">Simpan</button>
                       </div>
                     </div>
                   </form>
@@ -240,22 +256,24 @@
             <div class="row">
               <div class="col-auto mr-auto">
                 @if($logPendaftaran->pasien->alergi=='-')
-                  <span>
-                    <strong>
-                      <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki Alergi
-                    </strong>
-                  </span>
+                <span>
+                  <strong>
+                    <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Pasien Tidak Memiliki
+                    Alergi
+                  </strong>
+                </span>
                 @else
-                  <span>
-                    <strong>
-                      <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
-                    </strong>
-                    {{$logPendaftaran->pasien->alergi}}
-                  </span>
+                <span>
+                  <strong>
+                    <i class="fas fa-exclamation-triangle" style="color:#ebb134"></i>&nbsp;&nbsp;Alergi :
+                  </strong>
+                  {{$logPendaftaran->pasien->alergi}}
+                </span>
                 @endif
               </div>
               <div class="col-auto ml-auto">
-                <button type="button" class="btn btn-xs btn-warning" onclick="open_alergi_modal()"><i class="icon-note"></i></a>
+                <button type="button" class="btn btn-xs btn-warning" onclick="open_alergi_modal()"><i
+                    class="icon-note"></i></a>
               </div>
             </div>
           </div>
@@ -264,77 +282,80 @@
           <div class="dropdown-divider mb-3"></div>
           <div class="table-responsive">
             @include(
-              'components.base_table_riwayat',
-              [
-                'pasien_id' => $logPendaftaran->pasien->id
-              ]
+            'components.base_table_riwayat',
+            [
+            'pasien_id' => $logPendaftaran->pasien->id
+            ]
             )
           </div>
 
           <div class="dropdown-divider mb-3"></div>
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
-              @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
-                @if($riwayatPasien->master_unit->unit == 'Billing')
-                  <li class="nav-item">
-                    <a class="nav-link active"
-                      id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                      aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
-                    </a>
-                  </li>
-                  @php
-                    $tabBilingId = $riwayatPasien->id;
-                  @endphp
-                @endif
-              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
-                @if($riwayatPasien->master_unit->unit == 'Farmasi')
-                  <li class="nav-item">
-                    <a class="nav-link active"
-                      id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                      aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
-                    </a>
-                  </li>
-                  @php
-                    $tabBilingId = $riwayatPasien->id;
-                  @endphp
-                @endif
-              @else
-                <li class="nav-item">
-                  <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                    id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                    href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab"
-                    aria-controls="pills-home-nobd" aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
-                  </a>
-                </li>
-              @endif
+            @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false ||
+            \Request::is('billingAdmin/*') || $tipe=='billing')
+            @if($riwayatPasien->master_unit->unit == 'Billing')
+            <li class="nav-item">
+              <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                aria-selected="true" onclick="setFormActive(this);">
+                {{ $riwayatPasien->master_unit->unit }}
+              </a>
+            </li>
+            @php
+            $tabBilingId = $riwayatPasien->id;
+            @endphp
+            @endif
+            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
+            @if($riwayatPasien->master_unit->unit == 'Farmasi')
+            <li class="nav-item">
+              <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                aria-selected="true" onclick="setFormActive(this);">
+                {{ $riwayatPasien->master_unit->unit }}
+              </a>
+            </li>
+            @php
+            $tabBilingId = $riwayatPasien->id;
+            @endphp
+            @endif
+            @else
+            <li class="nav-item">
+              <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                aria-selected="true" onclick="setFormActive(this);">
+                {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+              </a>
+            </li>
+            @endif
             @endforeach
           </ul>
 
           <div class="tab-content mb-3" id="pills-tabContent">
-            @for ($i = 0; $i < count($form); $i++)
-              @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
-                @if($tabBilingId == $riwayatPasienList[$i]->id)
-                  <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
-                    {!! $form[$i] !!}
-                  </div>
-                @endif
-              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
-                @if($tabBilingId == $riwayatPasienList[$i]->id)
-                  <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
-                    {!! $form[$i] !!}
-                  </div>
-                @endif
-              @else
-                <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
-                  {!! $form[$i] !!}
-                </div>
+            @for ($i = 0; $i < count($form); $i++) @if(strpos(str_replace(url('/'), '' , url()->previous()), '/billing')
+              !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
+              @if($tabBilingId == $riwayatPasienList[$i]->id)
+              <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}"
+                role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
               @endif
-            @endfor
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
+              @if($tabBilingId == $riwayatPasienList[$i]->id)
+              <div class="tab-pane fade show active" id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}"
+                role="tabpanel" aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
+              @endif
+              @else
+              <div class="tab-pane fade {{ $i == 0 ? 'show active' : '' }}"
+                id="pills-kunjungan-{{ $riwayatPasienList[$i]->id }}" role="tabpanel"
+                aria-labelledby="pills-tab-kunjungan-{{ $riwayatPasienList[$i]->id }}">
+                {!! $form[$i] !!}
+              </div>
+              @endif
+              @endfor
           </div>
         </div>
       </div>
@@ -345,108 +366,126 @@
 <!-- modal dental -->
 <div class="modal" id="modal-lab-dental">
   <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-          <div class="modal-header card-success">
-              <div class="modal-title" style="font-size: 20px;">
-                  Lab Dental
-              </div>
-          </div>
-          <div id="modal-body" class="modal-body">
-              <form id="form-lab-dental" method="POST" action="{{ action('RujukanController@createRujukanLabDental') }}" data-parsley-validate>
-                  {{ csrf_field() }} {{ method_field('POST') }}
-                  <input type="hidden" id="instalasi_id" name="instalasi_id" value="6">
-                  <input type="hidden" id="departemen_id" name="departemen_id" value="8">
-                  <input type="hidden" id="unit_id" name="unit_id" value="6">
-                  <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
-                  <input type="hidden" id="dari_unit_id" name="dari_unit_id" value="">
-                  <input type="hidden" id="riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="">
-                  <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
-                  <input type="hidden" id="jenis_tarif_id" name="jenis_tarif_id" value="">
-                  <input type="hidden" id="jenis_tarif_nama" name="jenis_tarif_nama" value="">
-                  <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full" placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" readonly>
-                      </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
-                    <div class="col-md-8 p-0">
-                      <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******" value=""
-                        required data-parsley-errors-messages-disabled>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Handphone</label>
-                    <div class="col-md-8 p-0">
-                      <input type="text" id="handphone" name="handphone" class="form-control input-full" placeholder="081234******"
-                        value="" required data-parsley-errors-messages-disabled>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
-                    <div class="col-md-3 p-0">
-                      <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah readonly" value="0"
-                        placeholder="Estimasi Jumlah Hari" onkeyup="getEstimatedDate(this);" required
-                        data-parsley-errors-messages-disabled disabled/>
-                    </div>
-                    <div class="col-md-3">
-                      Hari
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-form-label" style="text-align: left;"></label>
-                    <div class="col-md-8 p-0">
-                      <div id="informasi_umur" style="color: green; font-size: small;"><span class="fa fa-info-circle"></span> Estimasi tidak termasuk hari
-                        Sabtu dan Minggu</div>
-                    </div>
-                  </div>
-                  <div class="form-group form-inline">
-                      <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
-                      <div class="col-md-8 p-0">
-                        <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full" placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" readonly>
-                      </div>
-                  </div>
-                  <div class="form-group form-inline">
-                    <label class="col-md-4 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
-                    <div class="col-md-8 col-12 p-0">
-                      <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan" rows="3"
-                        required data-parsley-errors-messages-disabled></textarea>
-                    </div>
-                  </div>
-                  <div class="form-check form-inline">
-                    <label class="col-4">Form Order</label>
-                    <div class="col-8 form-inline pl-0">
-                      <label class="form-radio-label">
-                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign" style="text-align: center;"> Gigi Tiruan Lepasan<br><div style="color: green;">( 7 Hari Kerja )</div></span>
-                      </label>
-                      <label class="form-radio-label ml-3">
-                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign" style="text-align: center;"> Orthodontik Lepasan<br><div style="color: green;">( 7 Hari Kerja )</div></span>
-                      </label>
-                      <label class="form-radio-label ml-3">
-                        <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required data-parsley-errors-messages-disabled>
-                        <span class="form-radio-sign" style="text-align: center;"> Gigi Tiruan Cekat<br><div style="color: green;">( 5 Hari Kerja )</div></span>
-                      </label>
-                    </div>
-                  </div>
-                  <hr>
-                  <div class="row">
-                    <div class="col-12" id="formOrder">
-
-                    </div>
-                  </div>
-
-                  <div class="form-group form-inline float-right">
-                      <div class="btn-group">
-                          <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-                          <button id="btn-tambah-dental" type="button" class="btn btn-success" onclick="simpan_rujukan_dental();">Simpan</button>
-                      </div>
-                  </div>
-              </form>
-          </div>
+    <div class="modal-content">
+      <div class="modal-header card-success">
+        <div class="modal-title" style="font-size: 20px;">
+          Lab Dental
+        </div>
       </div>
+      <div id="modal-body" class="modal-body">
+        <form id="form-lab-dental" method="POST" action="{{ action('RujukanController@createRujukanLabDental') }}"
+          data-parsley-validate>
+          {{ csrf_field() }} {{ method_field('POST') }}
+          <input type="hidden" id="instalasi_id" name="instalasi_id" value="6">
+          <input type="hidden" id="departemen_id" name="departemen_id" value="8">
+          <input type="hidden" id="unit_id" name="unit_id" value="6">
+          <input type="hidden" id="rujukan_log_pendaftaran_id" name="log_pendaftaran_id"
+            value="{{ $logPendaftaran->id }}">
+          <input type="hidden" id="dari_unit_id" name="dari_unit_id" value="">
+          <input type="hidden" id="riwayat_pasien_asal_id" name="riwayat_pasien_asal_id" value="">
+          <input type="hidden" id="rujukan_pasien_id" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+          <input type="hidden" id="jenis_tarif_id" name="jenis_tarif_id" value="">
+          <input type="hidden" id="jenis_tarif_nama" name="jenis_tarif_nama" value="">
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Order</label>
+            <div class="col-md-8 p-0">
+              <input type="text" id="tanggal_order" name="tanggal_order" class="form-control input-full"
+                placeholder="Tanggal Order" value="{{ date('d-m-Y') }}" readonly>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Telepon</label>
+            <div class="col-md-8 p-0">
+              <input type="text" id="telp" name="telp" class="form-control input-full" placeholder="081234******"
+                value="" required data-parsley-errors-messages-disabled>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Handphone</label>
+            <div class="col-md-8 p-0">
+              <input type="text" id="handphone" name="handphone" class="form-control input-full"
+                placeholder="081234******" value="" required data-parsley-errors-messages-disabled>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Estimasi</label>
+            <div class="col-md-3 p-0">
+              <input type="text" id="estimasi" name="estimasi" class="form-control input-full rupiah readonly" value="0"
+                placeholder="Estimasi Jumlah Hari" onkeyup="getEstimatedDate(this);" required
+                data-parsley-errors-messages-disabled disabled />
+            </div>
+            <div class="col-md-3">
+              Hari
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;"></label>
+            <div class="col-md-8 p-0">
+              <div id="informasi_umur" style="color: green; font-size: small;"><span class="fa fa-info-circle"></span>
+                Estimasi tidak termasuk hari
+                Sabtu dan Minggu</div>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Selesai</label>
+            <div class="col-md-8 p-0">
+              <input type="text" id="tanggal_selesai" name="tanggal_selesai" class="form-control input-full"
+                placeholder="Tanggal Selesai" value="{{ date('d-m-Y') }}" readonly>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-md-4 col-12 col-form-label p-0" style="text-align: left;">Keterangan</label>
+            <div class="col-md-8 col-12 p-0">
+              <textarea id="description" name="description" class="form-control input-full" placeholder="Keterangan"
+                rows="3" required data-parsley-errors-messages-disabled></textarea>
+            </div>
+          </div>
+          <div class="form-check form-inline">
+            <label class="col-4">Form Order</label>
+            <div class="col-8 form-inline pl-0">
+              <label class="form-radio-label">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master"
+                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
+                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;"> Gigi Tiruan Lepasan<br>
+                  <div style="color: green;">( 7 Hari Kerja )</div>
+                </span>
+              </label>
+              <label class="form-radio-label ml-3">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master"
+                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
+                  required data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;"> Orthodontik Lepasan<br>
+                  <div style="color: green;">( 7 Hari Kerja )</div>
+                </span>
+              </label>
+              <label class="form-radio-label ml-3">
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master"
+                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
+                  data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;"> Gigi Tiruan Cekat<br>
+                  <div style="color: green;">( 5 Hari Kerja )</div>
+                </span>
+              </label>
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-12" id="formOrder">
+
+            </div>
+          </div>
+
+          <div class="form-group form-inline float-right">
+            <div class="btn-group">
+              <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+              <button id="btn-tambah-dental" type="button" class="btn btn-success"
+                onclick="simpan_rujukan_dental();">Simpan</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -462,33 +501,61 @@
       <div id="modal-body">
         <form id="form-internal" method="POST" action="{{ url('rujukanInternal/create') }}" data-parsley-validate>
           {{ csrf_field() }} {{ method_field('POST') }}
-          <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id" value="{{ $logPendaftaran->id }}">
-          <input type="hidden" id="rujukan_riwayat_pasien_asal_id_internal" name="riwayat_pasien_asal_id" value="{{ $logPendaftaran->id }}">
-          <input type="hidden" id="rujukan_pasien_id_internal" name="pasien_id" value="{{ $logPendaftaran->pasien->id }}">
+          <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id"
+            value="{{ $logPendaftaran->id }}">
+          <input type="hidden" id="rujukan_riwayat_pasien_asal_id_internal" name="riwayat_pasien_asal_id"
+            value="{{ $logPendaftaran->id }}">
+          <input type="hidden" id="rujukan_pasien_id_internal" name="pasien_id"
+            value="{{ $logPendaftaran->pasien->id }}">
           <input type="hidden" id="rujukan_dari_unit_id_internal" name="rujukan_dari_unit_id" value="">
+          <div class="form-group form-inline">
+            <label class="col-4" style="text-align: left;">Rujukan Ke</label>
+            <div class="col-8">
+              <select id="unit_id_internal" name="unit_id" class="form-group input-full required select2"
+                style="width: 100%;" required data-parsley-errors-messages-disabled>
+                @foreach($rujukanInternal as $unit)
+                <option value="{{$unit->id}}" class="rujukan-internal">{{$unit->unit}}</option>
+                @endforeach
+              </select>
+            </div>
+          </div>
+          <div class="form-group form-inline">
+            <label class="col-4" style="text-align: left;">Keterangan</label>
+            <div class="col-8">
+              <textarea id="description_internal" name="description" class="form-control input-full"
+                placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
+            </div>
+          </div>
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Utama</label>
             <div class="col-8 p-0">
-              <select id="dokter_asal_id_internal" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
+              <select id="dokter_asal_id_internal" name="dokter_asal_id" class="form-group input-full select2"
+                style="width: 100%;">
                 @foreach($dokterList as $dokter)
-                  <option value="{{$dokter->id}}">{{$dokter->name}}</option>
+                <option value="{{$dokter->id}}">{{$dokter->name}}</option>
                 @endforeach
               </select>
             </div>
           </div>
           <div class="form-check form-inline">
-            <label class="col-4">Form Order</label>
+            <label class="col-4">Status</label>
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
+                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
+                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Asuransi</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
+                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
+                  required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> BPJS</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
+                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
+                  data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> Umum</span>
               </label>
             </div>
@@ -497,7 +564,8 @@
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Assesment/Diagnosa utama</label>
             <div class="col-8 p-0">
-              <select id="icd10select" name="icd10select" class="form-control icd10select input-full" style="width: 100%" data-parsley-errors-messages-disabled>
+              <select id="icd10select" name="icd10select" class="form-control icd10select input-full"
+                style="width: 100%" data-parsley-errors-messages-disabled>
               </select>
             </div>
           </div>
@@ -513,8 +581,9 @@
               </thead>
               <tbody id="tableicd10data" class="tableicd10data">
                 @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
-                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
-                <tr id="{{ $data['icd10kode'][$icd10DataIndex] }}" style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
+                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++) <tr
+                  id="{{ $data['icd10kode'][$icd10DataIndex] }}"
+                  style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
                   <td>
                     <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
                     <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
@@ -529,38 +598,48 @@
                   </td>
                   <td width="50px">
                     <select name="icd10tipe[]" class="form-control">
-                      <option value="primer" @if($data['icd10tipe'][$icd10DataIndex] == 'primer') selected="'selected" @endif>Primer</option>
-                      <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
+                      <option value="primer" @if($data['icd10tipe'][$icd10DataIndex]=='primer' ) selected="'selected"
+                        @endif>Primer</option>
+                      <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex]=='sekunder' )
+                        selected="'selected" @endif>Sekunder</option>
                     </select>
                   </td>
                   <td width="20px" style="vertical-align: middle !important;">
-                    <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
+                    <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i
+                        class="fas fa-trash"></i></button>
                   </td>
-                </tr>
-                @endfor
-                @endif
+                  </tr>
+                  @endfor
+                  @endif
               </tbody>
             </table>
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Anamnesa</label>
             <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+              <textarea id="keterangan-tindakan" name="anamnesa_rujukan" class="form-control input-full required"
+                placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Keperluan</label>
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
+                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Konsultasi</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
+                  required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Rawat Bersama</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="pilih_form_master" style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
+                  data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Alih Rawat</span>
               </label>
             </div>
@@ -568,16 +647,18 @@
           <div class="form-check form-inline">
             <label class="col-4">Intruksi</label>
             <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+              <textarea id="keterangan-tindakan" name="intruksi_rujukan" class="form-control input-full required"
+                placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
-          <hr/>
+          <hr />
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Konsultan</label>
             <div class="col-8 p-0">
-              <select id="dokter_asal_id_internal" name="dokter_asal_id" class="form-group input-full select2" style="width: 100%;">
+              <select id="dokter_asal_id_internal" name="dokter_tujuah_id" class="form-group input-full select2"
+                style="width: 100%;">
                 @foreach($dokterList as $dokter)
-                  <option value="{{$dokter->id}}">{{$dokter->name}}</option>
+                <option value="{{$dokter->id}}">{{$dokter->name}}</option>
                 @endforeach
               </select>
             </div>
@@ -585,13 +666,15 @@
           <div class="form-check form-inline">
             <label class="col-4">Jawaban Konsultasi (Jika Ada)</label>
             <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+              <textarea id="keterangan-tindakan" name="jawaban_konsultasi" class="form-control input-full required"
+                placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <div class="form-group form-inline float-right">
             <div class="btn-group">
               <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-              <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success" onclick="simpan_rujukan_internal();">Simpan</button>
+              <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success"
+                onclick="simpan_rujukan_internal();">Simpan</button>
             </div>
           </div>
         </form>
@@ -637,8 +720,10 @@
           <div class="form-group form-inline">
             <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Alergi Pasien</label>
             <div class="col-md-7 col-12 p-0">
-              <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Masukkan alergi pasien">{{$logPendaftaran->pasien->alergi}}</textarea>
-              <input type="text" id="id" name="id" class="form-control input-full" placeholder="Alergi" value="{{$logPendaftaran->pasien->id}}" hidden>
+              <textarea id="alergi" name="alergi" rows="2" class="form-control input-full"
+                placeholder="Masukkan alergi pasien">{{$logPendaftaran->pasien->alergi}}</textarea>
+              <input type="text" id="id" name="id" class="form-control input-full" placeholder="Alergi"
+                value="{{$logPendaftaran->pasien->id}}" hidden>
             </div>
           </div>
         </div>
@@ -657,7 +742,7 @@
 <!-- javascript body here -->
 
 <script>
-  $(document).ready(function() {
+  $(document).ready(function () {
     checkIfTableIcd10Empty();
     $('.icd10select').select2({
       ajax: {
@@ -733,55 +818,55 @@
 
 
 @if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
-      <script>
-        document.addEventListener("DOMContentLoaded", function () {
-          swal({
-              title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
-              closeOnClickOutside: false,
-              closeOnEsc: false,
-              buttons: {
-                  confirm: {
-                      text: 'Iya',
-                      className: 'btn btn-success'
-                  }
-              }
-          }).then((Confirm) => {
-              if (Confirm) {
-                  $('#overlay').show();
-                  var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
-                  $.ajax({
-                      headers: {
-                          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                      },
-                      url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" +uuid,
-                      type: "put",
-                      success: function (response) {
-                          if (response.status == true) {
-                              $('#overlay').hide();
-                              swal({
-                                  title: response.message,
-                                  type: 'success',
-                                  icon: 'success'
-                              }).then((Confirm) => {
-                                  location.reload();
-                              });
-                          } else {
-                              $('#overlay').hide();
-                              swal({
-                                  title: response.message,
-                                  text: response.note,
-                                  type: 'error',
-                                  icon: 'error',
-                              });
-                              location.reload();
-                          }
-                      }
-                  });
-              }
-          });
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    swal({
+      title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
+      closeOnClickOutside: false,
+      closeOnEsc: false,
+      buttons: {
+        confirm: {
+          text: 'Iya',
+          className: 'btn btn-success'
+        }
+      }
+    }).then((Confirm) => {
+      if (Confirm) {
+        $('#overlay').show();
+        var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
+        $.ajax({
+          headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          },
+          url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" + uuid,
+          type: "put",
+          success: function (response) {
+            if (response.status == true) {
+              $('#overlay').hide();
+              swal({
+                title: response.message,
+                type: 'success',
+                icon: 'success'
+              }).then((Confirm) => {
+                location.reload();
+              });
+            } else {
+              $('#overlay').hide();
+              swal({
+                title: response.message,
+                text: response.note,
+                type: 'error',
+                icon: 'error',
+              });
+              location.reload();
+            }
+          }
         });
-      </script>
-    @endif
+      }
+    });
+  });
+</script>
+@endif
 
 
 <script type="text/javascript">
@@ -845,8 +930,6 @@
     $('#dokter_asal_id_internal').val(null).trigger('change');
     $('#unit_id_internal').val(null).trigger('change');
     $('#rujukan_dari_unit_id_internal').val($(a).data('rujukan_dari_unit_id'));
-    $('#rujukan_jenis_tarif_id_internal').val($(a).data('rujukan_jenis_tarif_id'));
-    $('#rujukan_jenis_tarif_nama_internal').val($(a).data('rujukan_jenis_tarif_nama'));
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id_internal').val($(a).data('riwayat_pasien_id'));
     $('#modal-internal').modal('show');
@@ -864,7 +947,7 @@
   };
 
   function simpan_rujukan() {
-    if ($('#form-rujukan').parsley().validate()==true){
+    if ($('#form-rujukan').parsley().validate() == true) {
       swal({
         title: "Simpan Rujukan?",
         type: "info",
@@ -915,7 +998,7 @@
   };
 
   function simpan_rujukan_internal() {
-    if ($('#form-internal').parsley().validate()==true){
+    if ($('#form-internal').parsley().validate() == true) {
       swal({
         title: "Simpan Rujukan?",
         type: "info",
@@ -940,7 +1023,13 @@
             success: function (response) {
               $('#overlay').hide();
               if (response.status == true) {
-                location.reload();
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
               } else {
                 swal({
                   title: response.message,
@@ -966,50 +1055,41 @@
   };
 
   function simpan_rujukan_dental() {
-      if ($('#form-lab-dental').parsley().validate() == true) {
-        swal({
-          title: "Simpan Rujukan?",
-          type: "info",
-          icon: "info",
-          showCancelButton: true,
-          showLoaderOnConfirm: true,
-          buttons: {
-            cancel: {
-              visible: true,
-              text: 'Tidak',
-              className: 'btn btn-warning'
-            },
-            confirm: {
-              text: 'Simpan',
-              className: 'btn btn-success'
-            }
+    if ($('#form-lab-dental').parsley().validate() == true) {
+      swal({
+        title: "Simpan Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
           }
-        }).then((Confirm) => {
-          if (Confirm) {
-            $('#overlay').show();
-            $('.readonly').removeAttr('disabled');
-            $('#form-lab-dental').ajaxForm({
-              success: function (response) {
-                $('.readonly').attr('disabled', 'disabled');
-                $('#overlay').hide();
-                if (response.status == true) {
-                  swal({
-                    title: response.message,
-                    type: 'success',
-                    icon: 'success'
-                  }).then(function() {
-                    location.reload();
-                  });
-                } else {
-                  swal({
-                    title: response.message,
-                    text: response.error,
-                    type: 'error',
-                    icon: 'error'
-                  });
-                }
-              },
-              error: function () {
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('.readonly').removeAttr('disabled');
+          $('#form-lab-dental').ajaxForm({
+            success: function (response) {
+              $('.readonly').attr('disabled', 'disabled');
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
                 swal({
                   title: response.message,
                   text: response.error,
@@ -1017,17 +1097,26 @@
                   icon: 'error'
                 });
               }
-            }).submit();
-          } else {
-            $('#overlay').hide();
-            swal.close();
-          }
-        });
-      }
-    };
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                text: response.error,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    }
+  };
 
   function submit_form(formNameId, data) {
-    if ($('#' + formNameId).parsley().validate()==false){
+    if ($('#' + formNameId).parsley().validate() == false) {
       $('#overlay').hide();
       swal({
         title: 'Yang terhormat DPJP / Perawat pastikan semua data yang wajib diisi, terisi dengan baik',
@@ -1165,7 +1254,7 @@
     }
   });
 
-  $(document).ready(function(){
+  $(document).ready(function () {
     $("select[name='dokter_id']").select2();
     $("select[name='perawat_id']").select2();
   });
@@ -1212,10 +1301,10 @@
 
       var $container = $(
         "<div class='select2-result-repository clearfix'>" +
-          "<div class='select2-result-repository__meta'>" +
-            "<div class='select2-result-repository__title' style='font-weight: bold;'>" + repo.text + "</div>" +
-            "<div class='select2-result-repository__address'>Rp. " + numeral(repo.tarif_pembulatan).format() + "</div>" +
-          "</div>" +
+        "<div class='select2-result-repository__meta'>" +
+        "<div class='select2-result-repository__title' style='font-weight: bold;'>" + repo.text + "</div>" +
+        "<div class='select2-result-repository__address'>Rp. " + numeral(repo.tarif_pembulatan).format() + "</div>" +
+        "</div>" +
         "</div>"
       );
       return $container;
@@ -1223,14 +1312,14 @@
 
     $('.teknik_radiologi').on('select2:select', function (e) {
       var data = e.params.data;
-      if (data.tarif_pembulatan==null) {
+      if (data.tarif_pembulatan == null) {
         swal($('#rujukan_jenis_tarif_nama').val() + ' belum ditentukan pada tindakan ini!', 'Nama Tindakan : ' + data.text, 'error');
         $(this).val(null).trigger('change');
       }
     });
   }
 
-  $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function() {
+  $('#btn-tambah-new-pemeriksaan-radiologi').on('click', function () {
     $('#field-pemeriksaan-radiologi').append(`
     <div class="col-md-12" style="display:flex; padding-left: 0px;">
       <div class="col-md-5"></div>
@@ -1249,7 +1338,7 @@
     $.ajax({
       url: "{{ action('LogRekamMedisController@getFormOrder') }}",
       data: {
-        'master_form' : $(a).val()
+        'master_form': $(a).val()
       },
       type: "get",
       success: function (response) {
@@ -1266,7 +1355,7 @@
     });
   };
 
-  $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function() {
+  $(document).on('click', '.btn-delete-pemeriksaan-radiologi', function () {
     $(this).parent().remove();
   })
 </script>

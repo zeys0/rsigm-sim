@@ -7,9 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class LogRujukanInternal extends Model
 {
     protected $connection   = 'mysql';
-    protected $table        = 'log_rujukan_eksternal';
+    protected $table        = 'log_rujukan_internal';
 
     protected $fillable = [
+        'id',
         'pasien_id',
         'riwayat_pasien_asal_id',
         'riwayat_pasien_tujuan_id',
