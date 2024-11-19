@@ -46,9 +46,17 @@ $riwayatPasien,'data'=>$data])
                           <td>Keterangan</td>
                           <td>:</td>
                           <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
+                          <td>{{$riwayatPasien->id}}</td>
                       </tr>
                       @endif
               </table>
+              @if ($riwayatPasien->rujukan_ke<>null)
+                <button type="button" data-riwayat_pasien_dari="{{$riwayatPasien->rujukan_ke->riwayat_pasien_asal_id}}"
+                  data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"
+                  class="btn btn-primary" onclick="preview_modal_rujukan_internal(this);">
+                  Lihat Rujukan
+                </button>
+              @endif
           </div>
           <div class="col-md-6 col-12">
               <b>Rujukan Ke</b>

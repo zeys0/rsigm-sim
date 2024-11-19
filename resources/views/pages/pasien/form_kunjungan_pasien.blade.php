@@ -526,6 +526,7 @@
                 placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
             </div>
           </div>
+
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Utama</label>
             <div class="col-8 p-0">
@@ -541,20 +542,20 @@
             <label class="col-4">Status</label>
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
+                <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="asuransi"
                   onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Asuransi</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
+                <input class="form-radio-input" type="radio"  id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="bpjs"
                   required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> BPJS</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
+                <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="umum" required
                   data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> Umum</span>
               </label>
@@ -617,7 +618,7 @@
           <div class="form-check form-inline">
             <label class="col-4">Anamnesa</label>
             <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="anamnesa_rujukan" class="form-control input-full required"
+              <textarea id="anamnesa_rujukan" name="anamnesa_rujukan" class="form-control input-full required"
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
@@ -625,20 +626,20 @@
             <label class="col-4">Keperluan</label>
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
-                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="konsultasi"
+                  required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Konsultasi</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
+                <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="rawat_bersama"
                   required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Rawat Bersama</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
+                <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="alih_rawat" required
                   data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Alih Rawat</span>
               </label>
@@ -647,15 +648,15 @@
           <div class="form-check form-inline">
             <label class="col-4">Intruksi</label>
             <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="intruksi_rujukan" class="form-control input-full required"
-                placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+              <textarea id="intruksi_rujukan" name="intruksi_rujukan" class="form-control input-full required"
+                placeholder="Intruksi Rujukan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <hr />
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Konsultan</label>
             <div class="col-8 p-0">
-              <select id="dokter_asal_id_internal" name="dokter_tujuah_id" class="form-group input-full select2"
+              <select id="dokter_asal_id_internal" name="dokter_tujuan_id" class="form-group input-full select2"
                 style="width: 100%;">
                 @foreach($dokterList as $dokter)
                 <option value="{{$dokter->id}}">{{$dokter->name}}</option>
@@ -666,7 +667,7 @@
           <div class="form-check form-inline">
             <label class="col-4">Jawaban Konsultasi (Jika Ada)</label>
             <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="jawaban_konsultasi" class="form-control input-full required"
+              <textarea id="jawaban_konsultasi" name="jawaban_konsultasi" class="form-control input-full required"
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
@@ -934,6 +935,36 @@
     $('#rujukan_riwayat_pasien_asal_id_internal').val($(a).data('riwayat_pasien_id'));
     $('#modal-internal').modal('show');
   };
+
+  function preview_modal_rujukan_internal(a) {
+    $.ajax({
+      url: '/rujukanInternal/add/' + $(a).data('riwayat_pasien_dari'),
+      type: 'GET',
+      success: function (response) {
+// GOING THERE
+        if (response.status) {
+          $('#form-internal')[0].reset();
+          $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
+          $('#unit_id_internal').val(response.data.rujukan_internal.riwayat_pasien_tujuan_id).trigger('change');
+          $('#rujukan_dari_unit_id_internal').val(response.data.rujukan_internal.riwayat_pasien_asal_id);
+          $('#rujukan_riwayat_pasien_asal_id_internal').val(response.data.rujukan_internal.riwayat_pasien_asal_id);
+          $('#description_internal').val(response.data.keterangan.description);
+          $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
+          $('input[name="keperluan_rujukan"][value="' + response.data.rujukan_internal.keperluan_rujukan + '"]').prop('checked', true);
+          $('#anamnesa_rujukan').val(response.data.rujukan_internal.anamnesa_rujukan);
+          $('#intruksi_rujukan').val(response.data.rujukan_internal.intruksi_rujukan);
+          $('#jawaban_konsultasi').val(response.data.rujukan_internal.jawaban_konsultasi);
+          $('#unit_id_internal').val(response.data.rujukan_ke.id).trigger('change');
+          $('#modal-internal').modal('show');
+        } else {
+          alert('Failed to fetch data'+response.note);
+        }
+      },
+      error: function () {
+        alert('Error fetching data');
+      }
+    });
+  }
 
   // modal lab dental
   function open_modal2(a) {

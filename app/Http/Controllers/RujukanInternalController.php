@@ -10,6 +10,8 @@ use App\Karyawan;
 use App\Users;
 use App\RiwayatPasien;
 use App\LogPendaftaran;
+use App\Rujukan;
+use App\MasterUnit;
 use App\Services\PendaftaranService;
 use App\Repositories\RujukanRepository;
 use Auth;
@@ -48,7 +50,7 @@ class RujukanInternalController extends Controller
                     "riwayat_pasien_asal_id" => $request->riwayat_pasien_asal_id,
                     "riwayat_pasien_tujuan_id" =>  $riwayatPasien->id,
                     "dokter_perujuk" => $request->dokter_asal_id,
-                    "dokter_kondultan" => $request->dokter_tujuah_id,
+                    "dokter_kondultan" => $request->dokter_tujuan_id,
                     "user_id" => Auth::id(),
                     "status_rujukan" => $request->status_rujukan,
                     "keperluan_rujukan" => $request->keperluan_rujukan,
@@ -88,10 +90,39 @@ class RujukanInternalController extends Controller
         return response()->json($response);
     }
 
+    public function show($id, RujukanRepository $rujukanRepository)
+    {
+        try{
+            $rujukan = LogRujukanInternal::where('riwayat_pasien_asal_id', '=', $id)->firstOrFail();
+            $icd10 = LogRujukanInternalIcd10::where('log_rujukan_internal_id', '=', $rujukan->id)->get();
+            $keterangan = Rujukan::where('riwayat_pasien_asal_id', '=', $id)->firstOrFail();
+            $riwayat = RiwayatPasien::where('id', '=', $id)->firstOrFail();
+            $namaUnit = MasterUnit::where('id', '=', $riwayat->unit_id)->firstOrFail();
+
+            $response = array(
+                'status'        => true,
+                'message'       => 'Rujukan Internal dan ICD10 berhasil ditemukan.',
+                'data'          => array(
+                    'rujukan_internal' => $rujukan,
+                    'icd10' => $icd10,
+                    'keterangan' => $keterangan,
+                    'rujukan_ke' => $namaUnit
+                )
+            );
+        } catch (\Exception $exception){
+            $response = array(
+                'status'        => false,
+                'message'       => 'Gagal menemukan Rujukan Internal dan ICD10.',
+                'note'          => $exception->getMessage(),
+            );
+        }
+        return response()->json($response);
+    }
+
 
     public function update(Request $request)
     {
-        $rujukan = LogRujukanEksternal::find($request->rujukan_id);
+        $rujukan = LogRujukanInternal::find($request->rujukan_id);
 
         $rujukan->update(
             [
