@@ -17,7 +17,7 @@ use App\Services\ResepService;
 
 use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
-
+use App\Services\SatuSehatService;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
@@ -33,12 +33,15 @@ class LogRekamMedisController extends Controller
     protected $icdRepository;
     protected $logKontrolService;
     protected $resepService;
+    protected $satuSehatService;
 
     public function __construct(
-        ResepService $resepService
+        ResepService $resepService,
+        SatuSehatService $satuSehatService
     )
     {
         $this->resepService = $resepService;
+        $this->satuSehatService = $satuSehatService;
     }
 
     /**
@@ -73,6 +76,7 @@ class LogRekamMedisController extends Controller
             unset($information['_token']);
             unset($information['_method']);
 
+            // TODO: Harusnya cukup 1 yaitu di LogPendaftaranRepository saja
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
@@ -305,6 +309,11 @@ class LogRekamMedisController extends Controller
                     // Simpan data Resep Obat
                     $this->resepService->createLogResep($log_pendaftaran_id, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id, $request);
                 }
+
+                // create observation
+                $this->satuSehatService->createObservation($request);
+                // create procedure
+                $this->satuSehatService->createProcedure($request);
 
                 DB::commit();
                 $response = array(

@@ -117,6 +117,10 @@
         .drawer {
           cursor: url("{{ asset('/images/pencil_32.png') }}"), auto;
         }
+
+        input[type="radio"] {
+          filter: hue-rotate(270deg);
+        }
     </style>
     @yield("css")
 </head>

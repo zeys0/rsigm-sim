@@ -15,11 +15,9 @@ use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
 use App\RiwayatPasien;
-use App\User;
 use App\LogIcd9;
 use App\LogIcd10;
 use App\LogPendaftaran;
-use App\Pasien;
 use App\Repositories\ConditionRepository;
 use App\Repositories\IcdRepository;
 use App\Repositories\LogPendaftaranRepository;
@@ -30,7 +28,6 @@ use App\SatuSehat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use stdClass;
 
 use App\Services\OdontogramService;
 use App\Services\LogKontrolService;
@@ -50,6 +47,7 @@ class SpesialisService
     protected $conditionRepository;
     protected $logPendaftaranRepository;
     protected $satuSehatRepository;
+    protected $satuSehatService;
 
     public function __construct(
         LogSpesialisRepository $logSpesialisRepository,
@@ -61,7 +59,8 @@ class SpesialisService
         ResepService $resepService,
         ConditionRepository $conditionRepository,
         LogPendaftaranRepository $logPendaftaranRepository,
-        SatuSehatRepository $satuSehatRepository
+        SatuSehatRepository $satuSehatRepository,
+        SatuSehatService $satuSehatService
     )
     {
         $this->notificationService = $notificationService;
@@ -74,6 +73,7 @@ class SpesialisService
         $this->conditionRepository = $conditionRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->satuSehatRepository = $satuSehatRepository;
+        $this->satuSehatService = $satuSehatService;
     }
 
     /**
@@ -83,7 +83,6 @@ class SpesialisService
      */
     public function update(Request $request)
     {
-
         $spesialisId = $request->spesialis_id;
         $information = array_filter($request->all());
         $log_pendaftaran_id = $request->log_pendaftaran_id;
@@ -150,9 +149,11 @@ class SpesialisService
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
+                // create composition
+                $this->satuSehatService->createComposition($request);
+
                 Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
                     if(isset($request->icd10id)){
-
                         $conditionRepository->createCondition($request);
                     }
             }
@@ -161,21 +162,35 @@ class SpesialisService
                 $spesialisId,
                 json_encode($information),
                 $request->dokter_id,
-                isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
+                isset($request->finalize) ? ($request->finalize == 1 ? StatusTransaksi::DONE : StatusTransaksi::READY ) : StatusTransaksi::READY
             );
 
             if (isset($request->finalize)) {
-                if (empty($request->nama_obat)) {
+                if ($request->finalize=='1') {
+                    if (empty($request->nama_obat)) {
+                        DB::update(
+                            "UPDATE riwayat_pasien SET log_status='Done'
+                            WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                        );
+                    }
+
                     DB::update(
                         "UPDATE riwayat_pasien SET log_status='Done'
-                        WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                        WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
+                    );
+                } else {
+                    if (empty($request->nama_obat)) {
+                        DB::update(
+                            "UPDATE riwayat_pasien SET log_status='Ready'
+                            WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$log_pendaftaran_id;"
+                        );
+                    }
+
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Ready'
+                        WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
                     );
                 }
-
-                DB::update(
-                    "UPDATE riwayat_pasien SET log_status='Done'
-                    WHERE log_type='Spesialis' AND log_table='log_spesialis' AND log_id=$spesialisId;"
-                );
             }
 
             // Simpan Tindakan
