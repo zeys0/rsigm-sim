@@ -145,9 +145,9 @@
                   </thead>
                   <tbody></tbody>
                   <tfoot>
-                    <th colspan="8" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">
-                      GrandTotal</th>
-                    <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
+                    <th colspan="9" style="text-align: center; vertical-align: middle; background-color: #d6d6d6;">
+                      GrandTotal
+                    </th>
                     <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                     <th style="text-align: right; vertical-align: middle; background-color: #d6d6d6;">0</th>
                   </tfoot>
@@ -209,7 +209,7 @@
       ],
       fnInitComplete: function (oSettings, json) {
         var api = this.api();
-        $(api.column(8).footer()).html(numeral(json.total_sum.sum_jasa_medis2).format());
+        // $(api.column(8).footer()).html(numeral(json.total_sum.sum_jasa_medis2).format());
         $(api.column(9).footer()).html(numeral(json.total_sum.sum_jumlah).format());
         $(api.column(10).footer()).html(numeral(json.total_sum.sum_total_jasa_medis).format());
       }
