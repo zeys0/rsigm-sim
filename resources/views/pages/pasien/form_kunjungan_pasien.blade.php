@@ -510,7 +510,7 @@
           <input type="hidden" id="rujukan_dari_unit_id_internal" name="rujukan_dari_unit_id" value="">
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Rujukan Ke</label>
-            <div class="col-8">
+            <div class="col-8 p-0">
               <select id="unit_id_internal" name="unit_id" class="form-group input-full required select2"
                 style="width: 100%;" required data-parsley-errors-messages-disabled>
                 @foreach($rujukanInternal as $unit)
@@ -521,7 +521,7 @@
           </div>
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Keterangan</label>
-            <div class="col-8">
+            <div class="col-8 p-0">
               <textarea id="description_internal" name="description" class="form-control input-full"
                 placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
             </div>
@@ -569,7 +569,7 @@
             </div>
           </div>
           <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">
-            <table class="table table-striped table-bordered" style="width: 100%">
+            <table class="table table-striped table-bordered p-0" style="width: 100%">
               <thead>
                 <tr>
                   <th>Kode ICD10</th>
@@ -615,14 +615,14 @@
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Anamnesa</label>
-            <div class="col-8 form-inline pl-0">
+            <div class="col-8 form-inline p-0">
               <textarea id="anamnesa_rujukan" name="anamnesa_rujukan" class="form-control input-full required"
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Keperluan</label>
-            <div class="col-8 form-inline pl-0">
+            <div class="col-8 form-inline p-0">
               <label class="form-radio-label">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
                   style="margin-right: 10px;" value="konsultasi" required data-parsley-errors-messages-disabled>
@@ -642,7 +642,7 @@
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Intruksi</label>
-            <div class="col-8 form-inline pl-0">
+            <div class="col-8 form-inline p-0">
               <textarea id="intruksi_rujukan" name="intruksi_rujukan" class="form-control input-full required"
                 placeholder="Intruksi Rujukan" rows="3" style="width: 100%;"></textarea>
             </div>
@@ -661,7 +661,7 @@
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Jawaban Konsultasi (Jika Ada)</label>
-            <div class="col-8 form-inline pl-0">
+            <div class="col-8 form-inline p-0">
               <textarea id="jawaban_konsultasi" name="jawaban_konsultasi" class="form-control input-full required"
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
@@ -932,19 +932,21 @@
     $('#rujukan_dari_unit_id_internal').val($(a).data('rujukan_dari_unit_id'));
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id_internal').val($(a).data('riwayat_pasien_id'));
+    $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', false);
+
     $('#modal-internal').modal('show');
   };
 
   function preview_modal_rujukan_internal(a) {
     $('#btn-tambah-kunjungan_internal').hide();
     $('#btn-cetak-rujukan-internal').show();
+    $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', true);
     $('.icd10nodata').remove();
     $.ajax({
       url: '/rujukanInternal/add/' + $(a).data('riwayat_pasien_dari'),
       type: 'GET',
       success: function (response) {
         if (response.status) {
-          checkIfTableIcd10Empty();
           $('#form-internal')[0].reset();
           $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
           $('#description_internal').val(response.data.keterangan.description);
@@ -974,11 +976,11 @@
 
           $('#modal-internal').modal('show');
         } else {
-          alert('Failed to fetch data ' + response.note);
+          swal('Failed to fetch data', response.note, 'error');
         }
       },
       error: function () {
-        alert('Error fetching data');
+        swal('Error fetching data', '', 'error');
       }
     });
 
