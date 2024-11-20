@@ -119,55 +119,12 @@ class RujukanInternalController extends Controller
         return response()->json($response);
     }
 
-
-    public function update(Request $request)
-    {
-        $rujukan = LogRujukanInternal::find($request->rujukan_id);
-
-        $rujukan->update(
-            [
-            "pasien_id" => $request->pasien_id,
-            "riwayat_pasien_asal_id" => $request->riwayat_pasien_asal_id,
-            "riwayat_pasien_tujuan_id" => $request->riwayat_pasien_tujuan_id,
-            "dokter_perujuk" => $request->dokter_perujuk,
-            "dokter_kondultan" => $request->dokter_kondultan,
-            "user_id" => Auth::id(),
-            "status_rujukan" => $request->status_rujukan,
-            "keperluan_rujukan" => $request->keperluan_rujukan,
-            "anamnesa_rujukan" => $request->anamnesa_rujukan,
-            "intruksi_rujukan" => $request->intruksi_rujukan,
-            "jawaban_konsultasi" => $request->jawaban_konsultasi,
-            ]
-        );
-
-        $rujukan->save();
-
-        $response = array(
-            "status"    => true,
-            "message"   => "Simpan data sukses.",
-            "note"      => ""
-        );
-
-        return response()->json($response);
-    }
-
     public function printPdf(Request $request)
     {
         $data['data']       = LogRujukanInternal::where('id', '=', $request->id)->first();
-        $data['dataDetail'] = json_decode($data['data']->information);
-        $content        = view('pages.rujukan.pdf_rujukan_eksternal', $data)->render();
+        $data['icd10list'] = LogRujukanInternalIcd10::where('log_rujukan_internal_id', '=', $data['data']->id)->get();
+        $content        = view('pages.rujukan.pdf_rujukan_internal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
-        $html2pdf->writeHTML($content);
-        $html2pdf->output();
-    }
-
-    public function printPDFpengantar(Request $request)
-    {
-        $data['data']       = LogRujukanInternal::where('id', '=', $request->id)->first();
-        $data['dataDetail'] = json_decode($data['data']->information);
-        $content        = view('pages.rujukan.pdf_pengantar_rujukan_eksternal', $data)->render();
-        $html2pdf       = new Html2Pdf('P', 'F4', 'en');
         ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();

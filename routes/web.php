@@ -784,9 +784,9 @@ Route::group(
             function () {
                 Route::post('create', 'RujukanInternalController@create');
                 Route::get('printPdf', 'RujukanInternalController@printPdf');
-                Route::get('printPDFpengantar', 'RujukanInternalController@printPDFpengantar');
                 Route::post('update', 'RujukanInternalController@update');
                 Route::get('add/{id}', 'RujukanInternalController@show');
+                // Route::get('printPDFpengantar', 'RujukanInternalController@printPDFpengantar');
                 // Route::get('', 'RujukanEksternalController@index');
                 // Route::get('add', 'RujukanEksternalController@add');
                 // Route::post('store', 'DatatablesController@dataRujukanEksternal');

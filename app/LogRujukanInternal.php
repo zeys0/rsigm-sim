@@ -46,11 +46,11 @@ class LogRujukanInternal extends Model
 
     public function rujukanDari()
     {
-        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_asal_id');
+        return $this->belongsTo('App\Rujukan', 'riwayat_pasien_asal_id', 'riwayat_pasien_asal_id');
     }
 
     public function rujukanKe()
     {
-        return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id');
+        return $this->belongsTo('App\Rujukan', 'riwayat_pasien_tujuan_id', 'riwayat_pasien_rujukan_id');
     }
 }

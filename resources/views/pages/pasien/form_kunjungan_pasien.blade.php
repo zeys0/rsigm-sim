@@ -543,20 +543,18 @@
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
                 <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
-                  style="margin-right: 10px;" value="asuransi"
-                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="asuransi" onclick="openForm(this, 7);" required
+                  data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Asuransi</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio"  id="pilih_status_rujukan" name="status_rujukan"
-                  style="margin-right: 10px;" value="bpjs"
-                  required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="bpjs" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> BPJS</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
-                  style="margin-right: 10px;" value="umum" required
-                  data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="umum" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> Umum</span>
               </label>
             </div>
@@ -627,20 +625,17 @@
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="konsultasi"
-                  required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="konsultasi" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Konsultasi</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="rawat_bersama"
-                  required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="rawat_bersama" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Rawat Bersama</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="alih_rawat" required
-                  data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="alih_rawat" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Alih Rawat</span>
               </label>
             </div>
@@ -676,6 +671,7 @@
               <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
               <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success"
                 onclick="simpan_rujukan_internal();">Simpan</button>
+              <a id="btn-cetak-rujukan-internal" class="btn btn-lg btn-primary">Cetak</a>
             </div>
           </div>
         </form>
@@ -927,6 +923,7 @@
 
   // modal rujukan internal TODO
   function open_modal_rujukan_internal(a) {
+    $('.icd10nodata').remove();
     $('#form-internal')[0].reset();
     $('#dokter_asal_id_internal').val(null).trigger('change');
     $('#unit_id_internal').val(null).trigger('change');
@@ -937,33 +934,50 @@
   };
 
   function preview_modal_rujukan_internal(a) {
+    $('.icd10nodata').remove();
     $.ajax({
       url: '/rujukanInternal/add/' + $(a).data('riwayat_pasien_dari'),
       type: 'GET',
       success: function (response) {
-// GOING THERE
         if (response.status) {
+          checkIfTableIcd10Empty();
           $('#form-internal')[0].reset();
           $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
-          $('#unit_id_internal').val(response.data.rujukan_internal.riwayat_pasien_tujuan_id).trigger('change');
-          $('#rujukan_dari_unit_id_internal').val(response.data.rujukan_internal.riwayat_pasien_asal_id);
-          $('#rujukan_riwayat_pasien_asal_id_internal').val(response.data.rujukan_internal.riwayat_pasien_asal_id);
           $('#description_internal').val(response.data.keterangan.description);
           $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
           $('input[name="keperluan_rujukan"][value="' + response.data.rujukan_internal.keperluan_rujukan + '"]').prop('checked', true);
           $('#anamnesa_rujukan').val(response.data.rujukan_internal.anamnesa_rujukan);
           $('#intruksi_rujukan').val(response.data.rujukan_internal.intruksi_rujukan);
           $('#jawaban_konsultasi').val(response.data.rujukan_internal.jawaban_konsultasi);
-          $('#unit_id_internal').val(response.data.rujukan_ke.id).trigger('change');
+          $('#unit_id_internal').append('<option value="' + response.data.rujukan_ke.id + '" selected>' + response.data.rujukan_ke.unit + '</option>').trigger('change');
+
+          let icd10List = response.data.icd10;
+          if (icd10List.length > 0) {
+            let tableBody = '';
+            $.each(icd10List, function (index, item) {
+              tableBody += `<tr>
+                                  <td>${item.kode_icd10}</td>
+                                  <td>${item.nama_icd10}</td>
+                                  <td>${item.tipe_icd10}</td>
+                                  <td>
+                                    <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
+                                  </td>
+                                </tr>`;
+            });
+            $('.tableicd10data').html(tableBody);
+          }
+          $('#btn-cetak-rujukan-internal').attr('href', "/rujukanInternal/printPdf?id=" + response.data.rujukan_internal.id);
+
           $('#modal-internal').modal('show');
         } else {
-          alert('Failed to fetch data'+response.note);
+          alert('Failed to fetch data' + response.note);
         }
       },
       error: function () {
         alert('Error fetching data');
       }
     });
+
   }
 
   // modal lab dental
