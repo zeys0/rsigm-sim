@@ -923,6 +923,8 @@
 
   // modal rujukan internal TODO
   function open_modal_rujukan_internal(a) {
+    $('#btn-tambah-kunjungan_internal').show();
+    $('#btn-cetak-rujukan-internal').hide();
     $('.icd10nodata').remove();
     $('#form-internal')[0].reset();
     $('#dokter_asal_id_internal').val(null).trigger('change');
@@ -934,6 +936,8 @@
   };
 
   function preview_modal_rujukan_internal(a) {
+    $('#btn-tambah-kunjungan_internal').hide();
+    $('#btn-cetak-rujukan-internal').show();
     $('.icd10nodata').remove();
     $.ajax({
       url: '/rujukanInternal/add/' + $(a).data('riwayat_pasien_dari'),
@@ -970,7 +974,7 @@
 
           $('#modal-internal').modal('show');
         } else {
-          alert('Failed to fetch data' + response.note);
+          alert('Failed to fetch data ' + response.note);
         }
       },
       error: function () {

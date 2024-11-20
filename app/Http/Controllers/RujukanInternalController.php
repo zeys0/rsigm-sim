@@ -93,9 +93,9 @@ class RujukanInternalController extends Controller
     public function show($id, RujukanRepository $rujukanRepository)
     {
         try{
-            $rujukan = LogRujukanInternal::where('riwayat_pasien_asal_id', '=', $id)->firstOrFail();
+            $rujukan = LogRujukanInternal::where('riwayat_pasien_tujuan_id', '=', $id)->firstOrFail();
             $icd10 = LogRujukanInternalIcd10::where('log_rujukan_internal_id', '=', $rujukan->id)->get();
-            $keterangan = Rujukan::where('riwayat_pasien_asal_id', '=', $id)->firstOrFail();
+            $keterangan = Rujukan::where('riwayat_pasien_rujukan_id', '=', $id)->firstOrFail();
             $riwayat = RiwayatPasien::where('id', '=', $id)->firstOrFail();
             $namaUnit = MasterUnit::where('id', '=', $riwayat->unit_id)->firstOrFail();
 
