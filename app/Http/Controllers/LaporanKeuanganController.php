@@ -635,7 +635,7 @@ class LaporanKeuanganController extends Controller
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
         $addFilters2 = "";
-        $orderBy = "ORDER BY tanggal;";
+        $orderBy = "ORDER BY tanggal";
         switch ($klinikIntegrasi) {
             case 'Semua':
                 // nothing
@@ -658,7 +658,7 @@ class LaporanKeuanganController extends Controller
 
         if ($jasaMedis == true) {
             $addFilters .= " AND lt.jasa_medis > 0 ";
-            $orderBy = "ORDER BY ltk.karyawan_id, tanggal;";
+            $orderBy = "ORDER BY ltk.karyawan_id, tanggal";
             if ($request->sebagai != 'Semua') {
                 $addFilters2 = " AND ltk.sebagai='$request->sebagai' ";
             }
@@ -713,34 +713,19 @@ class LaporanKeuanganController extends Controller
         }
 
         if ($type == 'datatable') {
-            $querySummary = "SELECT SUM(tabel.jumlah) AS sum_jumlah,
-                SUM(tabel.total_jasa_medis) AS sum_total_jasa_medis
-                FROM($queryString) tabel";
-            $dataPendapatanSummary = DB::select($querySummary);
-            // $dataPendapatanSummary = DB::select(
-            //     "SELECT COUNT(lt.kode_tindakan) AS sum_tindakan, SUM(lt.fixed_cost) AS sum_fixed_cost,
-            //         SUM(lt.variable_cost) AS sum_variable_cost, SUM(lt.total_cost) AS sum_total_cost,
-            //         SUM(lt.laba) AS sum_laba, SUM(lt.diskon_laba_rp) AS sum_diskon_laba_rp,
-            //         SUM(lt.jasa_medis) AS sum_jasa_medis, SUM(lt.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
-            //         SUM(lt.harga_jual) AS sum_harga_jual, SUM(lt.tarif) AS sum_tarif,
-            //         SUM(lt.tarif_pembulatan) AS sum_tarif_pembulatan,
-            //         SUM(lt.jumlah) AS sum_jumlah,
-            //         SUM(lt.total_tarif) AS sum_total_tarif,
-            //         SUM(lt.laba - lt.diskon_laba_rp) AS sum_laba2,
-            //         SUM(lt.jasa_medis - lt.diskon_jasa_medis_rp) AS sum_jasa_medis2,
-            //         SUM((lt.jasa_medis - lt.diskon_jasa_medis_rp) * lt.jumlah) AS sum_total_jasa_medis
-            //     FROM log_tindakan lt
-            //         JOIN riwayat_pasien rp ON lt.log_pendaftaran_id = rp.log_pendaftaran_id
-            //             AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
-            //         INNER JOIN riwayat_pasien b ON lt.log_pendaftaran_id=b.log_pendaftaran_id
-            //             AND lt.log_type=b.log_type AND lt.log_table=b.log_table AND lt.log_id=b.log_id
-            //         INNER JOIN master_unit u2 ON b.unit_id = u2.id
-            //         INNER JOIN master_departemen e ON u2.departemen_id = e.id
-            //         INNER JOIN pasien d ON lt.pasien_id = d.id
-            //     WHERE LEFT(lt.created_at, 10)>='$tanggal_awal' AND LEFT(lt.created_at, 10)<='$tanggal_akhir'
-            //     AND lt.deleted_at IS NULL
-            //     " . $addFilters . ";"
-            // );
+            if ($jasaMedis == true) {
+                $querySummary = "SELECT
+                                    SUM(tabel.jumlah) AS sum_jumlah,
+                                    SUM(tabel.total_jasa_medis) AS sum_total_jasa_medis
+                                FROM($queryString) tabel";
+                $dataPendapatanSummary = DB::select($querySummary);
+            } else {
+                $querySummary = "SELECT
+                                    SUM(tabel.jumlah) AS sum_jumlah,
+                                    SUM(tabel.total_tarif) AS sum_total_tarif
+                                FROM($queryString) tabel";
+                $dataPendapatanSummary = DB::select($querySummary);
+            }
         }
 
         $result = array(
