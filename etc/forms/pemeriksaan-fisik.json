@@ -9,21 +9,38 @@
         },
         {
           "type": "inputs.measurement",
-          "label": "TD",
+          "label": "Sistole",
           "name": "td",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "required": true
         },
         {
           "type": "inputs.measurement",
-          "label": "Nadi",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Denyut Jantung",
           "name": "nadi",
-          "unit": "x/mnt"
+          "unit": "/mnt",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "unit": "/mnt",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
-          "unit": "C"
+          "unit": "C",
+          "required": true
         },
         {
           "type": "inputs.measurement",
