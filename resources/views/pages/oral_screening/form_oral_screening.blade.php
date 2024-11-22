@@ -38,15 +38,6 @@ $riwayatPasien, 'data' => $data ])
             </div>
         </div>
         @endif
-
-        <div class="row">
-          <div class="col-md-12">
-              <div class="form-group" style="margin: 20px 0;">
-                  <button type="button" class="btn btn-lg btn-success float-right"
-                      onclick="cetak_oral_screening({{ $data['id'] }});">Cetak</button>
-              </div>
-          </div>
-      </div>
     </form>
     <div class="col-md-12 col-12">
         <div class="dropdown-divider"></div>

@@ -182,13 +182,15 @@
     <table style="margin-top: 20px;" cellspacing="0" cellpadding="0">
       <tr>
         <td style="width: 72mm; border: solid 1px; text-align: center; padding: 16px;">
-          Tanggal/Jam WIB<br>
+          {{ \Carbon\Carbon::parse($data->datetime)->locale('id')->isoFormat('Do MMMM YYYY') }} {{ \Carbon\Carbon::parse($data->datetime)->format('H:i') }}
+          <br>
           Perawat<br><br><br><br><br>
           (.......................................)<br>
           Nama & Tanda Tangan
         </td>
         <td style="width: 72mm; border: solid 1px; text-align: center; padding: 16px;">
-          Tanggal/Jam WIB<br>
+          {{ \Carbon\Carbon::parse($data->datetime)->locale('id')->isoFormat('Do MMMM YYYY') }} {{ \Carbon\Carbon::parse($data->datetime)->format('H:i') }}
+          <br>
           DPJP<br><br><br><br><br>
           (.......................................)<br>
           Nama & Tanda Tangan
