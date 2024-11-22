@@ -21,11 +21,12 @@
   </tr>
   <tr>
     <td colspan="2" style="width: 300px; padding: 4px 10px;">
-      Pemeriksaan Fisik & Penunjang serta Rangkuman : <br>
+      Pemeriksaan Fisik & Penunjang serta Rangkuman Hasilnya :<br>
+      <br>
       <div style="text-align: justify; padding-left: 10px;">
-        {{ $data->pemeriksaanFisik ?? '' }}
+        {!! $data->pemeriksaanFisik ?? '' !!}
       </div>
-      Hasilnya :<br>
+      <br>
       <div style="text-align: justify; padding-left: 10px;">
         {{ $data->informationDsc->objective ?? '' }}
       </div>

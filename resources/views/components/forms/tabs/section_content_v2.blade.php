@@ -15,8 +15,13 @@
       'width' => $formItem['width'] ?? null,
       'height' => $formItem['height'] ?? null,
       'image' => $formItem['image'] ?? null,
-      'required'  => isset($formItem['required']) ? true : false,
-      'information' => $formItem['information'] ?? null,
+      'required' => isset($formItem['required']) ? true : false,
+      'items' => $formItem['items'] ?? null,
+      'src' => $formItem['src'] ?? null,
+      'notAllowed' => $formItem['notAllowed'] ?? null,
+      'url' => $formItem['url'] ?? null,
+      'data' => $data,
+      'info' => $formItem['information'] ?? null
     ])
   @endforeach
 </div>

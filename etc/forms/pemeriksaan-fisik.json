@@ -9,14 +9,21 @@
         },
         {
           "type": "inputs.measurement",
-          "label": "TD",
+          "label": "Sistole",
           "name": "td",
           "unit": "mmHG",
           "required": true
         },
         {
           "type": "inputs.measurement",
-          "label": "Nadi",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Denyut Jantung",
           "name": "nadi",
           "unit": "x/mnt",
           "required": true

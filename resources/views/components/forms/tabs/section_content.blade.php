@@ -97,9 +97,9 @@
             'class'           => $formItem['class'] ?? null,
             'src'             => $formItem['src'] ?? null,
             'notAllowed'      => $formItem['notAllowed'] ?? null,
-            'information'     => $formItem['information'] ?? null,
             'url'             => $formItem['url'] ?? null,
-            'data'            => $data
+            'data'            => $data,
+            'info'            => $formItem['information'] ?? null
           ]
         )
     @endswitch
