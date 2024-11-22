@@ -768,7 +768,7 @@ class PendaftaranService
 
     public function createLogPemeriksaanFisik(Request $request, $pendaftaranId, $pasienId)
     {
-        // BEGIN::Pemeriksaan Fisik
+        // BEGIN::Pemeriksaan Fisik/Assessment Ulang
             $informasiUnit = MasterUnit::where('id', 21)->first();
             $createdPemeriksaanFisik = $this->rekamMedisRepository->create($request ,$pendaftaranId, 'Pemeriksaan Fisik', $informasiUnit, $pasienId, 'Ready');
             $newRiwayatPasien = $this->riwayatPasienRepository->create(
@@ -776,12 +776,12 @@ class PendaftaranService
                 21,
                 $pasienId,
                 '',
-                'Pemeriksaan Fisik',
+                logType::ASSESSMENT_ULANG,
                 'log_rekam_medis',
                 $createdPemeriksaanFisik->id,
                 ''
             );
-        // END::Pemeriksaan Fisik
+        // END::Pemeriksaan Fisik/Assessment Ulang
         return true;
     }
 }

@@ -147,13 +147,13 @@
               "label": "Kadang-kadang"
             },
             {
-              "value": "Tidak",
-              "label": "Tidak"
+              "value": "Tidak Disiplin",
+              "label": "Tidak Disiplin"
             }
           ]
         },
         {
-          "label": "Disiplin Selama Sakit",
+          "label": "Ibadah Selama Sakit",
           "type": "radio",
           "name": "disiplin_selama_sakit",
           "options": [
@@ -226,47 +226,42 @@
           "type": "checkbox",
           "options": [
             {
-              "name": "motivasi",
-              "label": "Motivasi",
-              "value": "Motivasi"
+              "name": "rencana_edukasi_motivasi",
+              "label": "Motivasi Spiritual",
+              "value": "Motivasi Spiritual"
             },
             {
-              "name": "spiritual_ruqyah",
-              "label": "Spiritual Ruqyah",
-              "value": "Spiritual Ruqyah"
+              "name": "rencana_edukasi_ruqyah",
+              "label": "Ruqyah Syar`iyah",
+              "value": "Ruqyah Syar`iyah"
             },
             {
-              "name": "syar`iyah_terapi",
-              "label": "Syar`iyah Terapi",
-              "value": "Syar`iyah Terapi"
+              "name": "rencana_edukasi_dzikir",
+              "label": "Terapi Dzikir",
+              "value": "Terapi Dzikir"
             },
             {
-              "name": "dzikir",
-              "label": "Dzikir",
-              "value": "Dzikir"
+              "name": "rencana_edukasi_tahajud",
+              "label": "Terapi Salat Tahajud",
+              "value": "Terapi Salat Tahajud"
             },
             {
-              "name": "terapi_salat",
-              "label": "Terapi Salat",
-              "value": "Terapi Salat"
+              "name": "rencana_edukasi_quranic_healing",
+              "label": "Qur`anic Healing",
+              "value": "Qur`anic Healing"
             },
             {
-              "name": "tahajud_qur`anic",
-              "label": "Tahajud Qur`anic",
-              "value": "Tahajud Qur`anic"
+              "name": "rencana_edukasi_taharah_salat",
+              "label": "Bimbingan Taharah dan Salat",
+              "value": "Bimbingan Taharah dan Salat"
             },
             {
-              "name": "healing",
-              "label": "Healing",
-              "value": "Healing"
+              "name": "rencana_edukasi_talqin",
+              "label": "Talqin",
+              "value": "Talqin"
             },
             {
-              "name": "bimbingan_toharoh_dan_salat_talqin",
-              "label": "Bimbingan Toharoh dan Salat Talqin",
-              "value": "Bimbingan Toharoh dan Salat Talqin"
-            },
-            {
-              "name": "fikih_wanita_dan_keluarha_sakinah_mawadah_wa_rahmah",
+              "name": "rencana_edukasi_fikih_wanita_dan_keluarha_sakinah_mawadah_wa_rahmah",
               "label": "Fikih Wanita dan Keluarha Sakinah mawadah wa rahmah",
               "value": "Fikih Wanita dan Keluarha Sakinah mawadah wa rahmah"
             },
