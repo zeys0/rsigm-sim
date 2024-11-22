@@ -750,6 +750,17 @@ class PendaftaranController extends Controller
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
+                case LogType::ASSESSMENT_ULANG:
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                    $data['formRekamMedis'] = json_decode($masterForm, true);
+                    $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                    $data['riwayatPasien']  = $data['logRekamMedis'];
+                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                    $riwayatPasienList[]    = $riwayatPasien;
+                    break;
+
                 case LogType::LAB_DENTAL:
                     // $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     // $response = new KlinikIntegrasiFormResponse(
