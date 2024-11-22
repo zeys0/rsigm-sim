@@ -16,6 +16,7 @@ use App\Http\Responses\OralScreeningFormResponse;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\LogFarmasiRepository;
+use App\Repositories\LogResepRepository;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogKlinikIntegrasiRepository;
@@ -39,10 +40,12 @@ use App\PasienPekerjaan;
 use App\Karyawan;
 use App\LogRawatInap;
 use App\LogFarmasi;
+use App\LogResep;
 use App\LogRadiologi;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\MasterAgama;
 use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
@@ -155,11 +158,12 @@ class PendaftaranController extends Controller
         $pekerjaanList          = PasienPekerjaan::get();
         $id                     = $request->id;
         $rasList                = MasterRas::get();
+        $agamaList              = MasterAgama::get();
         $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
         if ($request->id == 'BPJS') {
-            return view('pages.pasien.form_pendaftaran_pasien_bpjs', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList'));
+            return view('pages.pasien.form_pendaftaran_pasien_bpjs', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList', 'agamaList'));
         } else {
-            return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList'));
+            return view('pages.pasien.form_pendaftaran', compact('instalasi', 'unitIgd', 'unitRawatJalan', 'unitRawatInap', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'id', 'unitKlinikIntegrasi', 'unitRadiologi', 'rasList', 'dokterList', 'agamaList'));
         }
     }
 
@@ -621,12 +625,14 @@ class PendaftaranController extends Controller
         LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
+        LogResepRepository $logResepRepository,
         MasterDataService $masterDataService,
         RawatInapRepository $rawatInapRepository,
         $tipe = null
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
+        $logResep           = LogResep::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
         $dataSpesialis      = array();
         $dataLog            = array();
         $dataLogId          = array();
@@ -636,6 +642,16 @@ class PendaftaranController extends Controller
 
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
         $unitList           = MasterUnit::where('deleted_at', '=', null)->whereNotIn('id', $checkUnitTerpakai)->where('rujukan', '=', 'Aktif')->get();
+        $pemeriksaanPenunjangUnitList = MasterUnit::where('deleted_at', null)
+            ->whereNotIn('id', $checkUnitTerpakai)
+            ->where('rujukan', 'Aktif')
+            ->whereIn('log_type', ['Lab Klinik', 'Radiologi'])
+            ->get();
+        $rujukanInternal = MasterUnit::where('deleted_at', null)
+            ->whereNotIn('id', $checkUnitTerpakai)
+            ->where('rujukan', 'Aktif')
+            ->whereIn('log_type', ['Spesialis', 'Poli Umum'])
+            ->get();
 
         $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
         $form               = array();
@@ -789,7 +805,8 @@ class PendaftaranController extends Controller
             }
         }
 
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat'));
+        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'pemeriksaanPenunjangUnitList', 'rujukanInternal', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat', 'dokterList'));
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)

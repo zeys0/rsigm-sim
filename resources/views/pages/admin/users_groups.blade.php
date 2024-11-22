@@ -63,7 +63,7 @@
                         @foreach($dataUsersMenu as $userMenu)
                             @php($current_id)
                             @if($userMenu->menu_is_main == 0)
-                                @php($current_id = $userMenu->id)
+                                @php($current_id = $userMenu->menu_number)
                             <div class="checkbox ml-2">
                                 <label>
                                     <input type="checkbox" name="permissions[]" class="input-icheck menu-{{$userMenu->id}}"
