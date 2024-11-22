@@ -99,6 +99,7 @@
             'notAllowed'      => $formItem['notAllowed'] ?? null,
             'url'             => $formItem['url'] ?? null,
             'data'            => $data,
+            'information'     => $formItem['information'] ?? null
           ]
         )
     @endswitch
