@@ -492,13 +492,13 @@
 <!-- Modal rujukan internal -->
 <div class="modal" id="modal-internal">
   <div class="modal-dialog modal-lg" style="min-width: 650px;">
-    <div class="modal-content">
+    <div class="modal-content" style="max-height:calc(100vh - 200px);;">
       <div class="modal-header card-success">
         <div class="modal-title" style="font-size: 20px;">
           Rujukan Internal
         </div>
       </div>
-      <div id="modal-body">
+      <div id="modal-body" style="overflow-y: scroll;">
         <form id="form-internal" method="POST" action="{{ url('rujukanInternal/create') }}" data-parsley-validate>
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id"
@@ -543,9 +543,9 @@
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
                 <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
-                  style="margin-right: 10px;" value="asuransi" onclick="openForm(this, 7);" required
+                  style="margin-right: 10px;" value="Asuransi Lain" onclick="openForm(this, 7);" required
                   data-parsley-errors-messages-disabled>
-                <span class="form-radio-sign" style="text-align: center;">Asuransi</span>
+                <span class="form-radio-sign" style="text-align: center;">Asuransi Lain</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
@@ -625,17 +625,17 @@
             <div class="col-8 form-inline p-0">
               <label class="form-radio-label">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="konsultasi" required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="Konsultasi" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Konsultasi</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="rawat_bersama" required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="Rawat Bersama" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Rawat Bersama</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="alih_rawat" required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="Alih Rawat" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Alih Rawat</span>
               </label>
             </div>
@@ -943,7 +943,60 @@
     $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', true);
     $('.icd10nodata').remove();
     $.ajax({
-      url: '/rujukanInternal/add/' + $(a).data('riwayat_pasien_dari'),
+      url: '/rujukanInternal/previewDari/' + $(a).data('riwayat_pasien_dari'),
+      type: 'GET',
+      success: function (response) {
+        if (response.status) {
+          $('#form-internal')[0].reset();
+          $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
+          $('#description_internal').val(response.data.keterangan.description);
+          $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
+          $('input[name="keperluan_rujukan"][value="' + response.data.rujukan_internal.keperluan_rujukan + '"]').prop('checked', true);
+          $('#anamnesa_rujukan').val(response.data.rujukan_internal.anamnesa_rujukan);
+          $('#intruksi_rujukan').val(response.data.rujukan_internal.intruksi_rujukan);
+          $('#jawaban_konsultasi').val(response.data.rujukan_internal.jawaban_konsultasi);
+          if ($('#unit_id_internal option[value="' + response.data.rujukan_dari.id + '"]').length === 0) {
+            $('#unit_id_internal')
+              .append('<option value="' + response.data.rujukan_dari.id + '" selected>' + response.data.rujukan_dari.unit + '</option>')
+              .trigger('change');
+          }
+
+          let icd10List = response.data.icd10;
+          if (icd10List.length > 0) {
+            let tableBody = '';
+            $.each(icd10List, function (index, item) {
+              tableBody += `<tr>
+                                  <td>${item.kode_icd10}</td>
+                                  <td>${item.nama_icd10}</td>
+                                  <td>${item.tipe_icd10}</td>
+                                  <td>
+                                    <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
+                                  </td>
+                                </tr>`;
+            });
+            $('.tableicd10data').html(tableBody);
+          }
+          $('#btn-cetak-rujukan-internal').attr('href', "/rujukanInternal/printPdf?id=" + response.data.rujukan_internal.id);
+
+          $('#modal-internal').modal('show');
+        } else {
+          swal('Failed to fetch data', response.note, 'error');
+        }
+      },
+      error: function () {
+        swal('Error fetching data', '', 'error');
+      }
+    });
+
+  }
+
+  function preview_modal_rujukan_internal_tujuan(a) {
+    $('#btn-tambah-kunjungan_internal').hide();
+    $('#btn-cetak-rujukan-internal').show();
+    $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', true);
+    $('.icd10nodata').remove();
+    $.ajax({
+      url: '/rujukanInternal/previewTujuan/' + $(a).data('riwayat_pasien_dari'),
       type: 'GET',
       success: function (response) {
         if (response.status) {

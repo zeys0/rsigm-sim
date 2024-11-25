@@ -52,7 +52,7 @@ $riwayatPasien,'data'=>$data])
               @if ($riwayatPasien->rujukan_ke<>null)
                 <button type="button" data-riwayat_pasien_dari="{{$riwayatPasien->id}}"
                   data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"
-                  class="btn btn-primary" onclick="preview_modal_rujukan_internal(this);">
+                  class="btn btn-outline-secondary" onclick="preview_modal_rujukan_internal_tujuan(this);">
                   Lihat Rujukan
                 </button>
               @endif
@@ -73,6 +73,13 @@ $riwayatPasien,'data'=>$data])
                       </tr>
                       @endif
               </table>
+              @if ($riwayatPasien->rujukan_dari<>null)
+                <button type="button" data-riwayat_pasien_dari="{{$riwayatPasien->id}}"
+                  data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"
+                  class="btn btn-outline-secondary" onclick="preview_modal_rujukan_internal(this);">
+                  Lihat Rujukan
+                </button>
+              @endif
           </div>
       </div>
   </div>

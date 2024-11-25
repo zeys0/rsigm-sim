@@ -90,7 +90,7 @@ class RujukanInternalController extends Controller
         return response()->json($response);
     }
 
-    public function show($id, RujukanRepository $rujukanRepository)
+    public function showTujuan($id, RujukanRepository $rujukanRepository)
     {
         try{
             $rujukan = LogRujukanInternal::where('riwayat_pasien_tujuan_id', '=', $id)->firstOrFail();
@@ -107,6 +107,35 @@ class RujukanInternalController extends Controller
                     'icd10' => $icd10,
                     'keterangan' => $keterangan,
                     'rujukan_ke' => $namaUnit
+                )
+            );
+        } catch (\Exception $exception){
+            $response = array(
+                'status'        => false,
+                'message'       => 'Gagal menemukan Rujukan Internal dan ICD10.',
+                'note'          => $exception->getMessage(),
+            );
+        }
+        return response()->json($response);
+    }
+
+    public function showDari($id, RujukanRepository $rujukanRepository)
+    {
+        try{
+            $rujukan = LogRujukanInternal::where('riwayat_pasien_asal_id', '=', $id)->firstOrFail();
+            $icd10 = LogRujukanInternalIcd10::where('log_rujukan_internal_id', '=', $rujukan->id)->get();
+            $keterangan = Rujukan::where('riwayat_pasien_asal_id', '=', $id)->firstOrFail();
+            $riwayat = RiwayatPasien::where('id', '=', $id)->firstOrFail();
+            $namaUnit = MasterUnit::where('id', '=', $riwayat->unit_id)->firstOrFail();
+
+            $response = array(
+                'status'        => true,
+                'message'       => 'Rujukan Internal dan ICD10 berhasil ditemukan.',
+                'data'          => array(
+                    'rujukan_internal' => $rujukan,
+                    'icd10' => $icd10,
+                    'keterangan' => $keterangan,
+                    'rujukan_dari' => $namaUnit
                 )
             );
         } catch (\Exception $exception){
