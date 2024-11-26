@@ -499,7 +499,7 @@
         </div>
       </div>
       <div id="modal-body" style="overflow-y: scroll;">
-        <form id="form-internal" method="POST" action="{{ url('rujukanInternal/create') }}" data-parsley-validate>
+        <form id="form-internal" method="POST" data-parsley-validate>
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id"
             value="{{ $logPendaftaran->id }}">
@@ -507,7 +507,7 @@
             value="{{ $logPendaftaran->id }}">
           <input type="hidden" id="rujukan_pasien_id_internal" name="pasien_id"
             value="{{ $logPendaftaran->pasien->id }}">
-          <input type="hidden" id="rujukan_dari_unit_id_internal" name="rujukan_dari_unit_id" value="">
+          <input type="hidden" id="riwayat_pasien_tujuan_id" name="riwayat_pasien_tujuan_id" value="">
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Rujukan Ke</label>
             <div class="col-8 p-0">
@@ -671,7 +671,11 @@
               <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
               <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success"
                 onclick="simpan_rujukan_internal();">Simpan</button>
-              <a id="btn-cetak-rujukan-internal" class="btn btn-lg btn-primary">Cetak</a>
+              <button id="btn-edit-kunjungan_internal" type="button" class="btn btn-success"
+                onclick="update_rujukan_internal();">Simpan Edit</button>
+                <button id="btn-edit-dari-kunjungan_internal" type="button" class="btn btn-success"
+                onclick="update_rujukan_internal_dari();">Simpan Edit</button>
+              <a id="btn-cetak-rujukan-internal" class="btn btn-lg btn-primary" target="_blank">Cetak</a>
             </div>
           </div>
         </form>
@@ -925,6 +929,7 @@
   function open_modal_rujukan_internal(a) {
     $('#btn-tambah-kunjungan_internal').show();
     $('#btn-cetak-rujukan-internal').hide();
+    $('#btn-edit-kunjungan_internal').hide();
     $('.icd10nodata').remove();
     $('#form-internal')[0].reset();
     $('#dokter_asal_id_internal').val(null).trigger('change');
@@ -933,14 +938,20 @@
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id_internal').val($(a).data('riwayat_pasien_id'));
     $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', false);
-
+    let background = $('.tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    let element = `<tr class="icd10nodata" style='background: ${background}'>
+        <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
+      </tr>`
+    $('.tableicd10data').html(element);
     $('#modal-internal').modal('show');
   };
 
   function preview_modal_rujukan_internal(a) {
     $('#btn-tambah-kunjungan_internal').hide();
     $('#btn-cetak-rujukan-internal').show();
-    $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', true);
+    $('#btn-edit-dari-kunjungan_internal').show();
+    $('#btn-edit-kunjungan_internal').hide();
+    $('#unit_id_internal, #description_internal').prop('disabled', true);
     $('.icd10nodata').remove();
     $.ajax({
       url: '/rujukanInternal/previewDari/' + $(a).data('riwayat_pasien_dari'),
@@ -948,6 +959,7 @@
       success: function (response) {
         if (response.status) {
           $('#form-internal')[0].reset();
+          $('#riwayat_pasien_tujuan_id').val($(a).data('riwayat_pasien_dari'));
           $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
           $('#description_internal').val(response.data.keterangan.description);
           $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
@@ -993,7 +1005,9 @@
   function preview_modal_rujukan_internal_tujuan(a) {
     $('#btn-tambah-kunjungan_internal').hide();
     $('#btn-cetak-rujukan-internal').show();
-    $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', true);
+    $('#btn-edit-dari-kunjungan_internal').hide();
+    $('#btn-edit-kunjungan_internal').show();
+    $('#unit_id_internal, #description_internal').prop('disabled', true);
     $('.icd10nodata').remove();
     $.ajax({
       url: '/rujukanInternal/previewTujuan/' + $(a).data('riwayat_pasien_dari'),
@@ -1001,6 +1015,7 @@
       success: function (response) {
         if (response.status) {
           $('#form-internal')[0].reset();
+          $('#riwayat_pasien_tujuan_id').val($(a).data('riwayat_pasien_dari'));
           $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
           $('#description_internal').val(response.data.keterangan.description);
           $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
@@ -1101,7 +1116,7 @@
     }
   };
 
-  function simpan_rujukan_internal() {
+  function update_rujukan_internal() {
     if ($('#form-internal').parsley().validate() == true) {
       swal({
         title: "Simpan Rujukan?",
@@ -1124,6 +1139,134 @@
         if (Confirm) {
           $('#overlay').show();
           $('#form-internal').ajaxForm({
+            url: "{{ url('rujukanInternal/update') }}",
+            headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+
+            type: "POST",
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    }
+  }
+
+  function update_rujukan_internal_dari() {
+    if ($('#form-internal').parsley().validate() == true) {
+      swal({
+        title: "Simpan Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
+          }
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-internal').ajaxForm({
+            url: "{{ url('rujukanInternal/updateDari') }}",
+            headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+
+            type: "POST",
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.note,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    }
+  }
+
+  function simpan_rujukan_internal() {
+    if ($('#form-internal').parsley().validate() == true) {
+      swal({
+        title: "Perbarui Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
+          }
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-internal').ajaxForm({
+            url: "{{ url('rujukanInternal/create') }}",
+            type: "POST",
             success: function (response) {
               $('#overlay').hide();
               if (response.status == true) {

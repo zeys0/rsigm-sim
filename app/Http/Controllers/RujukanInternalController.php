@@ -90,6 +90,109 @@ class RujukanInternalController extends Controller
         return response()->json($response);
     }
 
+    public function update(Request $request)
+    {
+        try{
+            if (isset($request->riwayat_pasien_tujuan_id)) {
+                $rujukanInternal = LogRujukanInternal::where('riwayat_pasien_tujuan_id', '=', $request->riwayat_pasien_tujuan_id)->firstOrFail();
+                $rujukanInternal->update(
+                    [
+                        "dokter_perujuk" => $request->dokter_asal_id,
+                        "dokter_kondultan" => $request->dokter_tujuan_id,
+                        "status_rujukan" => $request->status_rujukan,
+                        "keperluan_rujukan" => $request->keperluan_rujukan,
+                        "anamnesa_rujukan" => $request->anamnesa_rujukan,
+                        "intruksi_rujukan" => $request->intruksi_rujukan,
+                        "jawaban_konsultasi" => $request->jawaban_konsultasi,
+                    ]
+                );
+            }
+
+            if (isset($request->icd10id) && count($request->icd10id) > 0) {
+                LogRujukanInternalIcd10::where('log_rujukan_internal_id', $rujukanInternal->id)->delete();
+
+                for ($index = 0; $index < count($request->icd10id); $index++) {
+                    LogRujukanInternalIcd10::create(
+                        [
+                        'log_rujukan_internal_id' => $rujukanInternal->id,
+                        'icd10_id' => $request->icd10id[$index],
+                        'kode_icd10' => $request->icd10kode[$index],
+                        'nama_icd10' => $request->icd10nama[$index],
+                        'tipe_icd10' => $request->icd10tipe[$index],
+                        ]
+                    );
+                }
+            }
+
+            $response = array(
+                "status"    => true,
+                "message"   => "Simpan data sukses.",
+                "note"      => ""
+            );
+
+        }catch(\Exception $exception) {
+            $response = array(
+                'status'        => false,
+                'message'       => 'Simpan data gagal.',
+                'note'          => $exception->getMessage(),
+            );
+        }
+
+         return response()->json($response);
+    }
+
+    public function updateDari(Request $request)
+    {
+        try{
+            if (isset($request->riwayat_pasien_tujuan_id)) {
+                $rujukanInternal = LogRujukanInternal::where('riwayat_pasien_asal_id', '=', $request->riwayat_pasien_tujuan_id)->firstOrFail();
+                $rujukanInternal->update(
+                    [
+                        "dokter_perujuk" => $request->dokter_asal_id,
+                        "dokter_kondultan" => $request->dokter_tujuan_id,
+                        "status_rujukan" => $request->status_rujukan,
+                        "keperluan_rujukan" => $request->keperluan_rujukan,
+                        "anamnesa_rujukan" => $request->anamnesa_rujukan,
+                        "intruksi_rujukan" => $request->intruksi_rujukan,
+                        "jawaban_konsultasi" => $request->jawaban_konsultasi,
+                    ]
+                );
+                $rujukanInternal->save();
+            }
+
+            if (isset($request->icd10id) && count($request->icd10id) > 0) {
+                LogRujukanInternalIcd10::where('log_rujukan_internal_id', $rujukanInternal->id)->delete();
+
+                for ($index = 0; $index < count($request->icd10id); $index++) {
+                    LogRujukanInternalIcd10::create(
+                        [
+                        'log_rujukan_internal_id' => $rujukanInternal->id,
+                        'icd10_id' => $request->icd10id[$index],
+                        'kode_icd10' => $request->icd10kode[$index],
+                        'nama_icd10' => $request->icd10nama[$index],
+                        'tipe_icd10' => $request->icd10tipe[$index],
+                        ]
+                    );
+                }
+            }
+
+            $response = array(
+                "status"    => true,
+                "message"   => "Simpan data sukses.",
+                "note"      => ""
+            );
+
+        }catch(\Exception $exception) {
+            $response = array(
+                'status'        => false,
+                'message'       => 'Simpan data gagal.',
+                'note'          => $exception->getMessage(),
+            );
+        }
+
+         return response()->json($response);
+    }
+
     public function showTujuan($id, RujukanRepository $rujukanRepository)
     {
         try{
