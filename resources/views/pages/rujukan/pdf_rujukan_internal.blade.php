@@ -36,21 +36,12 @@
       </td>
     </tr>
     <tr>
-      <td colspan="2"
-        style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 10px;">
-        <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
-    </tr>
-    <tr>
-      <td colspan="2" style=" padding: 5px;">
-        Perhatian : <br>
-        ~ Harap semua penulisan dilakukan dengan keterbacaan yang jelas, benar dan lengkap.<br>
-        ~ Berilah tanda centang pada kotak yang disediakan.<br>
-      </td>
+      <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; width: 720px; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
     </tr>
     <tr>
       <td colspan="2"
-        style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
-        DATA PASIEN
+        style=" padding: 5px; color: black; font-size: 16px; font-weight: bold; text-align: center; height: 40px">
+        FORM RUJUKAN INTERNAL
       </td>
     </tr>
     <tr>
@@ -67,9 +58,9 @@
             <td style="width: 400px;">{{ $data->pasien->nama }}</td>
           </tr>
           <tr>
-            <td style="width: 180px; vertical-align: top;">Alamat</td>
-            <td style="width: 010px; vertical-align: top;">:</td>
-            <td style="width: 400px;">{{ $data->pasien->alamat }}</td>
+            <td style="width: 180px;">Jenis Kelamin</td>
+            <td style="width: 010px;">:</td>
+            <td style="width: 400px;">{{ $data->pasien->kelamin }}</td>
           </tr>
           <tr>
             <td style="width: 180px;">Tanggal Lahir</td>
@@ -78,19 +69,14 @@
               strtotime($data->pasien->tanggal_lahir)))->locale('id')->isoFormat('Do MMMM YYYY') }}</td>
           </tr>
           <tr>
-            <td style="width: 180px;">Jenis Kelamin</td>
-            <td style="width: 010px;">:</td>
-            <td style="width: 400px;">{{ $data->pasien->kelamin }}</td>
+            <td style="width: 180px; vertical-align: top;">Alamat</td>
+            <td style="width: 010px; vertical-align: top;">:</td>
+            <td style="width: 400px;">{{ $data->pasien->alamat }}</td>
           </tr>
         </table>
       </td>
     </tr>
-    <tr>
-      <td colspan="2"
-        style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
-        RUJUKAN PASIEN INTERNAL RUMAH SAKIT
-      </td>
-    </tr>
+    <hr>
     <tr>
       <td colspan="2" style=" padding: 5px;">
         <table>
@@ -100,33 +86,38 @@
             <td style="width: 400px;">{{ $data->rujukanKe->riwayat_pasien_asal->master_unit->unit }}</td>
           </tr>
           <tr>
-            <td style="width: 180px;">Keterangan</td>
-            <td style="width: 010px;">:</td>
-            <td style="width: 400px;">{{ $data->rujukanKe->description }}</td>
-          </tr>
-          <tr>
-            <td style="width: 180px;">DPJP Utama</td>
-            <td style="width: 010px;">:</td>
-            <td style="width: 400px;">{{ $data->dokterPerujuk->name }}</td>
-          </tr>
-          <tr>
             <td style="width: 180px; vertical-align: top;">Status</td>
             <td style="width: 010px; vertical-align: top;">:</td>
             <td style="width: 400px;">{{ $data->status_rujukan }}</td>
+          </tr>
+          <tr>
+            <td style="width: 180px;">Anamnesa</td>
+            <td style="width: 010px;">:</td>
+            <td style="width: 400px;">{{ $data->anamnesa_rujukan }}</td>
+          </tr>
+          <tr>
+            <td style="width: 180px;">Keperluan</td>
+            <td style="width: 010px;">:</td>
+            <td style="width: 400px;">{{ $data->keperluan_rujukan }}</td>
+          </tr>
+          <tr>
+            <td style="width: 180px;">Keterangan</td>
+            <td style="width: 010px;">:</td>
+            <td style="width: 400px;">{{ $data->rujukanKe->description }}</td>
           </tr>
         </table>
       </td>
     </tr>
 
-      <tr>
-        <td colspan="2"
-          style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
-          Asesmen/Diagnosis Utama
-        </td>
-      </tr>
+    <hr>
       <tr>
         <td colspan="2" style=" padding: 5px;">
           <table cellpadding="0" cellspacing="0" style="width: 100%;">
+            <tr>
+              <td style="width: 180px;">Diagnosa</td>
+              <td style="width: 010px;"></td>
+              <td></td>
+            </tr>
             <tr>
               <th style="text-align: center; border: solid 1px black; padding: 3px;">Kode ICD10</th>
               <th style="text-align: center; border: solid 1px black; padding: 3px;">Nama ICD10</th>
@@ -142,80 +133,81 @@
           </table>
         </td>
       </tr>
-    <tr>
-      <td colspan="2"
-        style=" padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
-       Keperluan Konsultasi
-      </td>
-    </tr>
+    <hr>
     <tr>
       <td colspan="2" style=" padding: 5px;">
           <table>
-              <tr>
-                  <td style="width: 180px;">Anamnesa</td>
-                  <td style="width: 010px;">:</td>
-                  <td style="width: 400px;">{{ $data->anamnesa_rujukan }}</td>
+                <tr>
+                  <td style="width: 180px;text-align: start;">Intruksi</td>
+                  <td></td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td style="width: 180px;">Keperluan</td>
-                  <td style="width: 010px;">:</td>
-                  <td style="width: 400px;">{{ $data->keperluan_rujukan }}</td>
+                  <td style="width: 180px;height: 100px;vertical-align: top;padding-top: 10px;">{{ $data->intruksi_rujukan }}</td>
+                  <td></td>
+                  <td></td>
                 </tr>
                 <tr>
-                  <td style="width: 180px;">Intruksi</td>
-                  <td style="width: 010px;">:</td>
-                  <td style="width: 400px;">{{ $data->intruksi_rujukan }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 180px;">DPJP Konsultan</td>
-                  <td style="width: 010px;">:</td>
-                  <td style="width: 400px;">{{ $data->dokterKondultan->name }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 180px;">Jawaban Konsultasi</td>
-                  <td style="width: 010px;">:</td>
-                  <td style="width: 400px;">{{ $data->jawaban_konsultasi}}</td>
-                </tr>
+                    <td colspan="2" style=" padding: 5px;">
+                      <table>
+                        <tr>
+                          <td style="width: 240px; text-align: center;"></td>
+                          <td style="width: 240px; text-align: center;"></td>
+                          <td style="width: 240px; text-align: center;">Tgl/Jam<br>DPJP Utama</td>
+                        </tr>
+                        <tr>
+                          <td style="height: 50px;"></td>
+                          <td style="height: 50px;"></td>
+                          <td style="height: 50px;"></td>
+                        </tr>
+                        <tr>
+                          <td style="width: 240px; text-align: center;"></td>
+                          <td style="width: 240px; text-align: center;"></td>
+                          <td style="width: 240px; text-align: center;">{{ $data->dokterPerujuk->name }}</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
           </table>
       </td>
     </tr>
+    <hr>
     <tr>
-      <td colspan="2"
-        style="padding: 5px; background-color: #009b4d; color: white; font-size: 16px; font-weight: bold; text-align: center;">
-        SERAH TERIMA PASIEN
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" style=" padding: 5px;">
-        <table>
-          <tr>
-            <td style="width: 180px;">Waktu Serah Terima</td>
-            <td style="width: 010px;">:</td>
-            <td style="width: 400px;">.... - .. - .. .. : .. : ..</td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" style=" padding: 5px;">
-        <table>
-          <tr>
-            <td style="width: 240px; text-align: center;">Petugas Yang Menyerahkan</td>
-            <td style="width: 240px; text-align: center;">Menegetahui</td>
-            <td style="width: 240px; text-align: center;">Petugas Penerima</td>
-          </tr>
-          <tr>
-            <td style="height: 50px;"></td>
-            <td style="height: 50px;"></td>
-            <td style="height: 50px;"></td>
-          </tr>
-          <tr>
-            <td style="width: 240px; text-align: center;">Nama & Tanda Tangan</td>
-            <td style="width: 240px; text-align: center;">Nama & Tanda Tangan</td>
-            <td style="width: 240px; text-align: center;">Nama & Tanda Tangan</td>
-          </tr>
-        </table>
-      </td>
+        <td colspan="2" style=" padding: 5px;">
+            <table>
+                  <tr>
+                    <td style="width: 180px;text-align: start;">Jawaban Konsultasi (Bila ada)</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td style="width: 180px;height: 100px;vertical-align: top;padding-top: 10px;">{{ $data->jawaban_konsultasi }}</td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                      <td colspan="2" style=" padding: 5px;">
+                        <table>
+                          <tr>
+                            <td style="width: 240px; text-align: center;"></td>
+                            <td style="width: 240px; text-align: center;"></td>
+                            <td style="width: 240px; text-align: center;">Tgl/Jam<br>DPJP Konsultan</td>
+                          </tr>
+                          <tr>
+                            <td style="height: 50px;"></td>
+                            <td style="height: 50px;"></td>
+                            <td style="height: 50px;"></td>
+                          </tr>
+                          <tr>
+                            <td style="width: 240px; text-align: center;"></td>
+                            <td style="width: 240px; text-align: center;"></td>
+                            <td style="width: 240px; text-align: center;">{{ $data->dokterKondultan->name }}</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+            </table>
+        </td>
     </tr>
   </table>
 </body>
