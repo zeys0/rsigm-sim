@@ -549,12 +549,12 @@
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
-                  style="margin-right: 10px;" value="bpjs" required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="BPJS" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> BPJS</span>
               </label>
               <label class="form-radio-label ml-3">
                 <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
-                  style="margin-right: 10px;" value="umum" required data-parsley-errors-messages-disabled>
+                  style="margin-right: 10px;" value="Umum" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> Umum</span>
               </label>
             </div>

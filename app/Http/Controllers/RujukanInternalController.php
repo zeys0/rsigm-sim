@@ -10,6 +10,7 @@ use App\Karyawan;
 use App\Users;
 use App\RiwayatPasien;
 use App\LogPendaftaran;
+use App\LogOralScreening;
 use App\Rujukan;
 use App\MasterUnit;
 use App\Services\PendaftaranService;
@@ -17,6 +18,7 @@ use App\Repositories\RujukanRepository;
 use Auth;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 
 
 class RujukanInternalController extends Controller
@@ -255,6 +257,7 @@ class RujukanInternalController extends Controller
     {
         $data['data']       = LogRujukanInternal::where('id', '=', $request->id)->first();
         $data['icd10list'] = LogRujukanInternalIcd10::where('log_rujukan_internal_id', '=', $data['data']->id)->get();
+        $data['oral'] = LogOralScreening::where('pasien_id', '=', $data['data']->pasien_id)->first();
         $content        = view('pages.rujukan.pdf_rujukan_internal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
         ob_end_clean();
