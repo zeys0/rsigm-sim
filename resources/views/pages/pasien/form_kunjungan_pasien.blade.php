@@ -930,6 +930,7 @@
     $('#btn-tambah-kunjungan_internal').show();
     $('#btn-cetak-rujukan-internal').hide();
     $('#btn-edit-kunjungan_internal').hide();
+    $('#btn-edit-dari-kunjungan_internal').hide();
     $('.icd10nodata').remove();
     $('#form-internal')[0].reset();
     $('#dokter_asal_id_internal').val(null).trigger('change');
