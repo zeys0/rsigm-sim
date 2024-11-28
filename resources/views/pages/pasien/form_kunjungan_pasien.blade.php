@@ -492,13 +492,13 @@
 <!-- Modal rujukan internal -->
 <div class="modal" id="modal-internal">
   <div class="modal-dialog modal-lg" style="min-width: 650px;">
-    <div class="modal-content" style="max-height:calc(100vh - 200px);;">
+    <div class="modal-content">
       <div class="modal-header card-success">
         <div class="modal-title" style="font-size: 20px;">
           Rujukan Internal
         </div>
       </div>
-      <div id="modal-body" style="overflow-y: scroll;">
+      <div class="modal-body" id="modal-body">
         <form id="form-internal" method="POST" data-parsley-validate>
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id"
@@ -666,19 +666,21 @@
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
-          <div class="form-group form-inline float-right">
-            <div class="btn-group">
-              <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
-              <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success"
-                onclick="simpan_rujukan_internal();">Simpan</button>
-              <button id="btn-edit-kunjungan_internal" type="button" class="btn btn-success"
-                onclick="update_rujukan_internal();">Simpan Edit</button>
-                <button id="btn-edit-dari-kunjungan_internal" type="button" class="btn btn-success"
-                onclick="update_rujukan_internal_dari();">Simpan Edit</button>
-              <a id="btn-cetak-rujukan-internal" class="btn btn-lg btn-primary" target="_blank">Cetak</a>
-            </div>
-          </div>
         </form>
+      </div>
+      <div class="modal-footer">
+        <div class="form-group form-inline float-right">
+          <div class="btn-group">
+            <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+            <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success"
+              onclick="simpan_rujukan_internal();">Simpan</button>
+            <button id="btn-edit-kunjungan_internal" type="button" class="btn btn-success"
+              onclick="update_rujukan_internal();">Simpan Edit</button>
+              <button id="btn-edit-dari-kunjungan_internal" type="button" class="btn btn-success"
+              onclick="update_rujukan_internal_dari();">Simpan Edit</button>
+            <a id="btn-cetak-rujukan-internal" class="btn btn-lg btn-primary" target="_blank">Cetak</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -982,7 +984,7 @@
                                   <td>${item.kode_icd10}</td>
                                   <td>${item.nama_icd10}</td>
                                   <td>${item.tipe_icd10}</td>
-                                  <td>
+                                  <td class="text-center">
                                     <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
                                   </td>
                                 </tr>`;
@@ -1034,7 +1036,7 @@
                                   <td>${item.kode_icd10}</td>
                                   <td>${item.nama_icd10}</td>
                                   <td>${item.tipe_icd10}</td>
-                                  <td>
+                                  <td class="text-center">
                                     <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
                                   </td>
                                 </tr>`;
