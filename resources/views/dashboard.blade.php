@@ -176,7 +176,7 @@
           </div>
         </div>
       </div>
-      
+
     </div>
     <div class="col-md-4">
       <div class="card">
@@ -205,7 +205,7 @@
         </div>
       </div>
     </div>
-    
+
   </div>
 </div>
 
@@ -415,54 +415,10 @@
     type: "get",
     success: function (response) {
       $('#countPengunjung').html(response.countPengunjung);
-      var data7pengunjung   = [];
-      for (var i = response.last7Pengunjung.length - 1; i >= 0; i--) {
-        data7pengunjung.push(response.last7Pengunjung[i].qty);
-      };
 
-      $('#lineChart').sparkline(data7pengunjung,
-        {
-          type: 'line',
-          height: '70',
-          width: '100%',
-          lineWidth: '2',
-          lineColor: '#177dff',
-          fillColor: 'rgba(23, 125, 255, 0.14)'
-        }
-      );
       $('#countLayanan').html(response.countLayanan);
-      var data7layanan   = [];
-      for (var i = response.last7Layanan.length - 1; i >= 0; i--) {
-        data7layanan.push(response.last7Layanan[i].qty);
-      };
-
-      $('#lineChart2').sparkline(data7layanan,
-        {
-          type: 'line',
-          height: '70',
-          width: '100%',
-          lineWidth: '2',
-          lineColor: '#f3545d',
-          fillColor: 'rgba(243, 84, 93, .14)'
-        }
-      );
 
       $('#countPasien').html(response.countPasien);
-      var data7pasien   = [];
-      for (var i = response.last7Pasien.length - 1; i >= 0; i--) {
-        data7pasien.push(response.last7Pasien[i].qty);
-      };
-
-      $('#lineChart3').sparkline(data7pasien,
-        {
-          type: 'line',
-          height: '70',
-          width: '100%',
-          lineWidth: '2',
-          lineColor: '#ffa534',
-          fillColor: 'rgba(255, 165, 52, .14)'
-        }
-      );
     },
     error: function (jqXHR, textStatus, errorThrown) {
       console.log(textStatus, errorThrown);

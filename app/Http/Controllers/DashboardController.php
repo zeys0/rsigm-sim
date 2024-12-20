@@ -20,39 +20,15 @@ class DashboardController extends Controller
     public function headerCount(Request $request)
     {
         $pengunjung = LogPendaftaran::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
-        $pengunjung7day = DB::select(
-            'SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
-            FROM log_pendaftaran 
-            GROUP BY LEFT(datetime,10) 
-            ORDER BY LEFT(datetime,10) DESC 
-            LIMIT 7;'
-        );
 
         $pasien = Pasien::count();
-        $pasien7day = DB::select(
-            'SELECT LEFT(created_at,10) AS tanggal, COUNT(id) AS qty
-            FROM pasien 
-            GROUP BY LEFT(created_at,10) 
-            ORDER BY LEFT(created_at,10) DESC 
-            LIMIT 7;'
-        );
 
         $layanan = RiwayatPasien::where(DB::raw('LEFT(datetime,10)'), '=', date('Y-m-d'))->count();
-        $layanan7day = DB::select(
-            'SELECT LEFT(datetime,10) AS tanggal, COUNT(id) AS qty
-            FROM riwayat_pasien 
-            GROUP BY LEFT(datetime,10) 
-            ORDER BY LEFT(datetime,10) DESC 
-            LIMIT 7;'
-        );
 
         $result = array(
             'countPengunjung' => $pengunjung,
-            'last7Pengunjung' => $pengunjung7day,
             'countPasien' => $pasien,
-            'last7Pasien' => $pasien7day,
             'countLayanan' => $layanan,
-            'last7Layanan' => $layanan7day,
         );
 
         return response()->json($result);
@@ -63,9 +39,9 @@ class DashboardController extends Controller
         $tanggalAwal = date("Y-m-d", strtotime($request->tanggal_awal));
         $tanggalAkhir = date("Y-m-d", strtotime($request->tanggal_akhir));
         $kunjungan = DB::select(
-            "SELECT COUNT(*) as jumlah, LEFT(created_at,10) AS tanggal FROM log_pendaftaran 
-            WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir' 
-            GROUP BY LEFT(created_at,10)  
+            "SELECT COUNT(*) as jumlah, LEFT(created_at,10) AS tanggal FROM log_pendaftaran
+            WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+            GROUP BY LEFT(created_at,10)
             ORDER BY LEFT(created_at,10);"
         );
 
@@ -74,12 +50,12 @@ class DashboardController extends Controller
             'tanggalAkhir' => $tanggalAkhir,
             'kunjungan'    => $kunjungan
         );
-        return response()->json($result); 
+        return response()->json($result);
     }
 
-    public function grafikPendapatanPengeluaran(Request $request) 
+    public function grafikPendapatanPengeluaran(Request $request)
     {
-        $result = array();  
+        $result = array();
         if (strlen($request->periode) == 7) {
             $status = 'bulanan';
             $tanggalAwal = explode('-', $request->periode, 2);
@@ -88,23 +64,23 @@ class DashboardController extends Controller
             $tanggalAwal = date('Y-m-01', strtotime($tanggalAwal));
             $tanggalAkhir = date('Y-m-t', strtotime($tanggalAwal));
             $pendapatan = DB::select(
-                "SELECT REPLACE(SUM(tarif_pembulatan), ',', '') as pendapatan, 
-                    LEFT(created_at,10) as tanggal FROM log_tindakan 
-                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir' 
-                    GROUP BY LEFT(created_at,10)  
+                "SELECT REPLACE(SUM(tarif_pembulatan), ',', '') as pendapatan,
+                    LEFT(created_at,10) as tanggal FROM log_tindakan
+                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+                    GROUP BY LEFT(created_at,10)
                     ORDER BY LEFT(created_at,10); "
             );
             $pengeluaran = DB::select(
-                "SELECT REPLACE(SUM(jasa_medis), ',', '') as pengeluaran, 
-                    LEFT(created_at,10) as tanggal FROM log_tindakan 
-                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir' 
-                    GROUP BY LEFT(created_at,10)  
+                "SELECT REPLACE(SUM(jasa_medis), ',', '') as pengeluaran,
+                    LEFT(created_at,10) as tanggal FROM log_tindakan
+                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+                    GROUP BY LEFT(created_at,10)
                     ORDER BY LEFT(created_at,10);"
-            ); 
+            );
             $result = array(
                 'pendapatan'   => $pendapatan,
                 'pengeluaran'  => $pengeluaran,
-                'tanggalAwal'  => $tanggalAwal, 
+                'tanggalAwal'  => $tanggalAwal,
                 'tanggalAkhir' => $tanggalAkhir,
                 'status'       => $status,
                 'periode'      => $periode
@@ -115,14 +91,14 @@ class DashboardController extends Controller
                 "SELECT SUM(tarif_pembulatan) as pendapatan,
                 MONTH(created_at) as bulan
                 FROM log_tindakan
-                WHERE YEAR(created_at) = $request->periode 
+                WHERE YEAR(created_at) = $request->periode
                 GROUP BY MONTH(created_at) ORDER BY MONTH(created_at); "
             );
             $pengeluaran = DB::select(
                 "SELECT SUM(jasa_medis) as pengeluaran,
                 MONTH(created_at) as bulan
                 FROM log_tindakan
-                WHERE YEAR(created_at) = '$request->periode' 
+                WHERE YEAR(created_at) = '$request->periode'
                 GROUP BY MONTH(created_at) ORDER BY MONTH(created_at);"
             );
             $result = array(
@@ -147,15 +123,15 @@ class DashboardController extends Controller
 
         $checkPeriode       = LogPeriode::whereYear('periode', '=', $tahun)->whereMonth('periode', '=', $bulanSebelumnya)->count();
         $checkStatus        = DB::select(
-            "SELECT 
+            "SELECT
                 CASE
                     WHEN NOT EXISTS (
-                        SELECT a.status_approve 
-                        FROM log_periode_approval a 
-                        JOIN log_periode b ON a.log_periode_id = b.id 
+                        SELECT a.status_approve
+                        FROM log_periode_approval a
+                        JOIN log_periode b ON a.log_periode_id = b.id
                         WHERE MONTH(b.periode) = $bulanSebelumnya
                             AND YEAR(b.periode) = $tahun
-                            AND a.status_approve = 'Belum disetujui') 
+                            AND a.status_approve = 'Belum disetujui')
                     THEN true
                 ELSE false
             END as result"
@@ -177,7 +153,7 @@ class DashboardController extends Controller
             $notifMsg = "Laporan Keuangan Bulan $periodeSebelumnya Belum Dibuat";
             $notifClr = "danger";
             $notifLnk = url('dashboard_direksi');
-            $notifBtn = "Buat Laporan Keuangan Bulan $periodeSebelumnya"; 
+            $notifBtn = "Buat Laporan Keuangan Bulan $periodeSebelumnya";
         }
 
         return view('dashboard_direksi', compact('today', 'showNotification', 'notifMsg', 'notifClr', 'notifLnk', 'notifBtn'));
@@ -185,9 +161,9 @@ class DashboardController extends Controller
 
     /**
      * Fungsi untuk membuat laporan di periode tertentu
-     * 
+     *
      * @param $request menerima data request
-     * 
+     *
      * @return mixed
      */
     private function _createLaporanPeriodeSebelumnya()
@@ -231,28 +207,28 @@ class DashboardController extends Controller
                         [
                             'log_periode_id' => $logPeriode->id,
                             'log_pendaftaran_id' => $dataTindakan->log_pendaftaran_id ?? 0,
-                            'log_type' => $dataTindakan->log_type, 
+                            'log_type' => $dataTindakan->log_type,
                             'log_table' => $dataTindakan->log_table,
-                            'log_id' => $dataTindakan->log_id, 
-                            'pasien_id' => $dataTindakan->pasien_id, 
-                            'tindakan_id' => $dataTindakan->tindakan_id, 
-                            'kode_tindakan' => $dataTindakan->kode_tindakan, 
-                            'nama_tindakan' => $dataTindakan->nama_tindakan, 
-                            'tarif_jenis_id' => $dataTindakan->tarif_jenis_id, 
-                            'nama_tarif_jenis' => $dataTindakan->nama_tarif_jenis, 
-                            'keterangan' => $dataTindakan->keterangan, 
-                            'fixed_cost' => $dataTindakan->fixed_cost, 
-                            'variable_cost' => $dataTindakan->variable_cost, 
-                            'total_cost' => $dataTindakan->total_cost, 
-                            'laba' => $dataTindakan->laba, 
-                            'harga_jual' => $dataTindakan->harga_jual, 
-                            'jasa_medis' => $dataTindakan->jasa_medis, 
-                            'tarif' => $dataTindakan->tarif, 
-                            'tarif_pembulatan' => $dataTindakan->tarif_pembulatan, 
-                            'user_id' => $dataTindakan->user_id, 
+                            'log_id' => $dataTindakan->log_id,
+                            'pasien_id' => $dataTindakan->pasien_id,
+                            'tindakan_id' => $dataTindakan->tindakan_id,
+                            'kode_tindakan' => $dataTindakan->kode_tindakan,
+                            'nama_tindakan' => $dataTindakan->nama_tindakan,
+                            'tarif_jenis_id' => $dataTindakan->tarif_jenis_id,
+                            'nama_tarif_jenis' => $dataTindakan->nama_tarif_jenis,
+                            'keterangan' => $dataTindakan->keterangan,
+                            'fixed_cost' => $dataTindakan->fixed_cost,
+                            'variable_cost' => $dataTindakan->variable_cost,
+                            'total_cost' => $dataTindakan->total_cost,
+                            'laba' => $dataTindakan->laba,
+                            'harga_jual' => $dataTindakan->harga_jual,
+                            'jasa_medis' => $dataTindakan->jasa_medis,
+                            'tarif' => $dataTindakan->tarif,
+                            'tarif_pembulatan' => $dataTindakan->tarif_pembulatan,
+                            'user_id' => $dataTindakan->user_id,
                             'status_tindakan' => $dataTindakan->status_tindakan ?? '',
-                            'created_at' => $dataTindakan->created_at, 
-                            'updated_at' => $dataTindakan->updated_at, 
+                            'created_at' => $dataTindakan->created_at,
+                            'updated_at' => $dataTindakan->updated_at,
                         ]
                     );
                 }
@@ -267,5 +243,5 @@ class DashboardController extends Controller
 
         return true;
     }
-    
+
 }
