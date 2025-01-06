@@ -155,6 +155,7 @@
 <div class="col-12">
     <div class="dropdown-divider"></div>
 </div>
+@push("javascript")
 
   <script>
     $(document).ready(function () {
@@ -366,3 +367,4 @@
       }
     }
   </script>
+@endpush
