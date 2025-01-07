@@ -9,7 +9,7 @@
                 class="form-control input-full required select2" style="width: 100%;"
                 onchange="spesialis{{$riwayatId}}()">
                 @foreach($tindakanList as $tindakanList1)
-                <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
+                  <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
                 @endforeach
             </select>
         </div>
@@ -155,10 +155,11 @@
 <div class="col-12">
     <div class="dropdown-divider"></div>
 </div>
+@push("javascript")
 
-<script>
+  <script>
     $(document).ready(function () {
-        $('#tindakan_id-{{ $riwayatId }}').val(null).trigger('change');
+      $('#tindakan_id-{{ $riwayatId }}').val(null).trigger('change');
     });
 
     function addKaryawanList(targetAppend) {
@@ -166,7 +167,7 @@
         var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                                 '<div class="input-group-prepend">' +
                                     '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
-                                        '<i class="fas fa-minus"></i>' +
+                                      '<i class="fas fa-minus"></i>' +
                                     '</button>' +
                                 '</div>' +
                                 '<div style="flex-grow:2;flex-basis: 5em; padding-right: 5px;">' +
@@ -365,4 +366,5 @@
         $('#catatan_persetujuan_klinik_integrasi_tidak_setuju').attr('required', false);
       }
     }
-</script>
+  </script>
+@endpush

@@ -198,7 +198,6 @@
   </div>
 </div>
 
-
 <script>
   $(document).ready(function () {
     $('#tindakan_id').val(null).trigger('change');
