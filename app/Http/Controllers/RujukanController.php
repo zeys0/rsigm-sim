@@ -179,6 +179,7 @@ class RujukanController extends Controller
 
             $logPendaftaranFrom = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
 
+            // TODO: Sudah ada pendaftaranRepository, seharusnya sudah terpusat pada 1 function saja
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $logPendaftaranRepository->createNomorPendaftaran(),

@@ -1,5 +1,5 @@
 {
-  "Pemeriksaan Fisik": {
+  "1. Pemeriksaan Fisik": {
     "type": "normal",
     "content": [
       [
@@ -9,21 +9,38 @@
         },
         {
           "type": "inputs.measurement",
-          "label": "TD",
+          "label": "Sistole",
           "name": "td",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "required": true
         },
         {
           "type": "inputs.measurement",
-          "label": "Nadi",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Denyut Jantung",
           "name": "nadi",
-          "unit": "x/mnt"
+          "unit": "/mnt",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "unit": "/mnt",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
-          "unit": "C"
+          "unit": "C",
+          "required": true
         },
         {
           "type": "inputs.measurement",
@@ -42,6 +59,176 @@
           "label": "Kesadaran",
           "name": "kesadaran",
           "unit": "GCS"
+        }
+      ]
+    ]
+  },
+  "2. Assesment Syariah": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Assesment Ulang Spiritual"
+        },
+        {
+          "label": "Thaharah",
+          "type": "radio",
+          "name": "thaharah",
+          "options": [
+            {
+              "value": "Wudhu",
+              "label": "Wudhu"
+            },
+            {
+              "value": "Tayamum",
+              "label": "Tayamum"
+            }
+          ]
+        },
+        {
+          "label": "Ibadah Sebelum Sakit",
+          "type": "radio",
+          "name": "ibadah_sebeluzm_sakit",
+          "options": [
+            {
+              "value": "Disiplin",
+              "label": "Disiplin"
+            },
+            {
+              "value": "Kadang-kadang",
+              "label": "Kadang-kadang"
+            },
+            {
+              "value": "Tidak Disiplin",
+              "label": "Tidak Disiplin"
+            }
+          ]
+        },
+        {
+          "label": "Ibadah Selama Sakit",
+          "type": "radio",
+          "name": "disiplin_selama_sakit",
+          "options": [
+            {
+              "value": "Disiplin",
+              "label": "Disiplin"
+            },
+            {
+              "value": "Kadang-kadang",
+              "label": "Kadang-kadang"
+            },
+            {
+              "value": "Tidak Disiplin",
+              "label": "Tidak Disiplin"
+            }
+          ]
+        },
+        {
+          "type": "column_title",
+          "label": "Assesment Spiritual Tambahan"
+        },
+        {
+          "label": "Masalah Psiko-Spiritual",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "pasien_dengan_gangguan_emosional_atau_psikis_berat",
+              "label": "Pasien dengan gangguan emosional atau psikis berat",
+              "value": "Pasien dengan gangguan emosional atau psikis berat"
+            },
+            {
+              "name": "pasien_dengan_hambatan_taharah",
+              "label": "Pasien dengan hambatan taharah",
+              "value": "Pasien dengan hambatan taharah"
+            },
+            {
+              "name": "pasien_dengan_hambatan_menjalankan_ibadah",
+              "label": "Pasien dengan hambatan menjalankan ibadah",
+              "value": "Pasien dengan hambatan menjalankan ibadah"
+            },
+            {
+              "name": "pasien_dengan_kebutuhan_konseling_spiritual",
+              "label": "Pasien dengan kebutuhan konseling spiritual",
+              "value": "Pasien dengan kebutuhan konseling spiritual"
+            },
+            {
+              "name": "pasien_dengan_fase_terminal_dalam_waktu_lama",
+              "label": "Pasien dengan fase terminal dalam waktu lama",
+              "value": "Pasien dengan fase terminal dalam waktu lama"
+            },
+            {
+              "name": "pasien_dengan_kondisi_sakaratul_maut",
+              "label": "Pasien dengan kondisi sakaratul maut",
+              "value": "Pasien dengan kondisi sakaratul maut"
+            },
+            {
+              "name": "pasien_hamil_atau_melahirkan_tanpa_status_pernikahan",
+              "label": "Pasien hamil atau melahirkan tanpa status pernikahan",
+              "value": "Pasien hamil atau melahirkan tanpa status pernikahan"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Spiritual",
+          "name": "diagnosa_spiritual"
+        },
+        {
+          "label": "Rencana Edukasi islami",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "rencana_edukasi_motivasi",
+              "label": "Motivasi Spiritual",
+              "value": "Motivasi Spiritual"
+            },
+            {
+              "name": "rencana_edukasi_ruqyah",
+              "label": "Ruqyah Syar`iyah",
+              "value": "Ruqyah Syar`iyah"
+            },
+            {
+              "name": "rencana_edukasi_dzikir",
+              "label": "Terapi Dzikir",
+              "value": "Terapi Dzikir"
+            },
+            {
+              "name": "rencana_edukasi_tahajud",
+              "label": "Terapi Salat Tahajud",
+              "value": "Terapi Salat Tahajud"
+            },
+            {
+              "name": "rencana_edukasi_quranic_healing",
+              "label": "Qur`anic Healing",
+              "value": "Qur`anic Healing"
+            },
+            {
+              "name": "rencana_edukasi_taharah_salat",
+              "label": "Bimbingan Taharah dan Salat",
+              "value": "Bimbingan Taharah dan Salat"
+            },
+            {
+              "name": "rencana_edukasi_talqin",
+              "label": "Talqin",
+              "value": "Talqin"
+            },
+            {
+              "name": "rencana_edukasi_fikih_wanita_dan_keluarha_sakinah_mawadah_wa_rahmah",
+              "label": "Fikih Wanita dan Keluarha Sakinah mawadah wa rahmah",
+              "value": "Fikih Wanita dan Keluarha Sakinah mawadah wa rahmah"
+            },
+            {
+              "name": "rencana_edukasi_islami_lainnya",
+              "label": "Lain-lain",
+              "value": "Lain-lain"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Rencana Edukasi Islami Lain-lain",
+          "name": "rencana_edukasi_islami_lainnya_text"
         }
       ]
     ]
