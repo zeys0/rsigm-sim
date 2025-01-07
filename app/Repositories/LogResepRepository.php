@@ -58,6 +58,12 @@ class LogResepRepository
         return $checkAvailable;
     }
 
+    public function getDataObat($log_resep_id)
+    {
+        $getResepObat = LogResepDetail::where('log_resep_id', $log_resep_id)->get();
+        return $getResepObat;
+    }
+
     public function createLogResepDetail($idResep, Request $request)
     {
         $idObat             = $request->id_obat;
@@ -118,6 +124,10 @@ class LogResepRepository
                         'jumlah'           => CustomHelpers::parseNumber($jumlahObat[$i]),
                         'cara_pemberian'   => $caraPemberianObat[$i],
                         'waktu_pemberian'  => $waktuPemberianObat[$i],
+                        'satuan_id'         => $idSatuan[$i],
+                        'nama_satuan'       => $namaSatuan[$i],
+                        'etiket'            => $eTiket[$i],
+                        'keterangan'        => $keteranganResep[$i],
                         'harga_jual'       => CustomHelpers::parseNumber($hargaJualObat[$i]),
                         'nama_obat'        => $namaObat[$i]
                     ]
