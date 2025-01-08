@@ -4,6 +4,16 @@
     "content": [
       [
         {
+          "type": "updated_at",
+          "name": "updated_at",
+          "label": "Tanggal dan Jam Pemeriksaan"
+        },
+        {
+          "type": "updated_by",
+          "name": "updated_by",
+          "label": "Nama Perawat"
+        },
+        {
           "type": "column_title",
           "label": "Pemeriksaan Fisik"
         },

@@ -44,18 +44,21 @@
         </div>
 
         @foreach($tab as $sub)
-        @foreach($sub as $subName => $columnlist)
-        <div class="col-md-12 mb-3">
-            <div class="form-group form-inline form-check" style="border-bottom: 1px #dcd6d6 solid">
-                <label class="col-md-4 col-form-label" style="text-align: right; font-size: 16px !important;">{{ $subName }}</label>
+          @foreach($sub as $subName => $columnlist)
+            <div class="col-md-12 mb-3">
+                <div class="form-group form-inline form-check" style="border-bottom: 1px #dcd6d6 solid">
+                    <label class="col-md-4 col-form-label" style="text-align: right; font-size: 16px !important;">{{ $subName }}</label>
+                </div>
             </div>
-        </div>
-        @include('components.forms.tabs.section_content', [
-        'tab' => $sub,
-        'column' => $columnlist,
-        'data' => $data,
-        ])
-        @endforeach
+            @include(
+              'components.forms.tabs.section_content',
+              [
+                'tab' => $sub,
+                'column' => $columnlist,
+                'data' => $data,
+              ]
+            )
+          @endforeach
         @endforeach
     </div>
 </div>
@@ -63,7 +66,7 @@
 <script>
     $(document).ready(function () {
         check_catatan_operasi();
-        
+
         $('#catatan_operasi_check').on('click', function () {
             check_catatan_operasi();
         })
