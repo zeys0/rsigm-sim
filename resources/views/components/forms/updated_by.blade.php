@@ -9,7 +9,7 @@
   <input
     type="text"
     class="form-control input-full {{ isset($class) ? $class : '' }}"
-    value="{{ $detail->updatedBy->name }}"
+    value="{{ $detail->updated_by }}"
     placeholder="{{ $placeholder ?? $label }}"
     readonly
   />
