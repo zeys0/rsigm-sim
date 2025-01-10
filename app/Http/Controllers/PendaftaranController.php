@@ -268,12 +268,6 @@ class PendaftaranController extends Controller
                 }
             )
             ->addColumn(
-                'sep',
-                function ($dataPendaftaranPasien) {
-                    return ($dataPendaftaranPasien->bpjsSep != null ? $dataPendaftaranPasien->bpjsSep->noSep : 'UMUM');
-                }
-            )
-            ->addColumn(
                 'umur',
                 function ($dataPendaftaranPasien) {
                     return Carbon::parse($dataPendaftaranPasien->pasien->tanggal_lahir)->age . " tahun";
@@ -746,6 +740,17 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::PEMERIKSAAN_FISIK:
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                    $data['formRekamMedis'] = json_decode($masterForm, true);
+                    $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                    $data['riwayatPasien']  = $data['logRekamMedis'];
+                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                    $riwayatPasienList[]    = $riwayatPasien;
+                    break;
+
+                case LogType::ASSESSMENT_ULANG:
                     $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
                     $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
                     $data['formRekamMedis'] = json_decode($masterForm, true);

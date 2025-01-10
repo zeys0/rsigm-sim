@@ -31,6 +31,7 @@ class Pasien extends Model
         'ktp',
         'sim',
         'passport',
+        'no_bpjs',
         'alergi',
         'pendidikan_id',
         'pekerjaan_id',

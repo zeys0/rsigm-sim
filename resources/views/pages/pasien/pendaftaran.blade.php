@@ -442,7 +442,7 @@
         { data: "pasien.nama" },
         { data: "pasien.kelamin" },
         { data: "umur" },
-        { data: "sep" },
+        { data: "tipe" },
         {
           data: "status_pasien",
         },

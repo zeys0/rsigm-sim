@@ -1070,6 +1070,13 @@ Route::group(
             }
         );
 
+        Route::prefix('pdf')->group(
+            function () {
+                Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
+                Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
+            }
+        );
+
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');

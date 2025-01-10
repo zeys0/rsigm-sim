@@ -42,6 +42,7 @@
           [
             'label' => $formItem['label'] ?? null,
             'required' => isset($formItem['required']) ? true : false,
+            'data' => $data,
           ]
         )
         @break
@@ -51,6 +52,7 @@
           [
             'label' => $formItem['label'] ?? null,
             'required' => isset($formItem['required']) ? true : false,
+            'data' => $data,
           ]
         )
         @break
@@ -76,7 +78,6 @@
         @include('pages.satusehat.info_clinical_status')
         @break
 
-
       @default
         @include(
           'components.forms.' . ($formItem['type'] ?? 'column_title'),
@@ -95,7 +96,10 @@
             'multiple'        => $formItem['multiple'] ?? null,
             'class'           => $formItem['class'] ?? null,
             'src'             => $formItem['src'] ?? null,
-            'notAllowed'      => $formItem['notAllowed'] ?? null
+            'notAllowed'      => $formItem['notAllowed'] ?? null,
+            'url'             => $formItem['url'] ?? null,
+            'data'            => $data,
+            'info'            => $formItem['information'] ?? null
           ]
         )
     @endswitch

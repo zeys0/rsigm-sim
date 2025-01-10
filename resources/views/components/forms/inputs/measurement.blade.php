@@ -8,7 +8,10 @@
         name="{{ $name }}"
         class="form-control"
         placeholder="{{ $placeholder ?? $label }}"
-        value="{{ $value }}">
+        value="{{ $value }}"
+        {{ isset($required) && $required ? 'required' : '' }}
+        data-parsley-errors-messages-disabled
+      />
       <div class="input-group-append">
         <span class="input-group-text">{!! $unit !!}</span>
       </div>

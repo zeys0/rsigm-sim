@@ -86,9 +86,9 @@
                             ]
                         },
                         {
-                            "label": "Limfenodi",
+                            "label": "Limfonodi",
                             "type": "radio",
-                            "name": "limfenodi_teraba",
+                            "name": "limfonodi_teraba",
                             "options": [
                                 {
                                     "value": "Teraba"
