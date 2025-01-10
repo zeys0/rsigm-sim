@@ -71,16 +71,6 @@
       </div>
     </div>
     <div class="form-group form-inline">
-      <label class="col-md-4 col-form-label" style="text-align: left;">Jenis Pasien</label>
-      <div class="col-md-8 p-0">
-        <select id="pasien_jenis_id" name="pasien_jenis_id" class="form-group input-full required select2" style="width: 100%;">
-          @foreach($dataPasienJenis as $pasienJenis)
-            <option value="{{ $pasienJenis->id }}">{{ $pasienJenis->nama_pasien_jenis }}</option>
-          @endforeach
-        </select>
-      </div>
-    </div>
-    <div class="form-group form-inline">
       <label for="" class="col-md-4 col-form-label" style="text-align: left;">KTP</label>
       <div class="col-md-8 p-0">
         <input type="text" id="ktp" name="ktp" class="form-control input-full" value="" placeholder="33221803********">

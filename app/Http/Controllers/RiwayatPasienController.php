@@ -124,7 +124,7 @@ class RiwayatPasienController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return "<a href='". url('pendaftaran', $data->log_pendaftaran_id) ."' class='btn btn-info btn-xs' target='_blank'><i class='fas fa-search'></i></a>";
+                    return "<a href='". url('pendaftaran/' . $data->id) ."' class='btn btn-info btn-xs' target='_blank'><i class='fas fa-search'></i></a>";
                 }
             )
             ->addIndexColumn()

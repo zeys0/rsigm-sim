@@ -14,4 +14,5 @@ class LogType
     const KLINIK_INTEGRASI  = 'Klinik Integrasi';
     const LAB_DENTAL        = 'Lab Dental';
     const PEMERIKSAAN_FISIK = 'Pemeriksaan Fisik';
+    const ASSESSMENT_ULANG  = 'Assessment Ulang';
 }

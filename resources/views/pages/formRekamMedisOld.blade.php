@@ -58,6 +58,7 @@
                               'tab' => $tab,
                               'column' => $column,
                               'data' => $information,
+                              'detail' => $logRekamMedis
                             ])
                           @endforeach
                         </div>

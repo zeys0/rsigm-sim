@@ -41,7 +41,9 @@ class RekamMedisRepository
                 'telepon'           => isset($request->telp) ? $request->telp : null,
                 'handphone'         => isset($request->handphone) ? $request->handphone : '',
                 'estimasi'          => isset($request->estimasi) ? $request->estimasi : 0,
-                'tanggal_estimasi'  => isset($request->tanggal_selesai) ? date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)) : null
+                'tanggal_estimasi'  => isset($request->tanggal_selesai) ? date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)) : null,
+                'created_by'        => Auth::user()->name,
+                'updated_by'        => Auth::user()->name
             ]
         );
         return $created;
