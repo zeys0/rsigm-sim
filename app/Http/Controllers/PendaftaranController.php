@@ -16,6 +16,7 @@ use App\Http\Responses\OralScreeningFormResponse;
 use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogIgdRepository;
 use App\Repositories\LogFarmasiRepository;
+use App\Repositories\LogResepRepository;
 use App\Repositories\LogOralScreeningRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogKlinikIntegrasiRepository;
@@ -39,6 +40,7 @@ use App\PasienPekerjaan;
 use App\Karyawan;
 use App\LogRawatInap;
 use App\LogFarmasi;
+use App\LogResep;
 use App\LogRadiologi;
 use App\MasterDokterEksternal;
 use App\MasterPasienLuar;
@@ -621,12 +623,14 @@ class PendaftaranController extends Controller
         LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository,
         LogOralScreeningRepository $logOralScreeningRepository,
         LogFarmasiRepository $logFarmasiRepository,
+        LogResepRepository $logResepRepository,
         MasterDataService $masterDataService,
         RawatInapRepository $rawatInapRepository,
         $tipe = null
     ) {
         $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
         $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
+        $logResep           = LogResep::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
         $dataSpesialis      = array();
         $dataLog            = array();
         $dataLogId          = array();
