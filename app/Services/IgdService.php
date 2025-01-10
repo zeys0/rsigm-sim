@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use App\Helpers\CustomHelpers;
-
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
 
@@ -20,14 +18,9 @@ use App\LogFarmasiDetail;
 use App\RiwayatPasien;
 use App\LogResep;
 use App\LogResepDetail;
-use App\LogIgd;
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-
-use Datatables;
-use stdClass;
 
 class IgdService
 {
@@ -99,26 +92,37 @@ class IgdService
                 json_encode($information),
                 $request->dokter_id,
                 $request->keluhan_utama,
-                isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY
+                isset($request->finalize) ? ($request->finalize == 1 ? StatusTransaksi::DONE : StatusTransaksi::READY ) : StatusTransaksi::READY
             );
 
             $validasiFarmasi = RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)->count();
 
             if (isset($request->finalize)) {
-                DB::update(
-                    "UPDATE riwayat_pasien SET log_status='Done'
-                    WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
-                );
+                if ($request->finalize=='1') {
+                    if ($validasiFarmasi == 4 ) {
+                        RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
+                            ->where('log_type', 'Farmasi')->update(
+                                [
+                                    'log_status' => 'Done'
+                                ]
+                            );
+                    }
 
-                if ($validasiFarmasi == 4 ) {
-                    RiwayatPasien::where('log_pendaftaran_id', $request->log_pendaftaran_id)
-                        ->where('log_type', 'Farmasi')->update(
-                            [
-                                'log_status' => 'Done'
-                            ]
-                        );
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Done'
+                        WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
+                    );
+                } else {
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Ready'
+                        WHERE log_type='Farmasi' AND log_table='log_farmasi' AND log_pendaftaran_id=$request->log_pendaftaran_id;"
+                    );
+
+                    DB::update(
+                        "UPDATE riwayat_pasien SET log_status='Ready'
+                        WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
+                    );
                 }
-
             }
 
             // Simpan Tindakan

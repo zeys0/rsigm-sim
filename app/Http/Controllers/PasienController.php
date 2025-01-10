@@ -519,7 +519,8 @@ class PasienController extends Controller
 
         $content        = view('pages.pasien.cetak_no_rm', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(80, 90), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
-        ob_end_clean();
+        // ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }

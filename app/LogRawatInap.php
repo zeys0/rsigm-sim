@@ -41,7 +41,13 @@ class LogRawatInap extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function rawat_inap_layanan() 
+    public function riwayatPasien()
+    {
+        return $this->belongsTo('App\RiwayatPasien', 'id', 'log_id')
+            ->where('log_type', 'Rawat Inap');
+    }
+
+    public function rawat_inap_layanan()
     {
         // return $this->hasMany('App\LogRawatInapLayanan', 'log_rawat_inap_id', 'id');
         return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Rawat Inap');

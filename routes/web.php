@@ -34,6 +34,13 @@ Route::prefix('wilayah')->group(
     }
 );
 
+
+Route::prefix('password')->group(
+    function () {
+        Route::post('reset_password_proses', 'UserController@resetPasswordProses');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
@@ -151,6 +158,7 @@ Route::group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+                Route::post('count10PenyakitBesar', 'DashboardController@sepuluhPenyakitBesar');
             }
         );
 
@@ -717,6 +725,21 @@ Route::group(
                         );
                     }
                 );
+
+                Route::prefix('morbiditas')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@index');
+                        Route::post('datatable', 'MorbiditasController@datatable');
+                        Route::get('exportExcel', 'MorbiditasController@exportExcel');
+                    }
+                );
+
+                Route::prefix('/rincianRanap')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@rawatInap');
+                        Route::post('data', 'MorbiditasController@dataRawatInap');
+                    }
+                );
             }
         );
 
@@ -1078,6 +1101,13 @@ Route::group(
         Route::prefix('i-care')->group(
             function () {
                     Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
+            }
+        );
+
+        Route::prefix('pdf')->group(
+            function () {
+                Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
+                Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
             }
         );
 

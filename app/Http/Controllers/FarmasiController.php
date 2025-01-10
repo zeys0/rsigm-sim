@@ -179,6 +179,9 @@ class FarmasiController extends Controller
                             'dosis' => $request->dosis[$i],
                             'jumlah' => CustomHelpers::parseNumber($request->jumlah[$i]),
                             'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
+                            'etiket' => $request->etiket[$i],
+                            'keterangan' => $request->keterangan[$i],
+                            'nama_satuan' => $request->nama_satuan[$i],
                             'cara_pemberian' => $request->cara_pemberian[$i],
                             'waktu_pemberian' => $request->waktu_pemberian[$i],
                             'nama_obat' => $namaObat
