@@ -7,7 +7,10 @@
           <a href="{{ url('rujukanEksternal/add/' . $logRekamMedis->log_pendaftaran_id) }}" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
             <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
           </a>
-          <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-rujukan_dari_unit_id="#" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
+          <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->tipe}}"  data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal_rujukan_internal(this);">
+            <i class="fas fa-paper-plane"> Rujukan Internal</i>
+          </button>
+          <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->tipe}}" data-rujukan_dari_unit_id="{{ $logRekamMedis->unit_id }}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
             <i class="fas fa-share"> Pemeriksaan Penunjang</i>
           </button>
         @endif
@@ -168,7 +171,7 @@
                   <tr>
                     <td>Poli/Unit</td>
                     <td>:</td>
-                    <td>{{ $logRekamMedis->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                    <td>{{ $logRekamMedis->rujukan_ke->riwayat_pasien_asal->master_unit->unit }}</td>
                   </tr>
                   <tr>
                     <td>Keterangan</td>
@@ -185,7 +188,7 @@
                   <tr>
                     <td>Poli/Unit</td>
                     <td>:</td>
-                    <td>{{ $logRekamMedis->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
+                    <td>{{ $logRekamMedis->rujukan_dari->riwayat_pasien_rujukan->master_unit->unit }}</td>
                   </tr>
                   <tr>
                     <td>Keterangan</td>

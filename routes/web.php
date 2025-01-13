@@ -803,6 +803,17 @@ Route::group(
             }
         );
 
+        Route::prefix('rujukanInternal')->group(
+            function () {
+                Route::post('create', 'RujukanInternalController@create');
+                Route::get('printPdf', 'RujukanInternalController@printPdf');
+                Route::get('previewDari/{id}', 'RujukanInternalController@showDari');
+                Route::get('previewTujuan/{id}', 'RujukanInternalController@showTujuan');
+                Route::post('update', 'RujukanInternalController@update');
+                Route::post('updateDari', 'RujukanInternalController@updateDari');
+            }
+        );
+
         Route::prefix('radiologi')->group(
             function () {
                 Route::get('', 'RadiologiController@index');
