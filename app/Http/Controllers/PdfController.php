@@ -67,6 +67,9 @@ class PdfController extends Controller
 
     function getPemeriksaanFisik($data) {
         $getData = $data->logRekamMedis()->where('tipe', '=', 'Pemeriksaan Fisik')->first();
+        if ($getData == null) {
+            $getData = $data->logRekamMedis()->where('tipe', '=', 'Assessment Ulang')->first();
+        }
         $result = '';
         if($getData != null) {
             $getInformation = json_decode($getData->information);
