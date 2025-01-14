@@ -34,6 +34,13 @@ Route::prefix('wilayah')->group(
     }
 );
 
+
+Route::prefix('password')->group(
+    function () {
+        Route::post('reset_password_proses', 'UserController@resetPasswordProses');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
@@ -151,6 +158,7 @@ Route::group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+                Route::post('count10PenyakitBesar', 'DashboardController@sepuluhPenyakitBesar');
             }
         );
 
@@ -169,19 +177,19 @@ Route::group(
         Route::post('listRencanaKontrol', 'HomeController@listRencanaKontrol');
 
         // untuk aplicares
-        Route::prefix('aplicares')->group(
-            function () {
-                Route::get('/', 'AplicaresController@indextt');
-                Route::get('dataref', 'AplicaresController@index');
-                Route::get('/dataRefAplicares', 'AplicaresController@getData');
-                Route::post('/dataketersediaantt', 'AplicaresController@data');
-                Route::post('/update', 'AplicaresController@update');
-                Route::post('/create', 'AplicaresController@create');
-                Route::post('/delete', 'AplicaresController@destroy');
-                Route::get('/gens', 'AplicaresController@generateSignatur');
-                Route::get('/dev/getref', 'AplicarestestController@index');
-            }
-        );
+        // Route::prefix('aplicares')->group(
+        //     function () {
+        //         Route::get('/', 'AplicaresController@indextt');
+        //         Route::get('dataref', 'AplicaresController@index');
+        //         Route::get('/dataRefAplicares', 'AplicaresController@getData');
+        //         Route::post('/dataketersediaantt', 'AplicaresController@data');
+        //         Route::post('/update', 'AplicaresController@update');
+        //         Route::post('/create', 'AplicaresController@create');
+        //         Route::post('/delete', 'AplicaresController@destroy');
+        //         Route::get('/gens', 'AplicaresController@generateSignatur');
+        //         Route::get('/dev/getref', 'AplicarestestController@index');
+        //     }
+        // );
 
         Route::prefix('pendaftaran')->group(
             function () {
@@ -211,6 +219,8 @@ Route::group(
                 Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
             }
         );
+
+
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -243,7 +253,6 @@ Route::group(
 
                 Route::prefix('admin')->group(
                     function () {
-
                         Route::prefix('users')->group(
                             function () {
                                 Route::get('/', 'UsersController@index');
@@ -516,6 +525,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('agama')->group(
+                            function () {
+                                Route::get('/', 'MasterAgamaController@index');
+                                Route::post('store', 'MasterAgamaController@store');
+                                Route::delete('delete', 'MasterAgamaController@delete');
+                                Route::post('data', 'MasterAgamaController@data');
+                                Route::put('update/{id}', 'MasterAgamaController@update');
+                            }
+                        );
+
                         Route::prefix('icd9')->group(
                             function () {
                                 Route::get('/', 'ICD9Controller@index');
@@ -704,6 +723,21 @@ Route::group(
                                 Route::get('/{bulan?}/{tahun?}', 'LaporanKeuanganController@bukuBesar');
                             }
                         );
+                    }
+                );
+
+                Route::prefix('morbiditas')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@index');
+                        Route::post('datatable', 'MorbiditasController@datatable');
+                        Route::get('exportExcel', 'MorbiditasController@exportExcel');
+                    }
+                );
+
+                Route::prefix('/rincianRanap')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@rawatInap');
+                        Route::post('data', 'MorbiditasController@dataRawatInap');
                     }
                 );
             }

@@ -35,7 +35,7 @@ class UsersMenu extends Model
 
     public function usersMenuSub()
     {
-        return $this->hasMany('App\UsersMenu', 'menu_is_main', 'id')
+        return $this->hasMany('App\UsersMenu', 'menu_is_main', 'menu_number')
             ->whereHas(
                 'users_groups_get_menu',
                 function($query) {
