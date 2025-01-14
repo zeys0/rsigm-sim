@@ -216,7 +216,7 @@ class OralScreeningController extends Controller
         $data['riwayatPasien']       = RiwayatPasien::first();
         $content        = view('test_odontogram', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'F4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
