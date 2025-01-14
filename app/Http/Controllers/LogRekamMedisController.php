@@ -594,7 +594,7 @@ class LogRekamMedisController extends Controller
         ];
         $sheet->getStyle('A15:N' . (($number - 1) + 15))->applyFromArray($styleArray);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;

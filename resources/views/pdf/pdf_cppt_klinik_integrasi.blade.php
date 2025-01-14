@@ -168,7 +168,7 @@
     </div>
   </div>
   <div class="content">
-    <div class="content-title">DIAGNOSA UTAMA</div>
+    <div class="content-title">DIAGNOSA PRIMER</div>
     <div class="content-value">
       @foreach($data->icd10 as $icd10)
         @if($icd10->tipe_icd10 == 'primer')
@@ -179,7 +179,7 @@
     </div>
   </div>
   <div class="content">
-    <div class="content-title">DIAGNOSA TAMBAHAN</div>
+    <div class="content-title">DIAGNOSA SEKUNDER</div>
     <div class="content-value">
       @foreach($data->icd10 as $icd10)
         @if($icd10->tipe_icd10 == 'sekunder')
