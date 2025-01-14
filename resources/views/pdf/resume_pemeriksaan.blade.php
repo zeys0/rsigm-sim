@@ -35,7 +35,7 @@
   </tr>
   <tr>
     <td colspan="2" style="width: 300px; padding: 4px 10px;">
-      Diagnosa Primer :
+      Diagnosa Utama :
       @if(isset($data->icd10))
         @foreach($data->icd10 as $icd10)
           @if($icd10->tipe_icd10 == 'primer')
@@ -61,7 +61,7 @@
   </tr>
   <tr>
     <td colspan="2" style="width: 300px; padding: 4px 10px;">
-      Diagnosa Sekunder :
+      Diagnosa Tambahan :
       @if(isset($data->icd10))
         @foreach($data->icd10 as $icd10)
           @if($icd10->tipe_icd10 == 'sekunder')
