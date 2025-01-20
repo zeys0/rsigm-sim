@@ -209,10 +209,15 @@ class LogRekamMedisController extends Controller
                     );
 
                 if (isset($request->finalize)) {
+                    if ($request->finalize==1) {
+                        $status = 'Done';
+                    } else {
+                        $status = 'Ready';
+                    }
                     LogRekamMedis::where('id', $request->rekam_medis_id)
                     ->update(
                         [
-                            'status'    => 'Done',
+                            'status'    => $status,
                             'updated_by'=> Auth::user()->name
                         ]
                     );

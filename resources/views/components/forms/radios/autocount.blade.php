@@ -21,12 +21,4 @@
       }
     })
   })
-  // radioNameList.forEach( (name) => {
-  //   document.getElementsByName(name).forEach((el) => {
-  //     el.addEventListener("change", function(event){
-  //       console.log("changed");
-  //     })
-  //   })
-  // })
-  console.log(radioNameList);
 </script>
