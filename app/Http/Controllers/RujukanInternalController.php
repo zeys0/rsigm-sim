@@ -5,20 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\LogRujukanInternal;
 use App\LogRujukanInternalIcd10;
-use App\Pasien;
-use App\Karyawan;
-use App\Users;
 use App\RiwayatPasien;
-use App\LogPendaftaran;
 use App\LogOralScreening;
 use App\Rujukan;
 use App\MasterUnit;
 use App\Services\PendaftaranService;
 use App\Repositories\RujukanRepository;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Carbon;
 
 
 class RujukanInternalController extends Controller
