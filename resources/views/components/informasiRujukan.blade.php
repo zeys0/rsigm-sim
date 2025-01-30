@@ -19,12 +19,12 @@
             <td style="width: 20px; text-align: center;">:</td>
             <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
           </tr>
-          @endif
+        @endif
       </table>
-      @if ($riwayatPasien->rujukan_ke<>null)
+      @if ($riwayatPasien->logRujukanInternalAsal != null)
         <button type="button" data-riwayat_pasien_dari="{{$riwayatPasien->id}}"
           data-log-pendaftaran-id="{{$riwayatPasien->log_pendaftaran_id}}"
-          class="btn btn-outline-secondary" onclick="preview_modal_rujukan_internal_tujuan(this);">
+          class="btn btn-outline-secondary" onclick="preview_modal_rujukan_internal(this);">
           Lihat Rujukan
         </button>
       @endif
