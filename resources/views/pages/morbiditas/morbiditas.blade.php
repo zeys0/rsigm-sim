@@ -53,11 +53,6 @@
       <div>
         <h2 class="text-white pb-2 fw-bold">Laporan Morbiditas Pasien Rawat Jalan</h2>
       </div>
-      <div class="ml-md-auto py-2 py-md-0">
-        <button type="button" id="btn-export-excel" class="btn btn-white btn-border btn-round mr-2" style="border: 2px solid white !important; margin-bottom: 10px; font-weight: bold;" onclick="exportExcel();">
-          Export Excel
-        </button>
-      </div>
     </div>
   </div>
 </div>
@@ -66,6 +61,27 @@
     <div class="col-md-12">
       <div class="card full-height">
         <div class="card-body">
+          <div class="row d-flex align-items-end">
+            <div style="width: 140px; margin: 0px 10px;">
+              <div class="form-group">
+                <label for="tanggal_awal">Tanggal Awal</label>
+                <input type="text" class="form-control tanggal" name="tanggal_awal" id="tanggal_awal" value="{{ date('d-m-Y') }}">
+              </div>
+            </div>
+            <div style="width: 140px; margin: 0px 10px;">
+              <div class="form-group">
+                <label for="tanggal_akhir">Tanggal Akhir</label>
+                <input type="text" class="form-control tanggal" name="tanggal_akhir" id="tanggal_akhir" value="{{ date('d-m-Y') }}">
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <button type="button" id="filter_button" class="btn btn-success" onclick="refresh_data();">Filter</button>
+                <button type="button" id="export_button" class="btn btn-success" onclick="exportExcel();">Export Excel</button>
+              </div>
+            </div>
+          </div>
+          <hr>
           <div class="table-responsive">
             <table id="tabel-data" class="display table table-striped" width="100%">
               <thead>
@@ -137,7 +153,11 @@
           'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         },
         url: "{{ action('MorbiditasController@datatable') }}",
-        method: 'POST'
+        method: 'POST',
+        data : {
+          tanggal_awal: $('#tanggal_awal').val(),
+          tanggal_akhir: $('#tanggal_akhir').val()
+        }
       },
       columns: [
         { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
@@ -167,7 +187,8 @@
   };
 
   function exportExcel() {
-    window.location = '{{ url("morbiditas/exportExcel") }}';
+    let url = '{{ url("morbiditas/exportExcel") }}' + '?tanggal_awal=' + $('#tanggal_awal').val() + '&tanggal_akhir=' + $('#tanggal_akhir').val();
+    window.open(url, '_blank');
   };
 </script>
 @endpush

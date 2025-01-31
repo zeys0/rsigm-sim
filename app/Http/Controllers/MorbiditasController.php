@@ -23,8 +23,10 @@ class MorbiditasController extends Controller
         return view('pages.morbiditas.rincian_rawat_inap', $data);
     }
 
-    public function data()
+    public function data(Request $request)
     {
+        $tanggalAwal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $tanggalAkhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $data = DB::select(
             "SELECT
                 final_result.kode_icd10, final_result.nama_icd10,
@@ -78,6 +80,7 @@ class MorbiditasController extends Controller
                         INNER JOIN log_pendaftaran b ON a.log_pendaftaran_id=b.id AND b.deleted_at IS NULL
                         INNER JOIN pasien c ON b.pasien_id=c.id
                     WHERE b.instalasi_id=2 AND a.deleted_at IS NULL
+                        AND cast(b.`datetime` as DATE)>='$tanggalAwal' AND cast(b.`datetime` as DATE)<='$tanggalAkhir'
                     ORDER BY a.kode_icd10
                 ) result
             ) final_result
@@ -92,7 +95,7 @@ class MorbiditasController extends Controller
 
     public function datatable(Request $request)
     {
-        $data = $this->data();
+        $data = $this->data($request);
 
         return DataTables::of($data)
             ->addIndexColumn()
@@ -103,7 +106,7 @@ class MorbiditasController extends Controller
     {
         $template = 'template_laporan_morbiditas.xlsx';
         $filename = 'Data_Morbiditas_' . date('YmdHis') . '.xlsx';
-        $data = $this->data();
+        $data = $this->data($request);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
