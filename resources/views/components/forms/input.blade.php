@@ -1,8 +1,9 @@
 @component(
   'components.forms.base',
   [
-    'label'  => $label,
-    'style'   => $style,
+    'label' => $label,
+    'style' => $style,
+    'formClass' => $formClass ?? '',
     'required'=> isset($required) && $required ? 'required' : ''
   ]
 )

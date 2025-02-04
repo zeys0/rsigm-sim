@@ -3,6 +3,7 @@
   [
     'label' => $label,
     'style' => $style,
+    'formClass'   => $formClass ?? '',
     'required'=> isset($required) && $required ? 'required' : ''
   ]
 )
