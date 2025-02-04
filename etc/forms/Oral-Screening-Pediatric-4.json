@@ -1870,6 +1870,15 @@
           "name": "status_text_diet",
           "options": [
             {
+              "value": "generated"
+            },
+            {
+              "value": "extensions"
+            },
+            {
+              "value": "additional"
+            },
+            {
               "value": "empty"
             }
           ]
