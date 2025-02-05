@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Mail;
 
 class HomeController extends Controller
 {
@@ -65,5 +66,10 @@ class HomeController extends Controller
             )
             ->addIndexColumn()
             ->make(true);
+    }
+
+    public function testMail()
+    {
+        Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
     }
 }

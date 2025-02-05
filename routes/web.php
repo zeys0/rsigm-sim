@@ -7,6 +7,7 @@ Auth::routes();
 
 Route::get('/', 'HomeController@home');
 Route::get('/testBpjs', 'BpjsVclaimController@getTest');
+Route::get('/testMail', 'BpjsVclaimController@getTest');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
