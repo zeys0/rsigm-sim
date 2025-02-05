@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\TestMail;
 
 class HomeController extends Controller
 {
@@ -70,6 +71,8 @@ class HomeController extends Controller
 
     public function testMail()
     {
-        Mail::to($user->email)->send(new TransaksiTopUpEmail($mail));
+        $recipient = 'm.choeroni1988@gmail.com'; // Ganti dengan email tujuan
+        Mail::to($recipient)->send(new TestMail($recipient));
+        return "Email berhasil dikirim ke $recipient";
     }
 }
