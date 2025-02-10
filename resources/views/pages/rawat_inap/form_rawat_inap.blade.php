@@ -155,7 +155,7 @@
                                                             </td>
                                                             <td class="text-center">
                                                                 <!-- Delete Tindakan Button -->
-                                                                <button onclick="deleteTindakan({{$rawatInapTindakan->id}}, {{$riwayatPasien->log_pendaftaran_id}})" class="btn btn-danger btn-sm text-center" @if((strtolower($riwayatPasien->log_status) != 'ready') || ($rawatInapTindakan->status_tindakan == 'Done')) disabled='disabled' @endif><i class="icon-trash"></i></button>
+                                                                <button type="button" onclick="deleteTindakan({{$rawatInapTindakan->id}}, {{$riwayatPasien->log_pendaftaran_id}})" class="btn btn-danger btn-sm text-center" @if((strtolower($riwayatPasien->log_status) != 'ready') || ($rawatInapTindakan->status_tindakan == 'Done')) disabled='disabled' @endif><i class="icon-trash"></i></button>
                                                             </td>
                                                         </tr>
                                                         @php
