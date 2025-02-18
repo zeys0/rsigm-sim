@@ -3,15 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Kamar;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Auth;
 use App\LogRawatInap;
 use App\Pasien;
 use App\Karyawan;
 use App\MasterUnit;
-use App\LogTindakan;
 use App\MasterTarif;
-use App\LogTindakanKaryawan;
 use App\Repositories\RawatInapRepository;
 use Illuminate\Http\Request;
 use App\Models\StatusTransaksi;

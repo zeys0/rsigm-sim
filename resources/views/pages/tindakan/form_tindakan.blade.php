@@ -156,6 +156,7 @@
     <div class="dropdown-divider"></div>
 </div>
 
+@push('javascript')
   <script>
     $(document).ready(function () {
       $('#tindakan_id-{{ $riwayatId }}').val(null).trigger('change');
@@ -366,3 +367,4 @@
       }
     }
   </script>
+@endpush
