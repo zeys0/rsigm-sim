@@ -38,7 +38,7 @@
           "formClass": "col-md-6"
         },
         {
-          "label": "Gas Tritis",
+          "label": "Gastritis",
           "type": "radio",
           "name": "gastritis",
           "formClass": "col-md-6",
