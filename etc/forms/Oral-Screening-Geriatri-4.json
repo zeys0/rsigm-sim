@@ -37,7 +37,7 @@
           "name": "golongan_darah"
         },
         {
-          "label": "Gas Tritis",
+          "label": "Gastritis",
           "type": "radio",
           "name": "gastritis",
           "options": [
@@ -53,7 +53,7 @@
         },
         {
           "type": "input",
-          "label": "Keterangan Gas Tritis",
+          "label": "Keterangan Gastritis",
           "name": "gastritis_keterangan"
         },
         {
