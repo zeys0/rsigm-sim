@@ -54,6 +54,7 @@
                             <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatPasien->id}}" role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
                                   <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
+                                  <input type="hidden" name="log_pendaftaran_id" value="{{$riwayatPasien->log_pendaftaran_id}}">
                                   <input type="hidden" name="spesialis_id" value="{{$riwayatPasien->log_id}}">
                                   <div class="row">
                                       <div class="col-12">
