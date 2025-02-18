@@ -101,7 +101,7 @@
               'url'             => $formItem['url'] ?? null,
               'data'            => $data,
               'info'            => $formItem['information'] ?? null,
-              'formClass'       => $formItem['formClass'] ?? null,
+              'formClass'       => $formItem['formClass'] ?? 'col-12',
             ]
           )
       @endswitch
