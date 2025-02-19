@@ -119,7 +119,9 @@ class KaryawanController extends Controller
                         'username'          => $request->nomor_induk,
                         'tipe'              => $request->tipe,
                         'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
-                        'users_groups_id'   => $request->hak_akses
+                        'users_groups_id'   => $request->hak_akses,
+                        'kode_dokter_bpjs'  => $request->kode_dokter_bpjs,
+                        'nama_dokter_bpjs'  => $request->nama_dokter_bpjs
                     ]
                 );
 
