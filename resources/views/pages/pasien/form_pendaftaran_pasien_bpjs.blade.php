@@ -66,6 +66,7 @@
                     <div class="form-group form-inline">
                       <label class="col-md-4 col-form-label" style="text-align: left;">Tipe Pasien</label>
                       <div class="col-md-8 p-0">
+                        <input type="hidden" id="tipe" name="tipe" value="BPJS">
                         <div class="form-check" style="justify-content: left;">
                           <label class="form-radio-label">
                             <input class="form-radio-input" type="radio" id="tipe_pasien" name="tipe_pasien" value="Dewasa" checked onchange="showHidePenangguangJawab(this);">
