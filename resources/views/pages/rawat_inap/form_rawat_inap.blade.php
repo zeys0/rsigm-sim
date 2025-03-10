@@ -53,9 +53,10 @@
                         <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                             <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatPasien->id}}" role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
-                                  <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
-                                  <input type="hidden" name="log_pendaftaran_id" value="{{$riwayatPasien->log_pendaftaran_id}}">
-                                  <input type="hidden" name="spesialis_id" value="{{$riwayatPasien->log_id}}">
+                                  <input type="hidden" name="log_id" value="{{ $riwayatPasien->log_id }}">
+                                  <input type="hidden" name="log_pendaftaran_id" value="{{ $riwayatPasien->log_pendaftaran_id }}">
+                                  <input type="hidden" name="spesialis_id" value="{{ $riwayatPasien->log_id }}">
+                                  <input type="hidden" name="pasien_id" value="{{ $riwayatPasien->pasien_id }}">
                                   <div class="row">
                                       <div class="col-12">
                                           <div class="form-group form-inline row">
