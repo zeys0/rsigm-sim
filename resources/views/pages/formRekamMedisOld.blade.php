@@ -7,7 +7,10 @@
           <a href="{{ url('rujukanEksternal/add/' . $logRekamMedis->log_pendaftaran_id) }}" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
             <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
           </a>
-          <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-rujukan_dari_unit_id="#" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
+          <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->tipe}}"  data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal_rujukan_internal(this);">
+            <i class="fas fa-paper-plane"> Rujukan Internal</i>
+          </button>
+          <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->tipe}}" data-rujukan_dari_unit_id="{{ $logRekamMedis->unit_id }}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
             <i class="fas fa-share"> Pemeriksaan Penunjang</i>
           </button>
         @endif
@@ -55,6 +58,7 @@
                               'tab' => $tab,
                               'column' => $column,
                               'data' => $information,
+                              'detail' => $logRekamMedis
                             ])
                           @endforeach
                         </div>
@@ -144,18 +148,94 @@
             <!-- tab-content -->
           </div>
           @if($logRekamMedis->status !== 'Done')
-          <div class="row">
-            <div class="col-md-12">
-              <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
                   <div>
                     <button type="button" class="btn btn-lg btn-warning" onclick="">Reset</button>
                     <button type="button" class="btn btn-lg btn-secondary" onclick="submit_form('form-rekam-medis');">Simpan</button>
                   </div>
-                  <!-- <button type="button" class="btn btn-lg btn-success" onclick="">Finalisasi</button> -->
+                  @if(Auth::user()->tipe!="Mahasiswa")
+                    <button type="button" class="btn btn-lg btn-success" onclick="open_finalize_modal('rekam-medis');">
+                      Finalisasi
+                    </button>
+                  @endif
+                </div>
               </div>
             </div>
-          </div>
+          @else
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
+                  <div>
+
+                  </div>
+                  @if(Auth::user()->tipe!="Mahasiswa")
+                    <button type="button" class="btn btn-lg btn-success" onclick="open_reactive_modal('rekam-medis');">
+                      Aktifkan
+                    </button>
+                  @endif
+                </div>
+              </div>
+            </div>
           @endif
+
+          <!-- Kunjungan Finalize Modal -->
+            <div class="modal fade" id="kunjungan-finalize-modal-rekam-medis">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header card-success text-center" style="font-size: 20px;">
+                    <div class="modal-title" style="font-size: 20px;">
+                      Finalisasi Data {{ $logRekamMedis->unit->unit }} - {{ $logRekamMedis->pasien }}
+                    </div>
+                  </div>
+                  <div class="modal-body">
+                    <div class="text-center">
+                      <div class="alert alert-warning" role="alert" style="font-size: 20px;">
+                        Setelah finalisasi, data tidak dapat diubah lagi
+                        <br>
+                        Apakah anda yakin untuk melakukan finalisasi?
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-success" data-dismiss="modal"
+                      onclick="finalize('form-rekam-medis')">Finalisasi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <!-- Kunjungan Finalize Modal -->
+
+          <!-- Kunjungan Finalize Modal -->
+            <div class="modal fade" id="kunjungan-reactive-modal-rekam-medis">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <div class="modal-header card-success text-center" style="font-size: 20px;">
+                    <div class="modal-title" style="font-size: 20px;">
+                      Aktifkan kembali Data {{ $logRekamMedis->unit->unit }} - {{ $logRekamMedis->pasien }}
+                    </div>
+                  </div>
+                  <div class="modal-body">
+                    <div class="text-center">
+                      <div class="alert alert-warning" role="alert" style="font-size: 20px;">
+                        Setelah diaktifkan lagi, data dapat diubah lagi
+                        <br>
+                        Apakah anda yakin?
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-success" data-dismiss="modal" onclick="reactive('form-rekam-medis')">
+                      Aktifkan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <!-- Kunjungan Finalize Modal -->
         </form>
         <div class="col-md-12 col-12">
           <div class="dropdown-divider"></div>
@@ -167,7 +247,7 @@
                   <tr>
                     <td>Poli/Unit</td>
                     <td>:</td>
-                    <td>{{ $logRekamMedis->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                    <td>{{ $logRekamMedis->rujukan_ke->riwayat_pasien_asal->master_unit->unit }}</td>
                   </tr>
                   <tr>
                     <td>Keterangan</td>
@@ -184,7 +264,7 @@
                   <tr>
                     <td>Poli/Unit</td>
                     <td>:</td>
-                    <td>{{ $logRekamMedis->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
+                    <td>{{ $logRekamMedis->rujukan_dari->riwayat_pasien_rujukan->master_unit->unit }}</td>
                   </tr>
                   <tr>
                     <td>Keterangan</td>

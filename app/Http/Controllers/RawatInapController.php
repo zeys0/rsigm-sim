@@ -3,15 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Kamar;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Auth;
 use App\LogRawatInap;
 use App\Pasien;
 use App\Karyawan;
 use App\MasterUnit;
-use App\LogTindakan;
 use App\MasterTarif;
-use App\LogTindakanKaryawan;
 use App\Repositories\RawatInapRepository;
 use Illuminate\Http\Request;
 use App\Models\StatusTransaksi;
@@ -63,13 +61,10 @@ class RawatInapController extends Controller
     {
         DB::beginTransaction();
         try {
-            // $element    = $request->element;
-            // $sisi       = $request->sisi;
-            // $diagnosa   = $request->diagnosa;
-            // $tindakan   = $request->tindakan;
-
-            // Cek jika ganti kamar, kamar sebelumnya diset ready dulu baru di set ready lagi (jika kamar tidak berubah tetap sama)
-            $checkIfChangeKamar = Kamar::where('id', LogRawatInap::where('id', $request->log_id)->first()->kamar_id)->update(['status_kamar' => 'Ready']);
+            // Cek jika ganti kamar, kamar sebelumnya diset ready dulu
+            // baru di set ready lagi (jika kamar tidak berubah tetap sama)
+            $checkIfChangeKamar = Kamar::where('id', LogRawatInap::where('id', $request->log_id)->first()->kamar_id)
+                ->update(['status_kamar' => 'Ready']);
 
             LogRawatInap::where('id', '=', $request->log_id)
                 ->update(
@@ -80,6 +75,20 @@ class RawatInapController extends Controller
                         'status'      => isset($request->finalize) ? StatusTransaksi::DONE : StatusTransaksi::READY,
                     ]
                 );
+
+            // Simpan Tindakan
+            if (isset($request->tindakan_id) && $request->biaya_tindakan>0) {
+                if (empty($request->tenaga_medis_id) || empty($request->sebagai)) {
+                    $response   = array(
+                        'status'        => false,
+                        'message'       => 'Mohon, masukan nama atau status tenaga medis',
+                    );
+                    return response()->json($response);
+                }
+                $logTindakanRepository = new LogTindakanRepository;
+                $logTindakanRepository->simpanTindakan($request, 'Rawat Inap', 'log_rawat_inap', $request->spesialis_id);
+            }
+
             if (isset($request->finalize)) {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done'

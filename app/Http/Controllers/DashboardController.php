@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 use App\Pasien;
 use App\LogPendaftaran;
@@ -40,7 +40,7 @@ class DashboardController extends Controller
         $tanggalAkhir = date("Y-m-d", strtotime($request->tanggal_akhir));
         $kunjungan = DB::select(
             "SELECT COUNT(*) as jumlah, LEFT(created_at,10) AS tanggal FROM log_pendaftaran
-            WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+            WHERE cast(created_at as date) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
             GROUP BY LEFT(created_at,10)
             ORDER BY LEFT(created_at,10);"
         );
@@ -51,6 +51,22 @@ class DashboardController extends Controller
             'kunjungan'    => $kunjungan
         );
         return response()->json($result);
+    }
+
+    public function sepuluhPenyakitBesar(Request $request)
+    {
+        $tanggalAwal = date("Y-m-d", strtotime($request->tanggal_awal));
+        $tanggalAkhir = date("Y-m-d", strtotime($request->tanggal_akhir));
+        $listPenyakit = DB::select(
+            "SELECT count(a.diagnosa_id) as jumlah, c.diagnosa as diagnosa, c.kode_diagnosa as kode FROM log_odontogram_detail a
+            INNER JOIN log_odontogram b ON a.log_odontogram_id = b.id
+            RIGHT JOIN master_diagnosa c ON a.diagnosa_id = c.id
+            WHERE b.keterangan = 'Odontogram'
+            AND cast(b.created_at as date) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+            GROUP BY diagnosa, kode ORDER BY jumlah DESC
+            LIMIT 10;"
+        );
+        return response()->json($listPenyakit);
     }
 
     public function grafikPendapatanPengeluaran(Request $request)
@@ -66,7 +82,7 @@ class DashboardController extends Controller
             $pendapatan = DB::select(
                 "SELECT REPLACE(SUM(tarif_pembulatan), ',', '') as pendapatan,
                     LEFT(created_at,10) as tanggal FROM log_tindakan
-                    WHERE created_at BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
+                    WHERE cast(created_at as date) BETWEEN '$tanggalAwal' AND '$tanggalAkhir'
                     GROUP BY LEFT(created_at,10)
                     ORDER BY LEFT(created_at,10); "
             );

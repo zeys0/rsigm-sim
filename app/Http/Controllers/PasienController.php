@@ -12,6 +12,7 @@ use App\MasterDokterEksternal;
 use App\MasterInstalasi;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\MasterAgama;
 use App\MasterUnit;
 use App\Pasien;
 use App\PasienPekerjaan;
@@ -74,8 +75,9 @@ class PasienController extends Controller
         $pendidikanList = PasienPendidikan::get();
         $pekerjaanList = PasienPekerjaan::get();
         $rasList = MasterRas::get();
+        $agamaList = MasterAgama::get();
 
-        return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien', 'rasList'));
+        return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien', 'rasList','agamaList'));
     }
 
     public function update(Request $request, $id)
@@ -517,7 +519,8 @@ class PasienController extends Controller
 
         $content        = view('pages.pasien.cetak_no_rm', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(80, 90), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
-        ob_end_clean();
+        // ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }

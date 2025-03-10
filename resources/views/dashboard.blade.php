@@ -181,7 +181,10 @@
     <div class="col-md-4">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">10 Besar Penyakit</div>
+          <div class="card-title"><span id="header10PenyakitBesar">10 Besar Penyakit</span>
+            <button class="btn btn-success btn-sm pull-right" id="modal-detail" data-toggle="modal"
+            data-target="#10PenyakitBesarModal"><i class="icon-calendar"></i></button>
+          </div>
         </div>
         <div class="card-body">
           <table class="table table-bordered table-striped">
@@ -191,7 +194,7 @@
               <th>Diagnosa</th>
               <th style="width: 100px">Jumlah</th>
             </thead>
-            <tbody>
+            <tbody id="listPenyakit10Besar">
                 @foreach ($listPenyakit as $penyakit)
                   <tr class="p-1">
                     <td class="text-center">{{ $loop->iteration }}</td>
@@ -257,6 +260,55 @@
       </div>
   </div>
 </div>
+
+<!--Modal 10 Penyakit Besar-->
+<div class="modal" id="10PenyakitBesarModal">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content ">
+          <div id="header-modal" class="modal-header">
+              <h4 class="modal-title" id="modal-title">Filter 10 Besar Penyakit</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              <form id="form-detail" data-parsley-validate method="POST" action="">
+                  {{ csrf_field() }}
+                <div class="row">
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <label class="col-12 col-form-label" style="text-align: left;">Tanggal Awal</label>
+                        <div class="col-12 p-0 input-group">
+                          <input id="tanggal_awal_2" name="tanggal_awal_2" type="text" class="form-control tanggal" autocomplete="off" value="01{{ date('-m-Y') }}">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text">
+                            <i class="icon-calendar"></i>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label class="col-12 col-form-label" style="text-align: left;">Tanggal Akhir</label>
+                        <div class="col-12 p-0 input-group">
+                            <input id="tanggal_akhir_2" name="tanggal_akhir_2" type="text" class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text">
+                              <i class="icon-calendar"></i>
+                              </span>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+              </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Batal</button>
+            <button id="btn-filter-10-penyakit-besar" type="button" class="btn btn-primary">Filter</button>
+          </div>
+      </div>
+  </div>
+</div>
 @endsection
 
 @push('javascript')
@@ -306,6 +358,38 @@
     $('#kunjunganModal').modal('hide');
     $('#headerPengunjung').html("Pengunjung Harian Periode : "+$('#tanggal_awal').val()+" s/d "+ $('#tanggal_akhir').val());
   });
+
+  $('#btn-filter-10-penyakit-besar').click(function(){
+    refresh10PenyakitBesar()
+    $('#10PenyakitBesarModal').modal('hide');
+    $('#header10PenyakitBesar').html("10 Besar Penyakit Periode : "+$('#tanggal_awal_2').val()+" s/d "+ $('#tanggal_akhir_2').val());
+  });
+
+  function refresh10PenyakitBesar(){
+    $.ajax({
+      url: "{{ url('dashboard/count10PenyakitBesar') }}",
+      headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+      type: "POST",
+      data: {
+        'tanggal_awal': $('#tanggal_awal_2').val(),
+        'tanggal_akhir': $('#tanggal_akhir_2').val(),
+      },
+      success: function (response){
+        $('#listPenyakit10Besar').empty();
+
+        response.forEach(function(penyakit, index) {
+          $('#listPenyakit10Besar').append(`
+            <tr class="p-1">
+              <td class="text-center">${index + 1}</td>
+              <td class="text-center">${penyakit.kode}</td>
+              <td>${penyakit.diagnosa}</td>
+              <td class="text-center">${penyakit.jumlah}</td>
+            </tr>
+          `);
+        });
+      }
+    })
+  }
 
   function refreshData(){
     $.ajax({

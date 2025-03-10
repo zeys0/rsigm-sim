@@ -73,6 +73,7 @@ class LogRekamMedisController extends Controller
             unset($information['_token']);
             unset($information['_method']);
 
+            // TODO: Harusnya cukup 1 yaitu di LogPendaftaranRepository saja
             $logPendaftaranCreated = LogPendaftaran::create(
                 [
                     'nomor_pendaftaran'     => $this->createNomorPendaftaran(),
@@ -118,6 +119,8 @@ class LogRekamMedisController extends Controller
                     'handphone'         => isset($request->handphone) ? $request->handphone : null,
                     'estimasi'          => isset($request->estimasi) ? $request->estimasi : null,
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
+                    'created_by'        => Auth::user()->name,
+                    'updated_by'        => Auth::user()->name
                 ]
             );
 
@@ -200,15 +203,22 @@ class LogRekamMedisController extends Controller
                         [
                             'dokter_id'     => $request->dokter_id,
                             'keluhan_utama' => $request->keluhan_utama,
-                            'information'   => json_encode($information)
+                            'information'   => json_encode($information),
+                            'updated_by'    => Auth::user()->name
                         ]
                     );
 
                 if (isset($request->finalize)) {
+                    if ($request->finalize==1) {
+                        $status = 'Done';
+                    } else {
+                        $status = 'Ready';
+                    }
                     LogRekamMedis::where('id', $request->rekam_medis_id)
                     ->update(
                         [
-                            'status'   => 'Done'
+                            'status'    => $status,
+                            'updated_by'=> Auth::user()->name
                         ]
                     );
                     if($request->unit_id == 6) {
@@ -219,7 +229,8 @@ class LogRekamMedisController extends Controller
                             ->update(
                                 [
                                     'tanggal_selesai'   => date('Y-m-d H:i:s'),
-                                    'information' => json_encode($information)
+                                    'information'       => json_encode($information),
+                                    'updated_by'        => Auth::user()->name
                             ]
                         );
                     }
@@ -291,7 +302,8 @@ class LogRekamMedisController extends Controller
                             LogRekamMedis::where('id', '=', $request->rekam_medis_id)
                             ->update(
                                 [
-                                    'total' => $total_cost
+                                    'total'     => $total_cost,
+                                    'updated_by'=> Auth::user()->name
                                 ]
                             );
                         }
