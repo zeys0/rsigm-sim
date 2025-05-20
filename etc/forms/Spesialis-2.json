@@ -52,7 +52,8 @@
           "type": "textarea",
           "label": "Diagnosa Primer",
           "name": "assesment_freetext",
-          "placeholder": "Diagnosa Primer Free Text"
+          "placeholder": "Diagnosa Primer Free Text",
+          "class": "ai-icd10"
         },
         {
           "type": "textarea",

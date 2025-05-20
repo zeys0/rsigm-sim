@@ -1,0 +1,19 @@
+.ai-popup {
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.ai-popup-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-generate-btn {
+    padding: 5px 10px;
+    cursor: pointer;
+}

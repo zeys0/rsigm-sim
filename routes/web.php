@@ -1134,3 +1134,5 @@ Route::group(
 Route::get('/auth/google', 'AuthProviderController@authGoogle')->name('auth.google');
 Route::get('/auth/google/callback', 'AuthProviderController@authGoogleCallback')->name('auth.google.callback');
 
+Route::get('/ai-icd10', 'Icd10Controller@index');
+

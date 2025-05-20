@@ -44,6 +44,10 @@
     <script src="{{ asset('atlantis/js/plugin/select2/dist/js/select2.full.min.js')}}"></script>
     <script src="{{ asset('assets/plugins/moment/moment.min.js') }}"></script>
 
+    <!-- AI - ICD10 -->
+      <link rel="stylesheet" href="{{ asset('css/ai-icd10.css') }}">
+      <script src="{{ asset('js/ai-icd10.js') }}"></script>
+    <!-- AI - ICD10 -->
 
     <style>
         #overlay {

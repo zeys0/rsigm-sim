@@ -10,7 +10,7 @@
     id="{{ $name }}"
     name="{{ $name }}"
     rows="5"
-    class="form-control input-full"
+    class="form-control input-full {{ isset($class) ? $class : '' }}"
     placeholder="{{ $placeholder ?? $label }}"
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
     {{ isset($required) && $required ? 'required' : '' }}
