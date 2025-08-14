@@ -194,7 +194,7 @@ class PasienController extends Controller
         $data['dataDetail'] = json_decode($data['data']);
         $content        = view('pages.pasien.cetak_label', $data)->render();
         $html2pdf       = new Html2Pdf('L', array(50, 30), 'en',  false, 'UTF-8', array(4, 2, 0, 0));
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -216,7 +216,7 @@ class PasienController extends Controller
         $data['dataDetail'] = json_decode($data['data']);
         $content        = view('pages.pasien.cetak_kartu', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'BUSINESS_CARD_ISO7810', 'en', false, 'UTF-8', array(4, 2, 4, 2));
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -517,7 +517,7 @@ class PasienController extends Controller
 
         $content        = view('pages.pasien.cetak_no_rm', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(80, 90), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }

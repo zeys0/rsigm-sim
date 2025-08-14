@@ -680,7 +680,8 @@ class LaporanKeuanganController extends Controller
         $filename = "laporan_keuangan_buku_besar" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_buku_besar', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');
-        ob_end_clean();        $html2pdf->writeHTML($content);
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
 
