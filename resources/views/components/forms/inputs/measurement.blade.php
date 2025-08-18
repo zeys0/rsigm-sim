@@ -1,4 +1,4 @@
-<div class="form-group form-inline">
+<div class="form-group form-inline {{ $formClass ?? 'col-12' }}">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label }} @if(isset($required) && $required)<span class="text-danger" style="margin-left: 5px">*</span>@endif</label>
   <div class="col-md-8">
     <div class="input-group">

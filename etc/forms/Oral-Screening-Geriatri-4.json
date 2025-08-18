@@ -34,12 +34,14 @@
         {
           "type": "input",
           "label": "Golongan Darah",
-          "name": "golongan_darah"
+          "name": "golongan_darah",
+          "formClass": "col-md-6"
         },
         {
-          "label": "Gas Tritis",
+          "label": "Gastritis",
           "type": "radio",
           "name": "gastritis",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "gastritis_ada",
@@ -52,14 +54,10 @@
           ]
         },
         {
-          "type": "input",
-          "label": "Keterangan Gas Tritis",
-          "name": "gastritis_keterangan"
-        },
-        {
           "label": "HIV",
           "type": "radio",
           "name": "hiv",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "hiv_ada",
@@ -75,6 +73,7 @@
           "label": "Penyakit Jantung",
           "type": "radio",
           "name": "penyakit_jantung",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "penyakit_jantung_ada",
@@ -87,14 +86,10 @@
           ]
         },
         {
-          "type": "input",
-          "label": "Keterangan Penyakit Jantung",
-          "name": "penyakit_jantung_keterangan"
-        },
-        {
           "label": "Diabetes",
           "type": "radio",
           "name": "diabetes",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "diabetes_ada",
@@ -110,6 +105,7 @@
           "label": "Hipertensi",
           "type": "radio",
           "name": "hipertensi",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "hipertensi_ada",
@@ -125,6 +121,7 @@
           "label": "Penyakit Kulit",
           "type": "radio",
           "name": "penyakit_kulit",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "penyakit_kulit_ada",
@@ -140,6 +137,7 @@
           "label": "Penyakit Pernafasan",
           "type": "radio",
           "name": "penyakit_pernafasan",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "penyakit_pernafasan_ada",
@@ -155,6 +153,7 @@
           "label": "Penyakit Ginjal",
           "type": "radio",
           "name": "penyakit_ginjal",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "penyakit_ginjal_ada",
@@ -170,6 +169,7 @@
           "label": "Kelainan Darah",
           "type": "radio",
           "name": "kelainan_darah",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "kelainan_darah_ada",
@@ -185,6 +185,7 @@
           "label": "Penyakit Pencernaan",
           "type": "radio",
           "name": "penyakit_pencernaan",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "penyakit_pencernaan_ada",
@@ -200,6 +201,7 @@
           "label": "Epilepsi",
           "type": "radio",
           "name": "epilepsi",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "epilepsi_ada",
@@ -215,6 +217,7 @@
           "label": "Kelainan Kelenjar Ludah",
           "type": "radio",
           "name": "kelainan_kelenjar_ludah",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "kelainan_kelenjar_ludah_ada",
@@ -230,6 +233,7 @@
           "label": "Hepatitis A/B/C/D",
           "type": "radio",
           "name": "hepatitis",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "hepatitis_ada",
@@ -245,6 +249,7 @@
           "label": "Penyakit Lainnya",
           "type": "radio",
           "name": "penyakit_lainnya",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "Tidak Ada"
@@ -260,7 +265,8 @@
         {
           "type": "input",
           "label": "Catatan Penyakit Lainnya",
-          "name": "penyakit_lainnya_catatan"
+          "name": "penyakit_lainnya_catatan",
+          "formClass": "col-md-6"
         },
         {
           "label": "Riwayat Alergi",
