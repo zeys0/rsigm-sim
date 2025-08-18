@@ -47,15 +47,15 @@
         },
         {
           "type": "textarea",
-          "label": "Diagnosa Utama",
+          "label": "Diagnosa Primer",
           "name": "assesment_freetext",
-          "placeholder": "Diagnosa Utama Free Text"
+          "placeholder": "Diagnosa Primer Free Text"
         },
         {
           "type": "textarea",
-          "label": "Diagnosa Tambahan",
+          "label": "Diagnosa Sekunder",
           "name": "assesment_freetext_2",
-          "placeholder": "Diagnosa Tambahan Free Text"
+          "placeholder": "Diagnosa Sekunder Free Text"
         },
         {
           "type": "icd9",

@@ -508,14 +508,14 @@
 <!-- Modal rujukan internal -->
 <div class="modal" id="modal-internal">
   <div class="modal-dialog modal-lg" style="min-width: 650px;">
-    <div class="modal-content">
+    <div class="modal-content" style="max-height:calc(100vh - 200px);;">
       <div class="modal-header card-success">
         <div class="modal-title" style="font-size: 20px;">
           Rujukan Internal
         </div>
       </div>
-      <div id="modal-body">
-        <form id="form-internal" method="POST" action="{{ url('rujukanInternal/create') }}" data-parsley-validate>
+      <div id="modal-body" style="overflow-y: scroll;">
+        <form id="form-internal" method="POST" data-parsley-validate>
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" id="rujukan_log_pendaftaran_id_internal" name="log_pendaftaran_id"
             value="{{ $logPendaftaran->id }}">
@@ -523,10 +523,10 @@
             value="{{ $logPendaftaran->id }}">
           <input type="hidden" id="rujukan_pasien_id_internal" name="pasien_id"
             value="{{ $logPendaftaran->pasien->id }}">
-          <input type="hidden" id="rujukan_dari_unit_id_internal" name="rujukan_dari_unit_id" value="">
+          <input type="hidden" id="riwayat_pasien_tujuan_id" name="riwayat_pasien_tujuan_id" value="">
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Rujukan Ke</label>
-            <div class="col-8">
+            <div class="col-8 p-0">
               <select id="unit_id_internal" name="unit_id" class="form-group input-full required select2"
                 style="width: 100%;" required data-parsley-errors-messages-disabled>
                 @foreach($rujukanInternal as $unit)
@@ -537,11 +537,12 @@
           </div>
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">Keterangan</label>
-            <div class="col-8">
+            <div class="col-8 p-0">
               <textarea id="description_internal" name="description" class="form-control input-full"
                 placeholder="Keterangan" rows="3" required data-parsley-errors-messages-disabled></textarea>
             </div>
           </div>
+
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Utama</label>
             <div class="col-8 p-0">
@@ -557,21 +558,19 @@
             <label class="col-4">Status</label>
             <div class="col-8 form-inline pl-0">
               <label class="form-radio-label">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
-                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
-                <span class="form-radio-sign" style="text-align: center;">Asuransi</span>
+                <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="Asuransi Lain" onclick="openForm(this, 7);" required
+                  data-parsley-errors-messages-disabled>
+                <span class="form-radio-sign" style="text-align: center;">Asuransi Lain</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
-                  required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="BPJS" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> BPJS</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="status_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
-                  data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_status_rujukan" name="status_rujukan"
+                  style="margin-right: 10px;" value="Umum" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;"> Umum</span>
               </label>
             </div>
@@ -586,7 +585,7 @@
             </div>
           </div>
           <div class="form-group form-inline form-check" style="padding-left: 15px; padding-right: 15px">
-            <table class="table table-striped table-bordered" style="width: 100%">
+            <table class="table table-striped table-bordered p-0" style="width: 100%">
               <thead>
                 <tr>
                   <th>Kode ICD10</th>
@@ -632,46 +631,43 @@
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Anamnesa</label>
-            <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="anamnesa_rujukan" class="form-control input-full required"
+            <div class="col-8 form-inline p-0">
+              <textarea id="anamnesa_rujukan" name="anamnesa_rujukan" class="form-control input-full required"
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Keperluan</label>
-            <div class="col-8 form-inline pl-0">
+            <div class="col-8 form-inline p-0">
               <label class="form-radio-label">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-sebagian-lepasan"
-                  onclick="openForm(this, 7);" required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="Konsultasi" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Konsultasi</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-orthodontik-lepasan" onclick="openForm(this, 7);"
-                  required data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="Rawat Bersama" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Rawat Bersama</span>
               </label>
               <label class="form-radio-label ml-3">
-                <input class="form-radio-input" type="radio" id="pilih_form_master" name="keperluan_rujukan"
-                  style="margin-right: 10px;" value="lab-dental-gigi-tiruan-cekat" onclick="openForm(this, 5);" required
-                  data-parsley-errors-messages-disabled>
+                <input class="form-radio-input" type="radio" id="pilih_keperluan_rujukan" name="keperluan_rujukan"
+                  style="margin-right: 10px;" value="Alih Rawat" required data-parsley-errors-messages-disabled>
                 <span class="form-radio-sign" style="text-align: center;">Alih Rawat</span>
               </label>
             </div>
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Intruksi</label>
-            <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="intruksi_rujukan" class="form-control input-full required"
-                placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
+            <div class="col-8 form-inline p-0">
+              <textarea id="intruksi_rujukan" name="intruksi_rujukan" class="form-control input-full required"
+                placeholder="Intruksi Rujukan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
           <hr />
           <div class="form-group form-inline">
             <label class="col-4" style="text-align: left;">DPJP Konsultan</label>
             <div class="col-8 p-0">
-              <select id="dokter_asal_id_internal" name="dokter_tujuah_id" class="form-group input-full select2"
+              <select id="dokter_asal_id_internal" name="dokter_tujuan_id" class="form-group input-full select2"
                 style="width: 100%;">
                 @foreach($dokterList as $dokter)
                 <option value="{{$dokter->id}}">{{$dokter->name}}</option>
@@ -681,8 +677,8 @@
           </div>
           <div class="form-check form-inline">
             <label class="col-4">Jawaban Konsultasi (Jika Ada)</label>
-            <div class="col-8 form-inline pl-0">
-              <textarea id="keterangan-tindakan" name="jawaban_konsultasi" class="form-control input-full required"
+            <div class="col-8 form-inline p-0">
+              <textarea id="jawaban_konsultasi" name="jawaban_konsultasi" class="form-control input-full required"
                 placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
             </div>
           </div>
@@ -691,6 +687,11 @@
               <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
               <button id="btn-tambah-kunjungan_internal" type="button" class="btn btn-success"
                 onclick="simpan_rujukan_internal();">Simpan</button>
+              <button id="btn-edit-kunjungan_internal" type="button" class="btn btn-success"
+                onclick="update_rujukan_internal();">Simpan Edit</button>
+                <button id="btn-edit-dari-kunjungan_internal" type="button" class="btn btn-success"
+                onclick="update_rujukan_internal_dari();">Simpan Edit</button>
+              <a id="btn-cetak-rujukan-internal" class="btn btn-lg btn-primary" target="_blank">Cetak</a>
             </div>
           </div>
         </form>
@@ -964,14 +965,133 @@
 
   // modal rujukan internal TODO
   function open_modal_rujukan_internal(a) {
+    $('#btn-tambah-kunjungan_internal').show();
+    $('#btn-cetak-rujukan-internal').hide();
+    $('#btn-edit-kunjungan_internal').hide();
+    $('#btn-edit-dari-kunjungan_internal').hide();
+    $('.icd10nodata').remove();
     $('#form-internal')[0].reset();
     $('#dokter_asal_id_internal').val(null).trigger('change');
     $('#unit_id_internal').val(null).trigger('change');
     $('#rujukan_dari_unit_id_internal').val($(a).data('rujukan_dari_unit_id'));
     $('.modal-title').html('Rujukan Dari : ' + $(a).data('log_type'));
     $('#rujukan_riwayat_pasien_asal_id_internal').val($(a).data('riwayat_pasien_id'));
+    $('#form-internal input, #form-internal textarea, #form-internal select').prop('disabled', false);
+    let background = $('.tableicd10data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    let element = `<tr class="icd10nodata" style='background: ${background}'>
+        <td colspan='4' class='text-center'>Belum ada data ICD10 yang tersimpan</td>
+      </tr>`
+    $('.tableicd10data').html(element);
     $('#modal-internal').modal('show');
   };
+
+  function preview_modal_rujukan_internal(a) {
+    $('#btn-tambah-kunjungan_internal').hide();
+    $('#btn-cetak-rujukan-internal').show();
+    $('#btn-edit-dari-kunjungan_internal').show();
+    $('#btn-edit-kunjungan_internal').hide();
+    $('#unit_id_internal, #description_internal').prop('disabled', true);
+    $('.icd10nodata').remove();
+    $.ajax({
+      url: '/rujukanInternal/previewDari/' + $(a).data('riwayat_pasien_dari'),
+      type: 'GET',
+      success: function (response) {
+        if (response.status) {
+          $('#form-internal')[0].reset();
+          $('#riwayat_pasien_tujuan_id').val($(a).data('riwayat_pasien_dari'));
+          $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
+          $('#description_internal').val(response.data.keterangan.description);
+          $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
+          $('input[name="keperluan_rujukan"][value="' + response.data.rujukan_internal.keperluan_rujukan + '"]').prop('checked', true);
+          $('#anamnesa_rujukan').val(response.data.rujukan_internal.anamnesa_rujukan);
+          $('#intruksi_rujukan').val(response.data.rujukan_internal.intruksi_rujukan);
+          $('#jawaban_konsultasi').val(response.data.rujukan_internal.jawaban_konsultasi);
+          if ($('#unit_id_internal option[value="' + response.data.rujukan_dari.id + '"]').length === 0) {
+            $('#unit_id_internal')
+              .append('<option value="' + response.data.rujukan_dari.id + '" selected>' + response.data.rujukan_dari.unit + '</option>')
+              .trigger('change');
+          }
+
+          let icd10List = response.data.icd10;
+          if (icd10List.length > 0) {
+            let tableBody = '';
+            $.each(icd10List, function (index, item) {
+              tableBody += `<tr>
+                                  <td>${item.kode_icd10}</td>
+                                  <td>${item.nama_icd10}</td>
+                                  <td>${item.tipe_icd10}</td>
+                                  <td>
+                                    <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
+                                  </td>
+                                </tr>`;
+            });
+            $('.tableicd10data').html(tableBody);
+          }
+          $('#btn-cetak-rujukan-internal').attr('href', "/rujukanInternal/printPdf?id=" + response.data.rujukan_internal.id);
+
+          $('#modal-internal').modal('show');
+        } else {
+          swal('Failed to fetch data', response.note, 'error');
+        }
+      },
+      error: function () {
+        swal('Error fetching data', '', 'error');
+      }
+    });
+
+  }
+
+  function preview_modal_rujukan_internal_tujuan(a) {
+    $('#btn-tambah-kunjungan_internal').hide();
+    $('#btn-cetak-rujukan-internal').show();
+    $('#btn-edit-dari-kunjungan_internal').hide();
+    $('#btn-edit-kunjungan_internal').show();
+    $('#unit_id_internal, #description_internal').prop('disabled', true);
+    $('.icd10nodata').remove();
+    $.ajax({
+      url: '/rujukanInternal/previewTujuan/' + $(a).data('riwayat_pasien_dari'),
+      type: 'GET',
+      success: function (response) {
+        if (response.status) {
+          $('#form-internal')[0].reset();
+          $('#riwayat_pasien_tujuan_id').val($(a).data('riwayat_pasien_dari'));
+          $('#dokter_asal_id_internal').val(response.data.rujukan_internal.dokter_perujuk).trigger('change');
+          $('#description_internal').val(response.data.keterangan.description);
+          $('input[name="status_rujukan"][value="' + response.data.rujukan_internal.status_rujukan + '"]').prop('checked', true);
+          $('input[name="keperluan_rujukan"][value="' + response.data.rujukan_internal.keperluan_rujukan + '"]').prop('checked', true);
+          $('#anamnesa_rujukan').val(response.data.rujukan_internal.anamnesa_rujukan);
+          $('#intruksi_rujukan').val(response.data.rujukan_internal.intruksi_rujukan);
+          $('#jawaban_konsultasi').val(response.data.rujukan_internal.jawaban_konsultasi);
+          $('#unit_id_internal').append('<option value="' + response.data.rujukan_ke.id + '" selected>' + response.data.rujukan_ke.unit + '</option>').trigger('change');
+
+          let icd10List = response.data.icd10;
+          if (icd10List.length > 0) {
+            let tableBody = '';
+            $.each(icd10List, function (index, item) {
+              tableBody += `<tr>
+                                  <td>${item.kode_icd10}</td>
+                                  <td>${item.nama_icd10}</td>
+                                  <td>${item.tipe_icd10}</td>
+                                  <td>
+                                    <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
+                                  </td>
+                                </tr>`;
+            });
+            $('.tableicd10data').html(tableBody);
+          }
+          $('#btn-cetak-rujukan-internal').attr('href', "/rujukanInternal/printPdf?id=" + response.data.rujukan_internal.id);
+
+          $('#modal-internal').modal('show');
+        } else {
+          swal('Failed to fetch data', response.note, 'error');
+        }
+      },
+      error: function () {
+        swal('Error fetching data', '', 'error');
+      }
+    });
+
+  }
 
   // modal lab dental
   function open_modal2(a) {
@@ -1035,7 +1155,7 @@
     }
   };
 
-  function simpan_rujukan_internal() {
+  function update_rujukan_internal() {
     if ($('#form-internal').parsley().validate() == true) {
       swal({
         title: "Simpan Rujukan?",
@@ -1058,6 +1178,134 @@
         if (Confirm) {
           $('#overlay').show();
           $('#form-internal').ajaxForm({
+            url: "{{ url('rujukanInternal/update') }}",
+            headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+
+            type: "POST",
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    }
+  }
+
+  function update_rujukan_internal_dari() {
+    if ($('#form-internal').parsley().validate() == true) {
+      swal({
+        title: "Simpan Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
+          }
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-internal').ajaxForm({
+            url: "{{ url('rujukanInternal/updateDari') }}",
+            headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+
+            type: "POST",
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.note,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+          }).submit();
+        } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    }
+  }
+
+  function simpan_rujukan_internal() {
+    if ($('#form-internal').parsley().validate() == true) {
+      swal({
+        title: "Perbarui Rujukan?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan',
+            className: 'btn btn-success'
+          }
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+          $('#overlay').show();
+          $('#form-internal').ajaxForm({
+            url: "{{ url('rujukanInternal/create') }}",
+            type: "POST",
             success: function (response) {
               $('#overlay').hide();
               if (response.status == true) {

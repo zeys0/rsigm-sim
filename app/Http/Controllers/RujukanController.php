@@ -14,7 +14,7 @@ use App\Services\BillingService;
 use App\Services\IgdService;
 use App\Services\PendaftaranService;
 use App\Services\RawatInapService;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -222,6 +222,8 @@ class RujukanController extends Controller
                     'handphone'         => isset($request->handphone) ? $request->handphone : null,
                     'estimasi'          => isset($request->estimasi) ? $request->estimasi : null,
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
+                    'created_by'        => Auth::user()->name,
+                    'updated_by'        => Auth::user()->name
                 ]
             );
 

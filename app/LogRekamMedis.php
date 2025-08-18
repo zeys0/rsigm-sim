@@ -53,6 +53,11 @@ class LogRekamMedis extends Model
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
     }
 
+    public function updatedBy()
+    {
+        return $this->belongsTo('App\User', 'user_id', 'id');
+    }
+
     public function pendaftaran()
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');

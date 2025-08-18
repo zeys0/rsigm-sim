@@ -34,6 +34,13 @@ Route::prefix('wilayah')->group(
     }
 );
 
+
+Route::prefix('password')->group(
+    function () {
+        Route::post('reset_password_proses', 'UserController@resetPasswordProses');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
@@ -170,19 +177,19 @@ Route::group(
         Route::post('listRencanaKontrol', 'HomeController@listRencanaKontrol');
 
         // untuk aplicares
-        // Route::prefix('aplicares')->group(
-        //     function () {
-        //         Route::get('/', 'AplicaresController@indextt');
-        //         Route::get('dataref', 'AplicaresController@index');
-        //         Route::get('/dataRefAplicares', 'AplicaresController@getData');
-        //         Route::post('/dataketersediaantt', 'AplicaresController@data');
-        //         Route::post('/update', 'AplicaresController@update');
-        //         Route::post('/create', 'AplicaresController@create');
-        //         Route::post('/delete', 'AplicaresController@destroy');
-        //         Route::get('/gens', 'AplicaresController@generateSignatur');
-        //         Route::get('/dev/getref', 'AplicarestestController@index');
-        //     }
-        // );
+        Route::prefix('aplicares')->group(
+            function () {
+                Route::get('/', 'AplicaresController@indextt');
+                Route::get('dataref', 'AplicaresController@index');
+                Route::get('/dataRefAplicares', 'AplicaresController@getData');
+                Route::post('/dataketersediaantt', 'AplicaresController@data');
+                Route::post('/update', 'AplicaresController@update');
+                Route::post('/create', 'AplicaresController@create');
+                Route::post('/delete', 'AplicaresController@destroy');
+                Route::get('/gens', 'AplicaresController@generateSignatur');
+                Route::get('/dev/getref', 'AplicarestestController@index');
+            }
+        );
 
         Route::prefix('pendaftaran')->group(
             function () {
@@ -584,35 +591,6 @@ Route::group(
                     }
                 );
 
-                // Route::prefix('pendaftaran')->group(
-                //     function () {
-                //         Route::get('/', 'PendaftaranController@index');
-                //         Route::get('print/excel', 'PendaftaranController@pendaftaranPrintExcel');
-                //         Route::get('form', 'PendaftaranController@formPendaftaran');
-                //         Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
-                //         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
-                //         Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
-                //         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
-                //         Route::get('checkSim', 'PendaftaranController@validasiSim');
-                //         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
-                //         Route::get('checkKtpLuar', 'PendaftaranController@validasiKtpLuar');
-                //         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
-                //         Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
-                //         Route::get('cetakformulirRadiologi/{id}', 'PendaftaranController@pdfFormulirRadiologi');
-                //         Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
-                //         Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
-                //         Route::get('cetaknorm/{id}/{temp?}', 'PasienController@cetakNoRM');
-                //         Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
-                //         Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
-                //         Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
-                //         Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
-                //         Route::post('billing/update', 'BillingController@saveBillingData');
-                //         Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
-                //         Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
-                //         Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
-                //     }
-                // );
-
                 Route::prefix('kunjungan')->group(
                     function () {
                         Route::get('/', 'KunjunganController@index');
@@ -811,14 +789,10 @@ Route::group(
             function () {
                 Route::post('create', 'RujukanInternalController@create');
                 Route::get('printPdf', 'RujukanInternalController@printPdf');
-                Route::get('printPDFpengantar', 'RujukanInternalController@printPDFpengantar');
+                Route::get('previewDari/{id}', 'RujukanInternalController@showDari');
+                Route::get('previewTujuan/{id}', 'RujukanInternalController@showTujuan');
                 Route::post('update', 'RujukanInternalController@update');
-                // Route::get('', 'RujukanEksternalController@index');
-                // Route::get('add', 'RujukanEksternalController@add');
-                // Route::post('store', 'DatatablesController@dataRujukanEksternal');
-                // Route::get('delete', 'RujukanEksternalController@delete');
-                // Route::get('add/{id}', 'RujukanEksternalController@show');
-                // Route::get('{id}/edit', 'RujukanEksternalController@edit');
+                Route::post('updateDari', 'RujukanInternalController@updateDari');
             }
         );
 

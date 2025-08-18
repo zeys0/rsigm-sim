@@ -114,7 +114,7 @@
           <tr>
             <td style="width: 110px; vertical-align: top;">Jns. Pasien</td>
             <td style="width: 10px; vertical-align: top;">:</td>
-            <td style="width: 250px; vertical-align: top;">UMUM / BPJS</td>
+            <td style="width: 250px; vertical-align: top;">{{ $data->tipe }}</td>
           </tr>
           <tr>
             <td style="width: 110px; vertical-align: top;">Jns. Rawat</td>

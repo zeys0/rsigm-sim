@@ -80,7 +80,7 @@
         "name": "golongan_darah"
       },
       {
-        "label": "Gas Tritis",
+        "label": "Gastritis",
         "type": "input",
         "name": "gastritis",
         "keterangan": {

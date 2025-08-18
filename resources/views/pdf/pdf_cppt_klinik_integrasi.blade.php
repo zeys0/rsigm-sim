@@ -141,7 +141,7 @@
           <tr>
             <td style="width: 110px; font-weight: bold; vertical-align: top;">Nama Dokter</td>
             <td style="width: 10px; vertical-align: top;">:</td>
-            <td style="width: 250px; vertical-align: top;">{{ ($data->log_klinik_integrasi->dokter != null ?  $data->log_klinik_integrasi->dokter->name : '~')}}</td>
+            <td style="width: 250px; vertical-align: top;">{{ ($data->log_klinik_integrasi->getDokter != null ?  $data->log_klinik_integrasi->getDokter->name : '~')}}</td>
           </tr>
           <tr>
             <td style="width: 110px; font-weight: bold; vertical-align: top;">Tujuan Poli</td>
