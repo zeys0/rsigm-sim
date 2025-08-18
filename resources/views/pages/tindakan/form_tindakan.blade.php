@@ -119,44 +119,45 @@
                   />
                 </div>
               </div>
-              <label class="form-check-label float-left col-12 row">
-                <input
-                  @if(Auth()->user()->tipe == 'Mahasiswa')
-                  disabled="disabled"
-                  @endif
-                  type="checkbox"
-                  id="persetujuan_klinik_integrasi_ok1"
-                  name="persetujuan_klinik_integrasi_ok1"
-                  class="form-check-input" data-parsley-errors-messages-disabled
-                  @if(isset($information->persetujuan_klinik_integrasi_ok1) && $information->persetujuan_klinik_integrasi_ok1 === "on") checked="checked" @endif
-                />
-                <span class="form-check-sign">OK1</span>
-              </label>
-              <label class="form-check-label float-left col-12 row">
-                <input
-                  @if(Auth()->user()->tipe == 'Mahasiswa')
-                  disabled="disabled"
-                  @endif
-                  type="checkbox"
-                  id="persetujuan_klinik_integrasi_ok2"
-                  name="persetujuan_klinik_integrasi_ok2"
-                  class="form-check-input" data-parsley-errors-messages-disabled
-                  @if(isset($information->persetujuan_klinik_integrasi_ok2) && $information->persetujuan_klinik_integrasi_ok2 === "on") checked="checked" @endif
-                />
-                <span class="form-check-sign">OK2</span>
-              </label>
-          </div>
-      </div>
-      @endif
-  </div>
-  <div class="col-12">
-      <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $riwayatId }}');"
-          style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
-  </div>
-  <div class="col-12">
-      <div class="dropdown-divider"></div>
-  </div>
-@endif
+            </div>
+            <label class="form-check-label float-left col-12 row">
+              <input
+                @if(Auth()->user()->tipe == 'Mahasiswa')
+                disabled="disabled"
+                @endif
+                type="checkbox"
+                id="persetujuan_klinik_integrasi_ok1"
+                name="persetujuan_klinik_integrasi_ok1"
+                class="form-check-input" data-parsley-errors-messages-disabled
+                @if(isset($information->persetujuan_klinik_integrasi_ok1) && $information->persetujuan_klinik_integrasi_ok1 === "on") checked="checked" @endif
+              />
+              <span class="form-check-sign">OK1</span>
+            </label>
+            <label class="form-check-label float-left col-12 row">
+              <input
+                @if(Auth()->user()->tipe == 'Mahasiswa')
+                disabled="disabled"
+                @endif
+                type="checkbox"
+                id="persetujuan_klinik_integrasi_ok2"
+                name="persetujuan_klinik_integrasi_ok2"
+                class="form-check-input" data-parsley-errors-messages-disabled
+                @if(isset($information->persetujuan_klinik_integrasi_ok2) && $information->persetujuan_klinik_integrasi_ok2 === "on") checked="checked" @endif
+              />
+              <span class="form-check-sign">OK2</span>
+            </label>
+        </div>
+    </div>
+    @endif
+</div>
+<div class="col-12">
+    <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $riwayatId }}');"
+        style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
+</div>
+<div class="col-12">
+    <div class="dropdown-divider"></div>
+</div>
+@push("javascript")
 
 @push('javascript')
   <script>

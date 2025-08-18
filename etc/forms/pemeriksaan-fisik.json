@@ -25,22 +25,10 @@
           "required": true
         },
         {
-          "type": "selects.observation_status",
-          "label": "Status Sistole",
-          "name": "status_sistole",
-          "required": true
-        },
-        {
           "type": "inputs.measurement",
           "label": "Diastole",
           "name": "diastole",
           "unit": "mmHG",
-          "required": true
-        },
-        {
-          "type": "selects.observation_status",
-          "label": "Status Diastole",
-          "name": "status_diastole",
           "required": true
         },
         {
@@ -67,6 +55,33 @@
           "type": "selects.observation_status",
           "label": "Status Pernafasan",
           "name": "status_pernafasan",
+          "required": true
+        },
+
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "sistole",
+          "unit": "mmHG",
+          "required": true
+        },
+        {
+          "type": "selects.observation_status",
+          "label": "Status Sistole",
+          "name": "status_sistole",
+          "required": true
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "required": true
+        },
+        {
+          "type": "selects.observation_status",
+          "label": "Status Diastole",
+          "name": "status_diastole",
           "required": true
         },
         {

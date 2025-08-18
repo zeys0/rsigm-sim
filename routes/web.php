@@ -191,8 +191,6 @@ Route::group(
             }
         );
 
-        Route::get('oralScreening/print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
-
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('/', 'PendaftaranController@index');
@@ -221,6 +219,8 @@ Route::group(
                 Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
             }
         );
+
+        Route::get('oralScreening/print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
