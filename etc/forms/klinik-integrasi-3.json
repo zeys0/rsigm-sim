@@ -42,13 +42,31 @@
         },
         {
           "type": "icd10",
-          "label": "Assesment",
+          "label": "Assesment/Diagnosa",
           "name": "assesment"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosa Primer",
+          "name": "assesment_freetext",
+          "placeholder": "Diagnosa Primer Free Text"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosa Sekunder",
+          "name": "assesment_freetext_2",
+          "placeholder": "Diagnosa Sekunder Free Text"
         },
         {
           "type": "icd9",
           "label": "Planning",
           "name": "planning"
+        },
+        {
+          "type": "textarea",
+          "label": "Planning",
+          "name": "planning_freetext",
+          "placeholder": "Planning Free Text"
         },
         {
           "type": "textarea",
@@ -88,6 +106,12 @@
           "type": "info_clinical_status",
           "label": "info_clinical_status",
           "name": "info_clinical_status"
+        },
+        {
+          "type": "button",
+          "label": "Cetak CPPT",
+          "name": "cppt_klinik_integrasi",
+          "url":"/pdf/cpptKlinikIntegrasi/"
         }
       ]
     ]

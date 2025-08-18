@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Datatables;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
-use DB;
 
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
@@ -84,46 +84,6 @@ class LaporanKeuanganController extends Controller
         ];
         $sheet->getStyle('A11:L' . $row)->applyFromArray($styleArray);
 
-        // $profitRow = 13 + $number;
-        // $initialProfitRow = $profitRow + 1;
-        // $numRow = 1;
-        // $sheet->mergeCells('A' . $profitRow . ':C' . $profitRow);
-        // $sheet->setCellValue('A' . $profitRow, 'Detail per Profit Center');
-        // $sheet->getStyle('A' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
-        // $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('A' . $profitRow . ':C' . $profitRow)->getFont()->setSize(11);
-
-        // $sheet->setCellValue('A' . $initialProfitRow, "No");
-        // $sheet->setCellValue('B' . $initialProfitRow, "Profit Center");
-        // $sheet->setCellValue('C' . $initialProfitRow, "Total");
-        // $sheet->getStyle('A' . $initialProfitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('A' . $initialProfitRow)->getFont()->setSize(11);
-        // $sheet->getStyle('A' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        // $sheet->getStyle('A' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        // $sheet->getStyle('A' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFont()->setSize(11);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        // $sheet->getStyle('B' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        // $sheet->getStyle('B' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFont()->setBold(true);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFont()->setSize(11);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID);
-        // $sheet->getStyle('C' . $initialProfitRow)->getFill()->getStartColor()->setRGB('CCCCCC');
-        // $sheet->getStyle('C' . $initialProfitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        // $profitRow = $initialProfitRow + 1;
-
-        // foreach ($dataPerProfitCenter as $profit) {
-        //     $sheet->setCellValue('A' . $profitRow, $numRow++);
-        //     $sheet->setCellValue('B' . $profitRow, $profit->nama_unit);
-        //     $sheet->getStyle('B' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT);
-        //     $sheet->setCellValue('C' . $profitRow, number_format($profit->total));
-        //     $sheet->getStyle('C' . $profitRow)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
-        //     $profitRow++;
-        // }
-
-        // $sheet->getStyle('A' . $initialProfitRow . ':C' . ($profitRow - 1))->applyFromArray($styleArray);
-
         ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
@@ -189,6 +149,8 @@ class LaporanKeuanganController extends Controller
         $direktur = MasterDirektur::first()->nama;
         $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', true);
 
+        // dd($result);
+
         $tanggal_awal       = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_akhir      = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_sekarang   = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');
@@ -205,9 +167,9 @@ class LaporanKeuanganController extends Controller
             ]
         ];
 
-        $dokter     = '';
+        $dokter = '';
         $periode = '' ;
-        $subTotal   = 0;
+        $subTotal = 0;
         $totalSebelumPPh = 0;
         $PPh = 0;
         $total = 0;
@@ -218,7 +180,6 @@ class LaporanKeuanganController extends Controller
         foreach ($result['data'] as $data) {
 
             if ($dokter == '') {
-
                 $dokter = $data->dokter;
                 $title = explode(" ", $dokter);
                 $periode = substr($data->tanggal, 0, 7);
@@ -462,23 +423,6 @@ class LaporanKeuanganController extends Controller
         $tanggal_awal   = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir  = date('Y-m-d', strtotime($request->tanggal_akhir));
 
-        // $data['data']   =  DB::select(
-        //     "SELECT a.karyawan_id, b.name, c.*, d.nomor_rm, d.nama AS nama_pasien,
-        //     CASE
-        //         WHEN c.log_table='log_igd' THEN (SELECT li.log_pendaftaran_id FROM log_igd li WHERE li.id=c.log_id)
-        //         WHEN c.log_table='log_spesialist' THEN (SELECT ls.log_pendaftaran_id FROM log_spesialis ls WHERE ls.id=c.log_id)
-        //         WHEN c.log_table='log_rawat_inap' THEN (SELECT lri.log_pendaftaran_id FROM log_rawat_inap lri WHERE lri.id=c.log_id)
-        //         ELSE 0
-        //     END AS pendaftaran_id
-        //     FROM log_tindakan_karyawan a
-        //             INNER JOIN users b ON a.karyawan_id=b.id
-        //             INNER JOIN log_tindakan c ON a.log_tindakan_id=c.id
-        //             INNER JOIN pasien d ON c.pasien_id=d.id
-        //     WHERE a.sebagai LIKE 'Dokter%' AND LEFT(c.created_at,10)>='$tanggal_awal' AND
-        //         LEFT(c.created_at,10)<='$tanggal_akhir'
-        //     ORDER BY b.name,c.id,pendaftaran_id;"
-        // );
-
         $filename       = "laporan_keuangan_jasa_medis" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_jasa_medis', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
@@ -691,16 +635,17 @@ class LaporanKeuanganController extends Controller
         $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
         $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         $addFilters = "";
-        $orderBy = "ORDER BY tanggal;";
+        $addFilters2 = "";
+        $orderBy = "ORDER BY tanggal";
         switch ($klinikIntegrasi) {
             case 'Semua':
                 // nothing
                 break;
             case 'Ya':
-                $addFilters .= " AND c.unit='Klinik Integrasi' ";
+                $addFilters .= " AND u2.unit='Klinik Integrasi' ";
                 break;
             case 'Tidak':
-                $addFilters .= " AND c.unit<>'Klinik Integrasi' ";
+                $addFilters .= " AND u2.unit<>'Klinik Integrasi' ";
                 break;
         }
 
@@ -713,12 +658,14 @@ class LaporanKeuanganController extends Controller
         }
 
         if ($jasaMedis == true) {
-            $addFilters .= " AND f.sebagai LIKE 'Dokter%' AND jasa_medis != 0 ";
-            $orderBy = "ORDER BY f.karyawan_id, tanggal;";
+            $addFilters .= " AND lt.jasa_medis > 0 ";
+            $orderBy = "ORDER BY ltk.karyawan_id, tanggal";
+            if ($request->sebagai != 'Semua') {
+                $addFilters2 = " AND ltk.sebagai='$request->sebagai' ";
+            }
 
             // query jasa medis
-            $dataPendapatan = DB::select(
-                "SELECT ltk.id, DATE_FORMAT(ltk.created_at, '%Y-%m-%d') AS tanggal, u.name AS dokter, u2.unit,
+            $queryString = "SELECT ltk.id, DATE_FORMAT(ltk.created_at, '%Y-%m-%d') AS tanggal, u.name AS dokter, u2.unit,
                 p.nomor_rm, p.nama, lt.kode_tindakan, lt.nama_tindakan, lt.jumlah,
                 (ltk.total_jasa_medis - ltk.jasa_medis_rp) as jasa_medis, ltk.jasa_medis_pr, ltk.jasa_medis_rp, ltk.pph_rp,
                 (ltk.total_jasa_medis - ltk.jasa_medis_rp) * lt.jumlah AS total_jasa_medis
@@ -732,62 +679,54 @@ class LaporanKeuanganController extends Controller
                     INNER JOIN users u ON ltk.karyawan_id = u.id
                     INNER JOIN master_unit u2 ON u2.id = b.unit_id
                 WHERE LEFT(ltk.created_at, 10)>='$tanggal_awal' AND LEFT(ltk.created_at, 10)<='$tanggal_akhir'
-                AND ltk.deleted_at IS NULL AND ltk.total_jasa_medis != 0
-                ORDER BY ltk.karyawan_id, tanggal"
-            );
+                    AND ltk.deleted_at IS NULL AND ltk.total_jasa_medis > 0 " . $addFilters . " " . $addFilters2 . "
+                ORDER BY ltk.karyawan_id, tanggal";
+            $dataPendapatan = DB::select($queryString);
         } else {
-            $dataPendapatan = DB::select(
-                "SELECT a.id, DATE_FORMAT(a.created_at, '%Y-%m-%d') AS tanggal, c.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
-                    a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba,
-                    a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp * a.jumlah AS pph_rp,
-                    a.harga_jual, a.tarif, a.tarif_pembulatan, a.jumlah, a.total_tarif, (a.laba - a.diskon_laba_rp) AS laba2,
-                    (a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah AS jasa_medis2, GROUP_CONCAT(lbb.pembayaran_jenis SEPARATOR ', ') as pembayaran_jenis
-                FROM log_tindakan a
-                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
+            $queryString = "SELECT lt.id, DATE_FORMAT(lt.created_at, '%Y-%m-%d') AS tanggal, u2.unit, e.nama AS nama_dep, b.pasien_type, d.nomor_rm, d.nama, f.karyawan_id, g.name AS dokter, i.name AS dokter2,
+                    lt.kode_tindakan, lt.nama_tindakan, lt.fixed_cost, lt.variable_cost, lt.total_cost, lt.laba,
+                    lt.diskon_laba_pr, lt.diskon_laba_rp, lt.jasa_medis, lt.diskon_jasa_medis_pr, lt.diskon_jasa_medis_rp, lt.pph_pr, lt.pph_rp * lt.jumlah AS pph_rp,
+                    lt.harga_jual, lt.tarif, lt.tarif_pembulatan, lt.jumlah, lt.total_tarif, (lt.laba - lt.diskon_laba_rp) AS laba2,
+                    (lt.jasa_medis - lt.diskon_jasa_medis_rp) * lt.jumlah AS jasa_medis2, GROUP_CONCAT(lbb.pembayaran_jenis SEPARATOR ', ') as pembayaran_jenis
+                FROM log_tindakan lt
+                    JOIN riwayat_pasien rp ON lt.log_pendaftaran_id = rp.log_pendaftaran_id
                         AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
-                    INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
-                        AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
-                    INNER JOIN master_unit c ON b.unit_id = c.id
-                    INNER JOIN master_departemen e ON c.departemen_id = e.id
-                    INNER JOIN pasien d ON a.pasien_id = d.id
+                    INNER JOIN riwayat_pasien b ON lt.log_pendaftaran_id=b.log_pendaftaran_id
+                        AND lt.log_type=b.log_type AND lt.log_table=b.log_table AND lt.log_id=b.log_id
+                    INNER JOIN master_unit u2 ON b.unit_id = u2.id
+                    INNER JOIN master_departemen e ON u2.departemen_id = e.id
+                    INNER JOIN pasien d ON lt.pasien_id = d.id
                     LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
-                        ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
+                        ON lt.id = f.log_tindakan_id
                     LEFT JOIN (log_pendaftaran h INNER JOIN users i ON json_unquote(json_extract(h.information, '$.mahasiswa_id')) = i.id)
-                        ON a.log_pendaftaran_id = h.id
-                    JOIN log_billing_bayar lbb ON lbb.log_pendaftaran_id = a.log_pendaftaran_id
-                WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
-                AND a.deleted_at IS NULL
-                " . $addFilters . " GROUP BY c.unit, d.nomor_rm, a.id, a.created_at, e.nama, b.pasien_type, d.nama, f.karyawan_id, g.name, i.name, a.kode_tindakan, a.nama_tindakan, a.fixed_cost, a.variable_cost, a.total_cost, a.laba, a.diskon_laba_pr, a.diskon_laba_rp, a.jasa_medis, a.diskon_jasa_medis_pr, a.diskon_jasa_medis_rp, a.pph_pr, a.pph_rp, a.jumlah, a.harga_jual, a.tarif, a.tarif_pembulatan, a.total_tarif " . $orderBy
-            );
+                        ON lt.log_pendaftaran_id = h.id
+                    JOIN log_billing_bayar lbb ON lbb.log_pendaftaran_id = lt.log_pendaftaran_id
+                WHERE LEFT(lt.created_at, 10)>='$tanggal_awal' AND LEFT(lt.created_at, 10)<='$tanggal_akhir'
+                AND lt.deleted_at IS NULL
+                " . $addFilters . "
+                GROUP BY u2.unit, d.nomor_rm, lt.id, lt.created_at, e.nama, b.pasien_type, d.nama,
+                    f.karyawan_id, g.name, i.name, lt.kode_tindakan, lt.nama_tindakan, lt.fixed_cost,
+                    lt.variable_cost, lt.total_cost, lt.laba, lt.diskon_laba_pr, lt.diskon_laba_rp,
+                    lt.jasa_medis, lt.diskon_jasa_medis_pr, lt.diskon_jasa_medis_rp, lt.pph_pr,
+                    lt.pph_rp, lt.jumlah, lt.harga_jual, lt.tarif, lt.tarif_pembulatan,
+                    lt.total_tarif " . $orderBy;
+            $dataPendapatan = DB::select($queryString);
         }
 
         if ($type == 'datatable') {
-            $dataPendapatanSummary = DB::select(
-                "SELECT COUNT(a.kode_tindakan) AS sum_tindakan, SUM(a.fixed_cost) AS sum_fixed_cost,
-                    SUM(a.variable_cost) AS sum_variable_cost, SUM(a.total_cost) AS sum_total_cost,
-                    SUM(a.laba) AS sum_laba, SUM(a.diskon_laba_rp) AS sum_diskon_laba_rp,
-                    SUM(a.jasa_medis) AS sum_jasa_medis, SUM(a.diskon_jasa_medis_rp) AS sum_diskon_jasa_medis,
-                    SUM(a.harga_jual) AS sum_harga_jual, SUM(a.tarif) AS sum_tarif,
-                    SUM(a.tarif_pembulatan) AS sum_tarif_pembulatan,
-                    SUM(a.jumlah) AS sum_jumlah,
-                    SUM(a.total_tarif) AS sum_total_tarif,
-                    SUM(a.laba - a.diskon_laba_rp) AS sum_laba2,
-                    SUM(a.jasa_medis - a.diskon_jasa_medis_rp) AS sum_jasa_medis2,
-                    SUM((a.jasa_medis - a.diskon_jasa_medis_rp) * a.jumlah) AS sum_total_jasa_medis
-                FROM log_tindakan a
-                    JOIN riwayat_pasien rp ON a.log_pendaftaran_id = rp.log_pendaftaran_id
-                        AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
-                    INNER JOIN riwayat_pasien b ON a.log_pendaftaran_id=b.log_pendaftaran_id
-                        AND a.log_type=b.log_type AND a.log_table=b.log_table AND a.log_id=b.log_id
-                    INNER JOIN master_unit c ON b.unit_id = c.id
-                    INNER JOIN master_departemen e ON c.departemen_id = e.id
-                    INNER JOIN pasien d ON a.pasien_id = d.id
-                    LEFT JOIN (log_tindakan_karyawan f INNER JOIN users g ON f.karyawan_id = g.id)
-                        ON a.id = f.log_tindakan_id AND f.sebagai LIKE 'Dokter%'
-                WHERE LEFT(a.created_at, 10)>='$tanggal_awal' AND LEFT(a.created_at, 10)<='$tanggal_akhir'
-                AND a.deleted_at IS NULL
-                " . $addFilters . ";"
-            );
+            if ($jasaMedis == true) {
+                $querySummary = "SELECT
+                                    SUM(tabel.jumlah) AS sum_jumlah,
+                                    SUM(tabel.total_jasa_medis) AS sum_total_jasa_medis
+                                FROM($queryString) tabel";
+                $dataPendapatanSummary = DB::select($querySummary);
+            } else {
+                $querySummary = "SELECT
+                                    SUM(tabel.jumlah) AS sum_jumlah,
+                                    SUM(tabel.total_tarif) AS sum_total_tarif
+                                FROM($queryString) tabel";
+                $dataPendapatanSummary = DB::select($querySummary);
+            }
         }
 
         $result = array(

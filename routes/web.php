@@ -34,6 +34,13 @@ Route::prefix('wilayah')->group(
     }
 );
 
+
+Route::prefix('password')->group(
+    function () {
+        Route::post('reset_password_proses', 'UserController@resetPasswordProses');
+    }
+);
+
 Route::get('ketersediaan_ruangan', 'ApiPublicController@ketersediaanRuangan');
 Route::get('layanan_rawat_inap', 'ApiPublicController@fotoRuanganRawatInap');
 
@@ -151,6 +158,7 @@ Route::group(
             function () {
                 Route::get('countData', 'DashboardController@headerCount');
                 Route::post('countPengunjung', 'DashboardController@pengunjungHarian');
+                Route::post('count10PenyakitBesar', 'DashboardController@sepuluhPenyakitBesar');
             }
         );
 
@@ -185,12 +193,40 @@ Route::group(
 
         Route::get('oralScreening/print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
 
+        Route::prefix('pendaftaran')->group(
+            function () {
+                Route::get('/', 'PendaftaranController@index');
+                Route::get('print/excel', 'PendaftaranController@pendaftaranPrintExcel');
+                Route::get('form', 'PendaftaranController@formPendaftaran');
+                Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
+                Route::post('create', 'PendaftaranController@createPendaftaranPasien');
+                Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
+                Route::get('checkKtp', 'PendaftaranController@validasiKtp');
+                Route::get('checkSim', 'PendaftaranController@validasiSim');
+                Route::get('checkPassport', 'PendaftaranController@validasiPassport');
+                Route::get('checkKtpLuar', 'PendaftaranController@validasiKtpLuar');
+                Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
+                Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
+                Route::get('cetakformulirRadiologi/{id}', 'PendaftaranController@pdfFormulirRadiologi');
+                Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
+                Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
+                Route::get('cetaknorm/{id}/{temp?}', 'PasienController@cetakNoRM');
+                Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
+                Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
+                Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
+                Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
+                Route::post('billing/update', 'BillingController@saveBillingData');
+                Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
+                Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
+                Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
+            }
+        );
+
         Route::group(
             ['middleware' => 'aksesmenu'],
             function () {
 
                 Route::get('home', 'HomeController@index');
-                Route::get('testForm', 'PendaftaranController@testForm');
 
                 Route::prefix('satusehat')->group(
                     function () {
@@ -217,7 +253,6 @@ Route::group(
 
                 Route::prefix('admin')->group(
                     function () {
-
                         Route::prefix('users')->group(
                             function () {
                                 Route::get('/', 'UsersController@index');
@@ -490,6 +525,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('agama')->group(
+                            function () {
+                                Route::get('/', 'MasterAgamaController@index');
+                                Route::post('store', 'MasterAgamaController@store');
+                                Route::delete('delete', 'MasterAgamaController@delete');
+                                Route::post('data', 'MasterAgamaController@data');
+                                Route::put('update/{id}', 'MasterAgamaController@update');
+                            }
+                        );
+
                         Route::prefix('icd9')->group(
                             function () {
                                 Route::get('/', 'ICD9Controller@index');
@@ -543,35 +588,6 @@ Route::group(
                     function () {
                         Route::get('/', 'BillingController@billingAdmin');
                         Route::get('/{id}', 'PendaftaranController@detailKunjunganPasien');
-                    }
-                );
-
-                Route::prefix('pendaftaran')->group(
-                    function () {
-                        Route::get('/', 'PendaftaranController@index');
-                        Route::get('print/excel', 'PendaftaranController@pendaftaranPrintExcel');
-                        Route::get('form', 'PendaftaranController@formPendaftaran');
-                        Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
-                        Route::post('create', 'PendaftaranController@createPendaftaranPasien');
-                        Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
-                        Route::get('checkKtp', 'PendaftaranController@validasiKtp');
-                        Route::get('checkSim', 'PendaftaranController@validasiSim');
-                        Route::get('checkPassport', 'PendaftaranController@validasiPassport');
-                        Route::get('checkKtpLuar', 'PendaftaranController@validasiKtpLuar');
-                        Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
-                        Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
-                        Route::get('cetakformulirRadiologi/{id}', 'PendaftaranController@pdfFormulirRadiologi');
-                        Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
-                        Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
-                        Route::get('cetaknorm/{id}/{temp?}', 'PasienController@cetakNoRM');
-                        Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
-                        Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
-                        Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
-                        Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
-                        Route::post('billing/update', 'BillingController@saveBillingData');
-                        Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
-                        Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
-                        Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
                     }
                 );
 
@@ -680,6 +696,21 @@ Route::group(
                         );
                     }
                 );
+
+                Route::prefix('morbiditas')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@index');
+                        Route::post('datatable', 'MorbiditasController@datatable');
+                        Route::get('exportExcel', 'MorbiditasController@exportExcel');
+                    }
+                );
+
+                Route::prefix('/rincianRanap')->group(
+                    function () {
+                        Route::get('', 'MorbiditasController@rawatInap');
+                        Route::post('data', 'MorbiditasController@dataRawatInap');
+                    }
+                );
             }
         );
 
@@ -751,6 +782,17 @@ Route::group(
                 Route::get('printPDFpengantar', 'RujukanEksternalController@printPDFpengantar');
                 Route::get('add/{id}', 'RujukanEksternalController@show');
                 Route::get('{id}/edit', 'RujukanEksternalController@edit');
+            }
+        );
+
+        Route::prefix('rujukanInternal')->group(
+            function () {
+                Route::post('create', 'RujukanInternalController@create');
+                Route::get('printPdf', 'RujukanInternalController@printPdf');
+                Route::get('previewDari/{id}', 'RujukanInternalController@showDari');
+                Route::get('previewTujuan/{id}', 'RujukanInternalController@showTujuan');
+                Route::post('update', 'RujukanInternalController@update');
+                Route::post('updateDari', 'RujukanInternalController@updateDari');
             }
         );
 
@@ -1041,6 +1083,13 @@ Route::group(
         Route::prefix('i-care')->group(
             function () {
                     Route::get('/FKRTL-url', 'ICareController@getBPJSUrl');
+            }
+        );
+
+        Route::prefix('pdf')->group(
+            function () {
+                Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
+                Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
             }
         );
 

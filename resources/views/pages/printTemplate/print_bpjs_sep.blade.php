@@ -9,9 +9,9 @@
     padding-left: 5px;
   }
 </style>
-<page backbottom="7mm" backtop="20mm" backleft="10mm">
+<page backbottom="5mm" backtop="20mm" backleft="5mm">
   <page_header>
-    <table cellpadding="0" cellspacing="0" style="margin-left: 10mm; margin-top: 5mm;">
+    <table cellpadding="0" cellspacing="0" style="margin-left: 5mm; margin-top: 5mm;">
       <tr>
         <td style="width: 150px; ">
           <img src="assets/img/logo_rsi.png" style="width: 150px; margin-bottom: 10px;">
@@ -162,79 +162,12 @@
     Cetakan ke 1 {{ Carbon\Carbon::now('Asia/Jakarta')->format('d-m-Y H:i:s') }} wib
   </div>
 
-  <table border="1" cellpadding="0" cellspacing="0" style="margin-top: 100px;">
-    <tr>
-      <th colspan="2" class="col-head" style="width: 500px;">RESUME PEMERIKSAAN</th>
-      <th class="col-head" style="width: 200px;">ICD CODE</th>
-    </tr>
-    <tr>
-      <td colspan="2" class="col-body" style="width: 200px;">Anamnesa : <br>
-        {!! isset($anamnesa) ? $anamnesa : '' !!}
-      </td>
-      <td style="width: 200px;">&nbsp;</td>
-    </tr>
-    <tr>
-      <td colspan="2" class="col-body" style="width: 200px;">
-        Pemeriksaan Fisik & : <br>
-        Penunjang serta <br>
-        Rangkuman <br>
-        Hasilnya <br>
-        {!! isset($fisik) ? $fisik : '' !!}
-      </td>
-      <td>&nbsp; {!! isset($fisik) ? $fisik : '' !!}</td>
-    </tr>
-    <tr>
-      <td class="col-body" style="width: 300px; border-right: 0px solid #FFFFFF;">
-        Diagnosa Primer : <br>
-        {!! isset($primer_name) ? $primer_name : '' !!}
-      </td>
-      <td style="width: 150px; border-left: 0px solid #FFFFFF; vertical-align: top;">
-        <input type="radio" name="case" /><span>Kasus Baru</span> <br>
-        <input type="radio" name="case" /><span>Kasus Lama</span>
-      </td>
-      <td>&nbsp;{!! isset($primer_code) ? $primer_code : '' !!}</td>
-    </tr>
-    <tr>
-      <td colspan="2" class="col-body" style="width: 300px;border-right: 0px solid #FFFFFF;">
-        Diagnosa Sekunder :
-      </td>
-      <td>&nbsp; {{ isset($sekunder) ? $sekunder : '' }}</td>
-    </tr>
-    <tr>
-      <td colspan="2" class="col-body">
-        Terapi/Tindakan :<br>
-        {!! isset($terapi_name) ? $terapi_name : '' !!}
-      </td>
-      <td style="width: 200px;">&nbsp; {!! isset($terapi_code) ? $terapi_code : '' !!}</td>
-    </tr>
-    <tr>
-      <td class="col-body" style="width: 300px;">
-        Anjuran
-      </td>
-      <td style="width: 150px; text-align: center;">
-        Pasien/Keluarga Pasien
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        (...................................)
-      </td>
-      <td style="text-align: center;">
-        Semarang, .................. /20.....
-        <br>
-        DPJP
-        <br>
-        <br>
-        <br>
-        <br>
-        (...................................)
-      </td>
-    </tr>
-  </table>
-  <div style="font-size: 12px; margin-top: 5px;">
-    Catatan: Mohon Kolom Diagnosa dan Anamnesa diisi lengkap dan terperinci <br>
-    *hijau=arsip <br>
-    *putih=pasien
-  </div>
+  @include(
+    'pdf.resume_pemeriksaan',
+    [
+      'data' => $pendaftaran ?? [],
+      'tanggal' => $tglSep ?? $pendaftaran->datetime,
+      'dpjp' => $dpjp['nmDPJP'] ?? ($pendaftaran->log_spesialis->first()->dokter != null ?  $pendaftaran->log_spesialis->first()->dokter->name : '~')
+    ]
+  )
 </page>

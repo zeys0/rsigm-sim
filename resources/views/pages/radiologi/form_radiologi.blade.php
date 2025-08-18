@@ -1,31 +1,58 @@
-@component('components.base_form_kunjungan', ['title' => 'Radiologi', 'riwayatPasien' => $riwayatPasien, 'data'=>$data])
-<form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('radiologi/update') }}"
-    enctype="multipart/form-data">
+@component(
+  'components.base_form_kunjungan',
+  [
+    'title' => 'Radiologi',
+    'riwayatPasien' => $riwayatPasien,
+    'data' => $data
+  ]
+)
+  <form id="form-{{$riwayatPasien->id}}" method="POST" action="{{ url('radiologi/update') }}" enctype="multipart/form-data">
     {{ csrf_field() }} {{ method_field('POST') }}
     <input type="hidden" id="radiologi_id" name="radiologi_id" value="{{ $data['id'] }}" />
 
-    @include('components.forms.tab', ['form' => $form, 'data' => $data])
-    @if($data['status'] !== 'Done')
-    @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
-    <!-- $finalisasi['data'] = 'belum diisi' -->
-    @include('components.forms.action', [
-    'riwayatId' => $riwayatPasien->id,
-    'unit' => 'Radiologi',
-    'pasienName' => $data['pasien']['nama'],
-    'dokterName' => $finalisasi['data'],
-    ])
-    @else
-    @include('components.forms.action', [
-    'riwayatId' => $riwayatPasien->id,
-    'unit' => 'Radiologi',
-    'pasienName' => $data['pasien']['nama'],
-    'dokterName' => $finalisasi->dokter->nama,
-    ])
-    @endif
-    @endif
-</form>
+    @include(
+      'components.forms.tab',
+      [
+        'form' => $form,
+        'data' => $data
+      ]
+    )
 
-<div class="col-md-12 col-12">
+    @if($data['status'] !== 'Done')
+      @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)
+        @include('components.forms.action',
+          [
+            'riwayatId' => $riwayatPasien->id,
+            'unit' => 'Radiologi',
+            'pasienName' => $data['pasien']['nama'],
+            'dokterName' => $finalisasi['data'],
+          ]
+        )
+      @else
+        @include('components.forms.action',
+          [
+            'riwayatId' => $riwayatPasien->id,
+            'unit' => 'Radiologi',
+            'pasienName' => $data['pasien']['nama'],
+            'dokterName' => $finalisasi->dokter->nama ?? '',
+          ]
+        )
+      @endif
+    @else
+      @if(Auth::user()->users_groups_id == 1)
+        @include('components.forms.reactive',
+          [
+            'riwayatId' => $riwayatPasien->id,
+            'unit' => 'Radiologi',
+            'pasienName' => $data['pasien']['nama'],
+            'dokterName' => $finalisasi->dokter->nama ?? '',
+          ]
+        )
+      @endif
+    @endif
+  </form>
+
+  <div class="col-md-12 col-12">
     <div class="dropdown-divider"></div>
     <div class="row">
         <div class="col-md-6 col-12">
@@ -35,7 +62,7 @@
                     <tr>
                         <td>Poli/Unit</td>
                         <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->log_type }}</td>
+                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->master_unit->unit }}</td>
                     </tr>
                     <tr>
                         <td>Keterangan</td>

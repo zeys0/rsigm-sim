@@ -12,6 +12,7 @@ use App\MasterDokterEksternal;
 use App\MasterInstalasi;
 use App\MasterPasienLuar;
 use App\MasterRas;
+use App\MasterAgama;
 use App\MasterUnit;
 use App\Pasien;
 use App\PasienPekerjaan;
@@ -74,8 +75,9 @@ class PasienController extends Controller
         $pendidikanList = PasienPendidikan::get();
         $pekerjaanList = PasienPekerjaan::get();
         $rasList = MasterRas::get();
+        $agamaList = MasterAgama::get();
 
-        return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien', 'rasList'));
+        return view('pages.pasien.editPasien', compact('instalasi', 'unit', 'teknikRadiologiList', 'pendidikanList', 'pekerjaanList', 'pasien', 'rasList','agamaList'));
     }
 
     public function update(Request $request, $id)

@@ -1,8 +1,9 @@
 @component(
   'components.forms.base',
   [
-    'label'  => $label,
-    'style'   => $style,
+    'label' => $label,
+    'style' => $style,
+    'formClass' => $formClass ?? '',
     'required'=> isset($required) && $required ? 'required' : ''
   ]
 )
@@ -17,4 +18,7 @@
     {{ isset($required) && $required ? 'required' : '' }}
     data-parsley-errors-messages-disabled
   />
+  @if($info != null)
+    <span>{!! $info !!}</span>
+  @endif
 @endcomponent

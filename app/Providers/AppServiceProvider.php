@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\MasterTarif;
-use App\MasterTindakan;
 use App\Repositories\SidebarAuthRepository;
 use App\Repositories\KaryawanRepository;
 use App\Repositories\MahasiswaRepository;
@@ -16,9 +15,11 @@ use Illuminate\Support\ServiceProvider;
 use App\Services\MasterDataService;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 use App\PasienJenis;
-use App\Repositories\IcdRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,13 +40,21 @@ class AppServiceProvider extends ServiceProvider
         MasterDataRepository $masterDataRepository,
         MasterObatRepository $masterObatRepository,
         MasterJenisTarifRepository $masterJenisTarifRepository,
-        SidebarAuthRepository $sidebarAuthRepository,
-        IcdRepository $icdRepository
+        SidebarAuthRepository $sidebarAuthRepository
     ) {
         if(env('FORCE_HTTPS', true)==true) {
             // URL::forceScheme('https');
             $this->app['request']->server->set('HTTPS', true);
         }
+
+        DB::listen(function ($query) {
+            if ($query->time>100) {
+                Log::channel('logDB')->info($query->time . ' milliseconds', [
+                    "latency" => $query->time,
+                    "query" => $query->sql
+                ]);
+            }
+        });
 
         View::composer(
             'components.forms.selects.dokter',
@@ -188,20 +197,21 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(
             'components.admin.sidebar',
-            function ($view) use ($sidebarAuthRepository) {
-                $view->with('userMenuList',  $sidebarAuthRepository->getUsersMenu(Auth::id()));
+            function ($view) {
+                $view->with('userMenuList', Session::get('sidebarMenu'));
             }
         );
 
-        View::composer(
-            'components.admin.sidebar',
-            function ($view) use ($sidebarAuthRepository) {
-                foreach ($view->getData()['userMenuList'] as $users_menu_id) {
-                    $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
-                }
-                $view->with('userSubMenuList', $dataUserMenuId);
-            }
-        );
+        // View::composer(
+        //     'components.admin.sidebar',
+        //     function ($view) use ($sidebarAuthRepository) {
+        //         foreach ($view->getData()['userMenuList'] as $users_menu_id) {
+        //             Log::channel('logDB')->info('Before Rendering Sidebar Sub Menu');
+        //             $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
+        //         }
+        //         $view->with('userSubMenuList', $dataUserMenuId);
+        //     }
+        // );
 
         View::composer(
             'components.forms.selects.obat',
@@ -248,9 +258,6 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.tindakan.form_tindakan_lab_dental_rujukan',
             function ($view) {
-                // $listTindakan = MasterTindakan::whereHas('masterTarif', function($masterTarif) {
-                //     $masterTarif->where('lab_cost', '>', 0);
-                // })
                 $listTindakan = MasterTarif::where('lab_cost', '>', 0)->get();
                 $view->with('listTindakan', $listTindakan);
             }

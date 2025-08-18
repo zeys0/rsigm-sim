@@ -25,7 +25,7 @@ class RiwayatPasienController extends Controller
                 'action',
                 function ($data) {
                     return  '<a class="btn m-btn m-btn--hover-brand m-btn--icon'.
-                        'm-btn--icon-only m-btn--pill btn-sm" data-kode="'.$data->id.'">
+                                'm-btn--icon-only m-btn--pill btn-sm" data-kode="'.$data->id.'">
                                 <i class="fa fa-pencil-alt"></i>
                             </a>';
                 }
@@ -36,17 +36,8 @@ class RiwayatPasienController extends Controller
 
     public function getRiwayatPelayanan(Request $request)
     {
-        $datas = LogPendaftaran::where('pasien_id',$request->pasien_id)->with(['masterUnit'])->latest()->get();
-        foreach($datas as $data){
-            if($data->masterUnit->unit == LogType::KLINIK_INTEGRASI){
-                $data = LogKlinikIntegrasi::where('pasien_id',$request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
-            }else{
-                $data = LogSpesialis::where("pasien_id", $request->pasien_id)->with(['unit', 'tindakan'])->latest()->get();
-            }
-        }
-
+        $data = LogPendaftaran::where('pasien_id', $request->pasien_id)->latest()->get();
         return Datatables::of($data)
-
             ->addColumn(
                 'tanggal',
                 function ($data) {
@@ -56,21 +47,21 @@ class RiwayatPasienController extends Controller
             ->addColumn(
                 'subjective',
                 function ($data) {
-                    $info = json_decode($data->information);
+                    $info = json_decode($data->logDetail->information);
                     return (isset($info->subjective)) ? implode("<br>", explode("\r\n", $info->subjective)) : 'Belum ada data';
                 }
             )
             ->addColumn(
                 'objective',
                 function ($data) {
-                    $info = json_decode($data->information);
+                    $info = json_decode($data->logDetail->information);
                     return (isset($info->objective)) ? implode("<br>", explode("\r\n", $info->objective)) : 'Belum ada data';
                 }
             )
             ->addColumn(
                 'keterangan',
                 function ($data) {
-                    $info = json_decode($data->information);
+                    $info = json_decode($data->logDetail->information);
                     return (isset($info->keterangan)) ? implode("<br>", explode("\r\n", $info->keterangan)) : 'Belum ada data';
                 }
             )
@@ -78,7 +69,7 @@ class RiwayatPasienController extends Controller
                 'assesment',
                 function ($data) {
                     $result = '';
-                    foreach ($data->pendaftaran->icd10 as $icd10){
+                    foreach ($data->icd10 as $icd10){
                         $result .= $icd10->kode_icd10 . ' - ' . $icd10->nama_icd10 . '<br>';
                     }
 
@@ -89,7 +80,7 @@ class RiwayatPasienController extends Controller
                 'planning',
                 function ($data) {
                     $result = '';
-                    foreach ($data->pendaftaran->icd9 as $icd9){
+                    foreach ($data->icd9 as $icd9){
                         $result .= $icd9->kode_icd9 . ' - ' . $icd9->nama_icd9 . '<br>';
                     }
 
@@ -99,17 +90,32 @@ class RiwayatPasienController extends Controller
             ->addColumn(
                 'unit',
                 function ($data) {
-                    return $data->unit->unit;
+                    return $data->masterUnit->unit;
                 }
             )
             ->addColumn(
                 'radiologi',
                 function ($data) {
-                    $result = 'Tidak';
-                    foreach($data->pendaftaran->riwayat_pasien as $radiologi){
-                        if($radiologi->log_type == 'Radiologi'){
-                            $result = 'Ya';
+                    $result = '';
+                    foreach($data->log_radiologi as $radiologi) {
+                        foreach($radiologi->radiologiImages as $image) {
+                            $result .= '<button onclick="window.open(\'' . asset('images/radiologi/full/full-' . $image->image) . '\')" type="button" class="btn btn-grey btn-xs"><i class="fa fa-image"></i></button>';
                         }
+                    }
+
+                    return $result;
+                }
+            )
+            ->addColumn(
+                'resep',
+                function ($data) {
+                    $result = '';
+                    if (isset($data->logResep->resep_detail)) {
+                        $result .= '<ul>';
+                        foreach ($data->logResep->resep_detail as $resepDetail){
+                            $result .= '<li>' . $resepDetail->nama_obat . '</li>';
+                        }
+                        $result .= '</ul>';
                     }
 
                     return $result;
@@ -118,11 +124,11 @@ class RiwayatPasienController extends Controller
             ->addColumn(
                 'action',
                 function ($data) {
-                    return "<a href='". url('pendaftaran', $data->log_pendaftaran_id) ."' class='btn btn-info btn-xs' target='_blank'><i class='fas fa-search'></i></a>";
+                    return "<a href='". url('pendaftaran/' . $data->id) ."' class='btn btn-info btn-xs' target='_blank'><i class='fas fa-search'></i></a>";
                 }
             )
             ->addIndexColumn()
-            ->rawColumns(['action', 'assesment', 'planning','objective','radiologi'])
+            ->rawColumns(['action', 'assesment', 'planning', 'objective', 'radiologi', 'resep'])
             ->make(true);
     }
 }

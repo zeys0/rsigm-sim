@@ -10,14 +10,12 @@ use App\Services\BpjsVclaimService;
 
 use App\Pasien;
 use App\BpjsSep;
-use App\LogKlinikIntegrasi;
 use App\LogPendaftaran;
-use App\LogRekamMedis;
-use App\LogSpesialis;
-use App\Models\LogType;
+
 use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
-use Symfony\Component\VarDumper\Cloner\Data;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\PdfController;
 
 class BpjsVclaimController extends Controller
 {
@@ -35,7 +33,7 @@ class BpjsVclaimController extends Controller
         $getRujukan = $this->requestGetBpjs('Rujukan/' . $param);
         $checkPasien = null;
         if ($getRujukan['code']=="200") {
-            $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);
+            $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik'], 'pasien');
             $response   = array(
                 'status'    => true,
                 'message'   => $getRujukan['message'],
@@ -48,7 +46,7 @@ class BpjsVclaimController extends Controller
         } else {
             $getRujukan = $this->requestGetBpjs('Rujukan/RS/' . $param);
             if ($getRujukan['code']=="200") {
-                $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik']);
+                $checkPasien = $this->checkPasienByNik($getRujukan['data']['rujukan']['peserta']['nik'], 'pasien');
                 $response   = array(
                     'status'    => true,
                     'message'   => $getRujukan['message'],
@@ -74,7 +72,7 @@ class BpjsVclaimController extends Controller
                 } else {
                     $getNik = $this->requestGetBpjs('Peserta/nik/' . $param . '/tglSEP/' . date('Y-m-d'));
                     if ($getNik['code']=="200") {
-                        $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik']);
+                        $checkPasien = $this->checkPasienByNik($getNik['data']['peserta']['nik'], 'pasien');
                         $response   = array(
                             'status'    => true,
                             'message'   => $getNik['message'],
@@ -87,7 +85,7 @@ class BpjsVclaimController extends Controller
                     } else {
                         $getSpri = $this->requestGetBpjs('RencanaKontrol/noSuratKontrol/' . $param);
                         if ($getSpri['code']=="200") {
-                            // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik']);
+                            // $checkPasien = $this->checkPasienByNik($getSpri['data']['peserta']['nik'], 'pasien');
                             $response   = array(
                                 'status'    => true,
                                 'message'   => $getSpri['message'],
@@ -432,17 +430,10 @@ class BpjsVclaimController extends Controller
         return response()->json($response);
     }
 
-    public function printSep($param)
+    public function printSep($param, PdfController $pdfController)
     {
         $rujukan = null;
         $sep = $this->requestGetBpjs('SEP/' . $param);
-        $dataPendaftaran = LogPendaftaran::where('noSep',$param)->first();
-        if($dataPendaftaran != null){
-            $dataSpesialis = LogSpesialis::where("log_pendaftaran_id", $dataPendaftaran->id)->first();
-            $dataRekamMedis = LogRekamMedis::where("log_pendaftaran_id", $dataPendaftaran->id)
-                ->where('tipe', 'Pemeriksaan Fisik')
-                ->first();
-        }
         if ($sep['code'] == '200') {
             $data = $sep['data'];
             $data['rujukan'] = $rujukan;
@@ -484,9 +475,20 @@ class BpjsVclaimController extends Controller
                     $data['terapi_name'] = isset($icd9_code) ? $icd9_nama . "<br>\n" : '';
                 }
             }
-            $filename = "sep_" . $data['noSep'] . ".pdf";
-            $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
-            $html2pdf       = new Html2Pdf('P', 'F4', 'en');
+
+            $dataPendaftaran = LogPendaftaran::where('noSep', $param)->first();
+            if ($dataPendaftaran != null){
+                $data['pendaftaran'] = $dataPendaftaran;
+                $data['pendaftaranDetail'] = json_decode($data['pendaftaran']->information);
+                $data['pendaftaran']->printedBy = Auth::user()->name;
+                $data['pendaftaran']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+                $data['pendaftaran']->informationDsc = json_decode($data['pendaftaran']->log_spesialis[0]->information);
+                $data['pendaftaran']->pemeriksaanFisik = $pdfController->getPemeriksaanFisik($data['pendaftaran']);
+            }
+
+            $filename   = "sep_" . $data['noSep'] . ".pdf";
+            $content    = view('pages.printTemplate.print_bpjs_sep', $data)->render();
+            $html2pdf   = new Html2Pdf('P', 'F4', 'en');
             // ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
@@ -550,9 +552,12 @@ class BpjsVclaimController extends Controller
         return response()->json($response);
     }
 
-    public function checkPasienByNik($nik)
+    public function checkPasienByNik($nik, $jenisPasien = null)
     {
         $dataPasien = Pasien::where('ktp', $nik)
+            ->when($jenisPasien != null, function($query) use ($jenisPasien) {
+                $query->where('pasien_type', $jenisPasien);
+            })
             ->with(['ras', 'pasien_jenis', 'pasien_pendidikan', 'pasien_pekerjaan'])
             ->first();
         return $dataPasien;

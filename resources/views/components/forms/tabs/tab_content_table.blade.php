@@ -71,7 +71,7 @@
         'log_type'        => $riwayatPasien->log_type,
         'riwayatId'       => $riwayatPasien->id,
         'master_tarif_id' => $riwayatPasien->master_unit->tarif_jenis_id,
-        'status'          => $status,
+        'status'          => $riwayatPasien->log_status,
         'data'            => $data,
         'information'     => json_decode($data['information'])
       ]
