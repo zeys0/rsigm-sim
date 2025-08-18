@@ -406,7 +406,7 @@ class MasterPrintLaporanController extends Controller
 
         $content        = view('pages.printTemplate.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A3', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
@@ -588,7 +588,7 @@ class MasterPrintLaporanController extends Controller
             $number++;
         }
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -659,7 +659,7 @@ class MasterPrintLaporanController extends Controller
             $number++;
         }
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -721,7 +721,7 @@ class MasterPrintLaporanController extends Controller
             $number++;
         }
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -852,7 +852,7 @@ class MasterPrintLaporanController extends Controller
         $sheet->getStyle('F' . $lastRow)->applyFromArray($setStyle);
         $sheet->getStyle('G' . $lastRow)->applyFromArray($setStyle);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -962,7 +962,7 @@ class MasterPrintLaporanController extends Controller
         $sheet->getStyle('F' . $lastRow)->applyFromArray($setStyle);
         $sheet->getStyle('G' . $lastRow)->applyFromArray($setStyle);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
