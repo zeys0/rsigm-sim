@@ -1,17 +1,4 @@
-<div class="col-md-12 mb-3">
-    <h3>Riwayat pelayanan</h3>
-    @if(auth()->user()->kode_dokter_bpjs != null AND ( $data->noKartu != null OR $data->pasien->no_bpjs != null ))
-    <div style="display: flex;">
-      <button id="btn-icare" class="btn btn-success" data-nama-pasien="{{ $data->pasien->nama }}" data-no-kartu="{{ $data->noKartu ?? $data->pasien->no_bpjs }}" data-id="{{ $data->noSep }}" onclick="openIcare(this);">
-        icare
-      </button>
-      <div style="margin-left: 10px;">
-        Riwayat pelayanan pasien yang dilakukan<br>Faskes lain yang bekerjasama dengan BPJS
-      </div>
-    </div>
-    @endif
-</div>
-<div class="col-md-12">
+<div class="col-md-12 table-responsive mb-4 mt-4">
   <table class="table table-bordered table-striped" id="riwayatdatatable" style="width: 100%;">
     <thead>
       <th>No</th>
