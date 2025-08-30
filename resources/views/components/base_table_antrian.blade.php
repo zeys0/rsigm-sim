@@ -1,7 +1,6 @@
 @extends('layouts.master')
 
 @section('css')
-<!-- code css here -->
 <style>
     .nav-pills.nav-secondary .nav-link.active {
         background: #28a745;
@@ -14,11 +13,8 @@
     }
 
     .form-inline label {
-        display: -ms-flexbox;
         display: flex;
-        -ms-flex-align: center;
         align-items: flex-start;
-        -ms-flex-pack: center;
         justify-content: left;
         margin-bottom: 0;
         vertical-align: top;
@@ -37,7 +33,6 @@
             max-width: 1100px !important;
         }
     }
-
 </style>
 @endsection
 
@@ -59,6 +54,7 @@
         {{ session('info') }}
     </div>
     @endif
+
     <div class="row mt--2">
         <div class="col-md-12">
             <div class="card full-height">
@@ -66,6 +62,42 @@
                     <div class="table-responsive">
                         <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
+                                <!-- Baris filter tanggal -->
+                                <tr>
+                                    @php
+                                        // Hitung jumlah kolom tabel
+                                        $totalKolom = 7 + (isset($columns) ? count($columns) : 0);
+                                    @endphp
+                                    <th colspan="{{ $totalKolom }}">
+                                        <div class="d-flex justify-content-start align-items-start flex-wrap">
+                                            <div style="width: 160px; margin: 0px 5px;">
+                                                <div class="form-group mb-0">
+                                                    <label for="tanggal_awal">Tanggal Awal</label>
+                                                    <input type="text" class="form-control tanggal form-control-sm"
+                                                        name="tanggal_awal" id="tanggal_awal"
+                                                        value="{{ date('d-m-Y') }}">
+                                                </div>
+                                            </div>
+                                            <div style="width: 160px; margin: 0px 5px;">
+                                                <div class="form-group mb-0">
+                                                    <label for="tanggal_akhir">Tanggal Akhir</label>
+                                                    <input type="text" class="form-control tanggal form-control-sm"
+                                                        name="tanggal_akhir" id="tanggal_akhir"
+                                                        value="{{ date('d-m-Y') }}">
+                                                </div>
+                                            </div>
+                                            <div class="form-group mb-0" style="margin-left: 5px; margin-top:22px;">
+                                                <button type="button" id="filter_button"
+                                                    class="btn btn-success btn-sm">Filter</button>
+                                            </div>
+                                            <div class="form-group mb-0" style="margin-left: 5px; margin-top:22px;">
+                                                <button type="button" id="reset_button"
+                                                    class="btn btn-secondary btn-sm">Reset</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                </tr>
+                                <!-- Baris header tabel -->
                                 <tr>
                                     <th style="text-align: center; vertical-align: middle;">No</th>
                                     <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
@@ -74,11 +106,12 @@
                                     <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                     <th style="text-align: center; vertical-align: middle;">Kelamin</th>
                                     @if(@isset($columns))
-                                    @foreach($columns as $column)
-                                    <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
-                                    @endforeach
+                                        @foreach($columns as $column)
+                                            <th style="text-align: center; vertical-align: middle;">{{ $column }}</th>
+                                        @endforeach
                                     @endif
-                                    <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
+                                    <th style="text-align: center; vertical-align: middle;">
+                                        <i class="icon-grid"></i>
                                     </th>
                                 </tr>
                             </thead>
@@ -92,13 +125,21 @@
 @endsection
 
 @push('javascript')
-<!-- javascript body here -->
-
 <script type="text/javascript">
-
-
     $(document).ready(function () {
         refresh_data();
+
+        // klik tombol filter
+        $('#filter_button').on('click', function () {
+            refresh_data();
+        });
+
+        // klik tombol reset
+        $('#reset_button').on('click', function () {
+            $('#tanggal_awal').val('');
+            $('#tanggal_akhir').val('');
+            refresh_data();
+        });
     });
 
     function refresh_data() {
@@ -109,7 +150,7 @@
             sort: true,
             processing: true,
             serverSide: true,
-            order: [ [1, 'desc'] ],
+            order: [[1, 'desc']],
             ajax: {
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                 url: "{{ $url }}",
@@ -117,15 +158,17 @@
                 data: {
                     'status_finalisasi': 'Ready',
                     @if(!empty($unit_id))
-                      'unit_id': "{{$unit_id}}"
+                        'unit_id': "{{$unit_id}}",
                     @endif
+                    'tanggal_awal': $('#tanggal_awal').val(),
+                    'tanggal_akhir': $('#tanggal_akhir').val()
                 }
             },
             columns: [
-                { data: 'DT_RowIndex', class: 'text-center',  width: '20px', orderable: false, searchable: false },
-                { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center',  width: '130px' },
-                { data: 'created_at', class: 'text-center',  width: '100px' },
-                { data: 'pasien.nomor_rm', class: 'text-center',  width: '100px' },
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '130px' },
+                { data: 'created_at', class: 'text-center', width: '100px' },
+                { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
                 { data: 'pasien.nama' },
                 { data: 'pasien.kelamin' },
                 @if(@isset($datas))
@@ -133,15 +176,13 @@
                     { data: '{{ $data }}' },
                   @endforeach
                 @endif
-                { data: 'action',class: 'text-center',  width: '20px', orderable: false, searchable: false }
+                { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ],
-
             columnDefs: [
                 { targets: 5, visible: '{{ $title }}' != 'Antrian Klinik Integrasi' }
             ]
         });
     }
-
-
 </script>
 @endpush
+www
