@@ -59,10 +59,49 @@
         {{ session('info') }}
     </div>
     @endif
+
     <div class="row mt--2">
         <div class="col-md-12">
             <div class="card full-height">
                 <div class="card-body">
+                  <div class="row d-flex align-items-end">
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label for="tanggal_awal">Tanggal Awal</label>
+                        <input
+                          type="text"
+                          class="form-control tanggal"
+                          name="tanggal_awal"
+                          id="tanggal_awal"
+                          value="{{ date('d-m-Y') }}"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label for="tanggal_akhir">Tanggal Akhir</label>
+                        <input
+                          type="text"
+                          class="form-control tanggal"
+                          name="tanggal_akhir"
+                          id="tanggal_akhir"
+                          value="{{ date('d-m-Y') }}"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <button
+                          type="button"
+                          id="filter_button"
+                          class="btn btn-success"
+                        >
+                          Filter
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <hr />
                     <div class="table-responsive">
                         <table id="tabel-data" class="display table table-striped" width="100%">
                             <thead>
