@@ -2,21 +2,11 @@
 
 namespace App\Repositories;
 
-use DB;
+use Illuminate\Support\Facades\DB;
 use App\Models\StatusTransaksi;
 use App\LogSpesialis;
 class LogSpesialisRepository implements LogRepository
 {
-    /**
-     * Membuat log Spesialis baru.
-     *
-     * @param int        $pendaftaranId
-     * @param int        $userId
-     * @param int        $pasienId
-     * @param array|null $detail
-     *
-     * @return mixed
-     */
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail, $status=null)
     {
         return LogSpesialis::create(
@@ -34,16 +24,6 @@ class LogSpesialisRepository implements LogRepository
         );
     }
 
-    /**
-     * Update data log Spesialis.
-     *
-     * @param int         $logSpesialisId
-     * @param string|null $information
-     * @param int|null    $dokterId
-     * @param string|null $status
-     *
-     * @return none
-     */
     public function update(int $logSpesialisId, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
     {
         LogSpesialis::where('id', '=', $logSpesialisId)
@@ -56,37 +36,22 @@ class LogSpesialisRepository implements LogRepository
             );
     }
 
-    /**
-     * Ambil data log Spesialis
-     *
-     * @param int $logSpesialisId
-     *
-     * @return mixed
-     */
     public function get(int $logSpesialisId)
     {
         return LogSpesialis::where('id', '=', $logSpesialisId)->first();
     }
 
-    /**
-     * Mengambil data log Spesialis diantara 2 tanggal.
-     *
-     * @param string $startDate
-     * @param string $endDate
-     * @param string $poli      get nama poli
-     *
-     * @return mixed
-     */
-    public function getInRange($startDate, $endDate, $poli)
+    public function getInRange($startDate, $endDate, $poli, $status_finalisasi = 'Ready', $order = 'desc')
     {
         return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))
             ->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))
             ->where('log_spesialis.unit_id', $poli)
-            ->where('deleted_at', null)
+            ->where('log_spesialis.deleted_at', null)
+            ->where('log_spesialis.status', $status_finalisasi)
             ->with('pasien:id,nomor_rm,nama,kelamin')
             ->with('dokter:id,name')
             ->with('pendaftaran:id,nomor_pendaftaran')
-            ->orderBy('log_spesialis.datetime', 'asc');
+            ->orderBy('log_spesialis.datetime', $order);
     }
 
     public function getInRangeWithStatus($startDate, $endDate, $poli, $status)

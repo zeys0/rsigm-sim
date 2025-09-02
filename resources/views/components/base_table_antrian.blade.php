@@ -91,10 +91,12 @@
                     </div>
                     <div class="col-md-3">
                       <div class="form-group">
+                        <input type="text" id="unit_id" name="unit_id" value="@if(!empty($unit_id)){{$unit_id}}@endif">
                         <button
                           type="button"
                           id="filter_button"
                           class="btn btn-success"
+                          onclick="refresh_data()"
                         >
                           Filter
                         </button>
@@ -150,15 +152,15 @@
             serverSide: true,
             order: [ [1, 'desc'] ],
             ajax: {
-                headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                url: "{{ $url }}",
-                method: 'POST',
-                data: {
-                    'status_finalisasi': 'Ready',
-                    @if(!empty($unit_id))
-                      'unit_id': "{{$unit_id}}"
-                    @endif
-                }
+              headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+              url: "{{ $url }}",
+              method: 'POST',
+              data: {
+                'status_finalisasi': 'Ready',
+                'tanggal_awal': $('#tanggal_awal').val(),
+                'tanggal_akhir': $('#tanggal_akhir').val(),
+                'unit_id': $('#unit_id').val()
+              }
             },
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center',  width: '20px', orderable: false, searchable: false },
