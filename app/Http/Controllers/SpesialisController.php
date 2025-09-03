@@ -2,23 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Users;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+use Carbon\Carbon;
+
+use Yajra\DataTables\Facades\DataTables;
+
+use App\Http\Responses\SpesialisFormResponse;
+
+use App\Models\ListSpesialis;
+
 use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
+use App\MasterTarif;
+use App\Users;
 
-use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
+use App\Repositories\RiwayatPasienRepository;
 
 use App\Services\DatatableService;
 use App\Services\SpesialisService;
-
-use Illuminate\Http\Request;
-use App\Http\Responses\SpesialisFormResponse;
-use App\MasterTarif;
-use Illuminate\Support\Facades\DB;
-use Yajra\DataTables\Facades\DataTables;
-use Carbon\Carbon;
 
 class SpesialisController extends Controller
 {
@@ -284,19 +289,22 @@ class SpesialisController extends Controller
 
     public function antrian()
     {
-        return view('pages.spesialis.antrian');
+        $data['listSpesialis'] = ListSpesialis::DATA;
+        return view('pages.spesialis.antrian', $data);
     }
 
     public function report()
     {
-        return view('pages.spesialis.report');
+        $data['listSpesialis'] = ListSpesialis::DATA;
+        return view('pages.spesialis.report', $data);
     }
 
     public function datatables(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
         $order = $request->order ?? 'desc';
         $status_finalisasi = $request->status_finalisasi ?? 'Ready';
-        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id, $status_finalisasi, $order);
+        $pasienId = $request->filter_pasien ?? null;
+        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id, $status_finalisasi, $order, $pasienId);
         return Datatables::of($data)
             ->addColumn(
                 'created_at',

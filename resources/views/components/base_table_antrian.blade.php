@@ -91,7 +91,7 @@
                     </div>
                     <div class="col-md-3">
                       <div class="form-group">
-                        <input type="text" id="unit_id" name="unit_id" value="@if(!empty($unit_id)){{$unit_id}}@endif">
+                        <input type="hidden" id="unit_id" name="unit_id" value="@if(!empty($unit_id)){{$unit_id}}@endif">
                         <button
                           type="button"
                           id="filter_button"
