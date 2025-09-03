@@ -58,7 +58,6 @@ class LogSpesialisRepository implements LogRepository
             ->with('billing')
             ->with('getIcd9')
             ->with('getIcd10');
-
     }
 
     public function getInRangeWithStatus($startDate, $endDate, $poli, $status)
