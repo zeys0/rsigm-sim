@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\DatatableService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
 use App\Pasien;
 use App\LogOralScreening;
 use App\MasterInstalasi;
-use App\Services\OralScreeningService;
-use App\Repositories\LogOralScreeningRepository;
 use App\Karyawan;
-use DB;
 use App\RiwayatPasien;
+
+use App\Services\DatatableService;
+use App\Services\OralScreeningService;
+
+use App\Repositories\LogOralScreeningRepository;
+
 use Spipu\Html2Pdf\Html2Pdf;
 
 class OralScreeningController extends Controller
@@ -60,24 +64,10 @@ class OralScreeningController extends Controller
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogOralScreeningRepository $logOralScreeningRepository)
     {
-        if ($request->status_finalisasi == "All") {
-            $data = $logOralScreeningRepository->getByDate();
-        } else {
-            $data = $logOralScreeningRepository->getByDateWithStatus($request->status_finalisasi);
-        }
-
-        return $datatableService->logTransaction(
-            $data,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
-    }
-
-    public function list(Request $request, DatatableService $datatableService, LogOralScreeningRepository $logOralScreeningRepository)
-    {
-
-        $data = $logOralScreeningRepository->getInRangeWithStatusFilter($request->tanggal_awal, $request->tanggal_akhir, $request->status_finalisasi, $request->filter_pasien);
+        $order = $request->order ?? 'desc';
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
+        $pasienId = $request->filter_pasien ?? null;
+        $data = $logOralScreeningRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $status_finalisasi, $order, $pasienId);
 
         return $datatableService->logTransaction(
             $data,
@@ -89,17 +79,6 @@ class OralScreeningController extends Controller
 
     public function update(Request $request, OralScreeningService $oralScreeningService)
     {
-        // $validatePemeirksaanFisik = $oralScreeningService->validatePemeriksaanFisik($request);
-        // if ($validatePemeirksaanFisik['error']) {
-        //     return response()->json(
-        //         [
-        //             'status' => false,
-        //             'message' => 'Yang terhormat DPJP / Perawat, kolom di bawah ini wajib diisi',
-        //             'notes' => $validatePemeirksaanFisik['detail'],
-        //         ]
-        //     );
-        // }
-
         $result = $oralScreeningService->update($request);
 
         if($result['status'] == false) {
