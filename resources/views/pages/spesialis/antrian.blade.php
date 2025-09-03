@@ -1,0 +1,74 @@
+@php
+  $listSpesialis = [
+    'spesialis/poli-umum' => [
+      'unit_id' => 3,
+      'title' => 'Spesialis Poli Umum',
+      'url' => '/spesialis/poli-umum/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-prosto' => [
+      'unit_id' => 9,
+      'title' => 'Laporan Poli Prosto',
+      'url' => '/spesialis/poli-prosto/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-konservasi' => [
+      'title' => 'Spesialis Poli Konservasi',
+      'unit_id' => 10,
+      'url' => '/spesialis/poli-konservasi/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-orto' => [
+      'title' => 'Spesialis Poli Orto',
+      'unit_id' => 11,
+      'url' => '/spesialis/poli-orto/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-perio' => [
+      'unit_id' => 12,
+      'title' => 'Laporan Poli Perio',
+      'url' => '/spesialis/poli-perio/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-penyakit-mulut' => [
+      'title' => 'Spesialis Poli Penyakit Mulut',
+      'unit_id' => 13,
+      'url' => '/spesialis/poli-penyakit-mulut/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-anak' => [
+      'unit_id' => 14,
+      'title' => 'Spesialis Poli Anak',
+      'url' => '/spesialis/poli-anak/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+    'spesialis/poli-bedah-mulut' => [
+      'unit_id' => 15,
+      'title' => 'Spesialis Poli Anak',
+      'url' => '/spesialis/poli-bedah-mulut/list-antrian',
+      'columns' => ['Tipe','Dokter'],
+      'datas' => ['tipe','dokter']
+    ],
+
+  ];
+  $path = request()->path();
+  $spesialis = $listSpesialis[$path];
+@endphp
+
+@include(
+  'components.base_table_antrian',
+  [
+    'title' => $spesialis['title'],
+    'url' => $spesialis['url'],
+    'columns' => $spesialis['columns'],
+    'datas' => $spesialis['datas'],
+    'unit_id' => $spesialis['unit_id']
+  ]
+)

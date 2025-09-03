@@ -41,17 +41,24 @@ class LogSpesialisRepository implements LogRepository
         return LogSpesialis::where('id', '=', $logSpesialisId)->first();
     }
 
-    public function getInRange($startDate, $endDate, $poli, $status_finalisasi = 'Ready', $order = 'desc')
+    public function getInRange($startDate, $endDate, $poli, $status_finalisasi = 'Ready', $order = 'desc', $pasienId = null)
     {
         return LogSpesialis::where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))
             ->where(DB::raw('LEFT(`log_spesialis`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))
             ->where('log_spesialis.unit_id', $poli)
-            ->where('log_spesialis.deleted_at', null)
-            ->where('log_spesialis.status', $status_finalisasi)
-            ->with('pasien:id,nomor_rm,nama,kelamin')
+            ->when($status_finalisasi != 'All', function ($query1) use ($status_finalisasi) {
+                return $query1->where('log_spesialis.status', $status_finalisasi);
+            })
+            ->when($pasienId != null, function ($query2) use ($pasienId) {
+                return $query2->where(DB::raw('CONVERT(log_spesialis.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%');
+            })
+            ->with('pendaftaran:id,nomor_pendaftaran,status_pasien')
+            ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
             ->with('dokter:id,name')
-            ->with('pendaftaran:id,nomor_pendaftaran')
-            ->orderBy('log_spesialis.datetime', $order);
+            ->with('billing')
+            ->with('getIcd9')
+            ->with('getIcd10');
+
     }
 
     public function getInRangeWithStatus($startDate, $endDate, $poli, $status)

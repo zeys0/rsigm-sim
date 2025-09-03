@@ -18,23 +18,13 @@ use App\Http\Responses\SpesialisFormResponse;
 use App\MasterTarif;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
+use Carbon\Carbon;
 
 class SpesialisController extends Controller
 {
     public function index()
     {
         return view('pages.spesialis.spesialis_list');
-    }
-
-    public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
-    {
-        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-        return $datatableService->logTransaction(
-            $data,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
     }
 
     public function show($id, LogSpesialisRepository $logSpesialisRepository, RiwayatPasienRepository $riwayatPasienRepository)
@@ -290,15 +280,49 @@ class SpesialisController extends Controller
         return $spesialisService->deleteResep($request);
     }
 
+    // Page Antrian Spesialis
+
+    public function antrian()
+    {
+        return view('pages.spesialis.antrian');
+    }
+
+    public function report()
+    {
+        return view('pages.spesialis.report');
+    }
+
     public function datatables(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
-        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id);
-
-        return $datatableService->logTransaction(
-            $data,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        $order = $request->order ?? 'desc';
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
+        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id, $status_finalisasi, $order);
+        return Datatables::of($data)
+            ->addColumn(
+                'created_at',
+                function ($datum) {
+                    return Carbon::parse($datum->created_at)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($datum){
+                    return  '<a href="/pendaftaran/' . $datum->log_pendaftaran_id . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addColumn(
+                'dokter',
+                function ($datum) {
+                    if ($datum->dokter==null) {
+                        return "-";
+                    } else {
+                        return optional($datum->dokter)->name;
+                    }
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }
