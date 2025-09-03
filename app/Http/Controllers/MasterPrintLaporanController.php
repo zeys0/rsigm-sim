@@ -970,7 +970,10 @@ class MasterPrintLaporanController extends Controller
 
     public function lapKlinikIntegrasiToPdf(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
-        $data['data'] = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->unit_id)->get();
+        $unitId = $request->unit_id;
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
+
+        $data['data'] = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $status_finalisasi, $request->filter_pasien)->get();
 
         if ($request->unit_id == "20") {
             $data['data']->nama_laporan   = "Laporan Klinik Integrasi";
@@ -997,9 +1000,10 @@ class MasterPrintLaporanController extends Controller
     public function lapKlinikIntegrasiToExcel(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository)
     {
         $unitId = $request->unit_id;
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
         $data = [];
 
-        $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $unitId)
+        $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $status_finalisasi, $request->filter_pasien)
             ->chunk(5000, function ($chunkData) use (&$data, $unitId, $request) {
                 $data = $chunkData;
 
