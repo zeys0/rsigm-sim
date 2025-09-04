@@ -1,0 +1,143 @@
+{
+  "CPPT": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Profesional Pemberi Asuhan",
+          "name": "dokter_id",
+          "required": true
+        },
+        {
+          "type": "column_title",
+          "label": "SOAP DPJP"
+        },
+        {
+          "type": "textarea",
+          "label": "Subjective",
+          "name": "subjective",
+          "required": true
+        },
+        {
+          "type": "textarea",
+          "label": "Objective",
+          "name": "objective",
+          "required": true
+        },
+        {
+          "type": "icd10",
+          "label": "Assesment/Diagnosa",
+          "name": "assesment"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Primer",
+          "name": "assesment_freetext",
+          "placeholder": "Diagnosa Primer Free Text"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Sekunder",
+          "name": "assesment_freetext_2",
+          "placeholder": "Diagnosa Sekunder Free Text"
+        },
+        {
+          "type": "icd9",
+          "label": "Planning",
+          "name": "planning"
+        },
+        {
+          "type": "input",
+          "label": "Planning",
+          "name": "planning_freetext",
+          "placeholder": "Planning Free Text"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "textarea",
+          "label": "Anjuran",
+          "name": "anjuran"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "textarea",
+          "label": "Intruksi PPA Termasuk Pasca Tindakan",
+          "name": "instruksi_ppa"
+        },
+        {
+          "type": "column_title",
+          "label": "SOAP Perawat"
+        },
+        {
+          "type": "textarea",
+          "label": "Subjective",
+          "name": "subjective_perawat"
+        },
+        {
+          "type": "textarea",
+          "label": "Objective",
+          "name": "objective_perawat"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa_perawat"
+        },
+        {
+          "type": "input",
+          "label": "Planning",
+          "name": "planning_perawat"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "textarea",
+          "label": "Intruksi PPA Termasuk Pasca Tindakan",
+          "name": "instruksi_ppa_perawat"
+        },
+        {
+          "type": "column_title",
+          "label": "ADIME Nutrisionis"
+        },
+        {
+          "type": "textarea",
+          "label": "Assessment",
+          "name": "assesment_adime"
+        },
+        {
+          "type": "textarea",
+          "label": "Diagnosis",
+          "name": "diagnosis_adime"
+        },
+        {
+          "type": "input",
+          "label": "Intervensi",
+          "name": "intervensi_adime"
+        },
+        {
+          "type": "input",
+          "label": "Monitoring dan Evaluasi",
+          "name": "planning_perawat"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "textarea",
+          "label": "Intruksi PPA Termasuk Pasca Tindakan",
+          "name": "instruksi_ppa_perawat"
+        }
+      ]
+    ]
+  }
+}
