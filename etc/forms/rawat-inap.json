@@ -1,15 +1,189 @@
 {
-  "1. Rawat Inap": {
+  "Ringkasan Pulang Pasien": {
     "type": "normal",
     "content": [
       [
         {
+          "type": "selects.dokter",
+          "label": "Nama Dokter",
+          "name": "dokter_id"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "tanggal_masuk"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Keluar",
+          "name": "tanggal_keluar"
+        },
+        {
           "type": "input",
-          "label": "Oral Screening Terakhir",
-          "name": "created_at",
-          "value": "Tes",
-          "readonly": true,
-          "class": "form-control-plaintext"
+          "label": "Ruang",
+          "name": "ruang"
+        },
+        {
+          "type": "textarea",
+          "label": "Riwayat Kesehatan dan Penggunaan Obat",
+          "name": "riwayat_kesehatan"
+        },
+        {
+          "label": "Kondisi Umum Pasien saat Pulang",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Denyut Jantung",
+          "name": "nadi",
+          "unit": "/mnt",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "TB",
+          "name": "tb",
+          "unit": "cm",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "unit": "/mnt",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "BB",
+          "name": "bb",
+          "unit": "kg",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Kesadaran",
+          "name": "kesadaran",
+          "unit": "GCS",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Pemeriksaan Diagnostik",
+          "name": "pemeriksaan_diagnostik"
+        },
+        {
+          "type": "input",
+          "label": "Indikasi Dirawat",
+          "name": "indikasi_dirawat"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Masuk",
+          "name": "diagnosa_masuk"
+        },
+        {
+          "type": "input",
+          "label": "Komorbiditas Lain",
+          "name": "komorbiditas_lain"
+        },
+        {
+          "type": "input",
+          "label": "Prosedur terapi dan Tindakan",
+          "name": "prosedur_terapi_dan_tindakan"
+        },
+        {
+          "type": "textarea",
+          "label": "Obat yang Diberikan Selama Perawatan",
+          "name": "obat_yang_diberikan"
+        },
+        {
+          "type": "resep",
+          "content": []
+        },
+        {
+          "label": "Keadaan Keluar",
+          "type": "radio",
+          "name": "keadaan_keluar",
+          "options": [
+            {
+              "value": "Sembuh",
+              "label": "Sembuh"
+            },
+            {
+              "value": "APS",
+              "label": "APS"
+            },
+            {
+              "value": "Perbaikan",
+              "label": "Perbaikan"
+            },
+            {
+              "value": "Meninggal",
+              "label": "Meninggal"
+            }
+          ]
+        },
+        {
+          "label": "Cara Pulang",
+          "type": "radio",
+          "name": "cara_pulang",
+          "options": [
+            {
+              "value": "Lari/Kabur",
+              "label": "Lari/Kabur"
+            },
+            {
+              "value": "Pulang Paksa",
+              "label": "Pulang Paksa"
+            },
+            {
+              "value": "Diizinkan Pulang",
+              "label": "Diizinkan Pulang"
+            },
+            {
+              "value": "Dirujuk",
+              "label": "Dirujuk"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Dirujuk Ke",
+          "name": "dirujuk_ke"
+        },
+        {
+          "label": "Instruksi Tindak Lanjut",
+          "type": "column_title"
+        },
+        {
+          "label": "Jadwal Kontrol",
+          "type": "column_title"
         },
         {
           "type": "selects.dokter",
@@ -17,346 +191,73 @@
           "name": "dokter_id"
         },
         {
-          "type": "selects.perawat",
-          "label": "Nama Perawat",
-          "name": "perawat_id"
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "tanggal_masuk"
         },
         {
-          "type": "textarea",
-          "label": "Keluhan Utama",
-          "placeholder": "Keluhan Utama",
-          "name": "keluhan_utama"
-        },
-        {
-          "label": "Riwayat Penyakit Sistemik",
-          "type": "column_title"
+          "type": "time",
+          "label": "Jam",
+          "name": "jam"
         },
         {
           "type": "input",
-          "label": "Golongan Darah",
-          "name": "golongan_darah",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "Gastritis",
-          "type": "radio",
-          "name": "gastritis",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "HIV",
-          "type": "radio",
-          "name": "hiv",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Jantung",
-          "type": "radio",
-          "name": "penyakit_jantung",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Diabetes",
-          "type": "radio",
-          "name": "diabetes",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Hipertensi",
-          "type": "radio",
-          "name": "hipertensi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Kulit",
-          "type": "radio",
-          "name": "penyakit_kulit",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Pernafasan",
-          "type": "radio",
-          "name": "penyakit_pernafasan",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Ginjal",
-          "type": "radio",
-          "name": "penyakit_ginjal",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Kelainan Darah",
-          "type": "radio",
-          "name": "kelainan_darah",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Pencernaan",
-          "type": "radio",
-          "name": "penyakit_pencernaan",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Epilepsi",
-          "type": "radio",
-          "name": "epilepsi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Kelainan Kelenjar Ludah",
-          "type": "radio",
-          "name": "kelainan_kelenjar_ludah",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Hepatitis A/B/C/D",
-          "type": "radio",
-          "name": "hepatitis",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Kontrasepsi",
-          "type": "radio",
-          "name": "kontrasepsi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Hamil",
-          "type": "radio",
-          "name": "hamil",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Penyakit Lainnya",
-          "type": "radio",
-          "name": "penyakit_lainnya",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Tidak Ada"
-            },
-            {
-              "value": "Ada, Menular"
-            },
-            {
-              "value": "Ada, Tidak Menular"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Penyakit Lainnya",
-          "name": "penyakit_lainnya_catatan",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "Riwayat Alergi",
-          "type": "column_title"
-        },
-        {
-          "label": "Alergi terhadap obat - obatan",
-          "type": "radio",
-          "name": "alergi_terhadap_obat_obatan",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Alergi terhadap obat - obatan",
-          "name": "alergi_terhadap_obat_obatan_catatan"
-        },
-        {
-          "label": "Alergi terhadap makanan",
-          "type": "radio",
-          "name": "alergi_terhadap_makanan",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "Catatan Alergi terhadap makanan (isi jika ada alergi)",
-          "name": "alergi_terhadap_makanan_catatan"
+          "label": "Poli Tujuan",
+          "name": "poli_tujuan"
         },
         {
           "label": "",
           "type": "column_title"
         },
         {
-          "type": "textarea",
-          "label": "Alloanamnesa",
-          "name": "alloanamnesa"
+          "label": "Edukasi",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "Diet",
+              "label": "Diet"
+            },
+            {
+              "name": "Ibadah",
+              "label": "Ibadah"
+            },
+            {
+              "name": "Perawatan Luka",
+              "label": "Perawatan Luka"
+            },
+            {
+              "name": "Penggunaan Alat",
+              "label": "Penggunaan Alat"
+            }
+          ]
         },
         {
-          "type": "textarea",
-          "label": "Riwayat Kesehatan dan Penggunaan Obat",
-          "name": "riwayat_kesehatan"
+          "label": "Rehabilitasi Medik Lainnya",
+          "type": "input",
+          "name": "rehabilitasi_medik_lainnya"
+        },
+        {
+          "label": "Disertakan Waktu Pulang",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "Lab",
+              "label": "Lab"
+            },
+            {
+              "name": "Rontgen",
+              "label": "Rontgen"
+            },
+            {
+              "name": "",
+              "label": "Lainnya"
+            }
+          ]
+        },
+        {
+          "label": "Yang disertakan bila memilih lainnya",
+          "type": "input",
+          "name": "isi_lainnya"
         }
       ]
     ]
