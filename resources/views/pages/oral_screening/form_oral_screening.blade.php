@@ -12,16 +12,6 @@
         <input type="hidden" id="pasien_id" name="pasien_id" value="{{ $data['pasien']['id'] }}" />
         <input type="hidden" id="log_pendaftaran_id" name="log_pendaftaran_id" value="{{ $data['log_pendaftaran_id'] }}" />
 
-        {{-- Check if the form type is 'form_resep' --}}
-        @if(isset($form['type']) && $form['type'] == 'form_resep')
-        {{-- Add $dataObat to the array here --}}
-        @include('components.pages.form_resep', [
-          'form' => $form,
-          'data' => $data,
-          'dataResep' => $dataResep
-        ])
-        @endif
-
         @include('components.forms.tab', ['form' => $form, 'data' => $data])
         @if($riwayatPasien->log_pendaftaran_id==$data['log_pendaftaran_id'] && $data['status'] !== 'Done')
             @if(!is_object($finalisasi->dokter) || $finalisasi->dokter == null)

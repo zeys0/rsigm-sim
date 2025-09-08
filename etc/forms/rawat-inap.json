@@ -19,7 +19,7 @@
           "name": "tanggal_keluar"
         },
         {
-          "type": "input",
+          "type": "selects.kamar",
           "label": "Ruang",
           "name": "ruang"
         },
@@ -188,7 +188,7 @@
         {
           "type": "selects.dokter",
           "label": "Nama Dokter",
-          "name": "dokter_id"
+          "name": "jadwal_kontrol_dokter_id"
         },
         {
           "type": "inputs.date",
@@ -201,7 +201,7 @@
           "name": "jam"
         },
         {
-          "type": "input",
+          "type": "selects.unit",
           "label": "Poli Tujuan",
           "name": "poli_tujuan"
         },
