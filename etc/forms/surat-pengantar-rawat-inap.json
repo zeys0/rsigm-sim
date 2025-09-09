@@ -1,55 +1,67 @@
 {
   "section": "Rawat Inap",
+  "type": "normal",
   "title": "Surat Pengantar Rawat Inap",
-  "fields": [
-    {
-      "type": "input",
-      "label": "Ke Bagian",
-      "name": "ke_bagian",
-      "placeholder": "Masukkan tujuan bagian",
-      "class": "form-control"
-    },
-    {
-      "type": "checkbox",
-      "label": "Akan Mengurus",
-      "name": "akan_mengurus",
-      "options": [
-        {
-          "label": "Ruang untuk rawat inap ke",
-          "name": "ruang_rawat_inap"
-        },
-        {
-          "label": "Perpindahan kelas/Ruang ke",
-          "name": "perpindahan_kelas_ruang"
-        }
-      ]
-    },
-    {
-      "type": "radio",
-      "label": "Ruangan",
-      "name": "ruangan",
-      "options": [
-        { "label": "Infeksi", "value": "infeksi" },
-        { "label": "Noninfeksi", "value": "noninfeksi" }
-      ]
-    },
-    {
-      "type": "textarea",
-      "label": "Indikasi Medis",
-      "name": "indikasi_medis",
-      "placeholder": "Masukkan indikasi medis"
-    },
-    {
-      "type": "textarea",
-      "label": "Diagnosa",
-      "name": "diagnosa",
-      "placeholder": "Masukkan diagnosa"
-    },
-    {
-      "type": "textarea",
-      "label": "Tindakan",
-      "name": "tindakan",
-      "placeholder": "Masukkan tindakan"
-    }
+  "content": [
+    [
+      {
+        "type": "input",
+        "label": "Ke Bagian",
+        "name": "ke_bagian",
+        "placeholder": "Masukkan tujuan bagian",
+        "class": "form-control"
+      }
+    ],
+    [
+      {
+        "type": "checkbox",
+        "label": "Akan Mengurus",
+        "name": "akan_mengurus",
+        "options": [
+          { "label": "Ruang untuk rawat inap ke", "value": "ruang_rawat_inap" },
+          { "label": "Perpindahan kelas/Ruang ke", "value": "perpindahan_kelas_ruang" }
+        ],
+        "class": "form-control"
+      }
+    ],
+    [
+      {
+        "type": "radio",
+        "label": "Ruangan",
+        "name": "ruangan",
+        "options": [
+          { "label": "Infeksi", "value": "infeksi" },
+          { "label": "Noninfeksi", "value": "noninfeksi" }
+        ],
+        "class": "form-control"
+      }
+    ],
+    [
+      {
+        "type": "textarea",
+        "label": "Indikasi Medis",
+        "name": "indikasi_medis",
+        "placeholder": "Masukkan indikasi medis",
+        "class": "form-control"
+      }
+    ],
+    [
+      {
+        "type": "textarea",
+        "label": "Diagnosa",
+        "name": "diagnosa",
+        "placeholder": "Masukkan diagnosa",
+        "class": "form-control"
+      }
+    ],
+    [
+      {
+        "type": "textarea",
+        "label": "Tindakan",
+        "name": "tindakan",
+        "placeholder": "Masukkan tindakan",
+        "class": "form-control"
+      }
+    ]
   ]
 }
