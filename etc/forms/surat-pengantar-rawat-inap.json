@@ -15,24 +15,24 @@
               {
                 "name": "Akan_Mengurus_Rawat_Inap_Ke",
                 "label": "Ruang Untuk Rawat Inap Ke",
-                "value": "Ruang Untuk Rawat Inap Ke",
-                "input": {
-                  "type": "input",
-                  "label": "Ruang Untuk Rawat Inap Ke",
-                  "name": "ruang_rawat_inap_keterangan"
-                }
+                "value": "Ruang Untuk Rawat Inap Ke"
               },
               {
                 "name": "Akan_Mengurus_Kelas/Ruangan Ke",
                 "label": "Perpindahan Kelas/Ruangan Ke",
-                "value": "Perpindahan Kelas/Ruangan Ke",
-                "input": {
-                  "type": "input",
-                  "label": "Perpindahan Kelas/Ruangan Ke",
-                  "name": "perpindahan_kelas_keterangan"
-                }
+                "value": "Perpindahan Kelas/Ruangan Ke"
               }
             ]
+          },
+          {
+            "type": "input",
+            "label": "Ruang Untuk Rawat Inap Ke",
+            "name": "ruang_rawat_inap_keterangan"
+          },
+          {
+            "type": "input",
+            "label": "Perpindahan Kelas/Ruangan Ke",
+            "name": "perpindahan_kelas_keterangan"
           },
           {
             "type": "input",
