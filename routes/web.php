@@ -1122,6 +1122,12 @@ Route::group(
             }
         );
 
+        Route::prefix('rawat-inap')->group(function () {
+            Route::get('/', 'RawatInapController@create')->name('rawat_inap.create');
+            Route::post('/', 'RawatInapController@store')->name('rawat_inap.store');
+        });
+
+
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');

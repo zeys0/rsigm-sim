@@ -1,67 +1,57 @@
 {
-  "section": "Rawat Inap",
-  "type": "normal",
-  "title": "Surat Pengantar Rawat Inap",
-  "content": [
-    [
-      {
-        "type": "input",
-        "label": "Ke Bagian",
-        "name": "ke_bagian",
-        "placeholder": "Masukkan tujuan bagian",
-        "class": "form-control"
-      }
-    ],
-    [
-      {
-        "type": "checkbox",
-        "label": "Akan Mengurus",
-        "name": "akan_mengurus",
-        "options": [
-          { "label": "Ruang untuk rawat inap ke", "value": "ruang_rawat_inap" },
-          { "label": "Perpindahan kelas/Ruang ke", "value": "perpindahan_kelas_ruang" }
-        ],
-        "class": "form-control"
-      }
-    ],
-    [
-      {
-        "type": "radio",
-        "label": "Ruangan",
-        "name": "ruangan",
-        "options": [
-          { "label": "Infeksi", "value": "infeksi" },
-          { "label": "Noninfeksi", "value": "noninfeksi" }
-        ],
-        "class": "form-control"
-      }
-    ],
-    [
-      {
-        "type": "textarea",
-        "label": "Indikasi Medis",
-        "name": "indikasi_medis",
-        "placeholder": "Masukkan indikasi medis",
-        "class": "form-control"
-      }
-    ],
-    [
-      {
-        "type": "textarea",
-        "label": "Diagnosa",
-        "name": "diagnosa",
-        "placeholder": "Masukkan diagnosa",
-        "class": "form-control"
-      }
-    ],
-    [
-      {
-        "type": "textarea",
-        "label": "Tindakan",
-        "name": "tindakan",
-        "placeholder": "Masukkan tindakan",
-        "class": "form-control"
-      }
-    ]
-  ]
+  "1. Surat Pengantar Rawat Inap": {
+    "type": "normal",
+      "content": [
+        [
+          {
+            "type": "input",
+            "label": "Ke Bagian",
+            "name": "ke_bagian"
+          },
+          {
+            "label": "Akan Mengurus",
+            "type": "checkbox",
+            "options": [
+              {
+                "name": "Akan_Mengurus_Rawat_Inap_Ke",
+                "label": "Ruang Untuk Rawat Inap Ke",
+                "value": "Ruang Untuk Rawat Inap Ke",
+                "input": {
+                  "type": "input",
+                  "label": "Ruang Untuk Rawat Inap Ke",
+                  "name": "ruang_rawat_inap_keterangan"
+                }
+              },
+              {
+                "name": "Akan_Mengurus_Kelas/Ruangan Ke",
+                "label": "Perpindahan Kelas/Ruangan Ke",
+                "value": "Perpindahan Kelas/Ruangan Ke",
+                "input": {
+                  "type": "input",
+                  "label": "Perpindahan Kelas/Ruangan Ke",
+                  "name": "perpindahan_kelas_keterangan"
+                }
+              }
+            ]
+          },
+          {
+            "type": "input",
+            "label": "Indikasi Medis",
+            "name": "indikasi_medis"
+          },
+          {
+            "type": "input",
+            "label": "Diagnosa",
+            "name": "diagnosa"
+          },
+          {
+            "type": "textarea",
+            "label": "Tindakan",
+            "placeholder": "Tindakan",
+            "name": "tindakan"
+          }
+        ]
+      ]
+  }
 }
+
