@@ -29,4 +29,27 @@ class Kamar extends Model
     {
         return $this->belongsTo('App\KamarType', 'kamar_type_id', 'id');
     }
+
+    /**
+     * Get formatted options for select dropdown
+     *
+     * @return array
+     */
+    public static function getSelectOptions()
+    {
+        return static::with('kamar_type')->get()->map(function ($kamar) {
+            $optionLabel = '';
+
+            if ($kamar->kamar_type) {
+                $optionLabel .= $kamar->kamar_type->type . ' - ';
+            }
+
+            $optionLabel .= $kamar->nomor;
+
+            return [
+                'value' => $kamar->id,
+                'label' => $optionLabel
+            ];
+        })->toArray();
+    }
 }
