@@ -13,12 +13,12 @@
             "type": "checkbox",
             "options": [
               {
-                "name": "Akan_Mengurus_Rawat_Inap_Ke",
+                "name": "akan_mengurus_rawat_inap_ke",
                 "label": "Ruang Untuk Rawat Inap Ke",
                 "value": "Ruang Untuk Rawat Inap Ke"
               },
               {
-                "name": "Akan_Mengurus_Kelas/Ruangan Ke",
+                "name": "akan_mengurus_kelas/ruangan ke",
                 "label": "Perpindahan Kelas/Ruangan Ke",
                 "value": "Perpindahan Kelas/Ruangan Ke"
               }

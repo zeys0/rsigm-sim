@@ -71,8 +71,7 @@ class OralScreeningFormResponse implements Responsable
     {
         switch ($pasienType) {
             case 'Dewasa':
-                // return 'Oral-Screening-Dewasa-4';
-                return 'surat-pengantar-rawat-inap';
+                return 'Oral-Screening-Dewasa-4';
             case 'Pediatric':
                 return 'Oral-Screening-Pediatric-4';
             case 'Geriatri':
