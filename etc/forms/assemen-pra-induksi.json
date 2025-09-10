@@ -1,0 +1,241 @@
+{
+  "1. Asesmen Pra Induksi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Tanggal",
+          "name": "tanggal",
+          "class": "tanggal"
+        },
+        {
+          "type": "input",
+          "label": "Jam",
+          "name": "jam",
+          "class": "jam"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa"
+        },
+        {
+          "type": "input",
+          "label": "Tindakan",
+          "name": "tindakan"
+        },
+        {
+          "label": "Alergi",
+          "type": "radio",
+          "name": "alergi",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            },
+            {
+              "type": "input",
+              "label": "Catatan Alergi",
+              "name": "catatan_alergi"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Mulai Puasa Makan dan Minum",
+          "name": "jam_puasa",
+          "class": "jam"
+        },
+        {
+          "label": "Pemeriksaan Tanda Vital",
+          "type": "column_title"
+        },
+        {
+          "label": "Kesadaran",
+          "type": "radio",
+          "name": "kesadaran",
+          "options": [
+            {
+              "value": "CM",
+              "label": "CM"
+            },
+            {
+              "value": "Apatis",
+              "label": "Apatis"
+            },
+            {
+              "value": "Somnolen",
+              "label": "Somnolen"
+            },
+            {
+              "value": "Soporous",
+              "label": "Soporous"
+            },{
+              "value": "Koma",
+              "label": "Koma"
+            }
+          ]
+        },
+        {
+          "label": "Penyakit Jantung",
+          "type": "radio",
+          "name": "penyakit_jantung",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "formClass": "col-md-6",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "formClass": "col-md-6",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "formClass": "col-md-6",
+          "unit": "C"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "formClass": "col-md-6",
+          "unit": "/mnt"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Berat Badan",
+          "name": "berat_badan",
+          "formClass": "col-md-6",
+          "unit": "Kg"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Spo2",
+          "name": "spo2",
+          "formClass": "col-md-6",
+          "unit": "%"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Tinggi Badan",
+          "name": "tinggi_badan",
+          "formClass": "col-md-6",
+          "unit": "Cm"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "formClass": "col-md-6",
+          "unit": "/mnt"
+        },
+        {
+          "name": "assessment_nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "label": "Pemeriksaan Fisik",
+          "type": "column_title"
+        },
+        {
+          "label": "Jantung",
+          "type": "column_subtitle",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "Paru",
+          "type": "column_subtitle",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "Bising",
+          "type": "radio",
+          "name": "bising",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            },
+            {
+              "type": "input",
+              "label": "Catatan",
+              "name": "catatan"
+            }
+          ]
+        },
+        {
+          "label": "Vesikuler",
+          "type": "radio",
+          "name": "vesikuler",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gallop",
+          "type": "radio",
+          "name": "gallop",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Wheezing",
+          "type": "radio",
+          "name": "wheezing",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}
