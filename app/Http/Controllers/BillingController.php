@@ -617,7 +617,6 @@ class BillingController extends Controller
      */
     public function cetakBilling(Request $request)
     {
-        // $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
         $data['logPendaftaran'] = LogPendaftaran::where('id', $request->id)->first();
         $isMhsNew = $this->checkIsMhsBaru();
         $content = view('pages.billing.cetak_billing_pdf', compact('isMhsNew'), $data)->render();
