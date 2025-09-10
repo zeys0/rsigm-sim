@@ -214,20 +214,24 @@
           "type": "checkbox",
           "options": [
             {
-              "name": "Diet",
-              "label": "Diet"
+              "name": "diet",
+              "label": "Diet",
+              "value": "Diet"
             },
             {
-              "name": "Ibadah",
-              "label": "Ibadah"
+              "name": "ibadah",
+              "label": "Ibadah",
+              "value": "Ibadah"
             },
             {
-              "name": "Perawatan Luka",
-              "label": "Perawatan Luka"
+              "name": "perawatan_luka",
+              "label": "Perawatan Luka",
+              "value": "Perawatan Luka"
             },
             {
-              "name": "Penggunaan Alat",
-              "label": "Penggunaan Alat"
+              "name": "penggunaan_alat",
+              "label": "Penggunaan Alat",
+              "value": "Penggunaan Alat"
             }
           ]
         },
@@ -241,23 +245,26 @@
           "type": "checkbox",
           "options": [
             {
-              "name": "Lab",
-              "label": "Lab"
+              "name": "lab",
+              "label": "Lab",
+              "value": "Lab"
             },
             {
-              "name": "Rontgen",
-              "label": "Rontgen"
+              "name": "rontgen",
+              "label": "Rontgen",
+              "value": "Rontgen"
             },
             {
-              "name": "",
-              "label": "Lainnya"
+              "name": "disertakan_lainnya",
+              "label": "Lainnya",
+              "value": "Lainnya"
             }
           ]
         },
         {
           "label": "Yang disertakan bila memilih lainnya",
           "type": "input",
-          "name": "isi_lainnya"
+          "name": "value_of_disertakan_lainnya"
         }
       ]
     ]
