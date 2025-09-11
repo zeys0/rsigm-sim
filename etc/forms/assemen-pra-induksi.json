@@ -253,7 +253,32 @@
           "label": "Jalan Napas",
           "name": "jalan_napas"
         },
-
+        {
+          "label": "Mallampati",
+          "type": "checkbox_image",
+          "options": [
+              {
+                  "src": "/images/mallampati_design_class_1.png",
+                  "name": "mallampati_design_class_1",
+                  "value": "mallampati_design_class_1"
+              },
+              {
+                  "src": "/images/mallampati_design_class_2.png",
+                  "name": "mallampati_design_class_2",
+                  "value": "mallampati_design_class_2"
+              },
+              {
+                  "src": "/images/mallampati_design_class_3.png",
+                  "name": "mallampati_design_class_3",
+                  "value": "mallampati_design_class_3"
+              },
+              {
+                  "src": "/images/mallampati_design_class_4.png",
+                  "name": "mallampati_design_class_4",
+                  "value": "mallampati_design_class_4"
+              }
+          ]
+        },
         {
           "label": "Udem",
           "type": "radio",
@@ -271,8 +296,9 @@
         },
         {
           "type": "input",
-          "label": "Catatan Udem",
-          "name": "catatan_udem"
+          "label": " ",
+          "name": "catatan_udem",
+          "placeholder": "Catatan"
         },
         {
           "label": "Akral",
@@ -403,11 +429,12 @@
           ]
         },
         {
-          "type": "updated_by",
-          "name": "updated_by",
+          "type": "input",
           "label": "Ditulis Oleh",
+          "name": "ditulis_oleh",
+          "readonly": true,
           "placeholder": "Auto"
-        }
+      }
       ]
     ]
   }
