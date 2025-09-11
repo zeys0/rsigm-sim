@@ -37,13 +37,14 @@
             {
               "value": "Tidak Ada",
               "label": "Tidak Ada"
-            },
-            {
-              "type": "input",
-              "label": "Catatan Alergi",
-              "name": "catatan_alergi"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_alergi",
+          "placeholder": "Catatan"
         },
         {
           "type": "input",
@@ -95,6 +96,24 @@
               "label": "Tidak Ada"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_e",
+          "placeholder": "E"
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_m",
+          "placeholder": "M"
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_v",
+          "placeholder": "V"
         },
         {
           "type": "inputs.measurement",
@@ -161,16 +180,6 @@
           "type": "column_title"
         },
         {
-          "label": "Jantung",
-          "type": "column_subtitle",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "Paru",
-          "type": "column_subtitle",
-          "formClass": "col-md-6"
-        },
-        {
           "label": "Bising",
           "type": "radio",
           "name": "bising",
@@ -182,18 +191,20 @@
             {
               "value": "Tidak Ada",
               "label": "Tidak Ada"
-            },
-            {
-              "type": "input",
-              "label": "Catatan",
-              "name": "catatan"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_bising",
+          "placeholder": "Catatan"
         },
         {
           "label": "Vesikuler",
           "type": "radio",
           "name": "vesikuler",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "Ada",
@@ -209,6 +220,7 @@
           "label": "Gallop",
           "type": "radio",
           "name": "gallop",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "Ada",
@@ -224,6 +236,7 @@
           "label": "Wheezing",
           "type": "radio",
           "name": "wheezing",
+          "formClass": "col-md-6",
           "options": [
             {
               "value": "Ada",
@@ -234,6 +247,166 @@
               "label": "Tidak Ada"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "Jalan Napas",
+          "name": "jalan_napas"
+        },
+
+        {
+          "label": "Udem",
+          "type": "radio",
+          "name": "udem",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Catatan Udem",
+          "name": "catatan_udem"
+        },
+        {
+          "label": "Akral",
+          "type": "radio",
+          "name": "akral",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gigi Palsu",
+          "type": "radio",
+          "name": "gigi_palsu",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Ompong",
+          "type": "radio",
+          "name": "ompong",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Hasil Pemeriksaan Penunjang",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Laboratorium Hb",
+          "name": "laboratorium_hb",
+          "unit": "g/dL"
+        },
+        {
+
+          "type": "inputs.measurement",
+          "label": "Laboratorium Ht",
+          "name": "laboratorium_ht",
+          "unit": "%"
+        },
+        {
+
+          "type": "inputs.measurement",
+          "label": "Laboratorium Ur/Cr",
+          "name": "laboratorium_ur/cr",
+          "unit": "mg/dL"
+        },
+        {
+          "type": "input",
+          "label": "EKG",
+          "name": "ekg",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "input",
+          "label": "Foto Rontgen",
+          "name": "foto_rontgen",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "input",
+          "label": "CT Scan",
+          "name": "ct scan",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "textarea",
+          "label": "Lain - Lain",
+          "name": "lain_lain"
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan Tambahan",
+          "name": "keterengan_tambahan"
+        },
+        {
+          "label": "Status Fisik ASA",
+          "type": "radio",
+          "name": "status_fisik_asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "type": "updated_by",
+          "name": "updated_by",
+          "label": "Ditulis Oleh",
+          "placeholder": "Auto"
         }
       ]
     ]
