@@ -1,5 +1,5 @@
 {
-  "Ringkasan Pulang Pasien": {
+  "Ringkasan Riwayat Masuk dan Keluar RS": {
     "type": "normal",
     "content": [
       [
@@ -11,7 +11,7 @@
         {
           "type": "selects.perawat",
           "label": "Petugas IGD / Poli",
-          "name": "petugas_id"
+          "name": "petugas_igd_id"
         },
         {
           "type": "selects.perawat",
@@ -109,7 +109,8 @@
             },
             {
               "value": "Asuransi",
-              "label": "Asuransi"
+              "label": "Asuransi",
+              "other": true
             }
           ]
         },
@@ -194,7 +195,8 @@
             },
             {
               "value": "Pindah RS / Rujukan",
-              "label": "Pindah RS / Rujukan"
+              "label": "Pindah RS / Rujukan",
+              "other": true
             }
           ]
         },
@@ -315,7 +317,8 @@
             },
             {
               "value": "Ada",
-              "label": "Ada"
+              "label": "Ada",
+              "other": true
             }
           ]
         },
@@ -330,7 +333,8 @@
             },
             {
               "value": "Ada",
-              "label": "Ada"
+              "label": "Ada",
+              "other": true
             }
           ]
         }
