@@ -724,7 +724,6 @@ class PendaftaranController extends Controller
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
                     $data['riwayatPasien']  = $data['logRekamMedis'];
                     $data['finalisasi']     = $data['logRekamMedis'];
-                    // dd($data['information']);
                     $form[]                 = View::make('pages.formRekamMedisOld', $data);
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;

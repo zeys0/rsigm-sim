@@ -1,4 +1,19 @@
 {
+  "Page CPPT": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
+        },
+        {
+          "type": "form_cppt",
+          "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
+        }
+      ]
+    ]
+  },
   "CPPT": {
     "type": "normal",
     "content": [
