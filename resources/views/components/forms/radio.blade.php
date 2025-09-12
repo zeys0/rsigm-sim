@@ -8,22 +8,21 @@
   ]
 )
 @php
-  $hasLainnya = false;
-  $lainnyaValue = '';
+  $hasOther = false;
+  $otherValue = '';
   $valueFoundInOptions = false;
   if (isset($options) && is_array($options)) {
     foreach ($options as $option) {
-      $currentOptionLabel = $option['label'] ?? ($option['value'] ?? '');
-      if (strtolower($currentOptionLabel) === 'lainnya') {
-        $hasLainnya = true;
+      if (!empty($option['other'])) {
+        $hasOther = true;
       }
       if ((isset($option['value']) && isset($value) && $value == $option['value']) || (isset($option['label']) && isset($value) && $value == $option['label'])) {
         $valueFoundInOptions = true;
       }
     }
   }
-  if ($hasLainnya && !$valueFoundInOptions && !empty($value)) {
-    $lainnyaValue = $value;
+  if ($hasOther && !$valueFoundInOptions && !empty($value)) {
+    $otherValue = $value;
   }
 @endphp
 <div class="form-check" style="justify-content: left;">
@@ -32,7 +31,7 @@
       @php
         $optionLabel = $option['label'] ?? ($option['value'] ?? '');
         $optionValueAttr = isset($option['value']) ? $option['value'] : (isset($option['label']) ? $option['label'] : '');
-        $isLainnyaOption = strtolower($optionLabel) === 'lainnya';
+        $isOtherOption = !empty($option['other']);
 
         $isChecked = false;
         if (isset($value)) {
@@ -40,14 +39,14 @@
             (isset($option['label']) && $value == $option['label']));
         }
 
-        if ($isLainnyaOption && !empty($lainnyaValue)) {
+        if ($isOtherOption && !empty($otherValue)) {
           $isChecked = true;
         }
       @endphp
       <label class="form-radio-label" style="cursor: pointer;">
         <input class="form-radio-input" type="radio" id="{{ $name }}_{{ $loop->index }}" name="{{ $name }}"
           value="{{ $optionValueAttr }}" {!! $isChecked ? 'checked="checked"' : '' !!} {!! isset($readonly) && $readonly ? 'disabled="disabled"' : '' !!} data-parsley-errors-messages-disabled
-          data-score="{{ isset($option['score']) ? $option['score'] : '' }}" @if($isLainnyaOption) data-lainnya="true"
+          data-score="{{ isset($option['score']) ? $option['score'] : '' }}" @if($isOtherOption) data-other="true"
           @endif />
         <span class="form-radio-sign ml-2">{{ $optionLabel }}
           {{isset($option['score']) ? " | skor " . $option['score'] : ""}}</span>
@@ -56,17 +55,17 @@
   @endif
 </div>
 
-@if($hasLainnya)
-  <div id="lainnya-container-{{ $name }}" class="mt-2" style="display: none;">
-    <input type="text" class="form-control" id="lainnya-input-{{ $name }}" name="{{ $name }}_lainnya"
-      placeholder="Sebutkan lainnya..." value="{{ old($name . '_lainnya', $lainnyaValue) }}">
+@if($hasOther)
+  <div id="other-container-{{ $name }}" class="mt-2" style="display: none;">
+    <input type="text" class="form-control" id="other-input-{{ $name }}" name="{{ $name }}_other"
+      placeholder="Sebutkan lainnya..." value="{{ old($name . '_other', $otherValue) }}">
   </div>
 
   @push('javascript')
     <script>
       $(function () {
         const radioGroupName = "{{ $name }}";
-        const $container = $(`#lainnya-container-${radioGroupName}`);
+        const $container = $(`#other-container-${radioGroupName}`);
 
         if (!$container.length || $container.data('initialized')) {
           return;
@@ -74,15 +73,15 @@
         $container.data('initialized', true);
 
         const $radioButtons = $(`input[name="${radioGroupName}"]`);
-        const $lainnyaInput = $(`#lainnya-input-${radioGroupName}`);
+        const $otherInput = $(`#other-input-${radioGroupName}`);
 
         const updateView = () => {
           const $checkedRadio = $(`input[name="${radioGroupName}"]:checked`);
-          if ($checkedRadio.length && $checkedRadio.data('lainnya') === true) {
+          if ($checkedRadio.length && $checkedRadio.data('other') === true) {
             $container.show();
           } else {
             $container.hide();
-            $lainnyaInput.val('');
+            $otherInput.val('');
           }
         };
 
