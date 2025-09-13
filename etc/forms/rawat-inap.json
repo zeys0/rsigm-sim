@@ -8,6 +8,15 @@
           "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
         },
         {
+          "type": "selects.dokter",
+          "label": "Profesional Pemberi Asuhan",
+          "name": "cppt_dokter_id",
+          "required": true
+        },
+        {
+          "type": "line"
+        },
+        {
           "type": "form_cppt",
           "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
         }

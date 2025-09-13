@@ -7,95 +7,218 @@
   }
 </style>
 
-@for ($i = 0; $i < 2; $i++)
+@foreach($detail->logRekamMedisCppt as $cppt)
+  @php
+    $information = json_decode($cppt->information, true);
+  @endphp
   <div class="col-12">
     <div class="card" style="box-shadow: 1px 1px 3px 0px rgba(69, 65, 78, .5); border: solid 1px #eaebef;">
       <div class="card-body">
-        <div class="d-flex justify-content-end">
-          <button type="button" class="btn btn-xs btn-warning mr-2" title="Edit">
-            <i class="fas fa-edit"></i>
-          </button>
-          <button type="button" class="btn btn-xs btn-danger" title="Delete">
-            <i class="fas fa-trash-alt"></i>
-          </button>
+        <div class="d-flex justify-content-between">
+          <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
+          <div>
+            <button type="button" class="btn btn-xs btn-warning mr-2" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button type="button" class="btn btn-xs btn-danger" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
         </div>
-        <div class="alert alert-info mt-2" role="alert">
-          <div class="row">
-            <div class="col-auto mr-auto">
-              <span>
-                <strong>
-                  <i class="fas fa-check-circle text-info mr-2" style="font-size: 20px;"></i>Dokumen telah diverifikasi oleh Dr. Nama Dokter pada 02 Agustus 2025, 17:00
-                </strong>
-              </span>
+        @if($cppt->is_verified)
+          <div class="alert alert-info mt-2" role="alert">
+            <div class="row">
+              <div class="col-auto mr-auto">
+                <span>
+                  <strong>
+                    <i class="fas fa-check-circle text-info mr-2" style="font-size: 20px;"></i>Dokumen telah diverifikasi oleh Dr. Nama Dokter pada 02 Agustus 2025, 17:00
+                  </strong>
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-        <table style="width: 100%;">
-          <tr>
-            <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
-            <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-            <td>02 Agustus 2025, 17:00</td>
-          </tr>
-          <tr>
-            <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
-            <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-            <td>Nama Nakes Ybs</td>
-          </tr>
-        </table>
-        <div class="collapse" id="detailCollapse{{ $i }}">
-          <table style="width: 100%;">
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Subjective</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>02 Agustus 2025, 17:00</td>
-            </tr>
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Objective</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>Nama Nakes Ybs</td>
-            </tr>
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Diagnosa Primer</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>Nama Nakes Ybs</td>
-            </tr>
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Diagnosa Sekunder</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>Nama Nakes Ybs</td>
-            </tr>
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Planning</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>Nama Nakes Ybs</td>
-            </tr>
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>Nama Nakes Ybs</td>
-            </tr>
-            <tr>
-              <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
-              <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-              <td>Nama Nakes Ybs</td>
-            </tr>
-          </table>
-          <hr>
-          <div class="col-12 d-flex justify-content-between mb-4 p-0">
-            <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-              onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
-              Cetak CPPT
-            </button>
+        @endif
 
-            <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-              onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
-              Verifikasi DPJP
-            </button>
-          </div>
+        @switch($cppt->tipe)
+          @case('CPPT DPJP')
+            <table style="width: 100%;">
+              <tr>
+                <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
+                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                <td>{{ \Carbon\Carbon::parse($cppt->datetime)->translatedFormat('d F Y, H:i:s') }}</td>
+              </tr>
+              <tr>
+                <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
+                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                <td>Nama Nakes Ybs</td>
+              </tr>
+            </table>
+            <div class="collapse" id="detailCollapse{{ $cppt->id }}">
+              <table style="width: 100%;">
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Subjective</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_subjective'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Objective</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_objective'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Diagnosa Primer</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_diagnosa_primer'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Diagnosa Sekunder</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_diagnosa_sekunder'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Planning</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_planning'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_intruksi_ppa'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $cppt->user->name }}</td>
+                </tr>
+              </table>
+              <hr>
+              <div class="col-12 d-flex justify-content-between mb-4 p-0">
+                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
+                  onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
+                  Cetak CPPT
+                </button>
 
-        </div>
+                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
+                  Verifikasi DPJP
+                </button>
+              </div>
+            </div>
+            @break
+          @case('CPPT Perawat')
+            <table style="width: 100%;">
+              <tr>
+                <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
+                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                <td>{{ \Carbon\Carbon::parse($cppt->datetime)->translatedFormat('d F Y, H:i:s') }}</td>
+              </tr>
+              <tr>
+                <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
+                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                <td>Nama Nakes Ybs</td>
+              </tr>
+            </table>
+            <div class="collapse" id="detailCollapse{{ $cppt->id }}">
+              <table style="width: 100%;">
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Subjective</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_subjective'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Objective</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_objective'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Planning</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_planning'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_intruksi_ppa'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $cppt->user->name }}</td>
+                </tr>
+              </table>
+              <hr>
+              <div class="col-12 d-flex justify-content-between mb-4 p-0">
+                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
+                  onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
+                  Cetak CPPT
+                </button>
+
+                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
+                  Verifikasi DPJP
+                </button>
+              </div>
+            </div>
+            @break
+          @case('CPPT ADIME Nutrisionis')
+            <table style="width: 100%;">
+              <tr>
+                <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
+                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                <td>{{ \Carbon\Carbon::parse($cppt->datetime)->translatedFormat('d F Y, H:i:s') }}</td>
+              </tr>
+              <tr>
+                <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
+                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                <td>{{ ( $cppt->dokter != null ? $cppt->dokter->name : '~' ) }}</td>
+              </tr>
+            </table>
+            <div class="collapse" id="detailCollapse{{ $cppt->id }}">
+              <table style="width: 100%;">
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Assessment</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_assessment'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Diagnosis</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_diagnosis'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Intervensi</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_intervensi'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $information['cppt_intruksi_ppa'] ?? '~' }}</td>
+                </tr>
+                <tr>
+                  <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
+                  <td>{{ $cppt->user->name }}</td>
+                </tr>
+              </table>
+              <hr>
+              <div class="col-12 d-flex justify-content-between mb-4 p-0">
+                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
+                  onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
+                  Cetak CPPT
+                </button>
+
+                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
+                  Verifikasi DPJP
+                </button>
+              </div>
+            </div>
+          @default
+            <!-- Default case if needed -->
+        @endswitch
         <div class="d-flex justify-content-end">
-          <button class="btn btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#detailCollapse{{ $i }}" aria-expanded="false" aria-controls="detailCollapse{{ $i }}">
+          <button class="btn btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#detailCollapse{{ $cppt->id }}" aria-expanded="false" aria-controls="detailCollapse{{ $cppt->id }}">
           <span class="toggle-text">
             Detail <i class="fas fa-arrow-down ml-2"></i>
           </span>
@@ -113,7 +236,7 @@
                       icon.classList.remove('fa-arrow-up');
                       icon.classList.add('fa-arrow-down');
                     }
-                  }, 350); // match Bootstrap collapse transition
+                  }, 350);
                 });
               });
             });
@@ -123,70 +246,154 @@
       </div>
     </div>
   </div>
-@endfor
+@endforeach
+
 <!-- Button trigger modal -->
 <div class="col-12 mb-4">
-  <button type="button" class="btn btn-primary btn-border" data-toggle="modal" data-target="#cpptModal">
+  <button type="button" class="btn btn-primary btn-border" data-toggle="modal" data-target="#cpptModal" onclick="setDokter();">
     Tambah CPPT
   </button>
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="cpptModal" tabindex="-1" role="dialog" aria-labelledby="cpptModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
+@push('modal')
+  <div class="modal fade" id="cpptModal" tabindex="-1" role="dialog" aria-labelledby="cpptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
 
-      <!-- Header -->
-      <div class="modal-header card-success">
-        <h3 class="modal-title" id="cpptModalLabel">Tambah CPPT</h3>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
+        <!-- Header -->
+        <div class="modal-header card-success">
+          <h3 class="modal-title" id="cpptModalLabel">Tambah CPPT</h3>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
 
-      <!-- Body -->
-      <div class="modal-body p-4">
-        <form id="formCppt">
+        <!-- Body -->
+        <div class="modal-body p-4">
           <!-- Tabs -->
           <ul class="nav nav-tabs" id="cpptTab" role="tablist" style="border-bottom: none;">
             <li class="nav-item">
-              <a class="nav-link active" id="pasien-tab" data-toggle="tab" href="#pasien" role="tab">SOAP DPJP</a>
+              <a class="nav-link active" id="cppt-dpjp-tab" data-toggle="tab" href="#cppt-dpjp" role="tab" onclick="setForm('form_cppt_dpjp');">SOAP DPJP</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" id="diagnosa-tab" data-toggle="tab" href="#diagnosa" role="tab">SOAP Perawat</a>
+              <a class="nav-link" id="cppt-perawat-tab" data-toggle="tab" href="#cppt-perawat" role="tab" onclick="setForm('form_cppt_perawat');">SOAP Perawat</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" id="terapi-tab" data-toggle="tab" href="#terapi" role="tab">ADIME Nutrisionis</a>
+              <a class="nav-link" id="cppt-nutrisionis-tab" data-toggle="tab" href="#cppt-nutrisionis" role="tab" onclick="setForm('form_cppt_nutrisionis');">ADIME Nutrisionis</a>
             </li>
           </ul>
 
           <!-- Tab Content -->
           <div class="tab-content py-4" id="cpptTabContent" style="border: 1px solid #dee2e6;">
-            <div class="tab-pane fade show active" id="pasien" role="tabpanel" aria-labelledby="pasien-tab">
+            <div class="tab-pane fade show active" id="cppt-dpjp" role="tabpanel" aria-labelledby="cppt-dpjp-tab">
               @include('components.forms.form_cppt_dpjp', ['detail' => $detail ?? null])
             </div>
-            <div class="tab-pane fade" id="diagnosa" role="tabpanel" aria-labelledby="diagnosa-tab">
+            <div class="tab-pane fade" id="cppt-perawat" role="tabpanel" aria-labelledby="cppt-perawat-tab">
               @include('components.forms.form_cppt_perawat', ['detail' => $detail ?? null])
             </div>
-            <div class="tab-pane fade" id="terapi" role="tabpanel" aria-labelledby="terapi-tab">
+            <div class="tab-pane fade" id="cppt-nutrisionis" role="tabpanel" aria-labelledby="cppt-nutrisionis-tab">
               @include('components.forms.form_cppt_nutrisionis', ['detail' => $detail ?? null])
             </div>
           </div>
-        </form>
-      </div>
+        </div>
 
-      <!-- Footer -->
-      <div class="modal-footer px-4">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-        <button type="submit" form="formCppt" class="btn btn-primary">Simpan CPPT</button>
+        <!-- Footer -->
+        <div class="modal-footer px-4">
+          <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+          <button type="button" id="btn-simpan-cppt" form="formCppt" class="btn btn-secondary" data-form="">Simpan CPPT</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
-
-
+@endpush
 
 @push('javascript')
-<!-- Pastikan Bootstrap JS sudah dimuat -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Pastikan Bootstrap JS sudah dimuat -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $('#btn-simpan-cppt').on('click', function () {
+      swal({
+        title: "Simpan data CPPT?",
+        type: "info",
+        icon: "info",
+        showCancelButton: true,
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Tidak',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Simpan CPPT',
+            className: 'btn btn-success'
+          }
+        }
+      }).then((Confirm) => {
+        if (Confirm) {
+
+          const formName = $(this).data('form');
+
+          // if ($('#' + formName).parsley().validate() == true) {
+            $('#overlay').show();
+            $('#' + formName).ajaxForm({
+              success: function (response) {
+                if (response.status == true) {
+                  // tabel.ajax.reload();
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  });
+                  $('#' + formName)[0].reset();
+                  // $('#modal-detail').modal('hide');
+                } else {
+                  swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                  });
+                }
+                $('#overlay').hide();
+              },
+              error: function () {
+                swal({
+                  title: $('.modal-title').html(),
+                  type: 'error',
+                  icon: 'error'
+                });
+                $('#overlay').hide();
+              }
+            }).submit();
+          // }
+          } else {
+          $('#overlay').hide();
+          swal.close();
+        }
+      });
+    });
+
+    function setForm(formName) {
+      $('#btn-simpan-cppt').attr('data-form', formName);
+    }
+
+    function setDokter() {
+      const dokterId = $('#cppt_dokter_id').val();
+      if (!dokterId) {
+        $('#cpptModal').modal('hide');
+        $('#cppt_dokter_id').val('').trigger('change');
+        swal({
+          title: 'Pilih Dokter Terlebih Dahulu',
+          type: 'warning',
+          icon: 'warning'
+        });
+        return;
+      }
+      $('#form_cppt_dpjp input[name="dokter_id"]').val(dokterId);
+      $('#form_cppt_perawat input[name="dokter_id"]').val(dokterId);
+      $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
+    }
+  </script>
 @endpush
