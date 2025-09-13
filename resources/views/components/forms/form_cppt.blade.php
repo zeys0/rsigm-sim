@@ -17,10 +17,10 @@
         <div class="d-flex justify-content-between">
           <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
           <div>
-            <button type="button" class="btn btn-xs btn-warning mr-2" title="Edit">
+            <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit">
               <i class="fas fa-edit"></i>
             </button>
-            <button type="button" class="btn btn-xs btn-danger" title="Delete">
+            <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteFormCppt(this);">
               <i class="fas fa-trash-alt"></i>
             </button>
           </div>
@@ -50,7 +50,7 @@
               <tr>
                 <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
                 <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>Nama Nakes Ybs</td>
+                <td>{{ ( $cppt->dokter != null ? $cppt->dokter->name : '~' ) }}</td>
               </tr>
             </table>
             <div class="collapse" id="detailCollapse{{ $cppt->id }}">
@@ -115,7 +115,7 @@
               <tr>
                 <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
                 <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>Nama Nakes Ybs</td>
+                <td>{{ ( $cppt->dokter != null ? $cppt->dokter->name : '~' ) }}</td>
               </tr>
             </table>
             <div class="collapse" id="detailCollapse{{ $cppt->id }}">
@@ -250,7 +250,7 @@
 
 <!-- Button trigger modal -->
 <div class="col-12 mb-4">
-  <button type="button" class="btn btn-primary btn-border" data-toggle="modal" data-target="#cpptModal" onclick="setDokter();">
+  <button type="button" class="btn btn-primary btn-border" onclick="setDokter();">
     Tambah CPPT
   </button>
 </div>
@@ -264,7 +264,7 @@
         <!-- Header -->
         <div class="modal-header card-success">
           <h3 class="modal-title" id="cpptModalLabel">Tambah CPPT</h3>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Tutup" onclick="$('#cpptModal').modal('hide');">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
@@ -300,7 +300,7 @@
 
         <!-- Footer -->
         <div class="modal-footer px-4">
-          <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-warning" data-dismiss="modal" onclick="$('#cpptModal').modal('hide');">Batal</button>
           <button type="button" id="btn-simpan-cppt" form="formCppt" class="btn btn-secondary" data-form="">Simpan CPPT</button>
         </div>
       </div>
@@ -375,15 +375,77 @@
       });
     });
 
+    function deleteFormCppt(thisForm) {
+      swal({
+        title: 'Hapus data',
+        text: "Apakah anda yakin akan menghapus data ini ?",
+        type: 'warning',
+        icon: "warning",
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Batal',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Hapus CPPT',
+            className: 'btn btn-danger'
+          }
+        }
+      }).then((Delete) => {
+        if (Delete) {
+          $('#overlay').show();
+          $.ajax({
+            type: 'DELETE',
+            url: '{{ url("logRekamMedisCppt") }}/' + $(thisForm).data('cppt_id'),
+            data: {
+              "_token": "{{ csrf_token() }}",
+              "id": $(thisForm).data('cppt_id')
+            },
+            async: true,
+            dataType: 'json',
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.message,
+                  text: response.error,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+              $('#overlay').hide();
+            }
+          });
+        } else {
+          swal.close();
+        }
+      });
+    };
+
     function setForm(formName) {
       $('#btn-simpan-cppt').attr('data-form', formName);
     }
 
     function setDokter() {
-      const dokterId = $('#cppt_dokter_id').val();
+      const dokterId = $('#dokter_id').val();
       if (!dokterId) {
-        $('#cpptModal').modal('hide');
-        $('#cppt_dokter_id').val('').trigger('change');
         swal({
           title: 'Pilih Dokter Terlebih Dahulu',
           type: 'warning',
@@ -394,6 +456,7 @@
       $('#form_cppt_dpjp input[name="dokter_id"]').val(dokterId);
       $('#form_cppt_perawat input[name="dokter_id"]').val(dokterId);
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
+      $('#cpptModal').modal('show');
     }
   </script>
 @endpush

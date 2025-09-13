@@ -724,6 +724,7 @@ class PendaftaranController extends Controller
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
                     $data['riwayatPasien']  = $data['logRekamMedis'];
                     $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
                     $form[]                 = View::make('pages.formRekamMedisOld', $data);
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
@@ -773,6 +774,7 @@ class PendaftaranController extends Controller
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
                     $data['riwayatPasien']  = $data['logRekamMedis'];
                     $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
                     $form[]                 = View::make('pages.formRekamMedisOld', $data);
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
@@ -784,6 +786,7 @@ class PendaftaranController extends Controller
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
                     $data['riwayatPasien']  = $data['logRekamMedis'];
                     $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
                     $form[]                 = View::make('pages.formRekamMedisOld', $data);
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;

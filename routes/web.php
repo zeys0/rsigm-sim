@@ -76,11 +76,12 @@ Route::group(
             }
         );
 
-        Route::prefix('logRekamMedisCppt')->group(
-            function () {
-                Route::resource('/', 'LogRekamMedisCpptController');
-            }
-        );
+        Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
+        // Route::prefix('logRekamMedisCppt')->group(
+        //     function () {
+        //         Route::resource('/', 'LogRekamMedisCpptController');
+        //     }
+        // );
 
         Route::prefix('rekapitulasi')->group(
             function () {

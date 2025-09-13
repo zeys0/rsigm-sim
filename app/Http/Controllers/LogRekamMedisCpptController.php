@@ -72,8 +72,23 @@ class LogRekamMedisCpptController extends Controller
 
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        // Hapus data rekam medis
+
+        $resultDelete = LogRekamMedisCppt::where('id', '=', $id)->delete();
+
+        if ($resultDelete) {
+            $response   = array(
+                'status'    => true,
+                'message'   => 'Hapus data sukses.'
+            );
+        } else {
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Hapus data gagal.'
+            );
+        }
+
+        return response()->json($response);
     }
 }
