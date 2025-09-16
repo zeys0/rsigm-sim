@@ -458,5 +458,16 @@
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
       $('#cpptModal').modal('show');
     }
+
+    $('#cpptModal').on('shown.bs.modal', function () {
+      $(this).find('.select2').each(function(){
+        if (!$(this).hasClass("select2-hidden-accessible")) {
+          $(this).select2({
+            dropdownParent: $('#cpptModal'),
+            width: '100%'
+          });
+        }
+      });
+    });
   </script>
 @endpush
