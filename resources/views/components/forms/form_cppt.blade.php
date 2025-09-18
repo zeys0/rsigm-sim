@@ -301,7 +301,7 @@
         <!-- Footer -->
         <div class="modal-footer px-4">
           <button type="button" class="btn btn-warning" data-dismiss="modal" onclick="$('#cpptModal').modal('hide');">Batal</button>
-          <button type="button" id="btn-simpan-cppt" form="formCppt" class="btn btn-secondary" data-form="">Simpan CPPT</button>
+          <button type="button" id="btn-simpan-cppt" form="formCppt" class="btn btn-secondary" data-form="form_cppt_dpjp">Simpan CPPT</button>
         </div>
       </div>
     </div>
@@ -458,16 +458,5 @@
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
       $('#cpptModal').modal('show');
     }
-
-    $('#cpptModal').on('shown.bs.modal', function () {
-      $(this).find('.select2').each(function(){
-        if (!$(this).hasClass("select2-hidden-accessible")) {
-          $(this).select2({
-            dropdownParent: $('#cpptModal'),
-            width: '100%'
-          });
-        }
-      });
-    });
   </script>
 @endpush

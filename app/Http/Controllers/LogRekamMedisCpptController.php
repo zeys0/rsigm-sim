@@ -5,20 +5,17 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\LogRekamMedisCppt;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+use App\Repositories\IcdRepository;
 
 class LogRekamMedisCpptController extends Controller
 {
-    protected $logSpesialisRepository;
-    protected $logTindakanRepository;
-    protected $notificationService;
-    protected $odontogramService;
     protected $icdRepository;
-    protected $logKontrolService;
-    protected $resepService;
 
-    public function __construct()
+    public function __construct(IcdRepository $icdRepository)
     {
-        //
+        $this->icdRepository = $icdRepository;
     }
 
     public function index(string $id)
@@ -28,6 +25,7 @@ class LogRekamMedisCpptController extends Controller
 
     public function store(Request $request)
     {
+        // DB::beginTransaction();
         try {
             $fulldate       = date('Y-m-d H:i:s');
             $information    = array_filter($request->all());
@@ -46,12 +44,19 @@ class LogRekamMedisCpptController extends Controller
                 ]
             );
 
+            // Simpan log ICD9/ICD10 jika ada
+            if (isset($request->icd9id) || isset($request->icd10id)) {
+                $this->icdRepository->saveLogIcd($request, $created->id);
+            }
+
+            // DB::commit();
             $response = array(
                 'status'        => true,
                 'message'       => 'Simpan data sukses.',
                 'data'          => $created,
             );
         } catch (\Exception $exception) {
+            // DB::rollBack();
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',

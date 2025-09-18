@@ -1,7 +1,15 @@
+@php
+  $selectName = $name ?? 'icd9select';
+  $tableName = 'table-' . $name ?? 'table-icd9select';
+@endphp
+
 <div class="form-group form-inline form-check mb-3 col-12">
-  <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD9' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
+  <label class="col-md-4 col-form-label" style="text-align: left;">
+    {{ $label ?? 'ICD9' }}
+    @if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif
+  </label>
   <div class="col-md-8">
-    <select id="icd9select" name="icd9select" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
+    <select id="{{ $selectName }}" name="{{ $selectName }}" class="form-control" style="width: 100%" data-parsley-errors-messages-disabled>
     </select>
   </div>
 </div>
@@ -14,7 +22,7 @@
         <th class="text-center"><i class="icon-grid"></i></th>
       </tr>
     </thead>
-    <tbody id="tableicd9data">
+    <tbody id="{{ $tableName }}">
       @if(isset($data['icd9id']) && count($data['icd9id']) > 0)
       @for($icd9DataIndex = 0; $icd9DataIndex < count($data['icd9id']); $icd9DataIndex++)
       <tr id="{{ $data['icd9kode'][$icd9DataIndex] }}" style="background: @if($icd9DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
@@ -46,7 +54,7 @@
 <script>
   $(document).ready(function() {
     checkIfTableIcd9Empty();
-    $('#icd9select').select2({
+    $('#{{ $selectName }}').select2({
       ajax: {
         url: '{{ url("dataIcd/getIcd9") }}',
         dataType: 'json',
@@ -71,10 +79,10 @@
     });
   })
 
-  $('#icd9select').on('change', function () {
+  $('#{{ $selectName }}').on('change', function () {
     checkIfTableIcd9Empty();
     let val = $(this).val().split('|');
-    let background = $('#tableicd9data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    let background = $('#{{ $tableName }}').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
     let element = `<tr id="${val[1]}" style='background: ${background}'>
         <td>
           <input type='hidden' name='icd9id[]' value='${val[0]}'>
@@ -87,8 +95,8 @@
         </td>
         <td width="20px" style="vertical-align: middle !important"><button class="btn btn-danger btn-xs" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button></td>
       </tr>`
-    $('#tableicd9data').append(element);
-    $('#icd9select').val(null);
+    $('#{{ $tableName }}').append(element);
+    $('#{{ $selectName }}').val(null);
   })
 
   function removeIcd9(r) {
@@ -98,12 +106,12 @@
   }
 
   function checkIfTableIcd9Empty() {
-    let background = $('#tableicd9data').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
-    if ($('#tableicd9data').children().length == 0) {
+    let background = $('#{{ $tableName }}').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+    if ($('#{{ $tableName }}').children().length == 0) {
       let element = `<tr id="icd9nodata" style='background: ${background}'>
         <td colspan='3' class='text-center'>Belum ada data ICD9 yang tersimpan</td>
       </tr>`
-      $('#tableicd9data').append(element);
+      $('#{{ $tableName }}').append(element);
     } else {
       $('#icd9nodata').remove();
     }
