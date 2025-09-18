@@ -66,6 +66,15 @@
                   <td>{{ $information['cppt_objective'] ?? '~' }}</td>
                 </tr>
                 <tr>
+                  <td style="width: 250px; font-weight: bold; vertical-align: top;">Assessment/Diagnosa</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
+                  <td style="vertical-align: top;">
+                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
+                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
+                    @endfor
+                  </td>
+                </tr>
+                <tr>
                   <td style="width: 250px; font-weight: bold;">Diagnosa Primer</td>
                   <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
                   <td>{{ $information['cppt_diagnosa_primer'] ?? '~' }}</td>
@@ -76,9 +85,13 @@
                   <td>{{ $information['cppt_diagnosa_sekunder'] ?? '~' }}</td>
                 </tr>
                 <tr>
-                  <td style="width: 250px; font-weight: bold;">Planning</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_planning'] ?? '~' }}</td>
+                  <td style="width: 250px; font-weight: bold; vertical-align: top;">Planning</td>
+                  <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
+                  <td style="vertical-align: top;">
+                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
+                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
+                    @endfor
+                  </td>
                 </tr>
                 <tr>
                   <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
@@ -387,6 +400,7 @@
           if (response.status == true) {
             switch (response.data.tipe) {
               case 'CPPT DPJP':
+                $('#form_cppt_dpjp input[name="cppt_id"]').val(response.data.id);
                 $('#form_cppt_dpjp input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
                 $('#form_cppt_dpjp input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
                 $('#form_cppt_dpjp input[name="dokter_id"]').val(response.data.dokter_id);
@@ -448,6 +462,7 @@
                 break;
 
               case 'CPPT Perawat':
+                $('#form_cppt_perawat input[name="cppt_id"]').val(response.data.id);
                 $('#form_cppt_perawat input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
                 $('#form_cppt_perawat input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
                 $('#form_cppt_perawat input[name="dokter_id"]').val(response.data.dokter_id);
@@ -463,6 +478,7 @@
                 break;
 
               case 'CPPT ADIME Nutrisionis':
+                $('#form_cppt_nutrisionis input[name="cppt_id"]').val(response.data.id);
                 $('#form_cppt_nutrisionis input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
                 $('#form_cppt_nutrisionis input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
                 $('#form_cppt_nutrisionis input[name="dokter_id"]').val(response.data.dokter_id);
@@ -578,6 +594,9 @@
         });
         return;
       }
+      $('#form_cppt_dpjp')[0].reset();
+      $('#form_cppt_perawat')[0].reset();
+      $('#form_cppt_nutrisionis')[0].reset();
       $('#form_cppt_dpjp input[name="dokter_id"]').val(dokterId);
       $('#form_cppt_perawat input[name="dokter_id"]').val(dokterId);
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);

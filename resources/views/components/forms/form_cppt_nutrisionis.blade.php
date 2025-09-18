@@ -1,10 +1,11 @@
 <form id="form_cppt_nutrisionis" method="POST" action="/logRekamMedisCppt">
   @csrf
   <div class="col-12">
-    <input type="text" name="log_rekam_medis_id" value="{{ $detail->id ?? '' }}">
-    <input type="text" name="log_pendaftaran_id" value="{{ $detail->log_pendaftaran_id ?? '' }}">
-    <input type="text" name="dokter_id" value="">
-    <input type="text" name="tipe" value="CPPT ADIME Nutrisionis">
+    <input type="hidden" name="cppt_id" value="">
+    <input type="hidden" name="log_rekam_medis_id" value="{{ $detail->id ?? '' }}">
+    <input type="hidden" name="log_pendaftaran_id" value="{{ $detail->log_pendaftaran_id ?? '' }}">
+    <input type="hidden" name="dokter_id" value="">
+    <input type="hidden" name="tipe" value="CPPT ADIME Nutrisionis">
     <div class="form-group row">
       <label for="cppt_assessment" class="col-md-4 col-12 col-form-label">Assessment</label>
       <div class="col-md-8">
