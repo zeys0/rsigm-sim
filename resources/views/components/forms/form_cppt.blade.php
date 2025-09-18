@@ -17,7 +17,7 @@
         <div class="d-flex justify-content-between">
           <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
           <div>
-            <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit">
+            <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
               <i class="fas fa-edit"></i>
             </button>
             <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteFormCppt(this);">
@@ -374,6 +374,131 @@
         }
       });
     });
+
+    function showFormCppt(thisForm) {
+      $('#overlay').show();
+      $.ajax({
+        method: 'GET',
+        url: '{{ url("logRekamMedisCppt") }}/' + $(thisForm).data('cppt_id'),
+        async: true,
+        dataType: 'json',
+        success: function (response) {
+          $('#overlay').hide();
+          if (response.status == true) {
+            switch (response.data.tipe) {
+              case 'CPPT DPJP':
+                $('#form_cppt_dpjp input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
+                $('#form_cppt_dpjp input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
+                $('#form_cppt_dpjp input[name="dokter_id"]').val(response.data.dokter_id);
+                $('#form_cppt_dpjp input[name="tipe"]').val(response.data.tipe);
+                $('#form_cppt_dpjp textarea[name="cppt_subjective"]').val(response.data.info.cppt_subjective);
+                $('#form_cppt_dpjp textarea[name="cppt_objective"]').val(response.data.info.cppt_objective);
+                $('#form_cppt_dpjp input[name="cppt_diagnosa_primer"]').val(response.data.info.cppt_diagnosa_primer);
+                $('#form_cppt_dpjp input[name="cppt_diagnosa_sekunder"]').val(response.data.info.cppt_diagnosa_sekunder);
+                $('#form_cppt_dpjp textarea[name="cppt_anjuran"]').val(response.data.info.cppt_anjuran);
+                $('#form_cppt_dpjp textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
+
+                // looping ICD9
+                $('#cppt_table_planning').html('');
+                for (let index = 0; index < response.data.log_icd9.length; index++) {
+                  let background = $('#cppt_table_planning').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+                  let element = `<tr id="${response.data.log_icd9[index].id}" style='background: ${background}'>
+                      <td>
+                        <input type='hidden' name='icd9id[]' value='${response.data.log_icd9[index].icd9_id}'>
+                        <input type='hidden' name='icd9kode[]' value='${response.data.log_icd9[index].kode_icd9}'>
+                        ${response.data.log_icd9[index].kode_icd9}
+                      </td>
+                      <td>
+                        <input type='hidden' name='icd9nama[]' value='${response.data.log_icd9[index].nama_icd9}'>
+                        ${response.data.log_icd9[index].nama_icd9}
+                      </td>
+                      <td width="20px" style="vertical-align: middle !important; text-align: center;">
+                        <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>`
+                  $('#cppt_table_planning').append(element);
+                }
+
+                // looping ICD10
+                $('#cppt_table_assessment').html('');
+                for (let index = 0; index < response.data.log_icd10.length; index++) {
+                  let background = $('#cppt_table_assessment').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+                  let element = `<tr id="${response.data.log_icd10[index].id}" style='background: ${background}'>
+                      <td>
+                        <input type='hidden' name='icd10id[]' value='${response.data.log_icd10[index].icd10_id}'>
+                        <input type='hidden' name='icd10kode[]' value='${response.data.log_icd10[index].kode_icd10}'>
+                        ${response.data.log_icd10[index].kode_icd10}
+                      </td>
+                      <td>
+                        <input type='hidden' name='icd10nama[]' value='${response.data.log_icd10[index].nama_icd10}'>
+                        ${response.data.log_icd10[index].nama_icd10}
+                      </td>
+                      <td width="20px" style="vertical-align: middle !important; text-align: center;">
+                        <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>`
+                  $('#cppt_table_assessment').append(element);
+                }
+                $('#cppt-dpjp-tab').trigger('click');
+                $('#cpptModal').modal('show');
+                break;
+
+              case 'CPPT Perawat':
+                $('#form_cppt_perawat input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
+                $('#form_cppt_perawat input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
+                $('#form_cppt_perawat input[name="dokter_id"]').val(response.data.dokter_id);
+                $('#form_cppt_perawat input[name="tipe"]').val(response.data.tipe);
+                $('#form_cppt_perawat textarea[name="cppt_subjective"]').val(response.data.info.cppt_subjective);
+                $('#form_cppt_perawat textarea[name="cppt_objective"]').val(response.data.info.cppt_objective);
+                $('#form_cppt_perawat input[name="cppt_diagnosa"]').val(response.data.info.cppt_diagnosa);
+                $('#form_cppt_perawat input[name="cppt_planning"]').val(response.data.info.cppt_planning);
+                $('#form_cppt_perawat textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
+
+                $('#cppt-perawat-tab').trigger('click');
+                $('#cpptModal').modal('show');
+                break;
+
+              case 'CPPT ADIME Nutrisionis':
+                $('#form_cppt_nutrisionis input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
+                $('#form_cppt_nutrisionis input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
+                $('#form_cppt_nutrisionis input[name="dokter_id"]').val(response.data.dokter_id);
+                $('#form_cppt_nutrisionis input[name="tipe"]').val(response.data.tipe);
+                $('#form_cppt_nutrisionis input[name="cppt_assessment"]').val(response.data.info.cppt_assessment);
+                $('#form_cppt_nutrisionis input[name="cppt_diagnosis"]').val(response.data.info.cppt_diagnosis);
+                $('#form_cppt_nutrisionis input[name="cppt_intervensi"]').val(response.data.info.cppt_intervensi);
+                $('#form_cppt_nutrisionis input[name="cppt_monitoring_evaluasi"]').val(response.data.info.cppt_monitoring_evaluasi);
+                $('#form_cppt_nutrisionis textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
+
+                $('#cppt-nutrisionis-tab').trigger('click');
+                $('#cpptModal').modal('show');
+                break;
+
+              default:
+                break;
+            }
+          } else {
+            swal({
+              title: response.message,
+              text: response.error,
+              type: 'error',
+              icon: 'error'
+            });
+          }
+        },
+        error: function () {
+          swal({
+            title: response.message,
+            type: 'error',
+            icon: 'error'
+          });
+          $('#overlay').hide();
+        }
+      });
+    };
 
     function deleteFormCppt(thisForm) {
       swal({

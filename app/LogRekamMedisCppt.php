@@ -11,6 +11,7 @@ class LogRekamMedisCppt extends Model
     use SoftDeletes;
     protected $connection = 'mysql';
     protected $table = 'log_rekam_medis_cppt';
+    protected $appends = ['info'];
 
     protected $fillable = [
         'id',
@@ -26,6 +27,12 @@ class LogRekamMedisCppt extends Model
         'verified_at',
         'verified_by'
     ];
+
+
+    public function getInfoAttribute()
+    {
+        return json_decode($this->attributes['information'], true);
+    }
 
     public function dokter()
     {
@@ -50,5 +57,15 @@ class LogRekamMedisCppt extends Model
     public function rekamMedis()
     {
         return $this->belongsTo('App\LogRekamMedis', 'log_rekam_medis', 'id');
+    }
+
+    public function logIcd9()
+    {
+        return $this->hasMany('App\LogIcd9', 'log_rekam_medis_cppt_id', 'id');
+    }
+
+    public function logIcd10()
+    {
+        return $this->hasMany('App\LogIcd10', 'log_rekam_medis_cppt_id', 'id');
     }
 }

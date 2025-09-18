@@ -20,12 +20,29 @@ class LogRekamMedisCpptController extends Controller
 
     public function index(string $id)
     {
-        //
+        $data = LogRekamMedisCppt::where('id', $id)
+            ->with('logIcd9')
+            ->with('logIcd10')
+            ->first();
+        if ($data != null) {
+            $response = array(
+                'status'        => true,
+                'message'       => 'Sukses.',
+                'data'          => $data,
+            );
+        } else {
+            $response = array(
+                'status'        => true,
+                'message'       => 'Data tidak ditemukan.',
+                'data'          => $data,
+            );
+        }
+
+        return response()->json($response);
     }
 
     public function store(Request $request)
     {
-        // DB::beginTransaction();
         try {
             $fulldate       = date('Y-m-d H:i:s');
             $information    = array_filter($request->all());
@@ -44,19 +61,16 @@ class LogRekamMedisCpptController extends Controller
                 ]
             );
 
-            // Simpan log ICD9/ICD10 jika ada
             if (isset($request->icd9id) || isset($request->icd10id)) {
                 $this->icdRepository->saveLogIcd($request, $created->id);
             }
 
-            // DB::commit();
             $response = array(
                 'status'        => true,
                 'message'       => 'Simpan data sukses.',
                 'data'          => $created,
             );
         } catch (\Exception $exception) {
-            // DB::rollBack();
             $response = array(
                 'status' => false,
                 'message' => 'Simpan data gagal.',
@@ -69,7 +83,25 @@ class LogRekamMedisCpptController extends Controller
 
     public function show(int $id)
     {
+        $data = LogRekamMedisCppt::where('id', $id)
+            ->with('logIcd9')
+            ->with('logIcd10')
+            ->first();
+        if ($data != null) {
+            $response = array(
+                'status'        => true,
+                'message'       => 'Sukses.',
+                'data'          => $data,
+            );
+        } else {
+            $response = array(
+                'status'        => true,
+                'message'       => 'Data tidak ditemukan.',
+                'data'          => $data,
+            );
+        }
 
+        return response()->json($response);
     }
 
     public function update()
