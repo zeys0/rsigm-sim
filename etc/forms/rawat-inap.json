@@ -1,0 +1,47 @@
+{
+  "Ringkasan Pasien Pulang": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Ringkasan Pasien Pulang"
+        }
+      ]
+    ]
+  },
+  "Ringkasan Riwayat Masuk dan Keluar RS": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Ringkasan Pasien Pulang"
+        }
+      ]
+    ]
+  },
+  "CPPT": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Profesional Pemberi Asuhan",
+          "name": "dokter_id",
+          "required": true
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "form_cppt"
+        }
+      ]
+    ]
+  }
+}

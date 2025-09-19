@@ -46,7 +46,7 @@
         {
           "type": "icd10",
           "label": "Assesment/Diagnosa",
-          "name": "assesment"
+          "name": "assesment_spesialis"
         },
         {
           "type": "textarea",
@@ -63,7 +63,7 @@
         {
           "type": "icd9",
           "label": "Planning",
-          "name": "planning"
+          "name": "planning_spesialis"
         },
         {
           "type": "textarea",
