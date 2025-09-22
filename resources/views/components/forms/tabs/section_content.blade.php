@@ -84,10 +84,13 @@
           @break
 
         @case('resep')
-        @include('pages.resep.form_resep', [
+          @include(
+            'pages.resep.form_resep',
+            [
               'form' => $formItem,
               'data' => $data
-          ])
+            ]
+          )
           @break
 
         @default

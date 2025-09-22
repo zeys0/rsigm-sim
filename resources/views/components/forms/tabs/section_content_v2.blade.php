@@ -78,8 +78,18 @@
         )
         @break
 
-        @case('info_clinical_status')
+      @case('info_clinical_status')
         @include('pages.satusehat.info_clinical_status')
+        @break
+
+      @case('resep')
+        @include(
+          'pages.resep.form_resep',
+          [
+            'form' => $formItem,
+            'data' => $data ?? []
+          ]
+        )
         @break
 
       @default

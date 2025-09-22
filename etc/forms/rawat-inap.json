@@ -6,6 +6,269 @@
         {
           "type": "column_title",
           "label": "Ringkasan Pasien Pulang"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Nama Dokter",
+          "name": "dokter_id"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "ringkasan_pasian_pulang_tanggal_masuk"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Keluar",
+          "name": "ringkasan_pasian_pulang_tanggal_keluar"
+        },
+        {
+          "type": "selects.kamar",
+          "label": "Ruang",
+          "name": "ruang"
+        },
+        {
+          "type": "textarea",
+          "label": "Riwayat Kesehatan dan Penggunaan Obat",
+          "name": "riwayat_kesehatan"
+        },
+        {
+          "label": "Kondisi Umum Pasien saat Pulang",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Denyut Jantung",
+          "name": "nadi",
+          "unit": "/mnt",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "TB",
+          "name": "tb",
+          "unit": "cm",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "unit": "/mnt",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "BB",
+          "name": "bb",
+          "unit": "kg",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Kesadaran",
+          "name": "kesadaran",
+          "unit": "GCS",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Pemeriksaan Diagnostik",
+          "name": "pemeriksaan_diagnostik"
+        },
+        {
+          "type": "input",
+          "label": "Indikasi Dirawat",
+          "name": "indikasi_dirawat"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Masuk",
+          "name": "diagnosa_masuk"
+        },
+        {
+          "type": "input",
+          "label": "Komorbiditas Lain",
+          "name": "komorbiditas_lain"
+        },
+        {
+          "type": "input",
+          "label": "Prosedur terapi dan Tindakan",
+          "name": "prosedur_terapi_dan_tindakan"
+        },
+        {
+          "type": "textarea",
+          "label": "Obat yang Diberikan Selama Perawatan",
+          "name": "obat_yang_diberikan"
+        },
+        {
+          "type": "resep",
+          "content": []
+        },
+        {
+          "label": "Keadaan Keluar",
+          "type": "radio",
+          "name": "keadaan_keluar",
+          "options": [
+            {
+              "value": "Sembuh",
+              "label": "Sembuh"
+            },
+            {
+              "value": "APS",
+              "label": "APS"
+            },
+            {
+              "value": "Perbaikan",
+              "label": "Perbaikan"
+            },
+            {
+              "value": "Meninggal",
+              "label": "Meninggal"
+            }
+          ]
+        },
+        {
+          "label": "Cara Pulang",
+          "type": "radio",
+          "name": "cara_pulang",
+          "options": [
+            {
+              "value": "Lari/Kabur",
+              "label": "Lari/Kabur"
+            },
+            {
+              "value": "Pulang Paksa",
+              "label": "Pulang Paksa"
+            },
+            {
+              "value": "Diizinkan Pulang",
+              "label": "Diizinkan Pulang"
+            },
+            {
+              "value": "Dirujuk",
+              "label": "Dirujuk"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Dirujuk Ke",
+          "name": "dirujuk_ke"
+        },
+        {
+          "label": "Instruksi Tindak Lanjut",
+          "type": "column_title"
+        },
+        {
+          "label": "Jadwal Kontrol",
+          "type": "column_title"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Nama Dokter",
+          "name": "jadwal_kontrol_dokter_id"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "jadwal_kontrol_tanggal_masuk"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam"
+        },
+        {
+          "type": "selects.unit",
+          "label": "Poli Tujuan",
+          "name": "poli_tujuan"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "label": "Edukasi",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "diet",
+              "label": "Diet",
+              "value": "Diet"
+            },
+            {
+              "name": "ibadah",
+              "label": "Ibadah",
+              "value": "Ibadah"
+            },
+            {
+              "name": "perawatan_luka",
+              "label": "Perawatan Luka",
+              "value": "Perawatan Luka"
+            },
+            {
+              "name": "penggunaan_alat",
+              "label": "Penggunaan Alat",
+              "value": "Penggunaan Alat"
+            }
+          ]
+        },
+        {
+          "label": "Rehabilitasi Medik Lainnya",
+          "type": "input",
+          "name": "rehabilitasi_medik_lainnya"
+        },
+        {
+          "label": "Disertakan Waktu Pulang",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "lab",
+              "label": "Lab",
+              "value": "Lab"
+            },
+            {
+              "name": "rontgen",
+              "label": "Rontgen",
+              "value": "Rontgen"
+            },
+            {
+              "name": "disertakan_lainnya",
+              "label": "Lainnya",
+              "value": "Lainnya"
+            }
+          ]
+        },
+        {
+          "label": "Yang disertakan bila memilih lainnya",
+          "type": "input",
+          "name": "value_of_disertakan_lainnya"
         }
       ]
     ]
@@ -32,7 +295,7 @@
         {
           "type": "selects.dokter",
           "label": "Profesional Pemberi Asuhan",
-          "name": "dokter_id",
+          "name": "cppt_dokter_id",
           "required": true
         },
         {
