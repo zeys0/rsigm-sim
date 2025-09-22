@@ -83,6 +83,13 @@
           @include('pages.satusehat.info_clinical_status')
           @break
 
+        @case('resep')
+        @include('pages.resep.form_resep', [
+              'form' => $formItem,
+              'data' => $data
+          ])
+          @break
+
         @default
           @include(
             'components.forms.' . ($formItem['type'] ?? 'column_title'),
