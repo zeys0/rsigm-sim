@@ -58,6 +58,22 @@
           ]
         },
         {
+          "type": "canvas_drawer",
+          "label": "Maxillofacial",
+          "name": "maxillofacial-image",
+          "image": "maxillofacial.png",
+          "width": 720,
+          "height": 300
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "Head and Neck",
+          "name": "head-and-neck-image",
+          "image": "head-and-neck.png",
+          "width": 750,
+          "height": 150
+        },
+        {
           "type": "textarea",
           "label": "Catatan",
           "name": "catatan"
