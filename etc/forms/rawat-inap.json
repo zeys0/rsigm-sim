@@ -109,7 +109,7 @@
         {
           "type": "input",
           "label": "Diagnosa Masuk",
-          "name": "diagnosa_masuk"
+          "name": "ringkasan_pulang_diagnosa_masuk"
         },
         {
           "type": "input",
@@ -133,7 +133,7 @@
         {
           "label": "Keadaan Keluar",
           "type": "radio",
-          "name": "keadaan_keluar",
+          "name": "ringkasan_pulang_keadaan_keluar",
           "options": [
             {
               "value": "Sembuh",
@@ -156,7 +156,7 @@
         {
           "label": "Cara Pulang",
           "type": "radio",
-          "name": "cara_pulang",
+          "name": "ringkasan_pulang_cara_pulang",
           "options": [
             {
               "value": "Lari/Kabur",
@@ -280,6 +280,318 @@
         {
           "type": "column_title",
           "label": "Ringkasan Pasien Pulang"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Dokter yang menerima",
+          "name": "dokter_penerima_id"
+        },
+        {
+          "type": "selects.perawat",
+          "label": "Petugas IGD / Poli",
+          "name": "petugas_igd_id"
+        },
+        {
+          "type": "selects.perawat",
+          "label": "Perawat ruangan yang menerima",
+          "name": "perawat_id"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Dokter yang merawat",
+          "name": "dokter_perawat"
+        },
+        {
+          "type": "input",
+          "label": "Nama Keluarga Terdekat / Penanggung Biaya",
+          "name": "nama_keluarga_penanggung"
+        },
+        {
+          "type": "radio",
+          "label": "Hubungan dengan pasien",
+          "name": "hubungan_dengan_pasien",
+          "options": [
+            {
+              "value": "Orang tua",
+              "label": "Orang tua"
+            },
+            {
+              "value": "Suami",
+              "label": "Suami"
+            },
+            {
+              "value": "Istri",
+              "label": "Istri"
+            },
+            {
+              "value": "Keluarga",
+              "label": "Keluarga"
+            },
+            {
+              "value": "Anak",
+              "label": "Anak"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "KTP",
+          "name": "nomor_ktp"
+        },
+        {
+          "type": "input",
+          "label": "No. Telp/Hp/Email",
+          "name": "no_telp_atau_email"
+        },
+        {
+          "label": "Informasi Masuk dan Keluar Pasien Rawat Inap",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "name": "tanggal_masuk",
+          "label": "Tanggal Masuk",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.date",
+          "name": "tanggal_keluar",
+          "label": "Tanggal Keluar",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "time",
+          "name": "jam_masuk",
+          "label": "Jam Masuk",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "time",
+          "name": "jam_keluar",
+          "label": "Jam Keluar",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "input",
+          "label": "Cara Masuk RS / Dikirm Oleh",
+          "name": "cara_masuk_rs"
+        },
+        {
+          "type": "radio",
+          "label": "Ditanggung Oleh",
+          "name": "ditanggung_oleh",
+          "options": [
+            {
+              "value": "Pribadi",
+              "label": "Pribadi"
+            },
+            {
+              "value": "Asuransi",
+              "label": "Asuransi",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "name": "lama_dirawat",
+          "label": "Lama Dirawat (Hari)"
+        },
+        {
+          "type": "input",
+          "name": "riwayat_diagnosa_masuk",
+          "label": "Diagnosa Masuk"
+        },
+        {
+          "type": "radio",
+          "label": "Cara Penerimaan Melalui",
+          "name": "cara_penerimaan",
+          "options": [
+            {
+              "value": "IGD",
+              "label": "IGD"
+            },
+            {
+              "value": "Poli Rawat Jalan",
+              "label": "Poli Rawat Jalan"
+            }
+          ]
+        },
+        {
+          "type": "selects.kamar",
+          "name": "ruang_dirawat",
+          "label": "Ruang Dirawat"
+        },
+        {
+          "type": "selects.kamar-type",
+          "name": "kelas",
+          "label": "Kelas"
+        },
+        {
+          "type": "radio",
+          "name": "riwayat_keadaan_keluar",
+          "label": "Keadaan Keluar Rumah Sakit",
+          "options": [
+            {
+              "value": "Sembuh",
+              "label": "Sembuh"
+            },
+            {
+              "value": "Perbaikan",
+              "label": "Perbaikan"
+            },
+            {
+              "value": "Mati < 48 Jam",
+              "label": "Mati < 48 Jam"
+            },
+            {
+              "value": "Mati > 48 Jam",
+              "label": "Mati > 48 Jam"
+            }
+          ]
+        },
+        {
+          "label": "Cara Pulang Rumah Sakit",
+          "type": "radio",
+          "name": "riwayat_cara_pulang",
+          "options": [
+            {
+              "value": "Lari/Kabur",
+              "label": "Lari/Kabur"
+            },
+            {
+              "value": "Pulang Paksa",
+              "label": "Pulang Paksa"
+            },
+            {
+              "value": "Diizinkan Pulang",
+              "label": "Diizinkan Pulang"
+            },
+            {
+              "value": "Lain-lain",
+              "label": "Lain-lain"
+            },
+            {
+              "value": "Pindah RS / Rujukan",
+              "label": "Pindah RS / Rujukan",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "name": "diagnosa_utama",
+          "label": "Diagnosa Utama"
+        },
+        {
+          "type": "input",
+          "name": "diagnosa_komplikasi",
+          "label": "Diagnosa Komplikasi"
+        },
+        {
+          "type": "input",
+          "name": "diagnosa_sekunder",
+          "label": "Diagnosa Sekunder"
+        },
+        {
+          "type": "input",
+          "name": "penyebab_luar_cedera",
+          "label": "Penyebab Luar Cedera"
+        },
+        {
+          "type": "input",
+          "name": "sebab_kematian",
+          "label": "Sebab Kematian"
+        },
+        {
+          "label": "Operasi",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "name": "operasi_1",
+          "label": "Operasi / Tindakan I",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "input",
+          "name": "operasi_2",
+          "label": "Operasi / Tindakan II",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.date",
+          "name": "tanggal_operasi_1",
+          "label": "Tanggal Operasi / Tindakan I",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.date",
+          "name": "tanggal_operasi_2",
+          "label": "Tanggal Operasi / Tindakan II",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "radio",
+          "label": "Infeksi Nosokomial",
+          "name": "infeksi_nosokomial",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Schizophrenia",
+          "name": "schizophrenia",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Penyakit Menular",
+          "name": "penyakit_menular",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Alergi",
+          "name": "alergi",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "other": true
+            }
+          ]
         }
       ]
     ]
