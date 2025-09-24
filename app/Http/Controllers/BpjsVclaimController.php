@@ -16,6 +16,7 @@ use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\PdfController;
+use App\Karyawan;
 
 class BpjsVclaimController extends Controller
 {
@@ -436,6 +437,7 @@ class BpjsVclaimController extends Controller
         $sep = $this->requestGetBpjs('SEP/' . $param);
         if ($sep['code'] == '200') {
             $data = $sep['data'];
+            // dd($data);
             $data['rujukan'] = $rujukan;
             if ($data['kontrol']['noSurat'] != null) {
                 $rujukan = $this->requestGetBpjs('RencanaKontrol/noSep/' . $param)['data'];
@@ -444,6 +446,7 @@ class BpjsVclaimController extends Controller
                 $data['rujukan']['poli'] = $rujukan['poli'];
             } elseif ($data['noRujukan'] != "") {
                 $rujukan = $this->requestGetBpjs('Rujukan/' . $data['noRujukan'])['data']['rujukan'];
+                // dd($rujukan);
                 $data['diagnosa'] = $rujukan['diagnosa']['kode'] . ' - ' . $rujukan['diagnosa']['nama'];
                 $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nama'];
                 $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
@@ -486,10 +489,19 @@ class BpjsVclaimController extends Controller
                 $data['pendaftaran']->pemeriksaanFisik = $pdfController->getPemeriksaanFisik($data['pendaftaran']);
             }
 
+            // cari data dokter berdasarkan dpjp -> kdDPJP
+            $dataDokter = Karyawan::where('kode_dokter_bpjs', $data['dpjp']['kdDPJP'])->first();
+            // dd($dataDokter);
+            if ($dataDokter != null) {
+                $data['nama_dokter'] = $dataDokter->name;
+            } else {
+                $data['nama_dokter'] = $data['dpjp']['nmDPJP'];
+            }
+
             $filename   = "sep_" . $data['noSep'] . ".pdf";
             $content    = view('pages.printTemplate.print_bpjs_sep', $data)->render();
             $html2pdf   = new Html2Pdf('P', 'F4', 'en');
-            // ob_end_clean();
+            if (ob_get_contents()) ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {
