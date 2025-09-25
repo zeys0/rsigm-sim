@@ -261,6 +261,7 @@
                 }
               }).then((Delete) => {
                 if (Delete) {
+                  $('#overlay').show();
                   $.ajax({
                     type: 'ajax',
                     method: 'post',
@@ -273,6 +274,8 @@
                     async: true,
                     dataType: 'json',
                     success: function(response) {
+                      $('#overlay').hide();
+                      refreshTable();
                       swal({
                         title: response.message,
                         type: 'success',
