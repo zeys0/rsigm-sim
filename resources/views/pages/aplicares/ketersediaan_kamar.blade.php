@@ -25,76 +25,7 @@
     <div class="col-md-12">
       <div class="card full-hight">
         <div class="card-body">
-          <div class="table-responsive">
-            <table id="tabel-data" class="display table table-striped" width="100%">
-              <thead style="background-color: #c2c2c2;">
-                <tr>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">No</th>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">
-                    Nama Kelas
-                  </th>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">
-                    Nama Ruang
-                  </th>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">
-                    Kapasitas
-                  </th>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">
-                    Tersedia
-                  </th>
-                  <th style="text-align: center; vertical-align: middle !important" colspan="3">
-                    Tersedia
-                  </th>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">
-                    Update
-                  </th>
-                  <th style="text-align: center; vertical-align: middle !important" rowspan="2">
-                    <i class="icon-grid"></i>
-                  </th>
-                </tr>
-                <tr>
-                  <th class="text-center">L</th>
-                  <th class="text-center">P</th>
-                  <th class="text-center">L & P</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for($i=0; $i < count($kamar); $i++)
-                  <tr>
-                    <td>{{ ($i + 1) }}</td>
-                    <td>{{ $kamar[$i]['namakelas'] }}</td>
-                    <td>{{ $kamar[$i]['namaruang'] }}</td>
-                    <td class="text-center">{{ $kamar[$i]['kapasitas'] }}</td>
-                    <td class="text-center">{{ $kamar[$i]['tersedia'] }}</td>
-                    <td class="text-center">{{ $kamar[$i]['tersediapria'] }}</td>
-                    <td class="text-center">{{ $kamar[$i]['tersediawanita'] }}</td>
-                    <td class="text-center">{{ $kamar[$i]['tersediapriawanita'] }}</td>
-                    <td class="text-center">
-                      {{ \Carbon\Carbon::createFromTimestampMs($kamar[$i]['last_update'])
-                        ->timezone('Asia/Jakarta')
-                        ->translatedFormat('d M Y H:i') }}
-                    </td>
-                    <td class="text-center">
-                      <div class="btn-group">
-                        <button type="button" id="btn-edit" class="btn btn-warning btn-xs"
-                          data-kodekelas="{{ $kamar[$i]['kodekelas'] }}" data-namakelas="{{ $kamar[$i]['namakelas'] }}"
-                          data-koderuang="{{ $kamar[$i]['koderuang'] }}" data-namaruang="{{ $kamar[$i]['namaruang'] }}"
-                          data-kapasitas="{{ $kamar[$i]['kapasitas'] }}" data-tersedia="{{ $kamar[$i]['tersedia'] }}"
-                          data-tersedia_l="{{ $kamar[$i]['tersediapria'] }}" data-tersedia_p="{{ $kamar[$i]['tersediawanita'] }}"
-                          data-tersedia_lp="{{ $kamar[$i]['tersediapriawanita'] }}">
-                          <i class="icon-note"></i>
-                        </button>
-                        <button type="button" id="btn-delete" class="btn btn-danger btn-xs"
-                          data-kodekelas="{{ $kamar[$i]['kodekelas'] }}" data-koderuang="{{ $kamar[$i]['koderuang'] }}">
-                          <i class="icon-trash"></i>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-
-                @endfor
-              </tbody>
-            </table>
+          <div class="table-responsive" id="show-table">
           </div>
         </div>
       </div>
@@ -204,9 +135,7 @@
     $(document).ready(function() {
       $('.select2').select2();
 
-      $('#tabel-data').DataTable({
-        "ordering": false
-      });
+      refreshTable();
 
       $("#btn-tambah").click(function() {
         $("#header-modal").css("background-color", "#31CE36");
@@ -224,91 +153,13 @@
         $("#nama").focus();
       });
 
-      $("#tabel-data").on("click", "#btn-edit", function() {
-        var id = $("#id").val();
-        var data_id = $("#kode_kelas").val($(this).data("kode_kelas"));
-        console.log(data_id);
-        $("#header-modal").css("background-color", "#FFAD46");
-        $("#header-modal").css("color", "#fff");
-        $("#modal-title").html("Edit Data Kamar");
-        $("#btn-simpan").html("Simpan");
-        $("#btn-simpan").attr("class", "btn btn-warning");
-        $("#form-detail").attr(
-          "action",
-          '{{ url("aplicares/update") }}'
-        );
-        $("#kelas").val($(this).data("kodekelas") + ' - ' + $(this).data("namakelas")).trigger('change');
-        $("#kode_ruang").val($(this).data("koderuang"));
-        $("#nama_ruang").val($(this).data("namaruang"));
-        $("#kapasitas").val($(this).data("kapasitas"));
-        $("#tersedia").val($(this).data("tersedia"));
-        $("#tersedia_l").val($(this).data("tersedia_l"));
-        $("#tersedia_p").val($(this).data("tersedia_p"));
-        $("#tersedia_lp").val($(this).data("tersedia_lp"));
-        $("#btn-simpan").removeAttr("disabled");
-        $("#form-detail").parsley().validate();
-        $("#modal-detail").modal("show");
-      });
-
-      $('#tabel-data').on('click', '#btn-delete', function() {
-        swal({
-          title: "Hapus data",
-          text: "Apakah anda yakin akan menghapus data ini ?",
-          type: 'warning',
-          icon: "warning",
-          showLoaderOnConfirm: true,
-          buttons: {
-            cancel: {
-              visible: true,
-              text: 'Batal',
-              className: 'btn btn-warning'
-            },
-            confirm: {
-              text: 'Hapus',
-              className: 'btn btn-danger'
-            }
-          }
-        }).then((Delete) => {
-          if (Delete) {
-            $.ajax({
-              type: 'ajax',
-              method: 'post',
-              url: '{{ url("aplicares/delete") }}',
-              data: {
-                "_token": "{{ csrf_token() }}",
-                "koderuang": $(this).data('koderuang'),
-                "kodekelas": $(this).data('kodekelas'),
-              },
-              async: true,
-              dataType: 'json',
-              success: function(response) {
-                swal({
-                  title: response.message,
-                  type: 'success',
-                  icon: 'success'
-                });
-              },
-              error: function(response) {
-                swal({
-                  title: response.message,
-                  type: 'error',
-                  icon: 'error'
-                });
-              }
-            });
-          } else {
-            swal.close();
-          }
-        });
-      });
-
       $('#btn-simpan').on('click', function() {
         if ($('#form-detail').parsley().validate() == true) {
           $('#overlay').show();
           $('#form-detail').ajaxForm({
             success: function(response) {
               if (response.status == true) {
-                // tabel.ajax.reload();
+                refreshTable();
                 swal({
                   title: response.message,
                   type: 'success',
@@ -351,5 +202,101 @@
         }
       })
     });
+
+    function refreshTable() {
+      $('#overlay').show();
+      $.ajax({
+          type: "GET",
+          url: '{{ url("aplicares/viewTable") }}',
+          success: function (resp) {
+            $('#overlay').hide();
+            $("#show-table").html(resp);
+            $('#tabel-data').DataTable({
+              "ordering": false
+            });
+
+            $("#tabel-data").on("click", "#btn-edit", function() {
+              var id = $("#id").val();
+              var data_id = $("#kode_kelas").val($(this).data("kode_kelas"));
+              console.log(data_id);
+              $("#header-modal").css("background-color", "#FFAD46");
+              $("#header-modal").css("color", "#fff");
+              $("#modal-title").html("Edit Data Kamar");
+              $("#btn-simpan").html("Simpan");
+              $("#btn-simpan").attr("class", "btn btn-warning");
+              $("#form-detail").attr(
+                "action",
+                '{{ url("aplicares/update") }}'
+              );
+              $("#kelas").val($(this).data("kodekelas") + ' - ' + $(this).data("namakelas")).trigger('change');
+              $("#kode_ruang").val($(this).data("koderuang"));
+              $("#nama_ruang").val($(this).data("namaruang"));
+              $("#kapasitas").val($(this).data("kapasitas"));
+              $("#tersedia").val($(this).data("tersedia"));
+              $("#tersedia_l").val($(this).data("tersedia_l"));
+              $("#tersedia_p").val($(this).data("tersedia_p"));
+              $("#tersedia_lp").val($(this).data("tersedia_lp"));
+              $("#btn-simpan").removeAttr("disabled");
+              $("#form-detail").parsley().validate();
+              $("#modal-detail").modal("show");
+            });
+
+            $('#tabel-data').on('click', '#btn-delete', function() {
+              swal({
+                title: "Hapus data",
+                text: "Apakah anda yakin akan menghapus data ini ?",
+                type: 'warning',
+                icon: "warning",
+                showLoaderOnConfirm: true,
+                buttons: {
+                  cancel: {
+                    visible: true,
+                    text: 'Batal',
+                    className: 'btn btn-warning'
+                  },
+                  confirm: {
+                    text: 'Hapus',
+                    className: 'btn btn-danger'
+                  }
+                }
+              }).then((Delete) => {
+                if (Delete) {
+                  $.ajax({
+                    type: 'ajax',
+                    method: 'post',
+                    url: '{{ url("aplicares/delete") }}',
+                    data: {
+                      "_token": "{{ csrf_token() }}",
+                      "koderuang": $(this).data('koderuang'),
+                      "kodekelas": $(this).data('kodekelas'),
+                    },
+                    async: true,
+                    dataType: 'json',
+                    success: function(response) {
+                      swal({
+                        title: response.message,
+                        type: 'success',
+                        icon: 'success'
+                      });
+                    },
+                    error: function(response) {
+                      swal({
+                        title: response.message,
+                        type: 'error',
+                        icon: 'error'
+                      });
+                    }
+                  });
+                } else {
+                  swal.close();
+                }
+              });
+            });
+          },
+          error: function (event, textStatus, errorThrown) {
+            swal("Kesalahan!", 'Pesan: ' + textStatus + ' , HTTP: ' + errorThrown, "error");
+          }
+      });
+    }
   </script>
 @endpush

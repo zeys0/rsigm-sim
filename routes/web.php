@@ -183,6 +183,7 @@ Route::group(
                 Route::post('/update', 'AplicaresController@update');
                 Route::post('/create', 'AplicaresController@create');
                 Route::post('/delete', 'AplicaresController@destroy');
+                Route::get('/viewTable', 'AplicaresController@viewTable');
             }
         );
 

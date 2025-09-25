@@ -42,6 +42,28 @@ class AplicaresController extends Controller
         return view('pages.aplicares.ketersediaan_kamar', $data);
     }
 
+    public function viewTable(Request $request)
+    {
+        try {
+            $data['app'] = $this->app;
+            $aplicaresService = new AplicaresService();
+            // Data Kamar
+            $getData = $aplicaresService->getKetersediaanKamar();
+            $data['kamar'] = (object) $getData->response;
+            $data['kamar'] = json_decode(json_encode($data['kamar']), true);
+            usort($data['kamar'], function($a, $b) {
+                return strcmp($a['kodekelas'], $b['kodekelas']);
+            });
+        } catch (\Throwable $th) {
+            $data = [
+                'message' => $th->getMessage(),
+                'code' => $th->getCode()
+            ];
+            return view('error', $data);
+        }
+        return view('pages.aplicares.view_table_ketersediaan_kamar', $data);
+    }
+
     public function create(Request $request)
     {
         $createAplicares = new AplicaresService();
