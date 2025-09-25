@@ -1,0 +1,264 @@
+{
+  "7. Laporan Tindakan Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal"
+        },
+        {
+          "type": "radio",
+          "label": "Jenis Operasi",
+          "name": "jenis_operasi",
+          "options": [
+            {
+              "value": "Cito",
+              "label": "Cito"
+            },
+            {
+              "value": "Efektif",
+              "label": "Efektif"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Alergi",
+          "name": "alergi",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
+            }
+          ]
+        },
+        {
+          "label": "Tindakan Anestesi",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam Mulai",
+          "name": "jam_mulai"
+        },
+        {
+          "type": "time",
+          "label": "Jam Selesai",
+          "name": "jam_selesai"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lama",
+          "name": "lama",
+          "unit": "menit"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa"
+        },
+        {
+          "type": "input",
+          "label": "Tindakan Operasi",
+          "name": "tindakan_operasi"
+        },
+        {
+          "label": "Premedikasi",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal_premedikasi"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam_premedikasi"
+        },
+        {
+          "type": "input",
+          "label": "Obat Premedikasi",
+          "name": "obat_premedikasi"
+        },
+        {
+          "type": "input",
+          "label": "Oksigenasi",
+          "name": "Oksigenasi"
+        },
+        {
+          "label": "Data Dasar",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Kondisi Umum",
+          "name": "kondisi_umum",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "unit": "X/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Hb",
+          "name": "hb",
+          "unit": "mg/DL",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "input",
+          "label": "Ht",
+          "name": "ht",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "RR",
+          "name": "rr",
+          "unit": "X/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG"
+        },
+        {
+          "label": "Golongan Darah",
+          "type": "radio",
+          "name": "golongan_darah",
+          "options": [
+            {
+              "value": "A",
+              "label": "A"
+            },
+            {
+              "value": "B",
+              "label": "B"
+            },
+            {
+              "value": "AB",
+              "label": "AB"
+            },
+            {
+              "value": "O",
+              "label": "O"
+            }
+          ]
+        },
+        {
+          "label": "Rhesus",
+          "type": "radio",
+          "name": "rhesus",
+          "options": [
+            {
+              "value": "Rh+",
+              "label": "Rh+"
+            },
+            {
+              "value": "Rh-",
+              "label": "Rh-"
+            }
+          ]
+        },
+        {
+          "label": "Mallampati",
+          "type": "radio-with-image",
+          "name": "mallampati",
+          "options": [
+            {
+              "value": "1",
+              "label": "1",
+              "image": "mallampati-1"
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "image": "mallampati-2"
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "image": "mallampati-3"
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "image": "mallampati-4"
+            },
+            {
+              "value": "Tidak dapat dinilai",
+              "label": "Tidak dapat dinilai"
+            }
+          ]
+        },
+        {
+          "label": "ASA",
+          "type": "radio",
+          "name": "asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "VI",
+              "label": "VI"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}
