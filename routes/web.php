@@ -6,8 +6,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 Auth::routes();
 
 Route::get('/', 'HomeController@home');
-Route::get('/testBpjs', 'BpjsVclaimController@getTest');
-Route::get('/testAplicare', 'AplicaresController@getDatatt');
+// Route::get('/testBpjs', 'BpjsVclaimController@getTest');
 
 Route::prefix('pendaftaranOnline')->group(
     function () {
@@ -180,15 +179,10 @@ Route::group(
         // untuk aplicares
         Route::prefix('aplicares')->group(
             function () {
-                Route::get('/', 'AplicaresController@indextt');
-                Route::get('dataref', 'AplicaresController@index');
-                Route::get('/dataRefAplicares', 'AplicaresController@getData');
-                Route::post('/dataketersediaantt', 'AplicaresController@data');
+                Route::get('/', 'AplicaresController@index');
                 Route::post('/update', 'AplicaresController@update');
                 Route::post('/create', 'AplicaresController@create');
                 Route::post('/delete', 'AplicaresController@destroy');
-                Route::get('/gens', 'AplicaresController@generateSignatur');
-                Route::get('/dev/getref', 'AplicarestestController@index');
             }
         );
 

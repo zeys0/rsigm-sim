@@ -7,10 +7,7 @@ use Illuminate\Support\Facades\Log;
 
 class AplicaresService
 {
-
-    protected $generatesignature;
-
-    public function getData()
+    public function getReferensiKelasKamar()
     {
         $curl = curl_init();
         $baseUrl = config('bpjs.aplicare_url');
@@ -38,7 +35,7 @@ class AplicaresService
         return $data;
     }
 
-    public function getDatatt()
+    public function getKetersediaanKamar()
     {
         $consid = config('bpjs.cons_id');
         $secretKey = config('bpjs.cons_pwd');
@@ -82,40 +79,6 @@ class AplicaresService
 
         return json_decode(json_encode($obj)) ;
     }
-    public function generateSignature()
-    {
-        $consid = config('bpjs.cons_id');
-        $secretKey = config('bpjs.cons_pwd');
-
-        date_default_timezone_set('UTC');
-        $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        $encodedSignature = base64_encode($signature);
-
-        $datasign = [
-            "consid" => $consid,
-            "xtimestamp" => $tStamp,
-            "signature" => $encodedSignature
-        ];
-
-        return $datasign;
-    }
-
-    private function createSign($tStamp, $dataPar)
-    {
-        $data = $dataPar;
-        $secretKey = env('BPJS_CONS_PWD');
-        $signature = hash_hmac('sha256', $data . "&" . $tStamp, $secretKey, true);
-        $encodedSignature = base64_encode($signature);
-        return $encodedSignature;
-    }
-
-    private function craeteTimestamp()
-    {
-        date_default_timezone_set('UTC');
-        $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        return $tStamp;
-    }
 
     public function createAplicares($data)
     {
@@ -124,12 +87,9 @@ class AplicaresService
         $kodePpk = config('bpjs.kode_pk');
         $baseUrl = config('bpjs.aplicare_url');
 
-        // Computes the timestamp
         date_default_timezone_set('UTC');
         $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        // Computes the signature by hashing the salt with the secret key as the key
         $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        // base64 encode…
         $encodedSignature = base64_encode($signature);
 
         $ch = curl_init();
@@ -162,8 +122,6 @@ class AplicaresService
             'data'=>$content,
             'code'=>$dataa->metadata->code,
         ];
-
-
 
         return $obj;
     }
@@ -264,7 +222,6 @@ class AplicaresService
 
         $dataa = json_decode($content);
         curl_close($ch);
-        Log::info('data delete : ' . json_encode($dataa));
 
         $obj =[
             'data'=>$content,
@@ -273,14 +230,5 @@ class AplicaresService
         ];
 
         return $data;
-    }
-
-    public function multi_in_array($needle, $haystack, $key, $keyReturn) {
-        foreach ($haystack as $h) {
-            if (array_key_exists($key, $h) && $h->$key==$needle) {
-                return $h->$keyReturn;
-            }
-        }
-        return false;
     }
 }
