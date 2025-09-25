@@ -22,51 +22,91 @@ class AplicaresController extends Controller
     public function indextt()
     {
         $data['app'] = $this->app;
-        return view('pages.aplicares.ketersediaankamar');
+        $aplicaresService = new AplicaresService();
+
+        // Data Kelas
+        $getDataKelas = $aplicaresService->getData();
+        // dd($getDataKelas);
+        $data['kelas'] = (object) $getDataKelas;
+        $data['kelas'] = json_decode(json_encode($data['kelas']), true);
+        usort($data['kelas'], function($a, $b) {
+            return strcmp($a['kodekelas'], $b['kodekelas']);
+        });
+
+        // Data Kamar
+        $getData = $aplicaresService->getDatatt();
+        $data['kamar'] = (object) $getData->response;
+        $data['kamar'] = json_decode(json_encode($data['kamar']), true);
+        usort($data['kamar'], function($a, $b) {
+            return strcmp($a['kodekelas'], $b['kodekelas']);
+        });
+
+        return view('pages.aplicares.ketersediaankamar', $data);
     }
+
+    public function getDatatt()
+    {
+        $aplicaresService = new AplicaresService();
+        $dataTt = $aplicaresService->getDatatt();
+        dd($dataTt);
+    }
+
     public function data(Request $request)
     {
         $aplicaresService = new AplicaresService();
         $dataTt = $aplicaresService->getDatatt();
+        // dd($dataTt);
         if ($request->ajax()) {
-            $dataketersediaantt = DB::select(
-                "SELECT bpjs_ketersediaantt.kode_kelas, bpjs_ketersediaantt.nama_kelas, bpjs_ketersediaantt.kode_ruang as koderuang,
-            bpjs_ketersediaantt.nama_ruang as namaruang, bpjs_ketersediaantt.kapasitas, bpjs_ketersediaantt.tersedia,
-            bpjs_ketersediaantt.tersedia_l, bpjs_ketersediaantt.tersedia_p, bpjs_ketersediaantt.tersedia_lp,bpjs_ketersediaantt.`updated_at` AS updatee
-             FROM bpjs_ketersediaantt"
-            );
+            // $dataketersediaantt = DB::select(
+            //     "SELECT bpjs_ketersediaantt.kode_kelas, bpjs_ketersediaantt.nama_kelas, bpjs_ketersediaantt.kode_ruang as koderuang,
+            // bpjs_ketersediaantt.nama_ruang as namaruang, bpjs_ketersediaantt.kapasitas, bpjs_ketersediaantt.tersedia,
+            // bpjs_ketersediaantt.tersedia_l, bpjs_ketersediaantt.tersedia_p, bpjs_ketersediaantt.tersedia_lp,bpjs_ketersediaantt.`updated_at` AS updatee
+            //  FROM bpjs_ketersediaantt"
+            // );
+            $dataketersediaantt = collect($dataTt);
+            dd($dataketersediaantt);
 
             return Datatables::of($dataketersediaantt)
                 ->addColumn(
                     'action',
                     function ($data) {
+                        // return '<div class="btn-group">
+                        //         <button id="btn-ubah" class="btn btn-xs btn-warning"
+                        //             data-kode_kelas="'     . $data['kodekelas']                       . '"
+                        //             data-nama_kelas="'     . $data->namakelas                       . '"
+                        //             data-koderuang="'      . $data->koderuang                     . '"
+                        //             data-namaruang="'     . $data->namaruang                        . '"
+                        //             data-kapasitas="' . $data->kapasitas . '"
+                        //             data-tersedia="' . $data->tersedia . '"
+                        //             data-tersedia_l="' . $data->tersediapria . '"
+                        //             data-tersedia_p="' . $data->tersediawanita . '"
+                        //             data-tersedia_lp="' . $data->tersediapriawanita . '"
+
+                        //             ><i class="icon-note"></i>
+                        //         </button>
+                        //         <button id="btn-hapus" class="btn btn-xs btn-danger"
+                        //             data-kode_kelas="'     . $data->kodekelas                       . '"
+                        //             data-nama_kelas="'     . $data->namakelas                       . '"
+                        //             data-koderuang="'      . $data->koderuang                     . '"
+                        //             data-namaruang="'     . $data->namaruang                        . '"
+                        //             data-kapasitas="' . $data->kapasitas . '"
+                        //             data-tersedia="' . $data->tersedia . '"
+                        //             data-tersedia_l="' . $data->tersediapria . '"
+                        //             data-tersedia_p="' . $data->tersediawanita . '"
+                        //             data-tersedia_lp="' . $data->tersediapriawanita . '"
+                        //         ><i class="icon-trash"></i>
+                        //         </button>
+
+                        //     </div>';
                         return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning"
-                                    data-kode_kelas="'     . $data->kode_kelas                       . '"
-                                    data-nama_kelas="'     . $data->nama_kelas                       . '"
-                                    data-koderuang="'      . $data->koderuang                     . '"
-                                    data-namaruang="'     . $data->namaruang                        . '"
-                                    data-kapasitas="' . $data->kapasitas . '"
-                                    data-tersedia="' . $data->tersedia . '"
-                                    data-tersedia_l="' . $data->tersedia_l . '"
-                                    data-tersedia_p="' . $data->tersedia_p . '"
-                                    data-tersedia_lp="' . $data->tersedia_lp . '"
-
+                                    data-kode_kelas="' . $data['kodekelas'] . '"
                                     ><i class="icon-note"></i>
                                 </button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
-                                    data-kode_kelas="'     . $data->kode_kelas                       . '"
-                                    data-nama_kelas="'     . $data->nama_kelas                       . '"
-                                    data-koderuang="'      . $data->koderuang                     . '"
-                                    data-namaruang="'     . $data->namaruang                        . '"
-                                    data-kapasitas="' . $data->kapasitas . '"
-                                    data-tersedia="' . $data->tersedia . '"
-                                    data-tersedia_l="' . $data->tersedia_l . '"
-                                    data-tersedia_p="' . $data->tersedia_p . '"
-                                    data-tersedia_lp="' . $data->tersedia_lp . '"
+                                    data-kode_kelas="' . $data['kodekelas'] . '"
                                 ><i class="icon-trash"></i>
                                 </button>
-
                             </div>';
                     }
                 )
@@ -80,51 +120,23 @@ class AplicaresController extends Controller
     public function create(Request $request)
     {
         $createAplicares = new AplicaresService();
+        $kelas = explode(' - ', $request->kelas);
+        $kode_kelas = $kelas[0];
+        $nama_kelas = $kelas[1];
 
         $data = [
-        'kodekelas' =>              $request->kode_kelas,
-        'namakelas' =>              $request->nama_kelas,
-        'koderuang' =>              $request->kode_ruang,
-        'namaruang' =>              $request->nama_ruang,
-        'kapasitas' =>              $request->kapasitas,
-        'tersedia' =>               $request->tersedia,
-        'tersediapria' =>           $request->tersedia_l,
-        'tersediawanita' =>         $request->tersedia_p,
-        'tersediapriawanita' =>     $request->tersedia_lp,
+            'kodekelas' => $kode_kelas,
+            'namakelas' => $nama_kelas,
+            'koderuang' => $request->kode_ruang,
+            'namaruang' => $request->nama_ruang,
+            'kapasitas' => $request->kapasitas,
+            'tersedia' => $request->tersedia,
+            'tersediapria' => $request->tersedia_l,
+            'tersediawanita' => $request->tersedia_p,
+            'tersediapriawanita' => $request->tersedia_lp,
         ];
 
-        $cek = DB::select(
-            "SELECT * FROM bpjs_ketersediaantt
-            WHERE (kode_ruang='$request->kode_ruang' OR nama_ruang='$request->nama_ruang')AND deleted_at IS NULL;"
-        );
-
-        if (count($cek) > 0) {
-            return response()
-                ->json(
-                    [
-                        'status' => false,
-                        'message' => 'nama ruang atau kode ruang sudah ada'
-                    ]
-                );
-        }
-
-        $resultCreate = KetersediaanTempatTidur::create(
-            [
-                'kode_kelas' =>     $request->kode_kelas,
-               'nama_kelas' =>     $request->nama_kelas,
-               'kode_ruang' =>     $request->kode_ruang,
-               'nama_ruang' =>     $request->nama_ruang,
-               'kapasitas' =>      $request->kapasitas,
-                'tersedia' =>       $request->tersedia,
-                'tersedia_l' =>     $request->tersedia_l,
-                'tersedia_p' =>     $request->tersedia_p,
-                'tersedia_lp' =>    $request->tersedia_lp,
-            ]
-        );
-
-
         $obj = $createAplicares->createAplicares($data);
-
 
         if ($obj = 1) {
             $response   = array(
@@ -141,11 +153,17 @@ class AplicaresController extends Controller
         }
         return response()->json($response);
     }
+
     public function update(Request $request)
     {
+        $updateAplicares = new AplicaresService();
+        $kelas = explode(' - ', $request->kelas);
+        $kode_kelas = $kelas[0];
+        $nama_kelas = $kelas[1];
+
         $data = [
-            'kodekelas' => $request->kode_kelas,
-            'namakelas' => $request->nama_kelas,
+            'kodekelas' => $kode_kelas,
+            'namakelas' => $nama_kelas,
             'koderuang' => $request->kode_ruang,
             'namaruang' => $request->nama_ruang,
             'kapasitas' => $request->kapasitas,
@@ -154,55 +172,20 @@ class AplicaresController extends Controller
             'tersediawanita' => $request->tersedia_p,
             'tersediapriawanita' => $request->tersedia_lp,
         ];
-        $updateAplicares = new AplicaresService();
-
-        $validator = [
-            'kode_kelas' => 'required',
-            'nama_kelas' => 'required',
-        ];
-        $validasi = Validator::make($request->all(), $validator);
-        if ($validasi->fails()) {
-            return response()
-                ->json(
-                    [
-                        'status' => false,
-                        'message' => 'data harus benar tidak boleh sama dengan data sebelumnya',
-                    ]
-                );
-        }
-
-        $kr = $request->kode_ruang;
-        $update = date('Y-m-d H-i-s');
 
         $updateApi = $updateAplicares->updateAplicares($data);
 
-
-        $resultUpdate = DB::table('bpjs_ketersediaantt')
-            ->where('kode_ruang', $request->kode_ruang)
-            ->update([
-                'kode_kelas' => $request->kode_kelas,
-                'nama_kelas' => $request->nama_kelas,
-                'kode_ruang' =>  $request->kode_ruang,
-                'nama_ruang' => $request->nama_ruang,
-                'kapasitas' => $request->kapasitas,
-                'tersedia' => $request->tersedia,
-                'tersedia_l' => $request->tersedia_l,
-                'tersedia_p' => $request->tersedia_p,
-                'tersedia_lp' => $request->tersedia_lp,
-                'updated_at' => $update,
-            ]);
-
-            if($updateApi = 1){
-                $response = array(
-                    'status' => true,
-                    'message' => 'update data sukses',
-                );
-            }else{
-                $response   = array(
-                    'status'    => false,
-                    'message'   => 'Update data gagal.'
-                );
-            }
+        if($updateApi = 1){
+            $response = array(
+                'status' => true,
+                'message' => 'update data sukses',
+            );
+        }else{
+            $response   = array(
+                'status'    => false,
+                'message'   => 'Update data gagal.'
+            );
+        }
 
         return response()->json($response);
     }
@@ -211,30 +194,23 @@ class AplicaresController extends Controller
     public function destroy(Request $request)
     {
         $createAplicares = new AplicaresService();
-        $kr = $request->kode_ruang;
-        $kodekelas = $request->kodekelas;
-        $koderuang =  $request->kode_ruang;
-
-
 
         $data = [
-            'kodekelas' => $kodekelas,
-            'koderuang' => $koderuang,
+            'kodekelas' => $request->kodekelas,
+            'koderuang' => $request->koderuang,
         ];
         $obj1 = $createAplicares->deleteAplicares($data);
-
-        $resultDelete = DB::table('bpjs_ketersediaantt')->where('kode_ruang', $kr)->delete();
 
         if ($obj1 = 1) {
             $response   = array(
                 'status'    => true,
-                'message'   => 'Tambah data sukses.',
+                'message'   => 'Hapus data sukses.',
                 'code' => $obj1,
             );
         } else {
             $response   = array(
                 'status'    => false,
-                'message'   => 'Tambah data gagal.',
+                'message'   => 'Hapus data gagal.',
                 'code' => $obj1['code'],
             );
         }
