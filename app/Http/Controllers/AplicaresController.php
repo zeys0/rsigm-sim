@@ -14,24 +14,31 @@ class AplicaresController extends Controller
 
     public function index(Request $request)
     {
-        $data['app'] = $this->app;
-        $aplicaresService = new AplicaresService();
-        $getDataKelas = $aplicaresService->getReferensiKelasKamar();
+        try {
+            $data['app'] = $this->app;
+            $aplicaresService = new AplicaresService();
+            $getDataKelas = $aplicaresService->getReferensiKelasKamar();
 
-        $data['kelas'] = (object) $getDataKelas;
-        $data['kelas'] = json_decode(json_encode($data['kelas']), true);
-        usort($data['kelas'], function($a, $b) {
-            return strcmp($a['kodekelas'], $b['kodekelas']);
-        });
+            $data['kelas'] = (object) $getDataKelas;
+            $data['kelas'] = json_decode(json_encode($data['kelas']), true);
+            usort($data['kelas'], function($a, $b) {
+                return strcmp($a['kodekelas'], $b['kodekelas']);
+            });
 
-        // Data Kamar
-        $getData = $aplicaresService->getKetersediaanKamar();
-        $data['kamar'] = (object) $getData->response;
-        $data['kamar'] = json_decode(json_encode($data['kamar']), true);
-        usort($data['kamar'], function($a, $b) {
-            return strcmp($a['kodekelas'], $b['kodekelas']);
-        });
-
+            // Data Kamar
+            $getData = $aplicaresService->getKetersediaanKamar();
+            $data['kamar'] = (object) $getData->response;
+            $data['kamar'] = json_decode(json_encode($data['kamar']), true);
+            usort($data['kamar'], function($a, $b) {
+                return strcmp($a['kodekelas'], $b['kodekelas']);
+            });
+        } catch (\Throwable $th) {
+            $data = [
+                'message' => $th->getMessage(),
+                'code' => $th->getCode()
+            ];
+            return view('error', $data);
+        }
         return view('pages.aplicares.ketersediaan_kamar', $data);
     }
 

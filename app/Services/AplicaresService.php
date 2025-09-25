@@ -4,6 +4,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Log;
+use Exception;
 
 class AplicaresService
 {
@@ -26,7 +27,7 @@ class AplicaresService
         curl_close($curl);
 
         if ($response==false) {
-            return $err;
+            throw new Exception("BPJS Aplicare Service | Error API Get Data Referensi Kelas Kamar.", 1);
         }
 
         $res = json_decode($response);
@@ -68,11 +69,11 @@ class AplicaresService
         curl_close($ch);
 
         if ($response == false) {
-            dd($err);
+            throw new Exception("BPJS Aplicare Service | Error API Get Data Ketersediaan Kamar.", 1);
         }
 
         $obj =[
-            'response'=>$response->response->list,
+            'response' => $response->response->list,
         ];
 
 
@@ -111,12 +112,12 @@ class AplicaresService
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $content = curl_exec($ch);
         $err     = curl_error($ch);
-
-        print_r($err);
         $dataa = json_decode($content);
 
         curl_close($ch);
-        dd($dataa);
+        if ($content == false) {
+            throw new Exception($err, 1);
+        }
 
         $obj =[
             'data'=>$content,
@@ -125,6 +126,7 @@ class AplicaresService
 
         return $obj;
     }
+
     public function updateAplicares($data)
     {
         $consid = config('bpjs.cons_id');
@@ -171,7 +173,7 @@ class AplicaresService
         // "OpenSSL SSL_read: Connection reset by peer, errno 104"
 
         if ($response == false) {
-            dd($err);
+            throw new Exception($err, 1);
         }
 
         $result = json_decode($response);
@@ -217,7 +219,7 @@ class AplicaresService
         $err = curl_error($ch);
 
         if ($content == false) {
-            dd($err);
+            throw new Exception($err, 1);
         }
 
         $dataa = json_decode($content);
@@ -230,5 +232,10 @@ class AplicaresService
         ];
 
         return $data;
+    }
+
+    public function errorPage($message)
+    {
+        return view('error', ['message' => $message]);
     }
 }
