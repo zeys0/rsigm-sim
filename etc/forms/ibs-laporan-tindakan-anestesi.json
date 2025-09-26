@@ -257,8 +257,287 @@
               "label": "E"
             }
           ]
+        },
+        {
+          "label": "Teknik Anestesi",
+          "type": "column_title"
+        },
+        {
+          "label": "Intravena",
+          "type": "radio",
+          "name": "intravena",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Drip",
+              "label": "Drip"
+            },
+            {
+              "value": "Intermiten",
+              "label": "Intermiten"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "Posisi Pasien",
+          "type": "radio",
+          "name": "posisi_pasien",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Terlentang",
+              "label": "Terlentang"
+            },
+            {
+              "value": "Tengkurap",
+              "label": "Tengkurap"
+            },
+            {
+              "value": "Miring",
+              "label": "Miring"
+            },
+            {
+              "value": "Duduk",
+              "label": "Duduk"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya"
+            }
+          ]
+        },
+        {
+          "label": "Umum Inhalasi",
+          "type": "radio",
+          "name": "umum_inhalasi",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Semi Closed",
+              "label": "Semi Closed"
+            },
+            {
+              "value": "Semi Open",
+              "label": "Semi Open"
+            },
+            {
+              "value": "Closed",
+              "label": "Closed"
+            },
+            {
+              "value": "Spontan",
+              "label": "Spontan"
+            },
+            {
+              "value": "Bantu",
+              "label": "Bantu"
+            },
+            {
+              "value": "Kendali dengan ETT no.",
+              "label": "Kendali dengan ETT no."
+            },
+            {
+              "value": "LMA no.",
+              "label": "LMA no."
+            },
+            {
+              "value": "NPA no.",
+              "label": "NPA no."
+            },
+            {
+              "value": "Masker dengan mesin",
+              "label": "Masker dengan mesin"
+            },
+            {
+              "value": "Manual",
+              "label": "Manual"
+            }
+          ]
+        },
+        {
+          "label": "Obat Inhalasi Maintenance",
+          "type": "radio",
+          "name": "obat_inhalasi_maintenance",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Sevoflurane",
+              "label": "Sevoflurane"
+            },
+            {
+              "value": "O2",
+              "label": "O2"
+            },
+            {
+              "value": "N2O",
+              "label": "N2O"
+            },
+            {
+              "value": "Air",
+              "label": "Air"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Komplikasi Akut Anestesi & Penanganan",
+          "name": "komplikasi_akut_anestesi_dan_penanganan"
+        },
+        {
+          "label": "Infus",
+          "type": "column_title"
+        },
+        {
+          "label": "Tangan",
+          "type": "radio",
+          "name": "tangan",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Kanan",
+              "label": "Kanan"
+            },
+            {
+              "value": "Kiri",
+              "label": "Kiri"
+            }
+          ]
+        },
+        {
+          "label": "Kaki",
+          "type": "radio",
+          "name": "kaki",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Kanan",
+              "label": "Kanan"
+            },
+            {
+              "value": "Kiri",
+              "label": "Kiri"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Lokasi",
+          "name": "lokasi_tangan",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "input",
+          "label": "Lokasi",
+          "name": "lokasi_kaki",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "CVC",
+          "type": "radio",
+          "name": "cvc",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "Cairan Masuk",
+          "type": "column_title",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "Cairan Keluar",
+          "type": "column_title",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "RL",
+          "name": "rl",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Urine",
+          "name": "urine",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "NaCl",
+          "name": "nacl",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pendarahan",
+          "name": "pendarahan",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Koloid",
+          "name": "koloid",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lainnya",
+          "name": "lainnya_keluar",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Komponen Darah",
+          "name": "komponen_darah",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Total",
+          "name": "total",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lainnya",
+          "name": "lainnya_masuk",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Balance Cairan +/-",
+          "name": "balance_cairan",
+          "unit": "ml",
+          "formClass": "col-md-6"
         }
-      ]
+      ],
+      {
+        "type": "selects.dokter",
+        "label": "Ditulis Oleh",
+        "name": "ditulis_oleh"
+      }
     ]
   }
 }
