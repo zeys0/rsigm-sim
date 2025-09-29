@@ -1402,6 +1402,7 @@
   };
 
   function submit_form(formNameId, data) {
+    console.log(formNameId);
     if ($('#' + formNameId).parsley().validate() == false) {
       $('#overlay').hide();
       swal({
