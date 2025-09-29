@@ -317,13 +317,16 @@
             },
             {
               "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "alergi_terhadap_obat_obatan_catatan"
             }
           ]
         },
         {
           "type": "input",
-          "label": "Catatan Alergi terhadap obat - obatan",
+          "label": "",
+          "placeholder": "Catatan Alergi terhadap obat - obatan (isi jika ada alergi)",
           "name": "alergi_terhadap_obat_obatan_catatan",
           "show": false
         },
