@@ -7,7 +7,7 @@ use App\LogRekamMedisCppt;
 use Illuminate\Support\Facades\Auth;
 use App\LogIcd9;
 use App\LogIcd10;
-use Illuminate\Support\Facades\DB;
+use Spipu\Html2Pdf\Html2Pdf;
 
 use App\Repositories\IcdRepository;
 
@@ -169,5 +169,22 @@ class LogRekamMedisCpptController extends Controller
         }
 
         return response()->json($response);
+    }
+
+    public function print(string $id)
+    {
+        $data['data'] = LogRekamMedisCppt::where('id', $id)
+            ->with('logIcd9')
+            ->with('logIcd10')
+            ->first();
+
+        // dd($data['data']->info);
+
+        $filename = 'CPPT_Rawat_Inap_' . date('YmdHis') . '.pdf';
+        $content = view('pdf.pdf_cppt_rawat_inap', $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en');
+        if (ob_get_contents()) ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output($filename);
     }
 }

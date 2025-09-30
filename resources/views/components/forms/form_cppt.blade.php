@@ -107,7 +107,7 @@
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
                 <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
+                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                   Cetak CPPT
                 </button>
 
@@ -162,7 +162,7 @@
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
                 <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
+                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                   Cetak CPPT
                 </button>
 
@@ -217,7 +217,7 @@
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
                 <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/pdf/cpptDsc/70089/cppt_dsc`, '_blank')">
+                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                   Cetak CPPT
                 </button>
 

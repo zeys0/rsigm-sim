@@ -77,11 +77,11 @@ Route::group(
         );
 
         Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
-        // Route::prefix('logRekamMedisCppt')->group(
-        //     function () {
-        //         Route::resource('/', 'LogRekamMedisCpptController');
-        //     }
-        // );
+        Route::prefix('logRekamMedisCppt')->group(
+            function () {
+                Route::get('/print/{id}', 'LogRekamMedisCpptController@print');
+            }
+        );
 
         Route::prefix('rekapitulasi')->group(
             function () {
