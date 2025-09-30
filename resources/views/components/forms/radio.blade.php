@@ -34,3 +34,4 @@
       </label>
     @endforeach
   </div>
+@endcomponent
