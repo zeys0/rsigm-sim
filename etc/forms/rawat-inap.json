@@ -28,8 +28,8 @@
           "name": "ruang"
         },
         {
-          "type": "textarea",
-          "label": "Riwayat Kesehatan dan Penggunaan Obat",
+          "type": "input",
+          "label": "Riwayat Kesehatan",
           "name": "riwayat_kesehatan"
         },
         {
@@ -210,10 +210,6 @@
           "name": "poli_tujuan"
         },
         {
-          "label": "",
-          "type": "column_title"
-        },
-        {
           "label": "Edukasi",
           "type": "checkbox",
           "options": [
@@ -266,7 +262,7 @@
           ]
         },
         {
-          "label": "Yang disertakan bila memilih lainnya",
+          "label": "Disertakan Waktu Pulang Lainnya",
           "type": "input",
           "name": "value_of_disertakan_lainnya"
         }

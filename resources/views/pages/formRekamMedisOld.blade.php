@@ -52,16 +52,14 @@
                   @foreach ($formRekamMedis as $tabName => $tab)
                     @if ($tab['type'] == 'normal')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
-                        <div class="row">
-                          @foreach ($tab['content'] as $column)
-                            @include('components.forms.tabs.section_content_v2', [
-                              'tab' => $tab,
-                              'column' => $column,
-                              'data' => $information,
-                              'detail' => $logRekamMedis
-                            ])
-                          @endforeach
-                        </div>
+                        @foreach ($tab['content'] as $column)
+                          @include('components.forms.tabs.section_content_v2', [
+                            'tab' => $tab,
+                            'column' => $column,
+                            'data' => $information,
+                            'detail' => $logRekamMedis
+                          ])
+                        @endforeach
                       </div>
                     @elseif ($tab['type'] == 'section')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
