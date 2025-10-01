@@ -6,16 +6,16 @@
 ])
 
 <script type="text/javascript">
-  let radioNameList = '{{implode(",", $items)}}'.split(",").map((item) => {
+  var radioNameList = '{{implode(",", $items)}}'.split(",").map((item) => {
     return `[name="${item}"]`
   }).toString()
-  let watchedElements = document.querySelectorAll(radioNameList);
+  var watchedElements = document.querySelectorAll(radioNameList);
   watchedElements.forEach((el) => {
     el.addEventListener('change', (ev) => {
       if(radioNameList.includes(ev.target.name)) {
-        let checkedRadios = radioNameList.replaceAll("]", "]:checked")
+        var checkedRadios = radioNameList.replaceAll("]", "]:checked")
         checkedRadios = Object.values(document.querySelectorAll(checkedRadios))
-        let totalScore = checkedRadios.reduce((total, el)=> total + parseInt(el.dataset.score), 0)
+        var totalScore = checkedRadios.reduce((total, el)=> total + parseInt(el.dataset.score), 0)
         document.getElementsByName("{{$name}}")[0].value = totalScore
         console.log(totalScore);
       }
