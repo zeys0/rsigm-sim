@@ -296,19 +296,19 @@
 
           <div class="dropdown-divider mb-3"></div>
           <h3>Riwayat pelayanan</h3>
-          @if(auth()->user()->kode_dokter_bpjs != null AND ( $logPendaftaran->noKartu != null OR $logPendaftaran->pasien->no_bpjs != null ))
           <div style="display: flex;">
-            <button id="btn-riwayat-pelayanan" class="btn btn-primary mr-2" data-id="{{ $logPendaftaran->pasien_id }}" onclick="showRiwayatPelayanan(this);">
+            <button id="btn-riwayat-pelayanan" class="btn btn-primary btn-border mr-2" data-id="{{ $logPendaftaran->pasien_id }}" onclick="showRiwayatPelayanan(this);">
               Lihat Riwayat Pelayanan
             </button>
-            <button id="btn-icare" class="btn btn-success mr-2" data-nama-pasien="{{ $logPendaftaran->pasien->nama }}" data-no-kartu="{{ $logPendaftaran->noKartu ?? $logPendaftaran->pasien->no_bpjs }}" data-id="{{ $logPendaftaran->noSep }}" onclick="openIcare(this);">
-              icare
-            </button>
-            <div style="margin-left: 10px;">
-              Riwayat pelayanan pasien yang dilakukan<br>Faskes lain yang bekerjasama dengan BPJS
-            </div>
+            @if(auth()->user()->kode_dokter_bpjs != null AND ( $logPendaftaran->noKartu != null OR $logPendaftaran->pasien->no_bpjs != null ))
+              <button id="btn-icare" class="btn btn-success btn-border mr-2" data-nama-pasien="{{ $logPendaftaran->pasien->nama }}" data-no-kartu="{{ $logPendaftaran->noKartu ?? $logPendaftaran->pasien->no_bpjs }}" data-id="{{ $logPendaftaran->noSep }}" onclick="openIcare(this);">
+                icare
+              </button>
+              <div style="margin-left: 10px;">
+                Riwayat pelayanan pasien yang dilakukan<br>Faskes lain yang bekerjasama dengan BPJS
+              </div>
+            @endif
           </div>
-          @endif
           <div class ="row" id="display-riwayat-pelayanan">
             <!-- Show Riwayat Pelayanan Disini -->
           </div>
