@@ -227,7 +227,7 @@ Route::group(
             }
         );
 
-
+        Route::post('verification', 'VerificationController@verifyPassword');
 
         Route::group(
             ['middleware' => 'aksesmenu'],

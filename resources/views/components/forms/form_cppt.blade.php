@@ -31,7 +31,7 @@
               <div class="col-auto mr-auto">
                 <span>
                   <strong>
-                    <i class="fas fa-check-circle text-info mr-2" style="font-size: 20px;"></i>Dokumen telah diverifikasi oleh Dr. Nama Dokter pada 02 Agustus 2025, 17:00
+                    <i class="fas fa-check-circle text-info mr-2" style="font-size: 20px;"></i>Dokumen telah diverifikasi oleh {{ $cppt->verifiedBy->name }} pada {{ \Carbon\Carbon::parse($cppt->verified_at)->translatedFormat('d F Y, H:i:s') }}
                   </strong>
                 </span>
               </div>
@@ -110,11 +110,12 @@
                   onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                   Cetak CPPT
                 </button>
-
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                  onclick="$('#modal-verification').modal('show');">
-                  Verifikasi DPJP
-                </button>
+                @if(!$cppt->is_verified)
+                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                    onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
+                    Verifikasi DPJP
+                  </button>
+                @endif
               </div>
             </div>
             @break
@@ -165,11 +166,12 @@
                   onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                   Cetak CPPT
                 </button>
-
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                  onclick="$('#modal-verification').modal('show');">
-                  Verifikasi DPJP
-                </button>
+                @if(!$cppt->is_verified)
+                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                    onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
+                    Verifikasi DPJP
+                  </button>
+                @endif
               </div>
             </div>
             @break
@@ -220,15 +222,16 @@
                   onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                   Cetak CPPT
                 </button>
-
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                  onclick="$('#modal-verification').modal('show');">
-                  Verifikasi DPJP
-                </button>
+                @if(!$cppt->is_verified)
+                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                    onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
+                    Verifikasi DPJP
+                  </button>
+                @endif
               </div>
             </div>
           @default
-            <!-- Default case if needed -->
+          <!-- Default case if needed -->
         @endswitch
         <div class="d-flex justify-content-end">
           <button class="btn btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#detailCollapse{{ $cppt->id }}" aria-expanded="false" aria-controls="detailCollapse{{ $cppt->id }}">
@@ -346,22 +349,17 @@
         }
       }).then((Confirm) => {
         if (Confirm) {
-
           const formName = $(this).data('form');
-
-          // if ($('#' + formName).parsley().validate() == true) {
             $('#overlay').show();
             $('#' + formName).ajaxForm({
               success: function (response) {
                 if (response.status == true) {
-                  // tabel.ajax.reload();
                   swal({
                     title: response.message,
                     type: 'success',
                     icon: 'success'
                   });
                   $('#' + formName)[0].reset();
-                  // $('#modal-detail').modal('hide');
                 } else {
                   swal({
                     title: response.message,
@@ -380,7 +378,6 @@
                 $('#overlay').hide();
               }
             }).submit();
-          // }
           } else {
           $('#overlay').hide();
           swal.close();
@@ -582,7 +579,15 @@
 
     function setForm(formName) {
       $('#btn-simpan-cppt').attr('data-form', formName);
-    }
+    };
+
+    function setVerification(cpptId, tipe) {
+      console.log(cpptId);
+      console.log(tipe);
+      $('#verification_id').val(cpptId);
+      $('#verification_type').val(tipe);
+      $('#modal-verification').modal('show');
+    };
 
     function setDokter() {
       const dokterId = $('#dokter_id').val();
