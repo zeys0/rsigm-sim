@@ -112,7 +112,7 @@
                 </button>
 
                 <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                  onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
+                  onclick="$('#modal-verification').modal('show');">
                   Verifikasi DPJP
                 </button>
               </div>
@@ -167,7 +167,7 @@
                 </button>
 
                 <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                  onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
+                  onclick="$('#modal-verification').modal('show');">
                   Verifikasi DPJP
                 </button>
               </div>
@@ -222,7 +222,7 @@
                 </button>
 
                 <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                  onclick="alert(`Fitur ini sedang dalam pengembangan.`)">
+                  onclick="$('#modal-verification').modal('show');">
                   Verifikasi DPJP
                 </button>
               </div>
