@@ -692,6 +692,19 @@ class PendaftaranController extends Controller
 
                     break;
 
+                case LogType::ASSESSMENT_AWAL:
+                    $dataSpesialis['nama']  = null;
+                    $response               = new OralScreeningFormResponse(
+                        $logOralScreeningRepository->get($riwayatPasien->log_id),
+                        $riwayatPasien
+                    );
+                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
+                    $dataLogId[]            = $riwayatPasien->log_id;
+                    $form[]                 = $response->toView();
+                    $riwayatPasienList[]    = $riwayatPasien;
+
+                    break;
+
                 case LogType::RADIOLOGI:
                     $dataSpesialis['nama']  = null;
                     $radiologiImage         = $logRadiologiRepository->getImage($riwayatPasien->log_id);

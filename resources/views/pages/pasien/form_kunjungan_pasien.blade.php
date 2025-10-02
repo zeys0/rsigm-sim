@@ -308,43 +308,43 @@
           <div class="dropdown-divider mb-3"></div>
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
-            @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false ||
-            \Request::is('billingAdmin/*') || $tipe=='billing')
-            @if($riwayatPasien->master_unit->unit == 'Billing')
-            <li class="nav-item">
-              <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
-                aria-selected="true" onclick="setFormActive(this);">
-                {{ $riwayatPasien->master_unit->unit }}
-              </a>
-            </li>
-            @php
-            $tabBilingId = $riwayatPasien->id;
-            @endphp
-            @endif
-            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
-            @if($riwayatPasien->master_unit->unit == 'Farmasi')
-            <li class="nav-item">
-              <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
-                aria-selected="true" onclick="setFormActive(this);">
-                {{ $riwayatPasien->master_unit->unit }}
-              </a>
-            </li>
-            @php
-            $tabBilingId = $riwayatPasien->id;
-            @endphp
-            @endif
-            @else
-            <li class="nav-item">
-              <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
-                aria-selected="true" onclick="setFormActive(this);">
-                {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
-              </a>
-            </li>
-            @endif
+              @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false ||
+                \Request::is('billingAdmin/*') || $tipe=='billing')
+                @if($riwayatPasien->master_unit->unit == 'Billing')
+                  <li class="nav-item">
+                    <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                      aria-selected="true" onclick="setFormActive(this);">
+                      {{ $riwayatPasien->log_type }}
+                    </a>
+                  </li>
+                  @php
+                    $tabBilingId = $riwayatPasien->id;
+                  @endphp
+                @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
+                @if($riwayatPasien->master_unit->unit == 'Farmasi')
+                  <li class="nav-item">
+                    <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                      aria-selected="true" onclick="setFormActive(this);">
+                      {{ $riwayatPasien->log_type }}
+                    </a>
+                  </li>
+                  @php
+                    $tabBilingId = $riwayatPasien->id;
+                  @endphp
+                @endif
+              @else
+                <li class="nav-item">
+                  <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                    id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                    href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                    aria-selected="true" onclick="setFormActive(this);">
+                    {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
+                  </a>
+                </li>
+              @endif
             @endforeach
           </ul>
 
