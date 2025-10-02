@@ -24,7 +24,7 @@ class PasienRepository
     public function getPasienByName(string $query = null, int $limit, int $offset = 0)
     {
         if ($query) {
-            return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm')
+            return Pasien::select('id', 'nama', 'alamat', 'tanggal_lahir', 'telp', 'nomor_rm', 'ktp')
                 ->where('deleted_at', '=', null)
                 ->where(DB::raw('UPPER(nama)'), 'like', '%'.strtoupper($query).'%')
                 ->orwhere(DB::raw('UPPER(nomor_rm)'), 'like', '%'.strtoupper($query).'%')
