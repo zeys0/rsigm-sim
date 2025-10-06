@@ -34,7 +34,7 @@ class PdfController extends Controller
         $data['data']->inisialPasien = $this->getInitialPasien($data['data']->pasien->nama);
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
-        // ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -51,7 +51,24 @@ class PdfController extends Controller
 
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
-        // ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
+    public function pengantarRawatInap($idPendaftaran, $namaFile)
+    {
+        $template = 'pdf.pdf_surat_pengantar_rawat_inap';
+        $data['data'] = LogPendaftaran::where('id', '=', $idPendaftaran)->first();
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy = Auth::user()->name;
+        $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+        $data['data']->informationDsc = json_decode($data['data']->log_spesialis[0]->information, true);
+        $data['data']->pemeriksaanFisik = $this->getPemeriksaanFisik($data['data']);
+        // dd($data['data']->logDetail->dokter);
+        $content = view($template, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
