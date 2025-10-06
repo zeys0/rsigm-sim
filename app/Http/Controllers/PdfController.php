@@ -65,7 +65,6 @@ class PdfController extends Controller
         $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->informationDsc = json_decode($data['data']->log_spesialis[0]->information, true);
         $data['data']->pemeriksaanFisik = $this->getPemeriksaanFisik($data['data']);
-        // dd($data['data']->logDetail->dokter);
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
         if (ob_get_contents()) ob_end_clean();

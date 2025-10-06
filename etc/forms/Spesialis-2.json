@@ -343,7 +343,7 @@
         {
           "type": "button",
           "label": "Cetak Surat Pengantar Rawat Inap",
-          "name": "button_surat_pengantar_rawat_inap",
+          "name": "surat_pengantar_rawat_inap",
           "url": "/pdf/suratPengantarRawatInap/"
         }
       ]

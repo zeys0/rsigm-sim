@@ -85,7 +85,11 @@
           <td style="vertical-align: top; width: 06mm; text-align: center; font-weight: bold;">:</td>
           <td style="vertical-align: top; width: 95mm;">
             {{ isset($data->informationDsc['akan_mengurus']) ? $data->informationDsc['akan_mengurus'] : '~' }}
-            {{ isset($data->informationDsc['ruang_rawat_inap_keterangan']) ? $data->informationDsc['ruang_rawat_inap_keterangan'] : '~' }}
+            @if (isset($data->informationDsc['akan_mengurus']) && $data->informationDsc['akan_mengurus'] == 'Ruang Untuk Rawat Inap Ke')
+              {{ isset($data->informationDsc['ruang_rawat_inap_keterangan']) ? $data->informationDsc['ruang_rawat_inap_keterangan'] : '~' }}
+            @else
+              {{ isset($data->informationDsc['perpindahan_kelas_keterangan']) ? $data->informationDsc['perpindahan_kelas_keterangan'] : '~' }}
+            @endif
           </td>
         </tr>
         <tr>
