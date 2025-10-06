@@ -76,6 +76,13 @@ Route::group(
             }
         );
 
+        Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
+        Route::prefix('logRekamMedisCppt')->group(
+            function () {
+                Route::get('/print/{id}', 'LogRekamMedisCpptController@print');
+            }
+        );
+
         Route::prefix('rekapitulasi')->group(
             function () {
                 Route::get('/pasien', 'RekapitulasiController@pasien');
@@ -220,7 +227,7 @@ Route::group(
             }
         );
 
-
+        Route::post('verification', 'VerificationController@verifyPassword');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -1121,7 +1128,6 @@ Route::group(
                 Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
             }
         );
-
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');

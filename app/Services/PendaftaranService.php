@@ -262,7 +262,7 @@ class PendaftaranService
                     DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
                 }
                 $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
-                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId);
+                $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request);
                 break;
             case PendaftaranService::INSTALASI_RAWAT_JALAN:
                 //oralScreeaningGetLastId

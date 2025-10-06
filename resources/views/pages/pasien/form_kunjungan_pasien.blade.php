@@ -775,6 +775,8 @@
   </div>
 <!-- History Modal -->
 
+@include('pages.pasien.modal_verification')
+
 @endsection
 
 @push('javascript')
@@ -946,7 +948,6 @@
       $('#teknik_radiologi_id').removeAttr('required');
     }
   });
-
 
   function open_modal(a) {
     $('#form-rujukan')[0].reset();
@@ -1402,6 +1403,7 @@
   };
 
   function submit_form(formNameId, data) {
+    console.log(formNameId);
     if ($('#' + formNameId).parsley().validate() == false) {
       $('#overlay').hide();
       swal({
@@ -1528,9 +1530,10 @@
 
   $(document).ready(function () {
     setFormAndButtonActive();
-  });
 
-  $(document).ready(function () {
+    $("select[name='dokter_id']").select2();
+    $("select[name='perawat_id']").select2();
+
     var grandTotal = $('#billingGrandTotalAsli').val();
     var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
     var bayar = numeral($('#billingBayar').val()).value();
@@ -1548,11 +1551,6 @@
       $('#billingKembalian').val(numeral(kembalian).format('0,0'));
       $('#btn-simpan-billing').prop('disabled', false);
     }
-  });
-
-  $(document).ready(function () {
-    $("select[name='dokter_id']").select2();
-    $("select[name='perawat_id']").select2();
   });
 
   function cetak_oral_screening(id) {
@@ -1682,5 +1680,6 @@
       complete: () => $('#overlay').hide()
     });
   }
+
 </script>
 @endpush

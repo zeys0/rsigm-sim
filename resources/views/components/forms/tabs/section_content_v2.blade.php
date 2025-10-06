@@ -1,30 +1,125 @@
 <div class="col-12">
-  @foreach ($column as $formItem)
-    @include(
-      'components.forms.' . ($formItem['type'] ?? 'column_title'),
-      [
-        'label' => $formItem['label'] ?? null,
-        'style' => $formItem['style'] ?? null,
-        'name' => $formItem['name'] ?? null,
-        'placeholder' => $formItem['placeholder'] ?? null,
-        'value' => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
-        'readonly' => (isset($logRekamMedis) ? ($logRekamMedis['status'] === 'Done' || isset($formItem['readonly']) ? true : false) : false),
-        'options' => $formItem['options'] ?? null,
-        'unit' => $formItem['unit'] ?? null,
-        'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
-        'multiple' => $formItem['multiple'] ?? null,
-        'class' => $formItem['class'] ?? null,
-        'width' => $formItem['width'] ?? null,
-        'height' => $formItem['height'] ?? null,
-        'image' => $formItem['image'] ?? null,
-        'required' => isset($formItem['required']) ? true : false,
-        'items' => $formItem['items'] ?? null,
-        'src' => $formItem['src'] ?? null,
-        'notAllowed' => $formItem['notAllowed'] ?? null,
-        'url' => $formItem['url'] ?? null,
-        'data' => $data,
-        'info' => $formItem['information'] ?? null
-      ]
-    )
-  @endforeach
+  <div class="row">
+    @foreach ($column as $formItem)
+      @switch($formItem['type'])
+        @case('line')
+          <hr>
+          @break
+        @case('mukosa')
+          @include(
+            'pages.odontogram.form_mukosa',
+            [
+              'log_type'    => $riwayatPasien->tipe,
+              'riwayatId'   => $riwayatPasien->id,
+              'dataMukosa'  => $dataMukosa
+            ]
+          )
+          @break
+
+        @case('odontogram')
+          @include(
+            'pages.odontogram.form_odontogram',
+            [
+              'log_type'    => $riwayatPasien->tipe,
+              'riwayatId'   => $riwayatPasien->id,
+              'dataMukosa'  => $dataOdontogram
+            ]
+          )
+          @break
+
+        @case('assessment_nyeri')
+          @include(
+            'pages.oral_screening.form_assessment_nyeri',
+            [
+              'name'            => $formItem['name'] ?? null,
+              'value'           => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
+              'required'        => isset($formItem['required']) ? true : false,
+            ]
+          )
+          @break
+
+        @case('icd9')
+          @include('components.forms.icd.icd9',
+            [
+              'name' => $formItem['name'] ?? null,
+              'label' => $formItem['label'] ?? null,
+              'required' => isset($formItem['required']) ? true : false,
+              'data' => $data,
+            ]
+          )
+          @break
+
+        @case('icd10')
+          @include('components.forms.icd.icd10',
+            [
+              'name' => $formItem['name'] ?? null,
+              'label' => $formItem['label'] ?? null,
+              'required' => isset($formItem['required']) ? true : false,
+              'data' => $data,
+            ]
+          )
+          @break
+        @case('icd9_operasi')
+          @include('components.forms.icd.icd9_operasi',
+            [
+              'name' => $formItem['name'] ?? null,
+              'label' => $formItem['label'] ?? null,
+              'required' => isset($formItem['required']) ? true : false,
+            ]
+          )
+          @break
+
+        @case('icd10_operasi')
+          @include('components.forms.icd.icd10_operasi',
+            [
+              'name' => $formItem['name'] ?? null,
+              'label' => $formItem['label'] ?? null,
+              'required' => isset($formItem['required']) ? true : false,
+            ]
+          )
+          @break
+
+        @case('info_clinical_status')
+          @include('pages.satusehat.info_clinical_status')
+          @break
+
+        @case('resep')
+          @include(
+            'pages.resep.form_resep',
+            [
+              'form' => $formItem,
+              'data' => $data ?? []
+            ]
+          )
+          @break
+
+        @default
+          @include(
+            'components.forms.' . ($formItem['type'] ?? 'column_title'),
+            [
+              'label'           => $formItem['label'] ?? null,
+              'style'           => $formItem['style'] ?? null,
+              'name'            => $formItem['name'] ?? null,
+              'placeholder'     => $formItem['placeholder'] ?? null,
+              'value'           => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
+              'readonly'        => $riwayatPasien['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
+              'required'        => isset($formItem['required']) ? true : false,
+              'options'         => $formItem['options'] ?? null,
+              'items'           => $formItem['items'] ?? null,
+              'unit'            => $formItem['unit'] ?? null,
+              'checkboxEtcName' => $formItem['checkboxEtcName'] ?? null,
+              'multiple'        => $formItem['multiple'] ?? null,
+              'class'           => $formItem['class'] ?? null,
+              'src'             => $formItem['src'] ?? null,
+              'notAllowed'      => $formItem['notAllowed'] ?? null,
+              'url'             => $formItem['url'] ?? null,
+              'data'            => $data,
+              'info'            => $formItem['information'] ?? null,
+              'formClass'       => $formItem['formClass'] ?? 'col-12',
+              'detail'          => $detail ?? null,
+            ]
+          )
+      @endswitch
+    @endforeach
+  </div>
 </div>

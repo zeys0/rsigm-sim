@@ -16,7 +16,7 @@
         @endif
       </div>
       <div class="card-body">
-        <form id="form-rekam-medis" data-parsley-validate method="POST" action="{{ action('LogRekamMedisController@update') }}">
+        <form id="{{ $formID }}" data-parsley-validate method="POST" action="{{ action('LogRekamMedisController@update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" name="rekam_medis_id" value="{{ $logRekamMedis->id }}">
           <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
@@ -52,16 +52,14 @@
                   @foreach ($formRekamMedis as $tabName => $tab)
                     @if ($tab['type'] == 'normal')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
-                        <div class="row">
-                          @foreach ($tab['content'] as $column)
-                            @include('components.forms.tabs.section_content_v2', [
-                              'tab' => $tab,
-                              'column' => $column,
-                              'data' => $information,
-                              'detail' => $logRekamMedis
-                            ])
-                          @endforeach
-                        </div>
+                        @foreach ($tab['content'] as $column)
+                          @include('components.forms.tabs.section_content_v2', [
+                            'tab' => $tab,
+                            'column' => $column,
+                            'data' => $information,
+                            'detail' => $logRekamMedis
+                          ])
+                        @endforeach
                       </div>
                     @elseif ($tab['type'] == 'section')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
@@ -153,7 +151,7 @@
                 <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
                   <div>
                     <button type="button" class="btn btn-lg btn-warning" onclick="">Reset</button>
-                    <button type="button" class="btn btn-lg btn-secondary" onclick="submit_form('form-rekam-medis');">Simpan</button>
+                    <button type="button" class="btn btn-lg btn-secondary" onclick="submit_form('{{ $formID }}');">Simpan</button>
                   </div>
                   @if(Auth::user()->tipe!="Mahasiswa")
                     <button type="button" class="btn btn-lg btn-success" onclick="open_finalize_modal('rekam-medis');">

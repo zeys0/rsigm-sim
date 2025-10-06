@@ -41,6 +41,7 @@
         @case('icd9')
           @include('components.forms.icd.icd9',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
               'data' => $data,
@@ -51,6 +52,7 @@
         @case('icd10')
           @include('components.forms.icd.icd10',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
               'data' => $data,
@@ -60,6 +62,7 @@
         @case('icd9_operasi')
           @include('components.forms.icd.icd9_operasi',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
             ]
@@ -69,6 +72,7 @@
         @case('icd10_operasi')
           @include('components.forms.icd.icd10_operasi',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
             ]
@@ -96,6 +100,16 @@
           ])
           @break
 
+        @case('resep')
+          @include(
+            'pages.resep.form_resep',
+            [
+              'form' => $formItem,
+              'data' => $data
+            ]
+          )
+          @break
+
         @default
           @include(
             'components.forms.' . ($formItem['type'] ?? 'column_title'),
@@ -119,6 +133,8 @@
               'data'            => $data,
               'info'            => $formItem['information'] ?? null,
               'formClass'       => $formItem['formClass'] ?? 'col-12',
+              'show'            => $formItem['show'] ?? null,
+              'detail'          => $detail ?? null
             ]
           )
       @endswitch
