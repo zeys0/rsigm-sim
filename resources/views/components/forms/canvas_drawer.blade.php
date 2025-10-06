@@ -4,13 +4,13 @@
     <img id="{{ $name . '_preview' }}" src="{{ ($value!=null ? $value : asset('/images/' . $image)) }}" style="border: 1px solid black; width: 100%; height: auto;">
     <br>
     <input type="hidden" id="{{ $name }}" name="{{ $name }}" value="{{ $value }}">
-    <button type="button" class="btn btn-sm" style="border: solid 1px black; margin-top: 5px; font-weight: bold; background-color: white;" onclick="$('#canvas_image').show(); $('#canvas_image').focus();">Edit Gambar</button>
+    <button type="button" class="btn btn-sm" style="border: solid 1px black; margin-top: 5px; font-weight: bold; background-color: white;" onclick="$('#canvas_image_{{ $name }}').show(); $('#canvas_image_{{ $name }}').focus();">Edit Gambar</button>
   </div>
 </div>
 
-<div id="canvas_image" style="display: none;position: fixed; top: 0px; left: 0px; background-color: white; padding: 20px; border: solid 1px black; z-index: 9999;">
+<div id="canvas_image_{{ $name }}" style="display: none;position: fixed; top: 0px; left: 0px; background-color: white; padding: 20px; border: solid 1px black; z-index: 9999;">
   <div class="row" style="margin-bottom: 20px;">
-    <canvas id="can" class="drawer" width="{{ $width }}" height="{{ $height }}" style="border:2px solid;"></canvas>
+    <canvas id="drawer_{{ $name }}" class="drawer" width="{{ $width }}" height="{{ $height }}" style="border:2px solid;"></canvas>
   </div>
   <div class="float-left">
     <div>Pilih Warna</div>
@@ -26,7 +26,7 @@
     <div style="width:20px;height:20px;background:white;border:2px solid; cursor: pointer; margin: 2px;" id="white" onclick="color(this)"></div>
   </div>
   <div class="float-right">
-    <button type="button" class="btn btn-default pull-left" onclick="$('#canvas_image').hide();">Batal</button>
+    <button type="button" class="btn btn-default pull-left" onclick="$('#canvas_image_{{ $name }}').hide();">Batal</button>
     <button type="button" class="btn btn-warning pull-left" onclick="erase();">Bersihkan</button>
     <button type="button" class="btn btn-success" onclick="save();">Simpan</button>
   </div>
@@ -45,7 +45,7 @@
       y = 2;
 
   function init() {
-    canvas = document.getElementById('can');
+    canvas = document.getElementById("drawer_{{ $name }}");
     canvasDrawer = canvas.getContext("2d");
 
     var img = new Image;
@@ -118,14 +118,14 @@
     init();
   }
 
-  function save() {
-    document.getElementById("{{ $name }}").style.border = "2px solid";
+  function save(target) {
+    document.getElementById(target).style.border = "2px solid";
     var dataURL = canvas.toDataURL('image/png');
     document.getElementById("{{ $name . '_preview' }}").src = dataURL;
     console.log(dataURL);
-    document.getElementById("{{ $name }}").style.display = "inline";
-    document.getElementById('{{ $name }}').value = canvas.toDataURL('image/png');
-    $('#canvas_image').hide();
+    document.getElementById(target).style.display = "inline";
+    document.getElementById(target).value = canvas.toDataURL('image/png');
+    $('#canvas_image_{{ $name }}').hide();
   }
 
   function findxy(res, e) {
