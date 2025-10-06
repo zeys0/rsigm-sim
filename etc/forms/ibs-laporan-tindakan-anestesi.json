@@ -194,7 +194,7 @@
         },
         {
           "label": "Mallampati",
-          "type": "radio-with-image",
+          "type": "radio_with_image",
           "name": "mallampati",
           "options": [
             {
