@@ -102,6 +102,9 @@
             'eraser_size'     => $formItem['eraser_size'] ?? null,
             'save_targets'    => $formItem['save_targets'] ?? [],
             'save_event'      => $formItem['save_event'] ?? null,
+            'markers_enabled' => $formItem['markers_enabled'] ?? null,
+            'marker_shapes'   => $formItem['marker_shapes'] ?? null,
+            'marker_targets'  => $formItem['marker_targets'] ?? [],
           ])
           @break
 
