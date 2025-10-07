@@ -2004,6 +2004,94 @@
       ]
     ]
   },
+  "6. Monitoring Intra Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "label": "Monitoring Intra Anestesi",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "unit": "/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "O2",
+          "name": "o2",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "N2O",
+          "name": "n2o",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "SpO2",
+          "name": "SpO2",
+          "unit": "%",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Napas",
+          "name": "Napas",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Air",
+          "name": "air",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        }
+      ]
+    ]
+  },
   "7. Laporan Tindakan Anestesi": {
     "type": "normal",
     "content": [
