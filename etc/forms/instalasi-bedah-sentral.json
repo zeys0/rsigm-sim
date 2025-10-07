@@ -1546,13 +1546,13 @@
           "name": "balance_cairan",
           "unit": "ml",
           "formClass": "col-md-6"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Ditulis Oleh",
+          "name": "ditulis_oleh"
         }
-      ],
-      {
-        "type": "selects.dokter",
-        "label": "Ditulis Oleh",
-        "name": "ditulis_oleh"
-      }
+      ]
     ]
   }
 }
