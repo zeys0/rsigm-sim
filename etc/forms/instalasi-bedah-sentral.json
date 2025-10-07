@@ -59,7 +59,7 @@
         },
         {
           "type": "canvas_drawer",
-          "label": "Maxillofacial",
+          "label": "",
           "name": "maxillofacial-image",
           "image": "maxillofacial.png",
           "width": 720,
@@ -67,7 +67,7 @@
         },
         {
           "type": "canvas_drawer",
-          "label": "Head and Neck",
+          "label": "",
           "name": "head-and-neck-image",
           "image": "head-and-neck.png",
           "width": 750,
