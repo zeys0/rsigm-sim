@@ -97,6 +97,11 @@
             'image'           => $formItem['image'] ?? null,
             'width'           => $formItem['width'] ?? 300,
             'height'          => $formItem['height'] ?? 500,
+            'colors'          => $formItem['colors'] ?? null,
+            'brush_size'      => $formItem['brush_size'] ?? null,
+            'eraser_size'     => $formItem['eraser_size'] ?? null,
+            'save_targets'    => $formItem['save_targets'] ?? [],
+            'save_event'      => $formItem['save_event'] ?? null,
           ])
           @break
 
