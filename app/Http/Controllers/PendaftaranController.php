@@ -50,7 +50,7 @@ use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
 use App\SatuSehat;
-use Datatables;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
@@ -719,6 +719,7 @@ class PendaftaranController extends Controller
 
                 case LogType::RAWAT_INAP:
                     $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    dd($data['logRekamMedis']);
                     $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
                     $data['formRekamMedis'] = json_decode($masterForm, true);
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);

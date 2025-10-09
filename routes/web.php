@@ -649,6 +649,7 @@ Route::group(
                         Route::post('update', 'RawatInapController@updateRawatInap');
                         Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
                         Route::post('store', 'RawatInapController@dataRawatInap');
+                        Route::post('datatables', 'RawatInapController@datatables');
                         Route::get('report', 'RawatInapController@report');
                         Route::get('list', 'RawatInapController@list');
                         Route::get('getKamarType', 'RawatInapController@getKamarType');

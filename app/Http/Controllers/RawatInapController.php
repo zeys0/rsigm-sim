@@ -8,6 +8,7 @@ use Auth;
 use App\LogRawatInap;
 use App\Pasien;
 use App\Karyawan;
+use App\LogRekamMedis;
 use App\MasterUnit;
 use App\MasterTarif;
 use App\Repositories\RawatInapRepository;
@@ -42,13 +43,27 @@ class RawatInapController extends Controller
         );
     }
 
-
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
         $data = LogRawatInap::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type')
             ->orderby('log_rawat_inap.id', 'desc');
+
+        return $datatableService->logTransaction(
+            $data, function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    public function datatables(Request $request, DatatableService $datatableService)
+    {
+        $data = LogRekamMedis::where('log_rekam_medis.tipe', 'Rawat Inap')
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('kamar.kamar_type')
+            ->orderby('log_rekam_medis.id', 'desc');
 
         return $datatableService->logTransaction(
             $data, function ($datum) {

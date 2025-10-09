@@ -25,7 +25,7 @@
         {
           "type": "selects.kamar",
           "label": "Ruang",
-          "name": "ruang"
+          "name": "kamar_id"
         },
         {
           "type": "input",
