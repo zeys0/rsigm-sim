@@ -51,44 +51,9 @@
       @endif
     @endif
   </form>
-
-  <div class="col-md-12 col-12">
-    <div class="dropdown-divider"></div>
-    <div class="row">
-        <div class="col-md-6 col-12">
-            <b>Rujukan Dari</b>
-            <table>
-                @if ($riwayatPasien->rujukan_ke<>null)
-                    <tr>
-                        <td>Poli/Unit</td>
-                        <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_ke->riwayat_pasien_asal->master_unit->unit }}</td>
-                    </tr>
-                    <tr>
-                        <td>Keterangan</td>
-                        <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_ke->description }}</td>
-                    </tr>
-                    @endif
-            </table>
-        </div>
-        <div class="col-md-6 col-12">
-            <b>Rujukan Ke</b>
-            <table>
-                @if ($riwayatPasien->rujukan_dari<>null)
-                    <tr>
-                        <td>Poli/Unit</td>
-                        <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_dari->riwayat_pasien_rujukan->log_type }}</td>
-                    </tr>
-                    <tr>
-                        <td>Keterangan</td>
-                        <td>:</td>
-                        <td>{{ $riwayatPasien->rujukan_dari->description }}</td>
-                    </tr>
-                    @endif
-            </table>
-        </div>
-    </div>
-</div>
+  @include('components.informasiRujukan',
+    [
+      'riwayatPasien' => $riwayatPasien,
+    ]
+  )
 @endcomponent

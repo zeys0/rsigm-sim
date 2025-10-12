@@ -55,7 +55,7 @@ class FarmasiController extends Controller
         $filename = "laporan_farmasi".date('ymdHis').".pdf";
         $content        = view('pages.printTemplate.print_laporan_farmasi', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
 
@@ -124,7 +124,7 @@ class FarmasiController extends Controller
         ];
         $sheet->getStyle('A11:G' . $row)->applyFromArray($styleArray);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -236,7 +236,7 @@ class FarmasiController extends Controller
         $data['info']   = $info;
         $content        = view('pages.resep.pdf_resep', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(165, 215), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
