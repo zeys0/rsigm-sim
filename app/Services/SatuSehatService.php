@@ -95,7 +95,7 @@ class SatuSehatService
             $this->compositionRepository->create(
                 $request->text_diet ?? 'text diet',
                 $request->status_text_diet ?? 'additional',
-                $request->status_diet,
+                $request->status_diet ?? '',
                 $request->log_pendaftaran_id
             );
 
