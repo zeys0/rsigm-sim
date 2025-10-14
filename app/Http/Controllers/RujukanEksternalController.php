@@ -173,7 +173,7 @@ class RujukanEksternalController extends Controller
         $data['dataDetail'] = json_decode($data['data']->information);
         $content        = view('pages.rujukan.pdf_rujukan_eksternal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -184,7 +184,7 @@ class RujukanEksternalController extends Controller
         $data['dataDetail'] = json_decode($data['data']->information);
         $content        = view('pages.rujukan.pdf_pengantar_rujukan_eksternal', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'F4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }

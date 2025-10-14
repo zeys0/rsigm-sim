@@ -2,39 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Users;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+use Carbon\Carbon;
+
+use Yajra\DataTables\Facades\DataTables;
+
+use App\Http\Responses\SpesialisFormResponse;
+
+use App\Models\ListSpesialis;
+
 use App\MasterTindakan;
 use App\MasterSpesialis;
 use App\MasterSpesialisTindakan;
+use App\MasterTarif;
+use App\Users;
 
-use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\LogSpesialisRepository;
+use App\Repositories\RiwayatPasienRepository;
 
 use App\Services\DatatableService;
 use App\Services\SpesialisService;
-
-use Illuminate\Http\Request;
-use App\Http\Responses\SpesialisFormResponse;
-use App\MasterTarif;
-use Illuminate\Support\Facades\DB;
-use Yajra\DataTables\Facades\DataTables;
 
 class SpesialisController extends Controller
 {
     public function index()
     {
         return view('pages.spesialis.spesialis_list');
-    }
-
-    public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
-    {
-        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir);
-        return $datatableService->logTransaction(
-            $data,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
     }
 
     public function show($id, LogSpesialisRepository $logSpesialisRepository, RiwayatPasienRepository $riwayatPasienRepository)
@@ -47,14 +42,6 @@ class SpesialisController extends Controller
         );
     }
 
-    /**
-     * Update data spesialis.
-     *
-     * @param Request $request
-     * @param SpesialisService $spesialisService
-     *
-     * @return \Illuminate\Http\RedirectResponse
-     */
     public function update(Request $request, SpesialisService $spesialisService)
     {
         return $spesialisService->update($request);
@@ -296,5 +283,54 @@ class SpesialisController extends Controller
     public function deleteResep(Request $request, SpesialisService $spesialisService)
     {
         return $spesialisService->deleteResep($request);
+    }
+
+    // Page Antrian Spesialis
+
+    public function antrian()
+    {
+        $data['listSpesialis'] = ListSpesialis::DATA;
+        return view('pages.spesialis.antrian', $data);
+    }
+
+    public function report()
+    {
+        $data['listSpesialis'] = ListSpesialis::DATA;
+        return view('pages.spesialis.report', $data);
+    }
+
+    public function datatables(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    {
+        $order = $request->order ?? 'desc';
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
+        $pasienId = $request->filter_pasien ?? null;
+        $data = $logSpesialisRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $request->unit_id, $status_finalisasi, $order, $pasienId);
+        return Datatables::of($data)
+            ->addColumn(
+                'created_at',
+                function ($datum) {
+                    return Carbon::parse($datum->created_at)->locale('id')->isoFormat('Do MMMM YYYY');
+                }
+            )
+            ->addColumn(
+                'action',
+                function ($datum){
+                    return  '<a href="/pendaftaran/' . $datum->log_pendaftaran_id . '" class="btn btn-xs btn-round btn-success">
+                            <i class="la flaticon-search-2"></i>
+                        </a>';
+                }
+            )
+            ->addColumn(
+                'dokter',
+                function ($datum) {
+                    if ($datum->dokter==null) {
+                        return "-";
+                    } else {
+                        return optional($datum->dokter)->name;
+                    }
+                }
+            )
+            ->addIndexColumn()
+            ->make(true);
     }
 }

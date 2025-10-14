@@ -391,7 +391,7 @@ class BillingController extends Controller
                 $data['logPendaftaran'] = LogPendaftaran::where('id', $request->logPendaftaranId)->first();
                 $content        = view('pages.billing.cetak_billing_pdf', $data)->render();
                 $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-                // ob_end_clean();
+                if (ob_get_contents()) ob_end_clean();
                 $filename       = "invoice_billing" . date('ymdHis') . ".pdf";
                 $html2pdf->writeHTML($content);
                 $html2pdf->output(public_path('/pdf/' . $filename), 'F');
@@ -617,7 +617,6 @@ class BillingController extends Controller
      */
     public function cetakBilling(Request $request)
     {
-        // $cetakPDF   = $this->cetakPDF( $dataLogId = $request->dataLogId, $dataPendaftaranId = $request->id );
         $data['logPendaftaran'] = LogPendaftaran::where('id', $request->id)->first();
         $isMhsNew = $this->checkIsMhsBaru();
         $content = view('pages.billing.cetak_billing_pdf', compact('isMhsNew'), $data)->render();
