@@ -1,7 +1,6 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-use PhpOffice\PhpSpreadsheet\Worksheet\Row;
 
 Auth::routes();
 
@@ -34,7 +33,6 @@ Route::prefix('wilayah')->group(
     }
 );
 
-
 Route::prefix('password')->group(
     function () {
         Route::post('reset_password_proses', 'UserController@resetPasswordProses');
@@ -54,6 +52,12 @@ Route::group(
         Route::prefix('select2')->group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
+            }
+        );
+
+        Route::prefix('pages')->group(
+            function () {
+                Route::post("showRiwayatPelayanan", 'RiwayatPasienController@showRiwayatPelayanan');
             }
         );
 
@@ -87,7 +91,6 @@ Route::group(
                 Route::post('/10-penanganan-terbanyak', 'RekapitulasiController@dataPenangananTerbanyak');
             }
         );
-
 
         Route::prefix('master')->group(
             function () {

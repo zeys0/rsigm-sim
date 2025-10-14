@@ -73,10 +73,10 @@
                 <span>
                   <strong>
                     @if($logPendaftaran->pasien_type == 'pasien')
-                    <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
-                    {{$logPendaftaran->pasien->nomor_rm}}
+                      <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                      {{$logPendaftaran->pasien->nomor_rm}}
                     @else
-                    Pasien Luar
+                      Pasien Luar
                     @endif
                   </strong>
                 </span>
@@ -295,14 +295,22 @@
           @endif
 
           <div class="dropdown-divider mb-3"></div>
-          <div class="table-responsive">
-            @include(
-              'components.base_table_riwayat',
-              [
-                'pasien_id' => $logPendaftaran->pasien->id,
-                'data'      => $logPendaftaran
-              ]
-            )
+          <h3>Riwayat pelayanan</h3>
+          <div style="display: flex;">
+            <button id="btn-riwayat-pelayanan" class="btn btn-primary btn-border mr-2" data-id="{{ $logPendaftaran->pasien_id }}" onclick="showRiwayatPelayanan(this);">
+              Lihat Riwayat Pelayanan
+            </button>
+            @if(auth()->user()->kode_dokter_bpjs != null AND ( $logPendaftaran->noKartu != null OR $logPendaftaran->pasien->no_bpjs != null ))
+              <button id="btn-icare" class="btn btn-success btn-border mr-2" data-nama-pasien="{{ $logPendaftaran->pasien->nama }}" data-no-kartu="{{ $logPendaftaran->noKartu ?? $logPendaftaran->pasien->no_bpjs }}" data-id="{{ $logPendaftaran->noSep }}" onclick="openIcare(this);">
+                icare
+              </button>
+              <div style="margin-left: 10px;">
+                Riwayat pelayanan pasien yang dilakukan<br>Faskes lain yang bekerjasama dengan BPJS
+              </div>
+            @endif
+          </div>
+          <div class ="row" id="display-riwayat-pelayanan">
+            <!-- Show Riwayat Pelayanan Disini -->
           </div>
 
           <div class="dropdown-divider mb-3"></div>
@@ -595,33 +603,30 @@
               </thead>
               <tbody id="tableicd10data" class="tableicd10data">
                 @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
-                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++) <tr
-                  id="{{ $data['icd10kode'][$icd10DataIndex] }}"
-                  style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
-                  <td>
-                    <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
-                    <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
-                    {{ $data["icd10kode"][$icd10DataIndex] }}
-                  </td>
-                  <td>
-                    <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
-                    {{ $data["icd10nama"][$icd10DataIndex] }}
-                    @php
-                    $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
-                    @endphp
-                  </td>
-                  <td width="50px">
-                    <select name="icd10tipe[]" class="form-control">
-                      <option value="primer" @if($data['icd10tipe'][$icd10DataIndex]=='primer' ) selected="'selected"
-                        @endif>Primer</option>
-                      <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex]=='sekunder' )
-                        selected="'selected" @endif>Sekunder</option>
-                    </select>
-                  </td>
-                  <td width="20px" style="vertical-align: middle !important;">
-                    <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i
-                        class="fas fa-trash"></i></button>
-                  </td>
+                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
+                  <tr id="{{ $data['icd10kode'][$icd10DataIndex] }}" style="background: @if($icd10DataIndex % 2 == 0) #F2F2F2 @else #FFFFFF @endif">
+                    <td>
+                      <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
+                      <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
+                      {{ $data["icd10kode"][$icd10DataIndex] }}
+                    </td>
+                    <td>
+                      <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
+                      {{ $data["icd10nama"][$icd10DataIndex] }}
+                      @php
+                      $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
+                      @endphp
+                    </td>
+                    <td width="50px">
+                      <select name="icd10tipe[]" class="form-control">
+                        <option value="primer" @if($data['icd10tipe'][$icd10DataIndex]=='primer') selected @endif>Primer</option>
+                        <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex]=='sekunder') selected @endif>Sekunder</option>
+                      </select>
+                    </td>
+                    <td width="20px" style="vertical-align: middle !important;">
+                      <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i
+                          class="fas fa-trash"></i></button>
+                    </td>
                   </tr>
                   @endfor
                   @endif
@@ -1680,5 +1685,32 @@
       complete: () => $('#overlay').hide()
     });
   }
+
+  function showRiwayatPelayanan(a) {
+    $('#overlay').show();
+    $.ajax({
+      type: 'ajax',
+      method: 'POST',
+      url: '{{ url("/pages/showRiwayatPelayanan") }}',
+      data: {
+        "_token": "{{ csrf_token() }}",
+        "pasienId":  $(a).data('id')
+      },
+      async: true,
+      success: function (response) {
+        $('#display-riwayat-pelayanan').html(response);
+        $('#overlay').hide();
+      },
+      error: function () {
+        swal({
+          title: response.message,
+          type: 'error',
+          icon: 'error'
+        });
+        $('#overlay').hide();
+      }
+    });
+  };
+
 </script>
 @endpush
