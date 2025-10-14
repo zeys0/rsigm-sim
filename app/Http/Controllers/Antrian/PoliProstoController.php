@@ -6,9 +6,6 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Repositories\LogSpesialisRepository;
 use App\Services\DatatableService;
-use App\LogSpesialis;
-use App\Pasien;
-use App\Karyawan;
 
 class PoliProstoController extends Controller
 {
@@ -17,31 +14,16 @@ class PoliProstoController extends Controller
         return view('pages.spesialis.poliprosto_list');
     }
 
-    public function report() 
-    { 
-        return view('pages.spesialis.report_poli_prosto');
-    }
-
-    public function listAntrian(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    public function report()
     {
-        if (isset($request->status_finalisasi)) {
-            $data = $logSpesialisRepository->getByDateWithStatus($request->status_finalisasi, $request->unit_id);
-        } else {
-            $data = $logSpesialisRepository->getByDate($request->unit_id);
-        }
-        return $datatableService->logTransaction(
-            $data,
-            function ($datum) {
-                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
-            }
-        );
+        return view('pages.spesialis.report_poli_prosto');
     }
 
     public function list(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
     {
 
         $data = $logSpesialisRepository->getInRangeWithDokterAndPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi, $request->unit_id);
-        
+
         return $datatableService->logTransaction(
             $data,
             function ($datum) {

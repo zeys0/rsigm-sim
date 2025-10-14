@@ -2,19 +2,12 @@
 
 namespace App\Repositories;
 
-use DB;
+use Illuminate\Support\Facades\DB;
 use App\LogKlinikIntegrasi;
 use Carbon\Carbon;
 
 class LogKlinikIntegrasiRepository implements LogRepository
 {
-    /**
-     * Ambil data log Rawat Inap
-     *
-     * @param int $klinikIntegrasiId
-     *
-     * @return mixed
-     */
     public function get(int $klinikIntegrasiId)
     {
         return LogKlinikIntegrasi::where('id', '=', $klinikIntegrasiId)->first();
@@ -36,16 +29,6 @@ class LogKlinikIntegrasiRepository implements LogRepository
         }
     }
 
-    /**
-     * Membuat log Klinik Integrasi baru.
-     *
-     * @param int        $pendaftaranId
-     * @param int        $userId
-     * @param int        $pasienId
-     * @param array|null $detail
-     *
-     * @return mixed
-     */
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
         return LogKlinikIntegrasi::create(
@@ -62,16 +45,6 @@ class LogKlinikIntegrasiRepository implements LogRepository
         );
     }
 
-    /**
-     * Update data log Klinik Integrasi.
-     *
-     * @param int         $logKlinikIntegrasi
-     * @param string|null $information
-     * @param int|null    $dokterId
-     * @param string|null $status
-     *
-     * @return none
-     */
     public function update(int $logKlinikIntegrasi, ?string $information, ?int $dokterId, ?string $status = StatusTransaksi::READY)
     {
         LogKlinikIntegrasi::where('id', '=', $logKlinikIntegrasi)
@@ -85,35 +58,21 @@ class LogKlinikIntegrasiRepository implements LogRepository
     }
 
 
-    /**
-     * Mengambil data log Klinik Integrasi diantara 2 tanggal.
-     *
-     * @param string $startDate
-     * @param string $endDate
-     * @param string $poli      get nama poli
-     *
-     * @return mixed
-     */
-    public function getInRange($startDate, $endDate, $pasienId)
+    public function getInRange($startDate, $endDate, $status_finalisasi = 'Ready', $order = 'desc', $pasienId = null)
     {
-
-        return LogKlinikIntegrasi::where(
-            DB::raw('LEFT(`log_klinik_integrasi`.`created_at`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($startDate)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(`log_klinik_integrasi`.`created_at`, 10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($endDate)
-                )
-            )
-            ->where(DB::raw('CONVERT(log_klinik_integrasi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+        return LogKlinikIntegrasi::where(DB::raw('LEFT(`log_klinik_integrasi`.`tanggal`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))
+            ->where(DB::raw('LEFT(`log_klinik_integrasi`.`tanggal`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            ->whereNull('log_klinik_integrasi.deleted_at')
+            ->when($status_finalisasi != 'All', function ($query1) use ($status_finalisasi) {
+                return $query1->where('log_klinik_integrasi.status', $status_finalisasi);
+            })
+            ->when($pasienId != null, function ($query2) use ($pasienId) {
+                return $query2->where(DB::raw('CONVERT(log_klinik_integrasi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%');
+            })
+            ->when(Auth()->user()->tipe == 'Mahasiswa', function ($query3) {
+                return $query3->where('log_klinik_integrasi.mahasiswa_id', '=', Auth()->user()->id);
+            })
+            ->orderBy('log_klinik_integrasi.tanggal', 'desc')
             ->with('pasien:id,nomor_rm,nama,kelamin,tanggal_lahir')
             ->with('getDokter:id,name')
             ->with('pendaftaran:id,nomor_pendaftaran,status_pasien,datetime,created_at')
@@ -121,9 +80,7 @@ class LogKlinikIntegrasiRepository implements LogRepository
             ->with('mahasiswa:id,name,username')
             ->with('dataIcd10')
             ->with('dataIcd9');
-            // ->with(['pasien:id,nomor_rm,nama,kelamin,tanggal_lahir','dokter:id,name','logBilling:id,pembayaran_jenis,log_pendaftaran_id,pasien_id','mahasiswa:id,name,username','getDataIcd10','dataIcd9','pendaftaran:id,nomor_pendaftaran,status_pasien,datetime']);
     }
-
 
     public function importData($pendaftaranId, $data)
     {
