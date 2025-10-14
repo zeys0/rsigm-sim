@@ -191,6 +191,8 @@ Route::group(
             }
         );
 
+        Route::get('oralScreening/print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
+
         Route::prefix('pendaftaran')->group(
             function () {
                 Route::get('/', 'PendaftaranController@index');
@@ -219,8 +221,6 @@ Route::group(
                 Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
             }
         );
-
-
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -591,35 +591,6 @@ Route::group(
                     }
                 );
 
-                // Route::prefix('pendaftaran')->group(
-                //     function () {
-                //         Route::get('/', 'PendaftaranController@index');
-                //         Route::get('print/excel', 'PendaftaranController@pendaftaranPrintExcel');
-                //         Route::get('form', 'PendaftaranController@formPendaftaran');
-                //         Route::post('data', 'PendaftaranController@dataPendaftaranPasien');
-                //         Route::post('create', 'PendaftaranController@createPendaftaranPasien');
-                //         Route::post('createLuar', 'PendaftaranController@createPendaftaranPasienLuar');
-                //         Route::get('checkKtp', 'PendaftaranController@validasiKtp');
-                //         Route::get('checkSim', 'PendaftaranController@validasiSim');
-                //         Route::get('checkPassport', 'PendaftaranController@validasiPassport');
-                //         Route::get('checkKtpLuar', 'PendaftaranController@validasiKtpLuar');
-                //         Route::get('getLastRiwayatPasien', 'PendaftaranController@getRiwayatPasienOralScreening');
-                //         Route::get('cetakformulir/{id}/{temp?}', 'PendaftaranController@pdfFormulir');
-                //         Route::get('cetakformulirRadiologi/{id}', 'PendaftaranController@pdfFormulirRadiologi');
-                //         Route::get('cetaklabel/{id}/{temp?}', 'PasienController@cetakLabel');
-                //         Route::get('cetakkartu/{id}/{temp?}', 'PasienController@cetakKartu');
-                //         Route::get('cetaknorm/{id}/{temp?}', 'PasienController@cetakNoRM');
-                //         Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
-                //         Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
-                //         Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
-                //         Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
-                //         Route::post('billing/update', 'BillingController@saveBillingData');
-                //         Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
-                //         Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
-                //         Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
-                //     }
-                // );
-
                 Route::prefix('kunjungan')->group(
                     function () {
                         Route::get('/', 'KunjunganController@index');
@@ -681,7 +652,7 @@ Route::group(
                         Route::get('pasien', 'OralScreeningController@dataPasienSelectOption');
                         Route::get('print/pdf/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToPdf');
                         Route::get('print/excel/lapOralScreening', 'MasterPrintLaporanController@lapOralScreeningToExcel');
-                        Route::get('print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
+                        // Route::get('print/pdf/oralscreening/{id}', 'OralScreeningController@cetakOralScreening');
                     }
                 );
 
@@ -847,73 +818,66 @@ Route::group(
             function () {
                 Route::prefix('poli-anak')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliAnakController@index');
-                        Route::post('/list', 'Antrian\PoliAnakController@list');
-                        Route::post('/list-antrian', 'Antrian\PoliAnakController@listAntrian');
-                        Route::get('/report', 'Antrian\PoliAnakController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-prosto')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliProstoController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliProstoController@listAntrian');
-                        Route::post('/list', 'Antrian\PoliProstoController@list');
-                        Route::get('/report', 'Antrian\PoliProstoController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-konservasi')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliKonservasiController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliKonservasiController@listAntrian');
-                        Route::post('/list', 'Antrian\PoliKonservasiController@list');
-                        Route::get('/report', 'Antrian\PoliKonservasiController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-perio')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliPerioController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliPerioController@listAntrian');
-                        Route::post('/list', 'Antrian\PoliPerioController@list');
-                        Route::get('/report', 'Antrian\PoliPerioController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-orto')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliOrtoController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliOrtoController@listAntrian');
-                        Route::post('/list', 'Antrian\PoliOrtoController@list');
-                        Route::get('/report', 'Antrian\PoliOrtoController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-bedah-mulut')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliBedahMulutController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliBedahMulutController@listAntrian');
-                        Route::post('/list', 'Antrian\PoliBedahMulutController@list');
-                        Route::get('/report', 'Antrian\PoliBedahMulutController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-penyakit-mulut')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliPenyakitMulutController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliPenyakitMulutController@listAntrian');
-                        Route::post('/list', 'Antrian\PoliPenyakitMulutController@list');
-                        Route::get('/report', 'Antrian\PoliPenyakitMulutController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
                     }
                 );
 
                 Route::prefix('poli-umum')->group(
                     function () {
-                        Route::get('', 'Antrian\PoliUmumController@index');
-                        Route::post('/list-antrian', 'Antrian\PoliUmumController@listAntrian');
-                        Route::post('list', 'Antrian\PoliUmumController@list');
-                        Route::get('report', 'Antrian\PoliUmumController@report');
+                        Route::get('', 'SpesialisController@antrian');
+                        Route::post('/list-antrian', 'SpesialisController@datatables');
+                        Route::get('/report', 'SpesialisController@report');
+
                         Route::post('listReport', 'Antrian\PoliUmumController@getLogReport');
                         Route::get('print/pdf', 'MasterPrintLaporanController@lapPoliUmumToPdf');
                         Route::get('print/excel', 'MasterPrintLaporanController@lapPoliUmumToExcel');
@@ -922,8 +886,6 @@ Route::group(
 
                 Route::get('/print/pdf', 'MasterPrintLaporanController@lapSpesialisToPdf');
                 Route::get('/print/excel', 'MasterPrintLaporanController@lapSpesialisToExcel');
-                Route::get('poli-umum', 'Antrian\PoliUmumController@index');
-                Route::post('poli-umum/list', 'Antrian\PoliUmumController@list');
                 Route::get('cetakResep/{id}', 'FarmasiController@pdfResep');
 
                 Route::get('', 'SpesialisController@index');

@@ -62,12 +62,12 @@ class AddFormCatatanOperasiSpesialis2 extends Migration
                             },
                             {
                                 "type": "selects.diagnosa",
-                                "label": "Assesment / Diagnosa Utama",
+                                "label": "Assesment / Diagnosa Primer",
                                 "name": "assesment"
                             },
                             {
                                 "type": "selects.diagnosa",
-                                "label": "Assesment / Diagnosa Tambahan",
+                                "label": "Assesment / Diagnosa Sekunder",
                                 "name": "assesment_tambahan"
                             },
                             {
@@ -991,7 +991,7 @@ class AddFormCatatanOperasiSpesialis2 extends Migration
             'Spesialis-2'
         ]);
     }
-    
+
     /**
      * Reverse the migrations.
      *
