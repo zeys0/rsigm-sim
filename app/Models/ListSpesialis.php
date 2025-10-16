@@ -40,10 +40,10 @@ class ListSpesialis
             'columns' => ['Tipe','Dokter'],
             'datas' => ['tipe','dokter']
         ],
-        'spesialis/poli-penyakit-mulut' => [
-            'title' => 'Spesialis Poli Penyakit Mulut',
+        'spesialis/poli-bedah-mulut' => [
             'unit_id' => 13,
-            'url' => '/spesialis/poli-penyakit-mulut/list-antrian',
+            'title' => 'Spesialis Bedah Mulut',
+            'url' => '/spesialis/poli-bedah-mulut/list-antrian',
             'columns' => ['Tipe','Dokter'],
             'datas' => ['tipe','dokter']
         ],
@@ -54,12 +54,12 @@ class ListSpesialis
             'columns' => ['Tipe','Dokter'],
             'datas' => ['tipe','dokter']
         ],
-        'spesialis/poli-bedah-mulut' => [
+        'spesialis/poli-penyakit-mulut' => [
+            'title' => 'Spesialis Poli Penyakit Mulut',
             'unit_id' => 15,
-            'title' => 'Spesialis Poli Anak',
-            'url' => '/spesialis/poli-bedah-mulut/list-antrian',
+            'url' => '/spesialis/poli-penyakit-mulut/list-antrian',
             'columns' => ['Tipe','Dokter'],
             'datas' => ['tipe','dokter']
-        ],
+        ]
     ];
 }
