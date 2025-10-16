@@ -27,6 +27,7 @@ class AplicaresService
         curl_close($curl);
 
         if ($response==false) {
+            Log::error('BPJS Aplicare Service | Error API Get Data Referensi Kelas Kamar. ' . $err);
             throw new Exception("BPJS Aplicare Service | Error API Get Data Referensi Kelas Kamar.", 1);
         }
 
@@ -69,6 +70,7 @@ class AplicaresService
         curl_close($ch);
 
         if ($response == false) {
+            Log::error('BPJS Aplicare Service | Error API Get Data Ketersediaan Kamar. ' . $err);
             throw new Exception("BPJS Aplicare Service | Error API Get Data Ketersediaan Kamar.", 1);
         }
 
