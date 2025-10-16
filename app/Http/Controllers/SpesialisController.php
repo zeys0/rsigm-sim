@@ -299,7 +299,7 @@ class SpesialisController extends Controller
         return view('pages.spesialis.report', $data);
     }
 
-    public function datatables(Request $request, DatatableService $datatableService, LogSpesialisRepository $logSpesialisRepository)
+    public function datatables(Request $request, LogSpesialisRepository $logSpesialisRepository)
     {
         $order = $request->order ?? 'desc';
         $status_finalisasi = $request->status_finalisasi ?? 'Ready';
