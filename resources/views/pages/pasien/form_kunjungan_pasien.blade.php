@@ -297,7 +297,7 @@
           <div class="dropdown-divider mb-3"></div>
           <h3>Riwayat pelayanan</h3>
           <div style="display: flex;">
-            <button id="btn-riwayat-pelayanan" class="btn btn-primary btn-border mr-2" data-id="{{ $logPendaftaran->pasien_id }}" onclick="showRiwayatPelayanan(this);">
+            <button id="btn-riwayat-pelayanan" class="btn btn-primary mr-2" data-id="{{ $logPendaftaran->pasien_id }}" onclick="showRiwayatPelayanan(this);">
               Lihat Riwayat Pelayanan
             </button>
             @if(auth()->user()->kode_dokter_bpjs != null AND ( $logPendaftaran->noKartu != null OR $logPendaftaran->pasien->no_bpjs != null ))
