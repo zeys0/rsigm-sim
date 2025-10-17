@@ -74,23 +74,6 @@
           "name": "keterangan"
         },
         {
-          "type": "selects.statusDiet",
-          "label": "Status Diet",
-          "name": "status_diet"
-        },
-        {
-          "type": "selects.statusTextDiet",
-          "label": "Status Text Diet",
-          "name": "status_text_diet",
-          "required": true
-        },
-        {
-          "type": "textarea",
-          "label": "Text Diet",
-          "name": "text_diet",
-          "required": true
-        },
-        {
           "type": "selects.clinicalStatus",
           "label": "Clinical Status",
           "name": "clinical_status",
