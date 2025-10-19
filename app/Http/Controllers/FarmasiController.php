@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\LogFarmasi;
 use App\LogFarmasiDetail;
 use App\RiwayatPasien;
 use App\MasterObat;
@@ -11,9 +10,9 @@ use App\Repositories\LogFarmasiRepository;
 
 use Illuminate\Http\Request;
 use App\Helpers\CustomHelpers;
+use App\LogFarmasi;
 use App\LogResep;
 use App\Repositories\NotificationRepository;
-use App\Services\NotificationService;
 use Illuminate\Support\Facades\DB;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Carbon;
@@ -55,7 +54,7 @@ class FarmasiController extends Controller
         $filename = "laporan_farmasi".date('ymdHis').".pdf";
         $content        = view('pages.printTemplate.print_laporan_farmasi', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
 
@@ -124,7 +123,7 @@ class FarmasiController extends Controller
         ];
         $sheet->getStyle('A11:G' . $row)->applyFromArray($styleArray);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -132,18 +131,19 @@ class FarmasiController extends Controller
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogFarmasiRepository $LogFarmasiRepository)
     {
-        $listDataDone = [];
-        $logPendaftaranId = $LogFarmasiRepository->getLogIdPendaftaran();
-        for ($indexId = 0; $indexId < count($logPendaftaranId); $indexId++) {
-            $farmasiId = $LogFarmasiRepository->getReadyFarmasiId($logPendaftaranId[$indexId]->log_pendaftaran_id);
-            if (!empty($farmasiId)) {
-                $listDataDone[$indexId] = $farmasiId[0]->log_pendaftaran_id;
-            }
-        }
-        $listDataFarmasi = $LogFarmasiRepository->getDataAntrian($listDataDone);
+        $awal = date('Y-m-d', strtotime($request->tanggal_awal));
+        $akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $data = LogFarmasi::where(DB::raw('LEFT(`log_farmasi`.`created_at`, 10)'), '>=', $awal)
+            ->where(DB::raw('LEFT(`log_farmasi`.`created_at`, 10)'), '<=', $akhir)
+            ->whereHas('riwayatPasien', function ($query1) {
+                $query1->where('log_status', 'Ready');
+            })
+            ->has('logFarmasiDetail')
+            ->with('pendaftaran:id,nomor_pendaftaran,status_pasien')
+            ->with('pendaftaran.pasien:id,nomor_rm,nama,kelamin,tanggal_lahir');
 
         return $datatableService->logTransaction(
-            $listDataFarmasi,
+            $data,
             function ($datum) {
                 return url('/pendaftaran/' . $datum->log_pendaftaran_id);
             }
@@ -236,7 +236,7 @@ class FarmasiController extends Controller
         $data['info']   = $info;
         $content        = view('pages.resep.pdf_resep', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(165, 215), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }

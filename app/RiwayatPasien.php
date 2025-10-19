@@ -64,6 +64,16 @@ class RiwayatPasien extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
+    public function logRujukanInternalAsal()
+    {
+        return $this->belongsTo('App\LogRujukanInternal', 'id', 'riwayat_pasien_asal_id');
+    }
+
+    public function logRujukanInternalTujuan()
+    {
+        return $this->belongsTo('App\LogRujukanInternal', 'id', 'riwayat_pasien_asal_id');
+    }
+
     public function getDokterAttribute()
     {
         if ($this->log_table=='log_billing' || $this->log_table=='log_farmasi' || $this->log_table=='log_pendaftaran' || $this->log_table=='log_klinik_integrasi') {

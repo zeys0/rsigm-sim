@@ -297,11 +297,11 @@
           <div class="dropdown-divider mb-3"></div>
           <div class="table-responsive">
             @include(
-            'components.base_table_riwayat',
-            [
-            'pasien_id' => $logPendaftaran->pasien->id,
-              'data' => $logPendaftaran
-            ]
+              'components.base_table_riwayat',
+              [
+                'pasien_id' => $logPendaftaran->pasien->id,
+                'data'      => $logPendaftaran
+              ]
             )
           </div>
 

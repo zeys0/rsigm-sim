@@ -5,7 +5,7 @@ namespace App\Services;
 
 use Carbon\Carbon;
 
-use Datatables;
+use Yajra\DataTables\Facades\DataTables;
 use Closure;
 
 class DatatableService
