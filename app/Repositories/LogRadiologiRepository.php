@@ -43,25 +43,17 @@ class LogRadiologiRepository implements LogRepository
      *
      * @return mixed
      */
-    public function getInRange($startDate, $endDate)
+    public function getInRange($startDate, $endDate, $status_finalisasi = 'Ready', $order = 'desc', $pasienId = null)
     {
-        return LogRadiologi::where(
-            DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($startDate)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($endDate)
-                )
-            )
+        return LogRadiologi::where(DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'), '>=', date('Y-m-d', strtotime($startDate)))
+            ->where(DB::raw('LEFT(`log_radiologi`.`datetime`, 10)'), '<=', date('Y-m-d', strtotime($endDate)))
             ->whereNull('log_radiologi.deleted_at')
+            ->when($status_finalisasi != 'All', function ($query1) use ($status_finalisasi) {
+                return $query1->where('log_radiologi.status', $status_finalisasi);
+            })
+            ->when($pasienId != null, function ($query2) use ($pasienId) {
+                return $query2->where(DB::raw('CONVERT(log_radiologi.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%');
+            })
             ->orderBy('log_radiologi.datetime', 'desc')
             ->with('pasien:id,nama,tanggal_lahir,nomor_rm,kelamin')
             ->with('pendaftaran:id,nomor_pendaftaran,datetime,tipe')
