@@ -56,4 +56,9 @@
       @endif
     @endif
   </form>
+  @include('components.informasiRujukan',
+    [
+      'riwayatPasien' => $riwayatPasien,
+    ]
+  )
 @endcomponent

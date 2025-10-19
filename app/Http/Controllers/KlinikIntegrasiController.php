@@ -32,7 +32,10 @@ class KlinikIntegrasiController extends Controller
 
     public function getLogKlinikIntegrasi(Request $request, LogKlinikIntegrasiRepository $logKlinikIntegrasiRepository, DatatableService $datatableService)
     {
-        $data = $logKlinikIntegrasiRepository->getLog();
+        $order = $request->order ?? 'desc';
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
+        $pasienId = $request->filter_pasien ?? null;
+        $data = $logKlinikIntegrasiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $status_finalisasi, $order, $pasienId);
 
         return $datatableService->logTransaction(
             $data,

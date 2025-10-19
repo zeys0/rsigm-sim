@@ -316,43 +316,42 @@
           <div class="dropdown-divider mb-3"></div>
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
-            @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false ||
-            \Request::is('billingAdmin/*') || $tipe=='billing')
-            @if($riwayatPasien->master_unit->unit == 'Billing')
-            <li class="nav-item">
-              <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
-                aria-selected="true" onclick="setFormActive(this);">
-                {{ $riwayatPasien->master_unit->unit }}
-              </a>
-            </li>
-            @php
-            $tabBilingId = $riwayatPasien->id;
-            @endphp
-            @endif
-            @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
-            @if($riwayatPasien->master_unit->unit == 'Farmasi')
-            <li class="nav-item">
-              <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
-                aria-selected="true" onclick="setFormActive(this);">
-                {{ $riwayatPasien->master_unit->unit }}
-              </a>
-            </li>
-            @php
-            $tabBilingId = $riwayatPasien->id;
-            @endphp
-            @endif
-            @else
-            <li class="nav-item">
-              <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
-                id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
-                href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
-                aria-selected="true" onclick="setFormActive(this);">
-                {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
-              </a>
-            </li>
-            @endif
+              @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
+                @if($riwayatPasien->master_unit->unit == 'Billing')
+                  <li class="nav-item">
+                    <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                      aria-selected="true" onclick="setFormActive(this);">
+                      {{ $riwayatPasien->master_unit->unit }}
+                    </a>
+                  </li>
+                  @php
+                    $tabBilingId = $riwayatPasien->id;
+                  @endphp
+                @endif
+              @elseif(strpos(str_replace(url('/'), '', url()->previous()), '/farmasi') !== false)
+                @if($riwayatPasien->master_unit->unit == 'Farmasi')
+                  <li class="nav-item">
+                    <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                      href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                      aria-selected="true" onclick="setFormActive(this);">
+                      {{ $riwayatPasien->master_unit->unit }}
+                    </a>
+                  </li>
+                  @php
+                    $tabBilingId = $riwayatPasien->id;
+                  @endphp
+                @endif
+              @else
+                <li class="nav-item">
+                  <a class="nav-link {{ $loop->iteration == 1 ? 'active' : '' }}"
+                    id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
+                    href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
+                    aria-selected="true" onclick="setFormActive(this);">
+                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                  </a>
+                </li>
+              @endif
             @endforeach
           </ul>
 
@@ -788,6 +787,7 @@
 <script>
   $(document).ready(function () {
     checkIfTableIcd10Empty();
+
     $('.icd10select').select2({
       ajax: {
         url: '{{ url("dataIcd/getIcd10") }}',
@@ -858,60 +858,58 @@
     }
   }
 </script>
-
-
-
-@if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    swal({
-      title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
-      closeOnClickOutside: false,
-      closeOnEsc: false,
-      buttons: {
-        confirm: {
-          text: 'Iya',
-          className: 'btn btn-success'
-        }
-      }
-    }).then((Confirm) => {
-      if (Confirm) {
-        $('#overlay').show();
-        var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
-        $.ajax({
-          headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-          },
-          url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" + uuid,
-          type: "put",
-          success: function (response) {
-            if (response.status == true) {
-              $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: 'success',
-                icon: 'success'
-              }).then((Confirm) => {
-                location.reload();
-              });
-            } else {
-              $('#overlay').hide();
-              swal({
-                title: response.message,
-                text: response.note,
-                type: 'error',
-                icon: 'error',
-              });
-              location.reload();
+@if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') === false)
+  @if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        swal({
+          title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
+          closeOnClickOutside: false,
+          closeOnEsc: false,
+          buttons: {
+            confirm: {
+              text: 'Iya',
+              className: 'btn btn-success'
             }
           }
+        }).then((Confirm) => {
+          if (Confirm) {
+            $('#overlay').show();
+            var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
+            $.ajax({
+              headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+              url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" + uuid,
+              type: "put",
+              success: function (response) {
+                if (response.status == true) {
+                  $('#overlay').hide();
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  }).then((Confirm) => {
+                    location.reload();
+                  });
+                } else {
+                  $('#overlay').hide();
+                  swal({
+                    title: response.message,
+                    text: response.note,
+                    type: 'error',
+                    icon: 'error',
+                  });
+                  location.reload();
+                }
+              }
+            });
+          }
         });
-      }
-    });
-  });
-</script>
+      });
+    </script>
+  @endif
 @endif
-
 
 <script type="text/javascript">
   function setFormAndButtonActive() {
