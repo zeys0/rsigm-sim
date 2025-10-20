@@ -50,7 +50,6 @@ class LogRekamMedisController extends Controller
     public function index(string $id)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        // dd($logPendaftaran);
         return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 

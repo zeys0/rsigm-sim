@@ -319,7 +319,6 @@ class PendaftaranController extends Controller
         try {
             //code...
             $this->exportExcel($dataPendaftaranPasien, $filename, $template);
-            dd("success");
         } catch (\Throwable $th) {
             dd($th);
         }
@@ -719,7 +718,6 @@ class PendaftaranController extends Controller
 
                 case LogType::RAWAT_INAP:
                     $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
-                    dd($data['logRekamMedis']);
                     $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
                     $data['formRekamMedis'] = json_decode($masterForm, true);
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);

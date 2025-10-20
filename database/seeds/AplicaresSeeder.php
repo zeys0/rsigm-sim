@@ -16,9 +16,7 @@ class AplicaresSeeder extends Seeder
     {
         $aplicares = new AplicaresService();
         $refKamar = $aplicares->getData();
-        // dd($refKamar);
         $dataTT = $aplicares->getDatatt();
-        // dd($bar->response);
         foreach($dataTT->response as $tt){
             $lastUpdate = Carbon::parse((substr($tt->lastupdate, 0, 20)))->toDateTimeString();
             $namakelas = $aplicares->multi_in_array($tt->kodekelas, $refKamar, 'kodekelas', 'namakelas');

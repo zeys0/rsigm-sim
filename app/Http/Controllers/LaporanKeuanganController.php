@@ -149,8 +149,6 @@ class LaporanKeuanganController extends Controller
         $direktur = MasterDirektur::first()->nama;
         $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', true);
 
-        // dd($result);
-
         $tanggal_awal       = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_akhir      = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_sekarang   = Carbon::parse(date('Y-m-d'))->locale('id')->isoFormat('Do MMMM YYYY');

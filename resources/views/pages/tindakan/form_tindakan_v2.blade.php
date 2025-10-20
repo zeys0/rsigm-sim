@@ -158,7 +158,6 @@
             @php
             $total = 0;
             @endphp
-            <!-- dd($data[7]->tindakan_dental); -->
 
             @foreach ($data as $dataDetail)
             <tr>

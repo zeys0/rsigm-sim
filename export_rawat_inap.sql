@@ -70,6 +70,6 @@ WHERE lri.deleted_at IS NULL;       -- opsional: hanya ambil yang belum dihapus
 -- SELECT * FROM riwayat_pasien r
 -- WHERE r.log_type = 'Rawat Inap' AND  r.log_table = 'log_rawat_inap';
 
-UPDATE riwayat_pasien r INNER JOIN log_rekam_medis m ON r.log_id = m.referensi_id
+UPDATE riwayat_pasien r INNER JOIN log_rekam_medis m ON r.log_id = m.referensi_id AND r.log_pendaftaran_id = m.log_pendaftaran_id
 SET r.log_table = 'log_rekam_medis', r.log_id = m.id
 WHERE r.log_type = 'Rawat Inap' AND  r.log_table = 'log_rawat_inap';
