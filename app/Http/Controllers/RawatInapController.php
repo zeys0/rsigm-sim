@@ -59,7 +59,13 @@ class RawatInapController extends Controller
 
     public function datatables(Request $request, DatatableService $datatableService)
     {
+        $start = date('Y-m-d', strtotime($request->tanggal_awal));
+        $end = date('Y-m-d', strtotime($request->tanggal_akhir));
         $data = LogRekamMedis::where('log_rekam_medis.tipe', 'Rawat Inap')
+            ->where('log_rekam_medis.deleted_at', null)
+            ->where('log_rekam_medis.status', StatusTransaksi::READY)
+            ->where(DB::raw('DATE(log_rekam_medis.created_at)'), '>=', $start)
+            ->where(DB::raw('DATE(log_rekam_medis.created_at)'), '<=', $end)
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type')
