@@ -1820,6 +1820,11 @@
           "label": "Rekomendasi Diet"
         },
         {
+          "type": "selects.statusDiet",
+          "label": "Status Diet",
+          "name": "status_diet"
+        },
+        {
           "type": "select",
           "label": "Status Text Diet",
           "name": "status_text_diet",

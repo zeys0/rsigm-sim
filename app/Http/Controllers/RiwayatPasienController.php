@@ -11,8 +11,6 @@ use App\RiwayatPasien;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 
-// use Validator;
-
 class RiwayatPasienController extends Controller
 {
     public function dataRiwayatPasien(Request $request)
@@ -130,5 +128,11 @@ class RiwayatPasienController extends Controller
             ->addIndexColumn()
             ->rawColumns(['action', 'assesment', 'planning', 'objective', 'radiologi', 'resep'])
             ->make(true);
+    }
+
+    public function showRiwayatPelayanan(Request $request)
+    {
+        $pasien_id = $request->pasienId;
+        return view('components.base_table_riwayat', compact('pasien_id'));
     }
 }

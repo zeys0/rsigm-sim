@@ -3,7 +3,7 @@
     <div class="card mt-5">
       <div class="card-header-custom">
         {{ $logRekamMedis->tipe}}
-        @if($logRekamMedis->status !== 'Done')
+        @if($logRekamMedis->status !== 'Done' && $logRekamMedis->tipe !== 'Radiologi' && $logRekamMedis->tipe !== 'Assessment Ulang' && $logRekamMedis->tipe !== 'Pemeriksaan Fisik')
           <a href="{{ url('rujukanEksternal/add/' . $logRekamMedis->log_pendaftaran_id) }}" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
             <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
           </a>
