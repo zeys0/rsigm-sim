@@ -84,7 +84,7 @@
       <div class="col-md-9 col-12" id="tenaga_medis">
         <div class="input-group layanan" style="display: flex;">
           <div class="input-group-prepend">
-            <button class="btn btn-default btn-border" type="button" onclick="addKaryawanList('tenaga_medis');">
+            <button class="btn btn-default btn-border" type="button" style="height: 41px;" onclick="addKaryawanList('tenaga_medis');">
               <i class="fas fa-plus"></i>
             </button>
           </div>
@@ -106,22 +106,9 @@
       </div>
     </div>
   @endif
-  <!-- <div class="form-group form-inline">
-    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Jumlah</label>
-    <div class="col-md-9 col-12">
-      <input type="number" id="jumlah-tindakan" name="jumlah" class="form-control input-full required" placeholder="Jumlah"  min="1" value="1" onkeyup="spesialis()" onclick="spesialis()" />
-    </div>
-  </div> -->
-  <!-- <div class="form-group form-inline">
-    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Total Biaya</label>
-    <div class="col-md-9 col-12">
-      <input type="text" id="biaya-tindakan" name="biaya_tindakan" class="form-control input-full required" placeholder="Biaya" value="0" style="font-weight: bold;" readonly/>
-      <input type="hidden" id="informasi-biaya-tindakan" name="informasi_biaya_tindakan" value=""/>
-    </div>
-  </div> -->
   <div class="form-group form-inline">
-    <label class="col-form-label col-md-2 col-12" style="text-align: left;">Keterangan</label>
-    <div class="col-md-10 col-12">
+    <label class="col-form-label col-md-3 col-12" style="text-align: left;">Keterangan</label>
+    <div class="col-md-9 col-12">
       <textarea id="keterangan-tindakan" name="keterangan_tindakan" class="form-control input-full required" placeholder="Keterangan" rows="3" style="width: 100%;"></textarea>
     </div>
   </div>
@@ -246,7 +233,7 @@
     var action = "addKaryawanList('tenaga_medis')";
     var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                           '<div class="input-group-prepend">' +
-                            '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                            '<button class="btn btn-default btn-border" type="button" style="height: 41px;" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                               '<i class="fas fa-minus"></i>' +
                             '</button>' +
                           '</div>' +
@@ -280,7 +267,7 @@
   function addTindakanDental(targetAppend) {
     var tindakanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                           '<div class="input-group-prepend">' +
-                            '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                            '<button class="btn btn-default btn-border" type="button" style="height: 41px;" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                               '<i class="fas fa-minus"></i>' +
                             '</button>' +
                           '</div>' +

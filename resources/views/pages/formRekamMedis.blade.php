@@ -97,6 +97,21 @@
                     @elseif ($tab['type'] == 'table')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
+                          @include(
+                            'components.forms.tabs.tab_content_table',
+                            [
+                              'tab' => $tab['content'],
+                              'tabIndex' => $loop->index,
+                              'data' => $data,
+                              'dataTindakan' => $dataTindakan,
+                              'status' => $riwayatPasien['status']
+                            ]
+                          )
+                        </div>
+                      </div>
+                    @elseif ($tab['type'] == 'table2')
+                      <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                        <div class="row">
                           @include('pages.tindakan.form_tindakan_v2',
                             [
                               'log_type'        => $logRekamMedis->tipe,

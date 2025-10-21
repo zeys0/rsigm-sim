@@ -113,22 +113,14 @@ class AppServiceProvider extends ServiceProvider
         );
         View::composer(
             'pages.tindakan.form_tindakan',
-            function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['log_type'], $view->getData()['master_tarif_id']));
-            }
-        );
+            function ($view) use ($masterDataService, $karyawanRepository) {
+                $data = $view->getData();
+                $logType = $data['log_type'] ?? null;
+                $masterTarifId = $data['master_tarif_id'] ?? null;
 
-        View::composer(
-            'pages.tindakan.form_tindakan',
-            function ($view) use ($karyawanRepository) {
-                $view->with('dokterList', $karyawanRepository->getAllDokter());
-            }
-        );
-
-        View::composer(
-            'pages.tindakan.form_tindakan',
-            function ($view) use ($karyawanRepository) {
-                $view->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
+                $view->with('tindakanList', $masterDataService->getTindakan($logType, $masterTarifId))
+                     ->with('dokterList', $karyawanRepository->getAllDokter())
+                     ->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
             }
         );
 
