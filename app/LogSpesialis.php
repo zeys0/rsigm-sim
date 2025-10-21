@@ -81,7 +81,7 @@ class LogSpesialis extends Model
 
     public function billing()
     {
-        return $this->belongsTo('App\LogBilling','log_pendaftaran_id','id');
+        return $this->belongsTo('App\LogBilling','id','log_pendaftaran_id');
     }
 
     public function getIcd10()

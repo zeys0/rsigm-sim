@@ -395,15 +395,13 @@ class BpjsRujukBalikService
         );
 
         $deleteSep = $this->requestDeleteBpjs('/SEP/2.0/delete', $requestBody);
-        // dd($deleteSep);
         return $this->bpjsVclaimRepository->delete($request->log_pendaftaran_id, $request->no_sep);
     }
 
     public function getListSepKunjungan($request)
     {
-        $akhir   = date('Y-m-d', strtotime($request->akhir));
-        $getData= $this->requestGetBpjs('/Monitoring/Kunjungan/Tanggal/' . $akhir . '/JnsPelayanan/' . $request->filter);
-        // dd($getData);
+        $akhir = date('Y-m-d', strtotime($request->akhir));
+        $getData = $this->requestGetBpjs('/Monitoring/Kunjungan/Tanggal/' . $akhir . '/JnsPelayanan/' . $request->filter);
         return $getData;
     }
 }

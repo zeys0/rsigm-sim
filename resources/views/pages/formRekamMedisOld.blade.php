@@ -3,7 +3,7 @@
     <div class="card mt-5">
       <div class="card-header-custom">
         {{ $logRekamMedis->tipe}}
-        @if($logRekamMedis->status !== 'Done')
+        @if($logRekamMedis->status !== 'Done' && $logRekamMedis->tipe !== 'Radiologi' && $logRekamMedis->tipe !== 'Assessment Ulang' && $logRekamMedis->tipe !== 'Pemeriksaan Fisik')
           <a href="{{ url('rujukanEksternal/add/' . $logRekamMedis->log_pendaftaran_id) }}" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
             <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
           </a>
@@ -95,6 +95,18 @@
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'table')
+                      @include(
+                        'components.forms.tabs.tab_content_table',
+                        [
+                          'tab'           => $tab['content'],
+                          'tabIndex'      => $loop->index,
+                          'data'          => $logRekamMedis->pendaftaran,
+                          'dataTindakan'  => $logRekamMedis->tindakan,
+                          'status'        => $logRekamMedis->status,
+                          'formID'        => isset($formID) ? $formID : null,
+                        ]
+                      )
+                    @elseif ($tab['type'] == 'table2')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
                           @include('pages.tindakan.form_tindakan_v2',

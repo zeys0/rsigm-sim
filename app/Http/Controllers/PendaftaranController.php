@@ -50,7 +50,7 @@ use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
 use App\SatuSehat;
-use Datatables;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
@@ -319,7 +319,6 @@ class PendaftaranController extends Controller
         try {
             //code...
             $this->exportExcel($dataPendaftaranPasien, $filename, $template);
-            dd("success");
         } catch (\Throwable $th) {
             dd($th);
         }
@@ -729,20 +728,6 @@ class PendaftaranController extends Controller
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
-                    // $dataSpesialis['nama'] = null;
-                    // $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
-                    // $riwayatPasien = $riwayatPasien;
-                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    // $dataLogId[] = $riwayatPasien->log_id;
-                    // $kamarList = Kamar::get();
-                    // $dokterList = Karyawan::where('tipe', '=', 'Dokter')->orWhere('tipe', '=', 'Perawat')->get();
-                    // $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
-                    // $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                    // $bookedRoom = $rawatInapRepository->getActiveKamarWithPasien();
-                    // $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList', 'bookedRoom'));
-                    // $riwayatPasienList[] = $riwayatPasien;
-                    // break;
-
                 case LogType::SPESIALIS:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(
@@ -838,7 +823,7 @@ class PendaftaranController extends Controller
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $content        = view('pages.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
@@ -953,7 +938,7 @@ class PendaftaranController extends Controller
         $data['data']->printDate        = date('d/m/Y H:i:s', strtotime(now()));
         $content        = view('pages.' . $template, $data)->render();
         $html2pdf       = new Html2Pdf('P', 'F4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }

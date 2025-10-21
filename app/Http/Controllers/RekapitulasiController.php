@@ -122,7 +122,7 @@ class RekapitulasiController extends Controller
             $number++;
         }
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;

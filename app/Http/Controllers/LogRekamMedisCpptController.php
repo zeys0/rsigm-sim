@@ -178,8 +178,6 @@ class LogRekamMedisCpptController extends Controller
             ->with('logIcd10')
             ->first();
 
-        // dd($data['data']->info);
-
         $filename = 'CPPT_Rawat_Inap_' . date('YmdHis') . '.pdf';
         $content = view('pdf.pdf_cppt_rawat_inap', $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en');
