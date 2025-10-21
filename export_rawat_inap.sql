@@ -1,0 +1,75 @@
+INSERT INTO log_rekam_medis (
+    log_pendaftaran_id,
+    tipe,
+    tarif_jenis_id,
+    master_form,
+    tanggal_mulai,
+    tanggal_selesai,
+    instalasi_id,
+    unit_id,
+    kamar_id,
+    dokter_id,
+    pasien_id,
+    rekanan_id,
+    keluhan_utama,
+    information,
+    total,
+    status,
+    user_id,
+    sort,
+    referensi_id,
+    pasien,
+    telepon,
+    handphone,
+    estimasi,
+    tanggal_estimasi,
+    created_at,
+    created_by,
+    updated_at,
+    updated_by,
+    deleted_at,
+    deleted_by,
+    log_kontrol_id
+)
+SELECT
+    lri.log_pendaftaran_id,
+    'Rawat Inap' AS tipe,           -- bisa disesuaikan sesuai kebutuhan
+    NULL AS tarif_jenis_id,
+    'rawat-inap' AS master_form,
+    lri.datetime AS tanggal_mulai,
+    lri.datetime AS tanggal_selesai,
+    3 AS instalasi_id,
+    19 AS unit_id,
+    lri.kamar_id,
+    lri.dokter_id,
+    lri.pasien_id,
+    NULL AS rekanan_id,
+    NULL AS keluhan_utama,
+    lri.information,
+    0 AS total,
+    lri.status,
+    lri.user_id,
+    0 AS sort,
+    lri.id AS referensi_id,         -- id dari log_rawat_inap
+    NULL AS pasien,
+    NULL AS telepon,
+    '' AS handphone,
+    0 AS estimasi,
+    NULL AS tanggal_estimasi,
+    lri.created_at,
+    lri.user_id AS created_by,
+    lri.updated_at,
+    lri.user_id AS updated_by,
+    lri.deleted_at,
+    NULL AS deleted_by,
+    NULL AS log_kontrol_id
+FROM log_rawat_inap lri
+WHERE lri.deleted_at IS NULL;       -- opsional: hanya ambil yang belum dihapus
+
+
+-- SELECT * FROM riwayat_pasien r
+-- WHERE r.log_type = 'Rawat Inap' AND  r.log_table = 'log_rawat_inap';
+
+UPDATE riwayat_pasien r INNER JOIN log_rekam_medis m ON r.log_id = m.referensi_id AND r.log_pendaftaran_id = m.log_pendaftaran_id
+SET r.log_table = 'log_rekam_medis', r.log_id = m.id
+WHERE r.log_type = 'Rawat Inap' AND  r.log_table = 'log_rawat_inap';

@@ -117,7 +117,6 @@ class BpjsRencanaKontrolService
         $awal   = date('Y-m-d', strtotime($request->awal));
         $akhir  = date('Y-m-d', strtotime($request->akhir));
         $getData= $this->requestGetBpjs('/RencanaKontrol/ListRencanaKontrol/tglAwal/' . $awal . '/tglAkhir/' . $akhir . '/filter/' . $request->filter);
-        // dd($getData);
         return $getData;
     }
 }

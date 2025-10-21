@@ -80,6 +80,13 @@ Route::group(
             }
         );
 
+        Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
+        Route::prefix('logRekamMedisCppt')->group(
+            function () {
+                Route::get('/print/{id}', 'LogRekamMedisCpptController@print');
+            }
+        );
+
         Route::prefix('rekapitulasi')->group(
             function () {
                 Route::get('/pasien', 'RekapitulasiController@pasien');
@@ -220,6 +227,8 @@ Route::group(
                 Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
             }
         );
+
+        Route::post('verification', 'VerificationController@verifyPassword');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -612,6 +621,7 @@ Route::group(
                         Route::post('update', 'RawatInapController@updateRawatInap');
                         Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
                         Route::post('store', 'RawatInapController@dataRawatInap');
+                        Route::post('datatables', 'RawatInapController@datatables');
                         Route::get('report', 'RawatInapController@report');
                         Route::get('list', 'RawatInapController@list');
                         Route::get('getKamarType', 'RawatInapController@getKamarType');
@@ -1080,9 +1090,9 @@ Route::group(
             function () {
                 Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
                 Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
+                Route::get('/suratPengantarRawatInap/{idPendaftaran}/{namaFile}', 'PdfController@pengantarRawatInap');
             }
         );
-
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');

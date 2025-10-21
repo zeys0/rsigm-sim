@@ -48,6 +48,11 @@ class LogRekamMedis extends Model
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
     }
 
+    public function kamar()
+    {
+        return $this->belongsTo('App\Kamar', 'kamar_id', 'id');
+    }
+
     public function mahasiswa()
     {
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
@@ -119,5 +124,11 @@ class LogRekamMedis extends Model
     {
         return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id')
             ->where('riwayat_pasien_rujukan_type', 'log_rekam_medis');
+    }
+
+    public function logRekamMedisCppt()
+    {
+        return $this->hasMany('App\LogRekamMedisCppt', 'log_rekam_medis_id', 'id')
+            ->orderBy('id', 'DESC');
     }
 }

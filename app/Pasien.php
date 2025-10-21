@@ -4,7 +4,7 @@ namespace App;
 
 use App\Http\Traits\BlameableTraits;
 use Illuminate\Database\Eloquent\Model;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class Pasien extends Model
 {

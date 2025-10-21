@@ -149,13 +149,15 @@ class SpesialisService
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
-                // create composition
-                $this->satuSehatService->createComposition($request);
+                if($logSatuSehat != null){
+                    // create composition
+                    $this->satuSehatService->createComposition($request);
 
-                Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
+                    Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
                     if(isset($request->icd10id)){
                         $conditionRepository->createCondition($request);
                     }
+                }
             }
 
             $this->logSpesialisRepository->update(

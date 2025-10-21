@@ -53,7 +53,6 @@ class LogRekamMedisController extends Controller
     public function index(string $id)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        // dd($logPendaftaran);
         return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
@@ -205,6 +204,7 @@ class LogRekamMedisController extends Controller
                     ->update(
                         [
                             'dokter_id'     => $request->dokter_id,
+                            'kamar_id'     => isset($request->kamar_id) ? $request->kamar_id : null,
                             'keluhan_utama' => $request->keluhan_utama,
                             'information'   => json_encode($information),
                             'updated_by'    => Auth::user()->name
