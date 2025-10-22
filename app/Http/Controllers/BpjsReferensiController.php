@@ -283,7 +283,7 @@ class BpjsReferensiController extends Controller
             $filename = "sep_" . $data['noSep'] . ".pdf";
             $content        = view('pages.printTemplate.print_bpjs_sep', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-            ob_end_clean();
+            if (ob_get_contents()) ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {

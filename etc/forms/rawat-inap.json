@@ -25,7 +25,7 @@
         {
           "type": "selects.kamar",
           "label": "Ruang",
-          "name": "ruang"
+          "name": "kamar_id"
         },
         {
           "type": "input",
@@ -613,6 +613,11 @@
           "type": "form_cppt"
         }
       ]
+    ]
+  },
+  "Tindakan": {
+    "type": "table",
+    "content": [
     ]
   }
 }

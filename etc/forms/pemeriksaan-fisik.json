@@ -35,14 +35,14 @@
           "type": "inputs.measurement",
           "label": "Denyut Jantung",
           "name": "nadi",
-          "unit": "/mnt",
+          "unit": "x/mnt",
           "required": true
         },
         {
           "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "pernapasan",
-          "unit": "/mnt",
+          "label": "Pernafasan",
+          "name": "pernafasan",
+          "unit": "/min",
           "required": true
         },
         {
@@ -56,19 +56,22 @@
           "type": "inputs.measurement",
           "label": "BB",
           "name": "bb",
-          "unit": "kg"
+          "unit": "kg",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "TB",
           "name": "tb",
-          "unit": "cm"
+          "unit": "cm",
+          "required": true
         },
         {
           "type": "inputs.measurement",
           "label": "Kesadaran",
           "name": "kesadaran",
-          "unit": "GCS"
+          "unit": "GCS",
+          "required": true
         }
       ]
     ]

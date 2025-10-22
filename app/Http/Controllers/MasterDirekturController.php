@@ -15,8 +15,6 @@ class MasterDirekturController extends Controller
     public function index()
     {
         $direktur = MasterDirektur::get();
-        // dd($direktur->first());
-
         if ($direktur->count() == 0) {
             $direktur = [
                 'id' => 0,

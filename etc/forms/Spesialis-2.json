@@ -286,7 +286,8 @@
         },
         {
           "label": "Akan Mengurus",
-          "type": "checkbox",
+          "type": "radio",
+          "name": "akan_mengurus",
           "options": [
             {
               "name": "akan_mengurus_rawat_inap_ke",
@@ -338,6 +339,12 @@
           "label": "Tindakan",
           "placeholder": "Tindakan",
           "name": "tindakan_pengantar_rawat_inap"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Surat Pengantar Rawat Inap",
+          "name": "surat_pengantar_rawat_inap",
+          "url": "/pdf/suratPengantarRawatInap/"
         }
       ]
     ]

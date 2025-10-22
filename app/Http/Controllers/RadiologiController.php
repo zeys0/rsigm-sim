@@ -2,22 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Responses\RadiologiFormResponse;
-use App\RadiologiImage;
-use App\Repositories\LogRadiologiRepository;
-use App\Repositories\RiwayatPasienRepository;
-use App\Services\DatatableService;
-use App\Services\RadiologiService;
-use App\Services\PendaftaranService;
 use Illuminate\Http\Request;
-use App\MasterTindakan;
-use Yajra\DataTables\Facades\DataTables;
-use App\Http\Responses\SelectOptionResponse;
-use App\LogRadiologi;
-use App\MasterTarif;
-use App\Repositories\LogTindakanRepository;
 use Illuminate\Support\Facades\DB;
 use Validator;
+
+use Yajra\DataTables\Facades\DataTables;
+
+use App\Http\Responses\RadiologiFormResponse;
+use App\Http\Responses\SelectOptionResponse;
+
+use App\RadiologiImage;
+use App\MasterTindakan;
+use App\LogRadiologi;
+use App\MasterTarif;
+
+use App\Services\DatatableService;
+use App\Services\RadiologiService;
+
+use App\Repositories\LogRadiologiRepository;
+use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\LogTindakanRepository;
 
 class RadiologiController extends Controller
 {
@@ -34,11 +38,10 @@ class RadiologiController extends Controller
 
     public function listAntrian(Request $request, DatatableService $datatableService, LogRadiologiRepository $logRadiologiRepository)
     {
-        if ($request->status_finalisasi == "All") {
-            $data = $logRadiologiRepository->getByDate();
-        } else {
-            $data = $logRadiologiRepository->getByDateWithStatus($request->status_finalisasi);
-        }
+        $order = $request->order ?? 'desc';
+        $status_finalisasi = $request->status_finalisasi ?? 'Ready';
+        $pasienId = $request->filter_pasien ?? null;
+        $data = $logRadiologiRepository->getInRange($request->tanggal_awal, $request->tanggal_akhir, $status_finalisasi, $order, $pasienId);
 
         return $datatableService->logTransaction(
             $data,

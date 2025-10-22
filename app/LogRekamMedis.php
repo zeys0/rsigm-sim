@@ -48,6 +48,11 @@ class LogRekamMedis extends Model
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
     }
 
+    public function kamar()
+    {
+        return $this->belongsTo('App\Kamar', 'kamar_id', 'id');
+    }
+
     public function mahasiswa()
     {
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');

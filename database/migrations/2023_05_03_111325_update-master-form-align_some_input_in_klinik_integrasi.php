@@ -65,12 +65,12 @@ class UpdateMasterFormAlignSomeInputInKlinikIntegrasi extends Migration
                                 },
                                 {
                                     "type": "selects.diagnosa",
-                                    "label": "Assesment / Diagnosa Utama",
+                                    "label": "Assesment / Diagnosa Primer",
                                     "name": "assesment"
                                 },
                                 {
                                     "type": "selects.diagnosa",
-                                    "label": "Assesment / Diagnosa Tambahan",
+                                    "label": "Assesment / Diagnosa Sekunder",
                                     "name": "assesment_tambahan"
                                 },
                                 {
