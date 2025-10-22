@@ -67,6 +67,7 @@ Route::group(
                 Route::post('/kunjunganData', 'LogRekamMedisController@kunjunganData');
                 Route::post('/update', 'LogRekamMedisController@update');
                 Route::post('/create', 'LogRekamMedisController@store');
+                Route::post('/createRujukan', 'LogRekamMedisController@storeRujukan');
                 Route::get('detail/{id}', 'LogRekamMedisController@show');
                 Route::get('/{id}', 'LogRekamMedisController@index');
                 Route::get('/unit/{id_unit}', 'LogRekamMedisController@kunjunganPerUnit');

@@ -704,7 +704,6 @@
   </div>
 </div>
 
-
 <!-- Kunjungan Reset Modal -->
 <div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
@@ -780,6 +779,12 @@
 <!-- History Modal -->
 
 @include('pages.pasien.modal_verification')
+@include(
+  'pages.pasien.modal_tindakan_operasi',
+  [
+    'data' => $logPendaftaran
+  ]
+)
 
 @endsection
 

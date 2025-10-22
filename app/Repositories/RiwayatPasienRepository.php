@@ -7,16 +7,6 @@ use App\RiwayatPasien;
 
 class RiwayatPasienRepository
 {
-    /**
-     * @param int $pendaftaranId
-     * @param int $pasienId
-     * @param string $nomorRm
-     * @param string $logType
-     * @param string $logTable
-     * @param int $logId
-     * @param $referensi
-     * @return array
-     */
     public function create(int $pendaftaranId, int $unitId, int $pasienId, string $nomorRm, string $logType, string $logTable, int $logId, ?string $referensi, $status=null, $total=null, string $pasienType = 'pasien', $dokter = null, $faskes = null)
     {
         switch ($unitId) {
