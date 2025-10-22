@@ -379,7 +379,7 @@ class LogRekamMedisController extends Controller
                     'unit_id'           => $unit->id,
                     'kamar_id'          => null,
                     'dokter_id'         => null,
-                    'pasien_id'         => $request->pasien_id,
+                    'pasien_id'         => $idPasien,
                     'keluhan_utama'     => '',
                     'information'       => json_encode($information),
                     'total'             => 0,
@@ -389,8 +389,8 @@ class LogRekamMedisController extends Controller
                     'referensi_id'      => null,
                     'pasien'            => isset($request->nama) ? $request->nama : null,
                     'telepon'           => isset($request->telp) ? $request->telp : null,
-                    'handphone'         => isset($request->handphone) ? $request->handphone : null,
-                    'estimasi'          => isset($request->estimasi) ? $request->estimasi : null,
+                    'handphone'         => isset($request->handphone) ? $request->handphone : '',
+                    'estimasi'          => isset($request->estimasi) ? $request->estimasi : 0,
                     'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
                     'created_by'        => Auth::user()->name,
                     'updated_by'        => Auth::user()->name
@@ -401,7 +401,7 @@ class LogRekamMedisController extends Controller
             $riwayatPasienCreated = $this->riwayatPasienRepository->create(
                 $request->log_pendaftaran_id,
                 $unit->id,
-                $request->pasien_id,
+                $idPasien,
                 '',
                 $unit->log_type,
                 $unit->log_table,
@@ -415,7 +415,7 @@ class LogRekamMedisController extends Controller
                     $request->log_rekam_medis_id,
                     $riwayatPasienCreated->id,
                     Auth::user()->id,
-                    $request->description
+                    isset($request->description) ? $request->description : '',
                 );
             }
             $result[]   = array(
