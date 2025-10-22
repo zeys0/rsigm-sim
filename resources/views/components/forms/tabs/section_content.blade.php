@@ -83,6 +83,28 @@
           @include('pages.satusehat.info_clinical_status')
           @break
 
+        @case('canvas_drawer')
+          @include('components.forms.canvas_drawer',
+          [
+            'label'           => $formItem['label'] ?? null,
+            'style'           => $formItem['style'] ?? null,
+            'name'            => $formItem['name'] ?? null,
+            'placeholder'     => $formItem['placeholder'] ?? null,
+            'value'           => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
+            'readonly'        => $riwayatPasien['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
+            'required'        => isset($formItem['required']) ? true : false,
+            'formClass'       => $formItem['formClass'] ?? 'col-12',
+            'image'           => $formItem['image'] ?? null,
+            'width'           => $formItem['width'] ?? 300,
+            'height'          => $formItem['height'] ?? 500,
+            'colors'          => $formItem['colors'] ?? null,
+            'brush_size'      => $formItem['brush_size'] ?? null,
+            'eraser_size'     => $formItem['eraser_size'] ?? null,
+            'save_targets'    => $formItem['save_targets'] ?? [],
+            'save_event'      => $formItem['save_event'] ?? null,
+          ])
+          @break
+
         @case('resep')
           @include(
             'pages.resep.form_resep',

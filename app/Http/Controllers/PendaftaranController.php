@@ -728,6 +728,34 @@ class PendaftaranController extends Controller
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
+                    // $dataSpesialis['nama'] = null;
+                    // $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
+                    // $riwayatPasien = $riwayatPasien;
+                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
+                    // $dataLogId[] = $riwayatPasien->log_id;
+                    // $kamarList = Kamar::get();
+                    // $dokterList = Karyawan::where('tipe', '=', 'Dokter')->orWhere('tipe', '=', 'Perawat')->get();
+                    // $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
+                    // $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                    // $bookedRoom = $rawatInapRepository->getActiveKamarWithPasien();
+                    // $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList', 'bookedRoom'));
+                    // $riwayatPasienList[] = $riwayatPasien;
+                    // break;
+
+                case LogType::IBS:
+                    // dd('IBS');
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    // dd($data['logRekamMedis']);
+                    $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                    $data['formRekamMedis'] = json_decode($masterForm, true);
+                    $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                    $data['riwayatPasien']  = $data['logRekamMedis'];
+                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
+                    $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                    $riwayatPasienList[]    = $riwayatPasien;
+                    break;
+
                 case LogType::SPESIALIS:
                     $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(

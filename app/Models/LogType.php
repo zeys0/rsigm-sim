@@ -15,4 +15,5 @@ class LogType
     const LAB_DENTAL        = 'Lab Dental';
     const PEMERIKSAAN_FISIK = 'Pemeriksaan Fisik';
     const ASSESSMENT_ULANG  = 'Assessment Ulang';
+    const IBS               = 'Instalasi Bedah Sentral';
 }
