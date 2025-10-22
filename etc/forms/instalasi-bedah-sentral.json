@@ -1,0 +1,2636 @@
+{
+  "1. Asesmen Pra Bedah": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Asesmen Pra Bedah"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Asesmen",
+          "name": "tanggal_asesmen"
+        },
+        {
+          "type": "time",
+          "label": "Jam asesmen",
+          "name": "jam_asesmen"
+        },
+        {
+          "type": "textarea",
+          "label": "Data Subjektif",
+          "name": "data_subjektif"
+        },
+        {
+          "type": "textarea",
+          "label": "Data Objektif",
+          "name": "data_objektif"
+        },
+        {
+          "type": "column_title",
+          "label": "Penandaan Lokasi Operasi (Site Marking)"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "apb_odontogram",
+              "label": "Odontogram",
+              "value": "Odontogram"
+            },
+            {
+              "name": "apb_peta_mukosa",
+              "label": "Peta Mukosa",
+              "value": "Peta Mukosa"
+            },
+            {
+              "name": "apb_maxillofacial",
+              "label": "Maxillofacial",
+              "value": "Maxillofacial"
+            },
+            {
+              "name": "apb_head_and_neck",
+              "label": "Head and Neck",
+              "value": "Head and Neck"
+            }
+          ]
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "",
+          "name": "maxillofacial-image",
+          "image": "maxillofacial.png",
+          "width": 720,
+          "height": 300
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "",
+          "name": "head-and-neck-image",
+          "image": "head-and-neck.png",
+          "width": 750,
+          "height": 150
+        },
+        {
+          "type": "textarea",
+          "label": "Catatan",
+          "name": "catatan"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Pre Operasi",
+          "name": "diagnosa_pre_operasi"
+        },
+        {
+          "type": "input",
+          "label": "Rencana Tindakan Operasi",
+          "name": "rencana_tindakan_operasi"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Rencana Operasi",
+          "name": "tanggal_rencana_operasi"
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Estimasi Lama Operasi",
+          "name": "estimasi_lama_operasi"
+        },
+        {
+          "type": "time",
+          "label": "Mulai",
+          "name": "mulai"
+        },
+        {
+          "type": "time",
+          "label": "Selesai",
+          "name": "selesai"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lama",
+          "name": "lama",
+          "unit": "Menit"
+        },
+        {
+          "type": "radio",
+          "label": "Ruang Operasi",
+          "name": "ruang_operasi",
+          "options": [
+            {
+              "value": "Ok Mayor",
+              "label": "Ok Mayor"
+            },
+            {
+              "value": "Ok Minor",
+              "label": "Ok Minor"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Ditulis Oleh",
+          "name": "Ditulis oleh"
+        }
+      ]
+    ]
+  },
+  "2. Laporan Operasi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "label": "Laporan Operasi",
+          "type": "column_title"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Dokter Operator",
+          "name": "dokter_operator"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Asisten Operator",
+          "name": "asisten_operator_1"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Asisten Operator",
+          "name": "asisten_operator_2"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Dokter Anesetesi",
+          "name": "dokter_anestesi"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Penata Anestesi",
+          "name": "penata_anestesi"
+        },
+        {
+          "type": "selects.perawat",
+          "label": "Perawat Scrub",
+          "name": "perawat_scrub"
+        },
+        {
+          "type": "selects.perawat",
+          "label": "Sirculer",
+          "name": "sirculer"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Rencana Tindakan Operasi",
+          "name": "lp_rencana_tindakan_operasi"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Pre Operasi",
+          "name": "lp_diagnosa_pre_operasi"
+        },
+        {
+          "type": "input",
+          "label": "Tindakan Operasi",
+          "name": "tindakan_operasi"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Post Operasi",
+          "name": "diagnosa_post_operasi"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "label": "Jenis Operasi",
+          "type": "radio",
+          "name": "Jenis Operasi",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Cito",
+              "label": "Cito"
+            },
+            {
+              "value": "Efektif",
+              "label": "Efeketif"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "Ruang Tindakan",
+          "type": "radio",
+          "name": "Ruang Tindakan",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "OK Mayor",
+              "label": "OK Mayor"
+            },
+            {
+              "value": "OK Minor",
+              "label": "OK Minor"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "Jenis Anestesi",
+          "type": "radio",
+          "name": "Jenis Anestesi",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "General Anestesi",
+              "label": "General Anestesi"
+            },
+            {
+              "value": "Lokal Anestesi",
+              "label": "Lokal Anestesi"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Operasi",
+          "name": "tanggal_operasi"
+        },
+        {
+          "type": "time",
+          "label": "Jam Operasi dimulai",
+          "name": "jam_mulai_operasi"
+        },
+        {
+          "type": "time",
+          "label": "Jam Operasi Selesai",
+          "name": "jam_selesai_oeprasi"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lama Tindakan (Menit)",
+          "name": "lp_lama",
+          "unit": "Menit"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Spesimen yang diambil",
+          "name": "spesimen_yang_diambil"
+        },
+        {
+          "type": "input",
+          "label": "Spesimen dikirim ke",
+          "name": "spesimen_dikirim_ke"
+        },
+        {
+          "type": "file",
+          "label": "No. Reg / Stiker Implan",
+          "name": "no_reg"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "Odontogram",
+              "label": "Odontogram",
+              "value": "Odontogram"
+            },
+            {
+              "name": "Peta Mukosa",
+              "label": "Peta Mukosa",
+              "value": "Peta Mukosa"
+            },
+            {
+              "name": "Maxillofacial",
+              "label": "Maxillofacial",
+              "value": "Maxillofacial"
+            },
+            {
+              "name": "Head and Neck",
+              "label": "Head and Neck",
+              "value": "Head and Neck"
+            }
+          ]
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "Maxillofacial",
+          "name": "lp_maxillofacial_image",
+          "image": "maxillofacial.png",
+          "width": 720,
+          "height": 300
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "Head and Neck",
+          "name": "lp_head_and_neck_image",
+          "image": "head-and-neck.png",
+          "width": 750,
+          "height": 150
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "textarea",
+          "label": "Prosedur Operasi",
+          "name": "prosedur_operasi"
+        },
+        {
+          "label": "Komplikasi selama operasi",
+          "type": "radio",
+          "name": "Komplikasi selama operasi",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Jumlah Pendarahan",
+          "name": "jumlah_pendarahan",
+          "unit": "ml"
+        },
+        {
+          "type": "file",
+          "label": "Foto Klinis",
+          "name": "foto_klinis"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Ditulis oleh",
+          "name": "ditulis_oleh"
+        }
+      ]
+    ]
+  },
+  "3. Asesmen Pra Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Tanggal",
+          "name": "tanggal",
+          "class": "tanggal"
+        },
+        {
+          "type": "input",
+          "label": "Jam",
+          "name": "jam",
+          "class": "jam"
+        },
+        {
+          "label": "Kelompok Usia",
+          "type": "radio",
+          "name": "kelompok_usia",
+          "options": [
+            {
+              "value": "Neonatus",
+              "label": "Neonatus"
+            },
+            {
+              "value": "Bayi",
+              "label": "Bayi"
+            },
+            {
+              "value": "Anak",
+              "label": "Anak"
+            },
+            {
+              "value": "Dewasa",
+              "label": "Dewasa"
+            },{
+              "value": "Lansia",
+              "label": "Lansia"
+            }
+          ]
+        },
+        {
+          "label": "Riwayat Alergi",
+          "type": "radio",
+          "name": "riwayat_alergi",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_riwayat_alergi",
+          "placeholder": "Catatan Riwayat Alergi"
+        },
+        {
+          "label": "Riwayat Penyakit Penyerta",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "riwayat_penyakit_penyerta_asma",
+              "label": "Asma",
+              "value": "Asma"
+            },
+            {
+              "name": "riwayat_penyakit_penyerta_hipertensi",
+              "label": "Hipertensi",
+              "value": "Hipertensi"
+            },
+            {
+              "name": "riwayat_penyakit_penyerta_dm",
+              "label": "DM",
+              "value": "DM"
+            },
+            {
+              "name": "riwayat_penyakit_penyerta_ginjal",
+              "label": "Ginjal",
+              "value": "Ginjal"
+            },
+            {
+              "name": "riwayat_penyakit_penyerta_jantung",
+              "label": "Jantung",
+              "value": "Jantung"
+            },
+            {
+              "name": "riwayat_penyakit_penyerta_paru",
+              "label": "Paru",
+              "value": "Paru"
+            }
+            ,
+            {
+              "name": "riwayat_penyakit_penyerta_strock",
+              "label": "Strock",
+              "value": "Strock"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "penyakit_penyerta_lainnya",
+          "placeholder": "Penyakti Penyerta Lainnya"
+        },
+        {
+          "label": "Obat Kontra Inidkasi Anestesi",
+          "type": "radio",
+          "name": "obat_kontra_indikasi_anestasi",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_obat_kontra_indikasi_anestasi",
+          "placeholder": "Catatan"
+        },
+        {
+          "label": "Riwayat Penyalahgunaan Obat",
+          "type": "radio",
+          "name": "riwayat_penyalahgunaan_obat",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Riwayat Anestasi/Sedasi",
+          "type": "radio",
+          "name": "riwayat_anestasi/sedasi",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Komplikasi",
+          "type": "radio",
+          "name": "komplikasi",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Pemeriksaan Tanda Vital",
+          "type": "column_title"
+        },
+        {
+          "label": "Kesadaran",
+          "type": "radio",
+          "name": "kesadaran",
+          "options": [
+            {
+              "value": "CM",
+              "label": "CM"
+            },
+            {
+              "value": "Apatis",
+              "label": "Apatis"
+            },
+            {
+              "value": "Somnolen",
+              "label": "Somnolen"
+            },
+            {
+              "value": "Soporous",
+              "label": "Soporous"
+            },{
+              "value": "Koma",
+              "label": "Koma"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_e",
+          "placeholder": "E"
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_m",
+          "placeholder": "M"
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_v",
+          "placeholder": "V"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "formClass": "col-md-6",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "formClass": "col-md-6",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "formClass": "col-md-6",
+          "unit": "C"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "formClass": "col-md-6",
+          "unit": "/mnt"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Berat Badan",
+          "name": "berat_badan",
+          "formClass": "col-md-6",
+          "unit": "Kg"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Spo2",
+          "name": "spo2",
+          "formClass": "col-md-6",
+          "unit": "%"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Tinggi Badan",
+          "name": "tinggi_badan",
+          "formClass": "col-md-6",
+          "unit": "Cm"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "formClass": "col-md-6",
+          "unit": "/mnt"
+        },
+        {
+          "name": "assessment_nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "label": "Pemeriksaan Fisik",
+          "type": "column_title"
+        },
+        {
+          "label": "Bising",
+          "type": "radio",
+          "name": "bising",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_bising",
+          "placeholder": "Catatan"
+        },
+        {
+          "label": "Vesikuler",
+          "type": "radio",
+          "name": "vesikuler",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gallop",
+          "type": "radio",
+          "name": "gallop",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Ronki",
+          "type": "radio",
+          "name": "ronki",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Wheezing",
+          "type": "radio",
+          "name": "wheezing",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Jalan Napas",
+          "name": "jalan_napas"
+        },
+        {
+          "label": "Mallampati",
+          "type": "checkbox_image",
+          "options": [
+              {
+                  "src": "/images/mallampati_design_class_1.png",
+                  "name": "mallampati_design_class_1",
+                  "value": "mallampati_design_class_1"
+              },
+              {
+                  "src": "/images/mallampati_design_class_2.png",
+                  "name": "mallampati_design_class_2",
+                  "value": "mallampati_design_class_2"
+              },
+              {
+                  "src": "/images/mallampati_design_class_3.png",
+                  "name": "mallampati_design_class_3",
+                  "value": "mallampati_design_class_3"
+              },
+              {
+                  "src": "/images/mallampati_design_class_4.png",
+                  "name": "mallampati_design_class_4",
+                  "value": "mallampati_design_class_4"
+              }
+          ]
+        },
+        {
+          "label": "Udem",
+          "type": "radio",
+          "name": "udem",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_udem",
+          "placeholder": "Catatan"
+        },
+        {
+          "label": "Akral Dingin",
+          "type": "radio",
+          "name": "akral_dingin",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gigi Palsu",
+          "type": "radio",
+          "name": "gigi_palsu",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Ompong",
+          "type": "radio",
+          "name": "ompong",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Lain - Lain",
+          "name": "lain_lain"
+        },
+        {
+          "label": "ASA",
+          "type": "radio",
+          "name": "asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "label": "Rencana Tindakan Anestesis",
+          "type": "column_title"
+        },
+        {
+          "label": "Umum",
+          "type": "checkbox",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "name": "umum_intubasi",
+              "label": "Intubasi",
+              "value": "Intubasi"
+            },
+            {
+              "name": "umum_lma",
+              "label": "LMA",
+              "value": "LMA"
+            },
+            {
+              "name": "umum_tiva",
+              "label": "TIVA",
+              "value": "TIVA"
+            }
+          ]
+        },
+        {
+          "label": "Kebutuhan Darah",
+          "type": "radio",
+          "name": "kebutuhan_darah",
+          "formClass":"col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_umum",
+          "formClass":"col-md-6",
+          "placeholder": "Lainnya"
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_kebutuhan_darah",
+          "formClass":"col-md-6",
+          "placeholder": "Catatan"
+        },
+        {
+          "type": "input",
+          "label": "Mulai Puasa",
+          "name": "mulai_puasa",
+          "class": "jam"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lama Puasa",
+          "name": "lama_puasa",
+          "unit": "Jam"
+        },
+        {
+          "label": "Rencana Perawatan Pasca Tindakan",
+          "type": "radio",
+          "name": "rencana_perawatan_pasca_tindakan",
+          "options": [
+            {
+              "value": "Rawat Inap",
+              "label": "Rawat Inap"
+            },
+            {
+              "value": "Rawat Jalan",
+              "label": "Rawat Jalan"
+            },
+            {
+              "value": "ICU",
+              "label": "ICU"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Ditulis Oleh",
+          "name": "ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
+      }
+      ]
+    ]
+  },
+  "4. Asesmen Pra Induksi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Tanggal",
+          "name": "tanggal",
+          "class": "tanggal"
+        },
+        {
+          "type": "input",
+          "label": "Jam",
+          "name": "jam",
+          "class": "jam"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa"
+        },
+        {
+          "type": "input",
+          "label": "Tindakan",
+          "name": "tindakan"
+        },
+        {
+          "label": "Alergi",
+          "type": "radio",
+          "name": "alergi",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_alergi",
+          "placeholder": "Catatan"
+        },
+        {
+          "type": "input",
+          "label": "Mulai Puasa Makan dan Minum",
+          "name": "jam_puasa",
+          "class": "jam"
+        },
+        {
+          "label": "Pemeriksaan Tanda Vital",
+          "type": "column_title"
+        },
+        {
+          "label": "Kesadaran",
+          "type": "radio",
+          "name": "kesadaran",
+          "options": [
+            {
+              "value": "CM",
+              "label": "CM"
+            },
+            {
+              "value": "Apatis",
+              "label": "Apatis"
+            },
+            {
+              "value": "Somnolen",
+              "label": "Somnolen"
+            },
+            {
+              "value": "Soporous",
+              "label": "Soporous"
+            },{
+              "value": "Koma",
+              "label": "Koma"
+            }
+          ]
+        },
+        {
+          "label": "Penyakit Jantung",
+          "type": "radio",
+          "name": "penyakit_jantung",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_e",
+          "placeholder": "E"
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_m",
+          "placeholder": "M"
+        },
+        {
+          "type": "input",
+          "label": "GCS",
+          "name": "gcs_v",
+          "placeholder": "V"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "formClass": "col-md-6",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "formClass": "col-md-6",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "formClass": "col-md-6",
+          "unit": "C"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "formClass": "col-md-6",
+          "unit": "/mnt"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Berat Badan",
+          "name": "berat_badan",
+          "formClass": "col-md-6",
+          "unit": "Kg"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Spo2",
+          "name": "spo2",
+          "formClass": "col-md-6",
+          "unit": "%"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Tinggi Badan",
+          "name": "tinggi_badan",
+          "formClass": "col-md-6",
+          "unit": "Cm"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pernapasan",
+          "name": "pernapasan",
+          "formClass": "col-md-6",
+          "unit": "/mnt"
+        },
+        {
+          "name": "assessment_nyeri",
+          "type": "assessment_nyeri"
+        },
+        {
+          "label": "Pemeriksaan Fisik",
+          "type": "column_title"
+        },
+        {
+          "label": "Bising",
+          "type": "radio",
+          "name": "bising",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_bising",
+          "placeholder": "Catatan"
+        },
+        {
+          "label": "Vesikuler",
+          "type": "radio",
+          "name": "vesikuler",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gallop",
+          "type": "radio",
+          "name": "gallop",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Wheezing",
+          "type": "radio",
+          "name": "wheezing",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Jalan Napas",
+          "name": "jalan_napas"
+        },
+        {
+          "label": "Mallampati",
+          "type": "checkbox_image",
+          "options": [
+              {
+                  "src": "/images/mallampati_design_class_1.png",
+                  "name": "mallampati_design_class_1",
+                  "value": "mallampati_design_class_1"
+              },
+              {
+                  "src": "/images/mallampati_design_class_2.png",
+                  "name": "mallampati_design_class_2",
+                  "value": "mallampati_design_class_2"
+              },
+              {
+                  "src": "/images/mallampati_design_class_3.png",
+                  "name": "mallampati_design_class_3",
+                  "value": "mallampati_design_class_3"
+              },
+              {
+                  "src": "/images/mallampati_design_class_4.png",
+                  "name": "mallampati_design_class_4",
+                  "value": "mallampati_design_class_4"
+              }
+          ]
+        },
+        {
+          "label": "Udem",
+          "type": "radio",
+          "name": "udem",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": " ",
+          "name": "catatan_udem",
+          "placeholder": "Catatan"
+        },
+        {
+          "label": "Akral",
+          "type": "radio",
+          "name": "akral",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Gigi Palsu",
+          "type": "radio",
+          "name": "gigi_palsu",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Ompong",
+          "type": "radio",
+          "name": "ompong",
+          "options": [
+            {
+              "value": "Ada",
+              "label": "Ada"
+            },
+            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada"
+            }
+          ]
+        },
+        {
+          "label": "Hasil Pemeriksaan Penunjang",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Laboratorium Hb",
+          "name": "laboratorium_hb",
+          "unit": "g/dL"
+        },
+        {
+
+          "type": "inputs.measurement",
+          "label": "Laboratorium Ht",
+          "name": "laboratorium_ht",
+          "unit": "%"
+        },
+        {
+
+          "type": "inputs.measurement",
+          "label": "Laboratorium Ur/Cr",
+          "name": "laboratorium_ur/cr",
+          "unit": "mg/dL"
+        },
+        {
+          "type": "input",
+          "label": "EKG",
+          "name": "ekg",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "input",
+          "label": "Foto Rontgen",
+          "name": "foto_rontgen",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "input",
+          "label": "CT Scan",
+          "name": "ct scan",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "textarea",
+          "label": "Lain - Lain",
+          "name": "lain_lain"
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan Tambahan",
+          "name": "keterengan_tambahan"
+        },
+        {
+          "label": "Status Fisik ASA",
+          "type": "radio",
+          "name": "status_fisik_asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Ditulis Oleh",
+          "name": "ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
+      }
+      ]
+    ]
+  },
+  "5. Surgical Safety Checklist": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa"
+        },
+        {
+          "type": "input",
+          "label": "Pembedahan",
+          "name": "pembedahan"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal"
+        },
+        {
+          "label": "SIGN IN (Sebelum Induksi Anestesi)",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam_sign_in"
+        },
+        {
+          "label": "Apakah pasien sudah di konfirmasi / Verifikasi dengan lengkap",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "identitas",
+              "label": "Identitas (Nama, No RM, Tanggal Lahir)",
+              "value": "Identitas (Nama, No RM, Tanggal Lahir)"
+            },
+            {
+              "name": "nama_tindakan",
+              "label": "Nama Tindakan",
+              "value": "Nama Tindakan"
+            },
+            {
+              "name": "lokasi_tindakan",
+              "label": "Lokasi Tindakan / Operasi",
+              "value": "Lokasi Tindakan / Operasi"
+            },
+            {
+              "name": "tim_anestesi",
+              "label": "Tim Anestesi / Bedah",
+              "value": "Tim Anestesi / Bedah"
+            },
+            {
+              "name": "informed_consent",
+              "label": "Informed Consent",
+              "value": "Informed Consent"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah Lokasi gigi sudah ditandai (Site Marking)?",
+          "name": "site_marking_in",
+          "options": [
+            {
+              "value": "Tidak diperlukan",
+              "label": "Tidak diperlukan"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah alat dan obat-obatan sudah lengkap",
+          "name": "obat_lengkap_in",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah pasien memiliki riwayat alergi?",
+          "name": "riwayat_alergi_in",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Tidak, jenis",
+              "label": "Ya, jenis",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah pasien memiliki riwayat asma?",
+          "name": "riwayat_asma_in",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya, terakhir kambuh",
+              "label": "Ya, terakhir kambuh",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah pasien memiliki resiko kesulitan jalan nafas?",
+          "name": "kesulitan_jalan_nafas_in",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya, dan alat / bantuan sudah tersedia",
+              "label": "Ya, dan alat / bantuan sudah tersedia"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Dokumen pemerikasaan penunjang yang diperlukan (Hasil radiologi, dll.)",
+          "name": "dokumen_pemeriksaan_in",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Resiko kehilangan darah > 500ml (7ml/kg pada anak-anak) Apakah ada rencana pemasangan implant?",
+          "name": "hilang_darah_in",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya, IV akses dan cairan sudah disiapkan",
+              "label": "Ya, IV akses dan cairan sudah disiapkan"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah ada rencana pemasangan implant?",
+          "name": "rencana_pemasangan_implant_in",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "TIME OUT (Sebelum Insisi)",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam_time_out"
+        },
+        {
+          "type": "radio",
+          "label": "Apakah tim sudah lengkap?",
+          "name": "tim_lengkap_time_out",
+          "options": [
+            {
+              "value": "Lengkap",
+              "label": "Lengkap"
+            },
+            {
+              "value": "Tidak lengkap",
+              "label": "Tidak lengkap"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "label": "Sebutkan nama dan peran tim pembedahan",
+          "name": "sebut_nama_peran_time_out",
+          "options": [
+            {
+              "name": "baca_verbal_time_out",
+              "label": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Sudah diantisipasi peristiwa kritis"
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Dokter Bedah"
+        },
+        {
+          "type": "radio",
+          "label": "Apakah tindakan berisiko tinggi",
+          "name": "tindakan_risiko_tinggi_time_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Prolifaksi antibiotik sudah diberikan 1 jam sebelumnya",
+          "name": "prolifaksi_antibiotik_time_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Berapa lama tindakan ini akan dikerjakan?",
+          "name": "lama_tindakan",
+          "unit": "Jam"
+        },
+        {
+          "type": "radio",
+          "label": "Sudah diantisipasi perdarahan",
+          "name": "antisipasi_perdarahan_time_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Ada perhatian atau kekhawatiran untuk pasien ini",
+          "name": "perhatian_terhadap_pasien_time_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Transfusi Darah",
+          "name": "transfusi_darah",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Dokter Anestesi"
+        },
+        {
+          "type": "radio",
+          "label": "Ada hal khusus untuk diperhatikan pada pasien",
+          "name": "hal_khusus_anestesi_time_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Asa berapa",
+          "name": "asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "VI",
+              "label": "VI"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Perawat"
+        },
+        {
+          "type": "radio",
+          "label": "Sterilisasi alat? Indikator",
+          "name": "sterilisasi_alat_perawat_time_out",
+          "options": [
+            {
+              "value": "Internal",
+              "label": "Internal"
+            },
+            {
+              "value": "External",
+              "label": "External"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Jumlah kelengkapan alat"
+        },
+        {
+          "type": "input",
+          "label": "Instrumen",
+          "name": "instrumen_perawat_time_out"
+        },
+        {
+          "type": "input",
+          "label": "Kasa",
+          "name": "kasa_perawat_time_out"
+        },
+        {
+          "type": "input",
+          "label": "Jarum",
+          "name": "jarum_perawat_time_out"
+        },
+        {
+          "type": "radio",
+          "label": "Ada kesiapan / kondisi peralatan yang harus diperhatikan",
+          "name": "kondisi_yang_diperhatikan_perawat_time_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Foto radiologi yang diperlukan sudah dipasang",
+          "name": "foto_radiologi_perlu_perawat_time_out",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak diperlukan",
+              "label": "Tidak diperlukan"
+            }
+          ]
+        },
+        {
+          "type": "column_title",
+          "label": "SIGN OUT (Sebelum pasien meninggalkan Operating Theater Mayor)"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam_sign_out"
+        },
+        {
+          "type": "checkbox",
+          "label": "Sircular melakukan konfirmasi secara verbal, bersama dengan tim",
+          "name": "sebut_nama_peran_sign_out",
+          "options": [
+            {
+              "name": "baca_verbal_sign_out",
+              "label": "Nama prosedur tindakan sudah dicatat"
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Jumlah kelengkapan alat"
+        },
+        {
+          "type": "input",
+          "label": "Instrumen",
+          "name": "instrumen_sign_out"
+        },
+        {
+          "type": "input",
+          "label": "Kasa",
+          "name": "kasa_sign_out"
+        },
+        {
+          "type": "input",
+          "label": "Jarum",
+          "name": "jarum_sign_out"
+        },
+        {
+          "type": "radio",
+          "label": "Spesimen telah diberi label dengan PID tepat",
+          "name": "label_pid_sign_out",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Apakah ada masalah peralatan yang harus ditangani",
+          "name": "masalah_peralatan_sign_out",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "column_sub_title",
+          "label": "Untuk Dokter Bedah, Dokter Anestesi, dan Perawat"
+        },
+        {
+          "type": "radio",
+          "label": "Apakah ada catatan khusus untuk proses recovery dan penanganan perawatan pasien ini?",
+          "name": "kondisi_yang_diperhatikan_perawat_time_out",
+          "options": [
+            {
+              "value": "Ya",
+              "label": "Ya"
+            },
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Throat Pack",
+          "name": "throat_pack_sign_out",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "other": true
+            }
+          ]
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Ditulis Oleh",
+          "name": "ditulis_oleh"
+        }
+      ]
+    ]
+  },
+  "6. Monitoring Intra Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "label": "Monitoring Intra Anestesi",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam"
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "unit": "/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "O2",
+          "name": "o2",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "N2O",
+          "name": "n2o",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "SpO2",
+          "name": "SpO2",
+          "unit": "%",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Napas",
+          "name": "Napas",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Air",
+          "name": "air",
+          "unit": "L/menit",
+          "formClass": "col-md-6"
+        }
+      ]
+    ]
+  },
+  "7. Laporan Tindakan Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal"
+        },
+        {
+          "type": "radio",
+          "label": "Jenis Operasi",
+          "name": "jenis_operasi",
+          "options": [
+            {
+              "value": "Cito",
+              "label": "Cito"
+            },
+            {
+              "value": "Efektif",
+              "label": "Efektif"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Alergi",
+          "name": "alergi",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
+            }
+          ]
+        },
+        {
+          "label": "Tindakan Anestesi",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam Mulai",
+          "name": "jam_mulai"
+        },
+        {
+          "type": "time",
+          "label": "Jam Selesai",
+          "name": "jam_selesai"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lama",
+          "name": "lama",
+          "unit": "menit"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa"
+        },
+        {
+          "type": "input",
+          "label": "Tindakan Operasi",
+          "name": "tindakan_operasi"
+        },
+        {
+          "label": "Premedikasi",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal_premedikasi"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "jam_premedikasi"
+        },
+        {
+          "type": "input",
+          "label": "Obat Premedikasi",
+          "name": "obat_premedikasi"
+        },
+        {
+          "type": "input",
+          "label": "Oksigenasi",
+          "name": "Oksigenasi"
+        },
+        {
+          "label": "Data Dasar",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Kondisi Umum",
+          "name": "kondisi_umum",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Nadi",
+          "name": "nadi",
+          "unit": "X/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Hb",
+          "name": "hb",
+          "unit": "mg/DL",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "unit": "C",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "input",
+          "label": "Ht",
+          "name": "ht",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "RR",
+          "name": "rr",
+          "unit": "X/menit",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Sistole",
+          "name": "td",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Diastole",
+          "name": "diastole",
+          "unit": "mmHG"
+        },
+        {
+          "label": "Golongan Darah",
+          "type": "radio",
+          "name": "golongan_darah",
+          "options": [
+            {
+              "value": "A",
+              "label": "A"
+            },
+            {
+              "value": "B",
+              "label": "B"
+            },
+            {
+              "value": "AB",
+              "label": "AB"
+            },
+            {
+              "value": "O",
+              "label": "O"
+            }
+          ]
+        },
+        {
+          "label": "Rhesus",
+          "type": "radio",
+          "name": "rhesus",
+          "options": [
+            {
+              "value": "Rh+",
+              "label": "Rh+"
+            },
+            {
+              "value": "Rh-",
+              "label": "Rh-"
+            }
+          ]
+        },
+        {
+          "label": "Mallampati",
+          "type": "radio_with_image",
+          "name": "mallampati",
+          "options": [
+            {
+              "value": "1",
+              "label": "1",
+              "image": "mallampati-1"
+            },
+            {
+              "value": "2",
+              "label": "2",
+              "image": "mallampati-2"
+            },
+            {
+              "value": "3",
+              "label": "3",
+              "image": "mallampati-3"
+            },
+            {
+              "value": "4",
+              "label": "4",
+              "image": "mallampati-4"
+            },
+            {
+              "value": "Tidak dapat dinilai",
+              "label": "Tidak dapat dinilai"
+            }
+          ]
+        },
+        {
+          "label": "ASA",
+          "type": "radio",
+          "name": "asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "VI",
+              "label": "VI"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "label": "Teknik Anestesi",
+          "type": "column_title"
+        },
+        {
+          "label": "Intravena",
+          "type": "radio",
+          "name": "intravena",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Drip",
+              "label": "Drip"
+            },
+            {
+              "value": "Intermiten",
+              "label": "Intermiten"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "Posisi Pasien",
+          "type": "radio",
+          "name": "posisi_pasien",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Terlentang",
+              "label": "Terlentang"
+            },
+            {
+              "value": "Tengkurap",
+              "label": "Tengkurap"
+            },
+            {
+              "value": "Miring",
+              "label": "Miring"
+            },
+            {
+              "value": "Duduk",
+              "label": "Duduk"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya"
+            }
+          ]
+        },
+        {
+          "label": "Umum Inhalasi",
+          "type": "radio",
+          "name": "umum_inhalasi",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Semi Closed",
+              "label": "Semi Closed"
+            },
+            {
+              "value": "Semi Open",
+              "label": "Semi Open"
+            },
+            {
+              "value": "Closed",
+              "label": "Closed"
+            },
+            {
+              "value": "Spontan",
+              "label": "Spontan"
+            },
+            {
+              "value": "Bantu",
+              "label": "Bantu"
+            },
+            {
+              "value": "Kendali dengan ETT no.",
+              "label": "Kendali dengan ETT no."
+            },
+            {
+              "value": "LMA no.",
+              "label": "LMA no."
+            },
+            {
+              "value": "NPA no.",
+              "label": "NPA no."
+            },
+            {
+              "value": "Masker dengan mesin",
+              "label": "Masker dengan mesin"
+            },
+            {
+              "value": "Manual",
+              "label": "Manual"
+            }
+          ]
+        },
+        {
+          "label": "Obat Inhalasi Maintenance",
+          "type": "radio",
+          "name": "obat_inhalasi_maintenance",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Sevoflurane",
+              "label": "Sevoflurane"
+            },
+            {
+              "value": "O2",
+              "label": "O2"
+            },
+            {
+              "value": "N2O",
+              "label": "N2O"
+            },
+            {
+              "value": "Air",
+              "label": "Air"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Komplikasi Akut Anestesi & Penanganan",
+          "name": "komplikasi_akut_anestesi_dan_penanganan"
+        },
+        {
+          "label": "Infus",
+          "type": "column_title"
+        },
+        {
+          "label": "Tangan",
+          "type": "radio",
+          "name": "tangan",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Kanan",
+              "label": "Kanan"
+            },
+            {
+              "value": "Kiri",
+              "label": "Kiri"
+            }
+          ]
+        },
+        {
+          "label": "Kaki",
+          "type": "radio",
+          "name": "kaki",
+          "formClass": "col-md-6",
+          "options": [
+            {
+              "value": "Kanan",
+              "label": "Kanan"
+            },
+            {
+              "value": "Kiri",
+              "label": "Kiri"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Lokasi",
+          "name": "lokasi_tangan",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "input",
+          "label": "Lokasi",
+          "name": "lokasi_kaki",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "CVC",
+          "type": "radio",
+          "name": "cvc",
+          "options": [
+            {
+              "value": "Tidak",
+              "label": "Tidak"
+            },
+            {
+              "value": "Ya",
+              "label": "Ya",
+              "other": true
+            }
+          ]
+        },
+        {
+          "label": "Cairan Masuk",
+          "type": "column_title",
+          "formClass": "col-md-6"
+        },
+        {
+          "label": "Cairan Keluar",
+          "type": "column_title",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "RL",
+          "name": "rl",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Urine",
+          "name": "urine",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "NaCl",
+          "name": "nacl",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Pendarahan",
+          "name": "pendarahan",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Koloid",
+          "name": "koloid",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lainnya",
+          "name": "lainnya_keluar",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Komponen Darah",
+          "name": "komponen_darah",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Total",
+          "name": "total",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lainnya",
+          "name": "lainnya_masuk",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Balance Cairan +/-",
+          "name": "balance_cairan",
+          "unit": "ml",
+          "formClass": "col-md-6"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Ditulis Oleh",
+          "name": "ditulis_oleh"
+        }
+      ]
+    ]
+  }
+}

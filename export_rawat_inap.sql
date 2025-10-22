@@ -73,3 +73,9 @@ WHERE lri.deleted_at IS NULL;       -- opsional: hanya ambil yang belum dihapus
 UPDATE riwayat_pasien r INNER JOIN log_rekam_medis m ON r.log_id = m.referensi_id AND r.log_pendaftaran_id = m.log_pendaftaran_id
 SET r.log_table = 'log_rekam_medis', r.log_id = m.id
 WHERE r.log_type = 'Rawat Inap' AND  r.log_table = 'log_rawat_inap';
+
+-- ID : 22
+INSERT INTO master_unit
+	( departemen_id, tarif_jenis_id, unit, deskripsi, log_type, log_table, created_at, updated_at, deleted_at, sort_master_unit, rujukan, master_form)
+VALUES
+	(2, 1, 'IBS', 'Instalasi Bedah Sentral', 'Instalasi Bedah Sentral', 'log_rekam_medis', '2025-10-07 00:00:00', '2025-10-07 00:00:00', NULL, 0, 'Aktif', 'instalasi-bedah-sentral');

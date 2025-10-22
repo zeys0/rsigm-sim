@@ -13,6 +13,11 @@
           <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-rujukan_dari_unit_id="#" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
             <i class="fas fa-share"> Pemeriksaan Penunjang</i>
           </button>
+          @if($logRekamMedis->tipe == 'Rawat Inap')
+            <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal_odontogram(this);">
+              <i class="fas fa-tooth"> Tambah Tindakan Operasi</i>
+            </button>
+          @endif
         @endif
       </div>
       <div class="card-body">
