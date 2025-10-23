@@ -11,12 +11,12 @@ class RujukanRepository
     {
         return Rujukan::create(
             [
-                'riwayat_pasien_asal_type'    => $riwayatPasienAsalType,
-                'riwayat_pasien_asal_id'    => $riwayatPasienAsalId,
-                'riwayat_pasien_rujukan_type' => $riwayatPasienRujukanType,
-                'riwayat_pasien_rujukan_id' => $riwayatPasienRujukanId,
-                'created_by'                => $userId,
-                'description'               => $description
+                'riwayat_pasien_asal_type'      => $riwayatPasienAsalType,
+                'riwayat_pasien_asal_id'        => $riwayatPasienAsalId,
+                'riwayat_pasien_rujukan_type'   => $riwayatPasienRujukanType,
+                'riwayat_pasien_rujukan_id'     => $riwayatPasienRujukanId,
+                'created_by'                    => $userId,
+                'description'                   => $description
             ]
         );
     }

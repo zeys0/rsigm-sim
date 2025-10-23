@@ -3,7 +3,7 @@
     <div class="card mt-5">
       <div class="card-header-custom">
         {{ $logRekamMedis->tipe}}
-        @if($logRekamMedis->status !== 'Done')
+        @if($logRekamMedis->status !== 'Done' && $logRekamMedis->tipe !== 'Radiologi' && $logRekamMedis->tipe !== 'Assessment Ulang' && $logRekamMedis->tipe !== 'Pemeriksaan Fisik')
           <a href="{{ url('rujukanEksternal/add/' . $logRekamMedis->log_pendaftaran_id) }}" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1">
             <i class="fas fa-paper-plane"> Rujukan Eksternal</i>
           </a>
@@ -13,10 +13,15 @@
           <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->tipe}}" data-rujukan_dari_unit_id="{{ $logRekamMedis->unit_id }}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
             <i class="fas fa-share"> Pemeriksaan Penunjang</i>
           </button>
+          @if($logRekamMedis->tipe == 'Rawat Inap')
+            <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="$('.log_rekam_medis_id').val('{{$logRekamMedis->id}}'); $('#modal-tindakan-operasi').modal('show');">
+              <i class="fas fa-share"> Tambah Tindakan Operasi</i>
+            </button>
+          @endif
         @endif
       </div>
       <div class="card-body">
-        <form id="form-rekam-medis" data-parsley-validate method="POST" action="{{ action('LogRekamMedisController@update') }}">
+        <form id="{{ $formID }}" data-parsley-validate method="POST" action="{{ action('LogRekamMedisController@update') }}">
           {{ csrf_field() }} {{ method_field('POST') }}
           <input type="hidden" name="rekam_medis_id" value="{{ $logRekamMedis->id }}">
           <input type="hidden" name="pasien_id" value="{{ $logRekamMedis->pasien_id }}">
@@ -52,16 +57,14 @@
                   @foreach ($formRekamMedis as $tabName => $tab)
                     @if ($tab['type'] == 'normal')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
-                        <div class="row">
-                          @foreach ($tab['content'] as $column)
-                            @include('components.forms.tabs.section_content_v2', [
-                              'tab' => $tab,
-                              'column' => $column,
-                              'data' => $information,
-                              'detail' => $logRekamMedis
-                            ])
-                          @endforeach
-                        </div>
+                        @foreach ($tab['content'] as $column)
+                          @include('components.forms.tabs.section_content_v2', [
+                            'tab' => $tab,
+                            'column' => $column,
+                            'data' => $information,
+                            'detail' => $logRekamMedis
+                          ])
+                        @endforeach
                       </div>
                     @elseif ($tab['type'] == 'section')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
@@ -97,6 +100,18 @@
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'table')
+                      @include(
+                        'components.forms.tabs.tab_content_table',
+                        [
+                          'tab'           => $tab['content'],
+                          'tabIndex'      => $loop->index,
+                          'data'          => $logRekamMedis->pendaftaran,
+                          'dataTindakan'  => $logRekamMedis->tindakan,
+                          'status'        => $logRekamMedis->status,
+                          'formID'        => isset($formID) ? $formID : null,
+                        ]
+                      )
+                    @elseif ($tab['type'] == 'table2')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
                           @include('pages.tindakan.form_tindakan_v2',
@@ -153,7 +168,7 @@
                 <div class="form-group form-inline" style="margin-top: 20px; justify-content: space-between;">
                   <div>
                     <button type="button" class="btn btn-lg btn-warning" onclick="">Reset</button>
-                    <button type="button" class="btn btn-lg btn-secondary" onclick="submit_form('form-rekam-medis');">Simpan</button>
+                    <button type="button" class="btn btn-lg btn-secondary" onclick="submit_form('{{ $formID }}');">Simpan</button>
                   </div>
                   @if(Auth::user()->tipe!="Mahasiswa")
                     <button type="button" class="btn btn-lg btn-success" onclick="open_finalize_modal('rekam-medis');">

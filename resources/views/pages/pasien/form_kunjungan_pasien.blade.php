@@ -73,10 +73,10 @@
                 <span>
                   <strong>
                     @if($logPendaftaran->pasien_type == 'pasien')
-                    <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
-                    {{$logPendaftaran->pasien->nomor_rm}}
+                      <i class="icon-notebook"></i>&nbsp;&nbsp;Nomor RM:
+                      {{$logPendaftaran->pasien->nomor_rm}}
                     @else
-                    Pasien Luar
+                      Pasien Luar
                     @endif
                   </strong>
                 </span>
@@ -295,21 +295,28 @@
           @endif
 
           <div class="dropdown-divider mb-3"></div>
-          <div class="table-responsive">
-            @include(
-            'components.base_table_riwayat',
-            [
-            'pasien_id' => $logPendaftaran->pasien->id,
-                'data'      => $logPendaftaran
-            ]
-            )
+          <h3>Riwayat pelayanan</h3>
+          <div style="display: flex;">
+            <button id="btn-riwayat-pelayanan" class="btn btn-primary mr-2" data-id="{{ $logPendaftaran->pasien_id }}" onclick="showRiwayatPelayanan(this);">
+              Lihat Riwayat Pelayanan
+            </button>
+            @if(auth()->user()->kode_dokter_bpjs != null AND ( $logPendaftaran->noKartu != null OR $logPendaftaran->pasien->no_bpjs != null ))
+              <button id="btn-icare" class="btn btn-success btn-border mr-2" data-nama-pasien="{{ $logPendaftaran->pasien->nama }}" data-no-kartu="{{ $logPendaftaran->noKartu ?? $logPendaftaran->pasien->no_bpjs }}" data-id="{{ $logPendaftaran->noSep }}" onclick="openIcare(this);">
+                icare
+              </button>
+              <div style="margin-left: 10px;">
+                Riwayat pelayanan pasien yang dilakukan<br>Faskes lain yang bekerjasama dengan BPJS
+              </div>
+            @endif
+          </div>
+          <div class ="row" id="display-riwayat-pelayanan">
+            <!-- Show Riwayat Pelayanan Disini -->
           </div>
 
           <div class="dropdown-divider mb-3"></div>
           <ul class="nav nav-pills nav-secondary nav-pills-no-bd mb-1" id="pills-tab" role="tablist">
             @foreach($riwayatPasienList as $riwayatPasien)
-              @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false ||
-                \Request::is('billingAdmin/*') || $tipe=='billing')
+              @if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') !== false || \Request::is('billingAdmin/*') || $tipe=='billing')
                 @if($riwayatPasien->master_unit->unit == 'Billing')
                   <li class="nav-item">
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
@@ -596,33 +603,30 @@
               </thead>
               <tbody id="tableicd10data" class="tableicd10data">
                 @if(isset($data['icd10id']) && count($data['icd10id']) > 0)
-                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++) <tr
-                  id="{{ $data['icd10kode'][$icd10DataIndex] }}"
-                  style="background: @if($icd10DataIndex % 2 == 0) '#F2F2F2' @else '#FFFFF' @endif">
-                  <td>
-                    <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
-                    <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
-                    {{ $data["icd10kode"][$icd10DataIndex] }}
-                  </td>
-                  <td>
-                    <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
-                    {{ $data["icd10nama"][$icd10DataIndex] }}
-                    @php
-                    $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
-                    @endphp
-                  </td>
-                  <td width="50px">
-                    <select name="icd10tipe[]" class="form-control">
-                      <option value="primer" @if($data['icd10tipe'][$icd10DataIndex]=='primer' ) selected="'selected"
-                        @endif>Primer</option>
-                      <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex]=='sekunder' )
-                        selected="'selected" @endif>Sekunder</option>
-                    </select>
-                  </td>
-                  <td width="20px" style="vertical-align: middle !important;">
-                    <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i
-                        class="fas fa-trash"></i></button>
-                  </td>
+                @for($icd10DataIndex = 0; $icd10DataIndex < count($data['icd10id']); $icd10DataIndex++)
+                  <tr id="{{ $data['icd10kode'][$icd10DataIndex] }}" style="background: @if($icd10DataIndex % 2 == 0) #F2F2F2 @else #FFFFFF @endif">
+                    <td>
+                      <input type='hidden' name='icd10id[]' value='{{ $data["icd10id"][$icd10DataIndex] }}'>
+                      <input type='hidden' name='icd10kode[]' value='{{ $data["icd10kode"][$icd10DataIndex] }}'>
+                      {{ $data["icd10kode"][$icd10DataIndex] }}
+                    </td>
+                    <td>
+                      <input type='hidden' name='icd10nama[]' value='{{ $data["icd10nama"][$icd10DataIndex] }}'>
+                      {{ $data["icd10nama"][$icd10DataIndex] }}
+                      @php
+                      $kodeicd10 = $data["icd10kode"][$icd10DataIndex];
+                      @endphp
+                    </td>
+                    <td width="50px">
+                      <select name="icd10tipe[]" class="form-control">
+                        <option value="primer" @if($data['icd10tipe'][$icd10DataIndex]=='primer') selected @endif>Primer</option>
+                        <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex]=='sekunder') selected @endif>Sekunder</option>
+                      </select>
+                    </td>
+                    <td width="20px" style="vertical-align: middle !important;">
+                      <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i
+                          class="fas fa-trash"></i></button>
+                    </td>
                   </tr>
                   @endfor
                   @endif
@@ -700,7 +704,6 @@
   </div>
 </div>
 
-
 <!-- Kunjungan Reset Modal -->
 <div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
@@ -775,6 +778,14 @@
   </div>
 <!-- History Modal -->
 
+@include('pages.pasien.modal_verification')
+@include(
+  'pages.pasien.modal_tindakan_operasi',
+  [
+    'data' => $logPendaftaran
+  ]
+)
+
 @endsection
 
 @push('javascript')
@@ -783,6 +794,7 @@
 <script>
   $(document).ready(function () {
     checkIfTableIcd10Empty();
+
     $('.icd10select').select2({
       ajax: {
         url: '{{ url("dataIcd/getIcd10") }}',
@@ -853,60 +865,58 @@
     }
   }
 </script>
-
-
-
-@if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    swal({
-      title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
-      closeOnClickOutside: false,
-      closeOnEsc: false,
-      buttons: {
-        confirm: {
-          text: 'Iya',
-          className: 'btn btn-success'
-        }
-      }
-    }).then((Confirm) => {
-      if (Confirm) {
-        $('#overlay').show();
-        var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
-        $.ajax({
-          headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-          },
-          url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" + uuid,
-          type: "put",
-          success: function (response) {
-            if (response.status == true) {
-              $('#overlay').hide();
-              swal({
-                title: response.message,
-                type: 'success',
-                icon: 'success'
-              }).then((Confirm) => {
-                location.reload();
-              });
-            } else {
-              $('#overlay').hide();
-              swal({
-                title: response.message,
-                text: response.note,
-                type: 'error',
-                icon: 'error',
-              });
-              location.reload();
+@if(strpos(str_replace(url('/'), '', url()->previous()), '/billing') === false)
+  @if(isset($logSatuSehat->waktu_proses_mulai) == null && $logSatuSehat != null)
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        swal({
+          title: "Yang terhormat DPJP / Perawat, apakah ingin memulai mengisi rekam medis pasien?",
+          closeOnClickOutside: false,
+          closeOnEsc: false,
+          buttons: {
+            confirm: {
+              text: 'Iya',
+              className: 'btn btn-success'
             }
           }
+        }).then((Confirm) => {
+          if (Confirm) {
+            $('#overlay').show();
+            var uuid = '{{ isset($logSatuSehat->uuid) ? $logSatuSehat->uuid : "" }}'
+            $.ajax({
+              headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+              url: "{{ url('satusehat/update/waktuMulai/') }}" + "/" + uuid,
+              type: "put",
+              success: function (response) {
+                if (response.status == true) {
+                  $('#overlay').hide();
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  }).then((Confirm) => {
+                    location.reload();
+                  });
+                } else {
+                  $('#overlay').hide();
+                  swal({
+                    title: response.message,
+                    text: response.note,
+                    type: 'error',
+                    icon: 'error',
+                  });
+                  location.reload();
+                }
+              }
+            });
+          }
         });
-      }
-    });
-  });
-</script>
+      });
+    </script>
+  @endif
 @endif
-
 
 <script type="text/javascript">
   function setFormAndButtonActive() {
@@ -946,7 +956,6 @@
       $('#teknik_radiologi_id').removeAttr('required');
     }
   });
-
 
   function open_modal(a) {
     $('#form-rujukan')[0].reset();
@@ -1402,6 +1411,7 @@
   };
 
   function submit_form(formNameId, data) {
+    console.log(formNameId);
     if ($('#' + formNameId).parsley().validate() == false) {
       $('#overlay').hide();
       swal({
@@ -1528,9 +1538,10 @@
 
   $(document).ready(function () {
     setFormAndButtonActive();
-  });
 
-  $(document).ready(function () {
+    $("select[name='dokter_id']").select2();
+    $("select[name='perawat_id']").select2();
+
     var grandTotal = $('#billingGrandTotalAsli').val();
     var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
     var bayar = numeral($('#billingBayar').val()).value();
@@ -1548,11 +1559,6 @@
       $('#billingKembalian').val(numeral(kembalian).format('0,0'));
       $('#btn-simpan-billing').prop('disabled', false);
     }
-  });
-
-  $(document).ready(function () {
-    $("select[name='dokter_id']").select2();
-    $("select[name='perawat_id']").select2();
   });
 
   function cetak_oral_screening(id) {
@@ -1682,5 +1688,32 @@
       complete: () => $('#overlay').hide()
     });
   }
+
+  function showRiwayatPelayanan(a) {
+    $('#overlay').show();
+    $.ajax({
+      type: 'ajax',
+      method: 'POST',
+      url: '{{ url("/pages/showRiwayatPelayanan") }}',
+      data: {
+        "_token": "{{ csrf_token() }}",
+        "pasienId":  $(a).data('id')
+      },
+      async: true,
+      success: function (response) {
+        $('#display-riwayat-pelayanan').html(response);
+        $('#overlay').hide();
+      },
+      error: function () {
+        swal({
+          title: response.message,
+          type: 'error',
+          icon: 'error'
+        });
+        $('#overlay').hide();
+      }
+    });
+  };
+
 </script>
 @endpush

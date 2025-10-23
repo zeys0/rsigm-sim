@@ -26,4 +26,10 @@ class LogFarmasi extends Model
     {
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
+
+    public function riwayatPasien()
+    {
+        return $this->belongsTo('App\RiwayatPasien', 'id', 'log_id')
+            ->where('log_type', 'Farmasi');
+    }
 }

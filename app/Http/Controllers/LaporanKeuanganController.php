@@ -84,7 +84,7 @@ class LaporanKeuanganController extends Controller
         ];
         $sheet->getStyle('A11:L' . $row)->applyFromArray($styleArray);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -100,7 +100,7 @@ class LaporanKeuanganController extends Controller
         $filename = "laporan_keuangan_penerimaan" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_penerimaan', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
@@ -148,8 +148,6 @@ class LaporanKeuanganController extends Controller
     {
         $direktur = MasterDirektur::first()->nama;
         $result =  $this->filterDataPenerimaanDanJasaMedis('report', $request, 'Tidak', true);
-
-        // dd($result);
 
         $tanggal_awal       = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_awal)))->locale('id')->isoFormat('Do MMMM YYYY');
         $tanggal_akhir      = Carbon::parse(date('d-m-Y', strtotime($request->tanggal_akhir)))->locale('id')->isoFormat('Do MMMM YYYY');
@@ -404,7 +402,7 @@ class LaporanKeuanganController extends Controller
         $spreadsheet->getActiveSheet()->mergeCells('B'.($row+9).':D'.($row+14))->setCellValue('B'.($row+9), $direktur);
         $spreadsheet->getActiveSheet()->mergeCells('E'.($row+9).':F'.($row+14))->setCellValue('E'.($row+9), $dokter);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -426,7 +424,7 @@ class LaporanKeuanganController extends Controller
         $filename       = "laporan_keuangan_jasa_medis" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_jasa_medis', $data)->render();
         $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
@@ -498,7 +496,7 @@ class LaporanKeuanganController extends Controller
         ];
         $sheet->getStyle('A11:K' . $row)->applyFromArray($styleArray);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -515,7 +513,7 @@ class LaporanKeuanganController extends Controller
         $filename = "laporan_keuangan_klinik_integrasi" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_klinik_integrasi', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
@@ -608,7 +606,7 @@ class LaporanKeuanganController extends Controller
         ];
         $sheet->getStyle('A11:O' . $row)->applyFromArray($styleArray);
 
-        ob_end_clean();
+        if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
         $writer->save('php://output');
         exit;
@@ -624,7 +622,8 @@ class LaporanKeuanganController extends Controller
         $filename = "laporan_keuangan_buku_besar" . date('ymdHis') . ".pdf";
         $content        = view('pages.printTemplate.print_laporan_buku_besar', $data)->render();
         $html2pdf       = new Html2Pdf('L', 'A4', 'en');
-        ob_end_clean();        $html2pdf->writeHTML($content);
+        ob_end_clean();
+        $html2pdf->writeHTML($content);
         $html2pdf->output($filename);
     }
 

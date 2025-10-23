@@ -53,10 +53,10 @@
                         <div class="tab-content" id="pills-tabContent" style="border: 1px solid #ebedf2; margin-top: 0px !important; padding-top: 10px !important; padding-bottom: 10px !important; box-shadow: 0px 5px 10px 0px rgba(69,65,78,0.1)">
                             <div class="tab-pane fade show active" id="area-tab-1-{{$riwayatPasien->id}}" role="tabpanel" style="min-height: 300px;">
                                 <div class="card-body">
-                                  <input type="hidden" name="log_id" value="{{ $riwayatPasien->log_id }}">
-                                  <input type="hidden" name="log_pendaftaran_id" value="{{ $riwayatPasien->log_pendaftaran_id }}">
-                                  <input type="hidden" name="spesialis_id" value="{{ $riwayatPasien->log_id }}">
-                                  <input type="hidden" name="pasien_id" value="{{ $riwayatPasien->pasien_id }}">
+                                  <input type="hidden" name="log_id" value="{{$riwayatPasien->log_id}}">
+                                  <input type="hidden" name="spesialis_id" value="{{$riwayatPasien->log_id}}">
+                                  <input type="hidden" name="log_pendaftaran_id" value="{{$riwayatPasien->log_pendaftaran_id}}">
+                                  <input type="hidden" name="pasien_id" value="{{$riwayatPasien->pasien_id}}">
                                   <div class="row">
                                       <div class="col-12">
                                           <div class="form-group form-inline row">
@@ -257,164 +257,75 @@
 )
 
 <script>
-    function addKaryawanList(targetAppend) {
-        var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
-        var karyawanList = '<div class="input-group" style=" display:flex;">' +
-            '<div class="input-group-prepend">' +
-                '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
-                    '<i class="fas fa-minus"></i>' +
-                '</button>' +
-            '</div>' +
-            '<div style="flex-grow:2;flex-basis: 5em;">' +
-                '<select id="tenaga_medis_id-{{$riwayatPasien->id}}[]" name="tenaga_medis_id[]" class="form-group input-full select2" style="width: 100%;">' +
-                    '@foreach($karyawanList as $dokter)' +
-                        '<option value="{{ $dokter->id }}">{{ $dokter->name ?? "Tidak ada data" }}</option>' +
-                    '@endforeach' +
-                '</select>' +
-            '</div>' +
-                    '<div style="flex-grow:2;flex-basis: 5em;">' +
-                        '<select id="sebagai-{{$riwayatPasien->id}}[]" name="sebagai[]" class="form-group input-full select2" style="width: 100%;">' +
-                            '<option value="Dokter Umum">Dokter Umum</option>' +
-                            '<option value="Dokter Spesialis">Dokter Spesialis</option>' +
-                            '<option value="Perawat">Perawat</option>' +
-                        '</select>' +
-                    '</div>' +
-                '</div>' +
-            '</div>';
-        $('#' + targetAppend).append(karyawanList);
-        $('.select2').select2({
-            placeholder: {
-                text: 'Select an option',
-                allowClear: true
-            }
-        });
-        $('.select2').trigger('change');
-    }
-
-    function rawatInap{{$riwayatPasien->id}}()
-    {
-        let tindakan = $('#tindakan_id-{{ $riwayatPasien->id }}').val();
-        $.ajax({
-            type: "ajax",
-            url: "{{ url('rawatInap/detailTindakan') }}",
-            method: "POST",
-            data: {
-                'tindakanId' : tindakan,
-            },
-            headers: {
-                "X-CSRF-TOKEN": "{{ csrf_token() }}"
-            },
-            success: function (data) {
-                let jumlah = $('#jumlah-tindakan-{{ $riwayatPasien->id }}').val();
-                var biaya = parseInt(jumlah) * parseInt(data.tarif_pembulatan);
-                $('#biaya-tindakan-{{ $riwayatPasien->id }}').val(biaya);
-                $('#informasi-biaya-tindakan-{{ $riwayatPasien->id }}').val(JSON.stringify(data));
-                $('#sebagai-{{$riwayatPasien->id}}').val(data.jenis_tarif.nama_alias).trigger('change');
-            },
-            error: function (data) {
-                swal({
-                    title: 'Tarif tindakan belum disetting!',
-                    type: 'warning',
-                    icon: 'warning'
-                });
-                $('#biaya-tindakan-{{ $riwayatPasien->id }}').val(0);
-                $('#informasi-biaya-tindakan-{{ $riwayatPasien->id }}').val('');
-            }
-        });
-    }
-
-    function addItemIntoTableRawatInap(riwayatId) {
-        alert(($('#tenaga_medis_id-' + riwayatId)).length);
-        var action = "hapus_row_oral_screening(this, 'tabel-data-" + riwayatId + "')";
-        var tambah = '<tr>' +
-                '<td>{{ date("Y-m-d H:i") }}</td>' +
-                '<td>' +
-                    $('#tindakan_id-' + riwayatId).val() +
-                '</td>' +
-                '<td>' +
-                    $('#tenaga_medis_id-' + riwayatId[1]).val() +
-                '</td>' +
-                '<td>' +
-                    $('#keterangan-tindakan-' + riwayatId).val() +
-                '</td>' +
-                '<td style="text-align: center;">' +
-                    '<button id="btn-hapus" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
-                        '<i class="icon-trash"></i>' +
-                    '</button>' +
-                '</td>' +
-            '</tr>';
-        $('#tabel-data-' + riwayatId).append(tambah);
-    }
-
     $(document).ready(function() {
-        @if($dataDetail->dokter_id != null)
-            $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
-        @endif
-        @if($dataDetail->kamar_id != null)
-            $('#kamar_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->kamar_id }}").trigger('change');
-        @endif
-        $('#tindakan_id-{{$riwayatPasien->id}}').val("{{ $tindakanList[0]->id }}").trigger('change');
+      @if($dataDetail->dokter_id != null)
+        $('#dokter_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->dokter_id }}").trigger('change');
+      @endif
+      @if($dataDetail->kamar_id != null)
+        $('#kamar_id-{{$riwayatPasien->id}}').val("{{ $dataDetail->kamar_id }}").trigger('change');
+      @endif
+      $('#tindakan_id-{{$riwayatPasien->id}}').val("{{ $tindakanList[0]->id }}").trigger('change');
     })
 
     @if(strtolower($riwayatPasien->log_status) != 'done')
-    function deleteTindakan(id, log_pendaftaran_id)
-    {
+      function deleteTindakan(id, log_pendaftaran_id)
+      {
         swal({
-            title: 'Hapus data',
-            text: "Apakah anda yakin akan menghapus data ini ?",
-            type: 'warning',
-            icon: "warning",
-            showLoaderOnConfirm: true,
-            buttons: {
-                cancel: {
-                    visible: true,
-                    text: 'Batal',
-                    className: 'btn btn-warning'
-                },
-                confirm: {
-                    text: 'Hapus',
-                    className: 'btn btn-danger'
-                }
+          title: 'Hapus data',
+          text: "Apakah anda yakin akan menghapus data ini ?",
+          type: 'warning',
+          icon: "warning",
+          showLoaderOnConfirm: true,
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'Batal',
+              className: 'btn btn-warning'
+            },
+            confirm: {
+              text: 'Hapus',
+              className: 'btn btn-danger'
             }
+          }
         }).then((Delete) => {
-            if(Delete) {
-                $.ajax({
-                    type: 'ajax',
-                    method: 'POST',
-                    url: '{{ url("deleteTindakan") }}',
-                    data: {
-                        "_token" : "{{ csrf_token() }}",
-                        "id"     : id,
-                        "log_pendaftaran_id" : log_pendaftaran_id
-                    },
-                    async: true,
-                    dataType: 'json',
-                    success: function (response) {
-                        if (response.status) {
-                            swal({
-                                title: response.message,
-                                type: 'success',
-                                icon: 'success'
-                            });
-                        } else {
-                            swal({
-                                title: response.message,
-                                type: 'error',
-                                icon: 'error'
-                            });
-                        }
-                        window.location.reload();
-                    },
-                    error: function (response) {
-                        swal({
-                            title: response.message,
-                            type: 'error',
-                            icon: 'error'
-                        });
-                    }
+          if(Delete) {
+            $.ajax({
+              type: 'ajax',
+              method: 'POST',
+              url: '{{ url("deleteTindakan") }}',
+              data: {
+                "_token" : "{{ csrf_token() }}",
+                "id"     : id,
+                "log_pendaftaran_id" : log_pendaftaran_id
+              },
+              async: true,
+              dataType: 'json',
+              success: function (response) {
+                if (response.status) {
+                  swal({
+                    title: response.message,
+                    type: 'success',
+                    icon: 'success'
+                  });
+                } else {
+                  swal({
+                    title: response.message,
+                    type: 'error',
+                    icon: 'error'
+                  });
+                }
+                window.location.reload();
+              },
+              error: function (response) {
+                swal({
+                  title: response.message,
+                  type: 'error',
+                  icon: 'error'
                 });
-            }
+              }
+            });
+          }
         })
-    }
+      }
     @endif
 </script>

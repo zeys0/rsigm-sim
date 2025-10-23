@@ -207,8 +207,8 @@
 
         <div class="main-panel">
             <div class="content">
-
                 @yield("body")
+                @stack("modal")
             </div>
             <footer class="footer">
                 <div class="container-fluid navbar navbar-expand-lg">

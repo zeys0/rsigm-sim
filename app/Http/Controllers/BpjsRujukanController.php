@@ -148,13 +148,12 @@ class BpjsRujukanController extends Controller
     public function print($param)
     {
         $getData = $this->requestGetBpjs('/Rujukan/Keluar/' . $param);
-        // dd($getData);
         if ($getData['code'] == '200') {
             $data       = $getData['data']['rujukan'];
             $filename   = "rujukan_" . $data['noRujukan'] . ".pdf";
             $content    = view('pages.printTemplate.print_bpjs_rujukan_faskes_lain', $data)->render();
             $html2pdf   = new Html2Pdf('P', 'A4', 'en');
-            ob_end_clean();
+            if (ob_get_contents()) ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {

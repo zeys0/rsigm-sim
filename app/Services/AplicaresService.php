@@ -3,21 +3,17 @@
 
 namespace App\Services;
 
-use App\Http\Traits\AplicaresTraits;
-use App\Repositories\BpjsVclaimRepository;
-use GuzzleHttp\Psr7\Request;
-use PhpParser\Node\Stmt\Return_;
+use Illuminate\Support\Facades\Log;
+use Exception;
 
 class AplicaresService
 {
-
-    protected $generatesignature;
-
-    public function getData()
+    public function getReferensiKelasKamar()
     {
         $curl = curl_init();
+        $baseUrl = config('bpjs.aplicare_url');
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://apijkn.bpjs-kesehatan.go.id/aplicaresws/rest/ref/kelas/",
+            CURLOPT_URL => $baseUrl . "rest/ref/kelas/",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 30,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_2,
@@ -30,23 +26,27 @@ class AplicaresService
         $err = curl_error($curl);
         curl_close($curl);
 
+        if ($response==false) {
+            Log::info($curl);
+            Log::error('BPJS Aplicare Service | Error API Get Data Referensi Kelas Kamar. ' . $err);
+            throw new Exception("BPJS Aplicare Service | Error API Get Data Referensi Kelas Kamar.", 1);
+        }
+
         $res = json_decode($response);
         $data = $res->response->list;
 
         return $data;
     }
 
-    public function getDatatt()
+    public function getKetersediaanKamar()
     {
-        $consid    = "13408";
-        $secretKey = "8qQ879FE35";
-
-        // Computes the timestamp
+        $consid = config('bpjs.cons_id');
+        $secretKey = config('bpjs.cons_pwd');
+        $kodePpk = config('bpjs.kode_pk');
+        $baseUrl = config('bpjs.aplicare_url');
         date_default_timezone_set('UTC');
         $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        // Computes the signature by hashing the salt with the secret key as the key
         $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        // base64 encode…
         $encodedSignature = base64_encode($signature);
 
         $ch = curl_init();
@@ -57,89 +57,44 @@ class AplicaresService
             'Content-Type: Application/JSON',
             'Accept: Application/JSON'
         );
-        /**
-          Sending record to API Aplicares (for INSERT)
-         */
 
-        curl_setopt($ch, CURLOPT_URL, "https://apijkn.bpjs-kesehatan.go.id/aplicaresws/rest/bed/read/0173R043/1/20");
+        curl_setopt($ch, CURLOPT_URL, $baseUrl . "rest/bed/read/" . $kodePpk . "/1/100");
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "GET");
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $content = curl_exec($ch);
-        $err     = curl_error($ch);
+        $err = curl_error($ch);
 
-        print_r($err);
-        // print_r($content);
-        $dataa = json_decode($content);
-        // close cURL resource, and free up system resources
+        $response = json_decode($content);
         curl_close($ch);
 
+        if ($response == false) {
+            Log::info($curl);
+            Log::error('BPJS Aplicare Service | Error API Get Data Ketersediaan Kamar. ' . $err);
+            throw new Exception("BPJS Aplicare Service | Error API Get Data Ketersediaan Kamar.", 1);
+        }
+
         $obj =[
-            // 'data'=>$content,
-            // 'code'=>$dataa->metadata->code,
-            'response'=>$dataa->response->list,
+            'response' => $response->response->list,
         ];
 
 
 
         return json_decode(json_encode($obj)) ;
     }
-    public function generateSignature()
-    {
-        $consid    = "3833";
-        $secretKey = "5fYBAB8B02";
 
-        // Computes the timestamp
-        date_default_timezone_set('UTC');
-        $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        // Computes the signature by hashing the salt with the secret key as the key
-        $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        // base64 encode…
-        $encodedSignature = base64_encode($signature);
-
-        $datasign = [
-            "consid" => $consid,
-            "xtimestamp" => $tStamp,
-            "signature" => $encodedSignature
-        ];
-
-        return $datasign;
-    }
-    private function createSign($tStamp, $dataPar)
-    {
-        $data = $dataPar;
-        $secretKey = env('BPJS_CONS_PWD');
-
-        $signature = hash_hmac('sha256', $data . "&" . $tStamp, $secretKey, true);
-        // base64 encode�
-        $encodedSignature = base64_encode($signature);
-        return $encodedSignature;
-    }
-    private function craeteTimestamp()
-    {
-        date_default_timezone_set('UTC');
-        $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        return $tStamp;
-    }
     public function createAplicares($data)
     {
+        $consid = config('bpjs.cons_id');
+        $secretKey = config('bpjs.cons_pwd');
+        $kodePpk = config('bpjs.kode_pk');
+        $baseUrl = config('bpjs.aplicare_url');
 
-          // DEV
-        // $consid    = "3833";
-        // $secretKey = "5fYBAB8B02";
-
-        // PROD
-        $consid    = "13408";
-        $secretKey = "8qQ879FE35";
-
-        // Computes the timestamp
         date_default_timezone_set('UTC');
         $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        // Computes the signature by hashing the salt with the secret key as the key
         $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        // base64 encode…
         $encodedSignature = base64_encode($signature);
 
         $ch = curl_init();
@@ -150,12 +105,9 @@ class AplicaresService
             'Content-Type: Application/JSON',
             'Accept: Application/JSON'
         );
-        /**
-          Sending record to API Aplicares (for INSERT)
-         */
+
         $dataEncode = json_encode($data);
-        // curl_setopt($ch, CURLOPT_URL, "https://dvlp.bpjs-kesehatan.go.id:8888/aplicaresws/rest/bed/create/0173R043");
-        curl_setopt($ch, CURLOPT_URL, "https://apijkn.bpjs-kesehatan.go.id/aplicaresws/rest/bed/create/0173R043");
+        curl_setopt($ch, CURLOPT_URL, $baseUrl . "rest/bed/create/" . $kodePpk);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -164,39 +116,34 @@ class AplicaresService
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $content = curl_exec($ch);
         $err     = curl_error($ch);
-
-        print_r($err);
-        // print_r($content);
         $dataa = json_decode($content);
-        // close cURL resource, and free up system resources
+
         curl_close($ch);
+        if ($content == false) {
+            throw new Exception($err, 1);
+        }
 
         $obj =[
             'data'=>$content,
             'code'=>$dataa->metadata->code,
         ];
 
-
-
         return $obj;
     }
+
     public function updateAplicares($data)
     {
-         // DEV
-        // $consid    = "3833";
-        // $secretKey = "5fYBAB8B02";
+        $consid = config('bpjs.cons_id');
+        $secretKey = config('bpjs.cons_pwd');
+        $kodePpk = config('bpjs.kode_pk');
+        $baseUrl = config('bpjs.aplicare_url');
 
-        // PROD
-        $consid    = "13408";
-        $secretKey = "8qQ879FE35";
-
-        // Computes the timestamp
         date_default_timezone_set('UTC');
         $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        // Computes the signature by hashing the salt with the secret key as the key
         $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        // base64 encode…
         $encodedSignature = base64_encode($signature);
+
+        Log::info('data update : ' . json_encode($data));
 
         $ch = curl_init();
         $headers = array(
@@ -206,52 +153,53 @@ class AplicaresService
             'Content-Type: Application/JSON',
             'Accept: Application/JSON'
         );
-        /**
-          Sending record to API Aplicares (for INSERT)
-         */
+        $url = $baseUrl . "rest/bed/update/" . $kodePpk;
         $dataEncode = json_encode($data);
-        // curl_setopt($ch, CURLOPT_URL, "https://dvlp.bpjs-kesehatan.go.id:8888/aplicaresws/rest/bed/update/0173R043");
-        curl_setopt($ch, CURLOPT_URL, "https://apijkn.bpjs-kesehatan.go.id/aplicaresws/rest/bed/update/0173R043");
+        curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
         curl_setopt($ch, CURLOPT_POSTFIELDS, $dataEncode);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        $content = curl_exec($ch);
-        $err     = curl_error($ch);
+        $response = curl_exec($ch);
+        $err = curl_error($ch);
 
-        print_r($err);
-        // print_r($content);
-        $dataa = json_decode($content);
-        // close cURL resource, and free up system resources
+        // Success
+        // {
+        //     "metadata" : {
+        //         "code" : 1,
+        //         "message" : "Data berhasil diupdate."
+        //     }
+        // }
+
+        // Error
+        // "OpenSSL SSL_read: Connection reset by peer, errno 104"
+
+        if ($response == false) {
+            throw new Exception($err, 1);
+        }
+
+        $result = json_decode($response);
         curl_close($ch);
 
         $obj =[
-            'data'=>$content,
-            'code'=>$dataa->metadata->code,
+            'data' => $response,
+            'code' => $result->metadata->code,
         ];
-
-
-
         return $obj;
     }
+
     public function deleteAplicares($data)
     {
-        // DEV
-        // $consid    = "3833";
-        // $secretKey = "5fYBAB8B02";
+        $consid = config('bpjs.cons_id');
+        $secretKey = config('bpjs.cons_pwd');
+        $kodePpk = config('bpjs.kode_pk');
+        $baseUrl = config('bpjs.aplicare_url');
 
-        // PROD
-        $consid    = "13408";
-        $secretKey = "8qQ879FE35";
-
-        // Computes the timestamp
         date_default_timezone_set('UTC');
         $tStamp = strval(time() - strtotime('1970-01-01 00:00:00'));
-        // Computes the signature by hashing the salt with the secret key as the key
         $signature = hash_hmac('sha256', $consid . "&" . $tStamp, $secretKey, true);
-        // base64 encode…
         $encodedSignature = base64_encode($signature);
 
         $ch = curl_init();
@@ -262,12 +210,9 @@ class AplicaresService
             'Content-Type: Application/JSON',
             'Accept: Application/JSON'
         );
-        /**
-          Sending record to API Aplicares (for INSERT)
-         */
+
         $dataEncode = json_encode($data);
-        // curl_setopt($ch, CURLOPT_URL, "https://dvlp.bpjs-kesehatan.go.id:8888/aplicaresws/rest/bed/delete/0173R043");
-        curl_setopt($ch, CURLOPT_URL, "https://apijkn.bpjs-kesehatan.go.id/aplicaresws/rest/bed/delete/0173R043");
+        curl_setopt($ch, CURLOPT_URL, $baseUrl . "rest/bed/delete/" . $kodePpk);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_TIMEOUT, 60);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -275,12 +220,13 @@ class AplicaresService
         curl_setopt($ch, CURLOPT_POSTFIELDS, $dataEncode);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $content = curl_exec($ch);
-        $err     = curl_error($ch);
+        $err = curl_error($ch);
 
-        print_r($err);
-        // print_r($content);
+        if ($content == false) {
+            throw new Exception($err, 1);
+        }
+
         $dataa = json_decode($content);
-        // close cURL resource, and free up system resources
         curl_close($ch);
 
         $obj =[
@@ -292,12 +238,8 @@ class AplicaresService
         return $data;
     }
 
-    public function multi_in_array($needle, $haystack, $key, $keyReturn) {
-        foreach ($haystack as $h) {
-            if (array_key_exists($key, $h) && $h->$key==$needle) {
-                return $h->$keyReturn;
-            }
-        }
-        return false;
+    public function errorPage($message)
+    {
+        return view('error', ['message' => $message]);
     }
 }

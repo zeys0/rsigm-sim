@@ -59,6 +59,46 @@
     <div class="col-md-12">
       <div class="card full-height">
         <div class="card-body">
+          <div class="row d-flex align-items-end">
+            <div class="col-md-3">
+              <div class="form-group">
+                <label for="tanggal_awal">Tanggal Awal</label>
+                <input
+                  type="text"
+                  class="form-control tanggal"
+                  name="tanggal_awal"
+                  id="tanggal_awal"
+                  value="{{ date('d-m-Y') }}"
+                />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label for="tanggal_akhir">Tanggal Akhir</label>
+                <input
+                  type="text"
+                  class="form-control tanggal"
+                  name="tanggal_akhir"
+                  id="tanggal_akhir"
+                  value="{{ date('d-m-Y') }}"
+                />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <input type="hidden" id="unit_id" name="unit_id" value="@if(!empty($unit->id)){{$unit->id}}@endif">
+                <button
+                  type="button"
+                  id="filter_button"
+                  class="btn btn-success"
+                  onclick="refresh_data()"
+                >
+                  Filter
+                </button>
+              </div>
+            </div>
+          </div>
+          <hr />
           <div class="table-responsive">
             <table id="tabel-data" class="display table table-striped" width="100%">
               <thead>
@@ -112,8 +152,10 @@
           url: "{{ action('LogRekamMedisController@kunjunganDataPerUnit') }}",
           method: 'POST',
           data: {
-            pasien_type: $('#pasien_type').val(),
-            unit_id: '{{ $unit->id }}'
+            'status_finalisasi': 'Ready',
+            'tanggal_awal': $('#tanggal_awal').val(),
+            'tanggal_akhir': $('#tanggal_akhir').val(),
+            'unit_id': $('#unit_id').val()
           }
         },
         columns: [

@@ -143,7 +143,7 @@ class BpjsVclaimRencanaKontrolController extends Controller
             $filename = 'Surat_' . $data['namaJnsKontrol'] . '_' . $data['noSuratKontrol'] . ".pdf";
             $content        = view('pages.printTemplate.print_bpjs_surat_kontrol', $data)->render();
             $html2pdf       = new Html2Pdf('P', 'A4', 'en');
-            ob_end_clean();
+            if (ob_get_contents()) ob_end_clean();
             $html2pdf->writeHTML($content);
             $html2pdf->output($filename);
         } else {
@@ -161,7 +161,6 @@ class BpjsVclaimRencanaKontrolController extends Controller
                 'data'          => ''
             );
             $data['data'] = $getData['data']['list'];
-            // dd($data);
             return view('bpjs.rows_data_rencana_kontrol', $data);
         } else {
             return '<tr><td colspan="6" class="text-center">Data Tidak Ditemukan.</td></tr>';

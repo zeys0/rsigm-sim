@@ -41,6 +41,7 @@
         @case('icd9')
           @include('components.forms.icd.icd9',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
               'data' => $data,
@@ -51,6 +52,7 @@
         @case('icd10')
           @include('components.forms.icd.icd10',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
               'data' => $data,
@@ -60,6 +62,7 @@
         @case('icd9_operasi')
           @include('components.forms.icd.icd9_operasi',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
             ]
@@ -69,6 +72,7 @@
         @case('icd10_operasi')
           @include('components.forms.icd.icd10_operasi',
             [
+              'name' => $formItem['name'] ?? null,
               'label' => $formItem['label'] ?? null,
               'required' => isset($formItem['required']) ? true : false,
             ]
@@ -77,6 +81,38 @@
 
           @case('info_clinical_status')
           @include('pages.satusehat.info_clinical_status')
+          @break
+
+        @case('canvas_drawer')
+          @include('components.forms.canvas_drawer',
+          [
+            'label'           => $formItem['label'] ?? null,
+            'style'           => $formItem['style'] ?? null,
+            'name'            => $formItem['name'] ?? null,
+            'placeholder'     => $formItem['placeholder'] ?? null,
+            'value'           => isset($formItem['name']) ? ($data[$formItem['name']] ?? '') : $data,
+            'readonly'        => $riwayatPasien['status'] === 'Done' || isset($formItem['readonly']) ? true : false,
+            'required'        => isset($formItem['required']) ? true : false,
+            'formClass'       => $formItem['formClass'] ?? 'col-12',
+            'image'           => $formItem['image'] ?? null,
+            'width'           => $formItem['width'] ?? 300,
+            'height'          => $formItem['height'] ?? 500,
+            'colors'          => $formItem['colors'] ?? null,
+            'brush_size'      => $formItem['brush_size'] ?? null,
+            'eraser_size'     => $formItem['eraser_size'] ?? null,
+            'save_targets'    => $formItem['save_targets'] ?? [],
+            'save_event'      => $formItem['save_event'] ?? null,
+          ])
+          @break
+
+        @case('resep')
+          @include(
+            'pages.resep.form_resep',
+            [
+              'form' => $formItem,
+              'data' => $data
+            ]
+          )
           @break
 
         @default
@@ -102,6 +138,8 @@
               'data'            => $data,
               'info'            => $formItem['information'] ?? null,
               'formClass'       => $formItem['formClass'] ?? 'col-12',
+              'show'            => $formItem['show'] ?? null,
+              'detail'          => $detail ?? null
             ]
           )
       @endswitch
