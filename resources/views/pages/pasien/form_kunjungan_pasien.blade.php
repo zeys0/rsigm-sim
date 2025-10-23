@@ -322,7 +322,7 @@
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                       href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                       aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
+                      {{ $riwayatPasien->log_type }}
                     </a>
                   </li>
                   @php
@@ -335,7 +335,7 @@
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                       href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                       aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
+                      {{ $riwayatPasien->log_type }}
                     </a>
                   </li>
                   @php
@@ -348,7 +348,7 @@
                     id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                     href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                     aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                    {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
                   </a>
                 </li>
               @endif
