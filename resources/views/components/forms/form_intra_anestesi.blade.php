@@ -339,7 +339,7 @@
 
         <!-- Header -->
         <div class="modal-header card-success">
-          <h3 class="modal-title" id="IntraAnestesiModalLabel">Tambah CPPT</h3>
+          <h3 class="modal-title" id="IntraAnestesiModalLabel">Monitoring Intra Anestesi</h3>
           <button type="button" class="close" data-dismiss="modal" aria-label="Tutup" onclick="$('#IntraAnestesiModal').modal('hide');">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -347,7 +347,152 @@
 
         <!-- Body -->
         <div class="modal-body p-4">
-
+          <form id="form_intra_anestesi">
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Tanggal</label>
+                  <div class="col-md-8 col-12">
+                    <input type="text" id="td" name="td" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required="" data-parsley-errors-messages-disabled="">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Jam</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Jam" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">WIB</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <hr>
+              <div class="col-md-6 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Sistole</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Sistole" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">mmHG</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Diastole</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Diastole" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">mmHG</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nadi</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Nadi" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">/menit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nafas</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Nafas" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">SpO2</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="SpO2" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">/menit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Suhu</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Suhu" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">C</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">O2</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="O2" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">L/menit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">N2O</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="NO2" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">L/menit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Air</label>
+                  <div class="col-md-8 col-12">
+                    <div class="input-group">
+                      <input type="text" id="td" name="td" class="form-control" placeholder="Air" value="" required="" data-parsley-errors-messages-disabled="">
+                      <div class="input-group-append">
+                        <span class="input-group-text">L/menit</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <hr>
+              <div class="col-md-12 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-2 col-12 col-form-label" style="text-align: left;">Inhalasi</label>
+                  <div class="col-md-10 col-12">
+                    <input type="text" id="td" name="td" class="form-control input-full tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required="" data-parsley-errors-messages-disabled="">
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-12">
+                <div class="form-group form-inline">
+                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Obat dan Cairan</label>
+                  <div class="col-md-8 col-12">
+                    <input type="text" id="td" name="td" class="form-control input-full tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required="" data-parsley-errors-messages-disabled="">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
         </div>
 
         <!-- Footer -->

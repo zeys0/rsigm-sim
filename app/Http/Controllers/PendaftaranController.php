@@ -847,7 +847,9 @@ class PendaftaranController extends Controller
             }
         }
 
-        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
+        $dokterList = cache()->remember('all_dokter', now()->addHours(24), function() {
+            return Karyawan::where('tipe', '=', 'Dokter')->get();
+        });
         return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'pemeriksaanPenunjangUnitList', 'rujukanInternal', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat', 'dokterList'));
     }
 
