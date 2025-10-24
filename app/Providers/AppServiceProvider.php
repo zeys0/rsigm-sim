@@ -194,17 +194,6 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        // View::composer(
-        //     'components.admin.sidebar',
-        //     function ($view) use ($sidebarAuthRepository) {
-        //         foreach ($view->getData()['userMenuList'] as $users_menu_id) {
-        //             Log::channel('logDB')->info('Before Rendering Sidebar Sub Menu');
-        //             $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
-        //         }
-        //         $view->with('userSubMenuList', $dataUserMenuId);
-        //     }
-        // );
-
         View::composer(
             'components.forms.selects.obat',
             function ($view) use ($masterObatRepository) {
@@ -243,14 +232,19 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.pasien.form_pendaftaran',
             function ($view) {
-                $view->with('dataPasienJenis', PasienJenis::orderBy('nama_pasien_jenis')->get());
+                $listPasien = cache()->remember('all_pasien', now()->addHours(24), function() {
+                    return PasienJenis::orderBy('nama_pasien_jenis')->get();
+                });
+                $view->with('dataPasienJenis', $listPasien);
             }
         );
 
         View::composer(
             'pages.tindakan.form_tindakan_lab_dental_rujukan',
             function ($view) {
-                $listTindakan = MasterTarif::where('lab_cost', '>', 0)->get();
+                $listTindakan = cache()->remember('master_tarif_lab_cost', now()->addHours(24), function() {
+                    return MasterTarif::where('lab_cost', '>', 0)->get();
+                });
                 $view->with('listTindakan', $listTindakan);
             }
         );

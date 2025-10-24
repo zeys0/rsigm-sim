@@ -653,7 +653,9 @@ class PendaftaranController extends Controller
             ->whereIn('log_type', ['Spesialis', 'Poli Umum'])
             ->get();
 
-        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
+        $teknikRadiologiList = cache()->remember('teknik_radiologi_list', now()->addHours(24), function() {
+            return MasterTindakan::where('type', '=', 'Radiologi')->get();
+        });
         $form               = array();
         $riwayatPasienList  = array();
         $idDokterInterpretasi = null;
