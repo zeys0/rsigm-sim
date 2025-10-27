@@ -12,12 +12,6 @@ class Karyawan extends Model
     protected $connection   = 'mysql';
     protected $table        = 'users';
 
-    protected $appends = [
-        'nama_spesialis',
-        'nama_hak_akses',
-        'tunggakan_kunjungan'
-    ];
-
     protected $fillable = [
         'id',
         'username',
