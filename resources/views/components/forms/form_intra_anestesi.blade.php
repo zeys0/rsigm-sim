@@ -7,270 +7,18 @@
   }
 </style>
 
-@foreach($detail->logRekamMedisCppt as $cppt)
-  @php
-    $information = json_decode($cppt->information, true);
-  @endphp
-  <div class="col-12">
-    <div class="card" style="box-shadow: 1px 1px 3px 0px rgba(69, 65, 78, .5); border: solid 1px #eaebef;">
-      <div class="card-body">
-        <div class="d-flex justify-content-between">
-          <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
-          <div>
-            <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
-              <i class="fas fa-edit"></i>
-            </button>
-            <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteFormCppt(this);">
-              <i class="fas fa-trash-alt"></i>
-            </button>
-          </div>
-        </div>
-        @if($cppt->is_verified)
-          <div class="alert alert-info mt-2" role="alert">
-            <div class="row">
-              <div class="col-auto mr-auto">
-                <span>
-                  <strong>
-                    <i class="fas fa-check-circle text-info mr-2" style="font-size: 20px;"></i>Dokumen telah diverifikasi oleh {{ $cppt->verifiedBy->name }} pada {{ \Carbon\Carbon::parse($cppt->verified_at)->translatedFormat('d F Y, H:i:s') }}
-                  </strong>
-                </span>
-              </div>
-            </div>
-          </div>
-        @endif
-
-        @switch($cppt->tipe)
-          @case('CPPT DPJP')
-            <table style="width: 100%;">
-              <tr>
-                <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
-                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>{{ \Carbon\Carbon::parse($cppt->datetime)->translatedFormat('d F Y, H:i:s') }}</td>
-              </tr>
-              <tr>
-                <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
-                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>{{ ( $cppt->dokter != null ? $cppt->dokter->name : '~' ) }}</td>
-              </tr>
-            </table>
-            <div class="collapse" id="detailCollapse{{ $cppt->id }}">
-              <table style="width: 100%;">
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Subjective</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_subjective'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Objective</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_objective'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold; vertical-align: top;">Assessment/Diagnosa</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
-                  <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
-                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
-                    @endfor
-                  </td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Diagnosa Primer</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_diagnosa_primer'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Diagnosa Sekunder</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_diagnosa_sekunder'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold; vertical-align: top;">Planning</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
-                  <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
-                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
-                    @endfor
-                  </td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_intruksi_ppa'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $cppt->user->name }}</td>
-                </tr>
-              </table>
-              <hr>
-              <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
-                @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                    onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
-                    Verifikasi DPJP
-                  </button>
-                @endif
-              </div>
-            </div>
-            @break
-          @case('CPPT Perawat')
-            <table style="width: 100%;">
-              <tr>
-                <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
-                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>{{ \Carbon\Carbon::parse($cppt->datetime)->translatedFormat('d F Y, H:i:s') }}</td>
-              </tr>
-              <tr>
-                <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
-                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>{{ ( $cppt->dokter != null ? $cppt->dokter->name : '~' ) }}</td>
-              </tr>
-            </table>
-            <div class="collapse" id="detailCollapse{{ $cppt->id }}">
-              <table style="width: 100%;">
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Subjective</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_subjective'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Objective</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_objective'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Planning</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_planning'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_intruksi_ppa'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $cppt->user->name }}</td>
-                </tr>
-              </table>
-              <hr>
-              <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
-                @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                    onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
-                    Verifikasi DPJP
-                  </button>
-                @endif
-              </div>
-            </div>
-            @break
-          @case('CPPT ADIME Nutrisionis')
-            <table style="width: 100%;">
-              <tr>
-                <td style="width: 250px; font-weight: bold;">Tanggal dan Jam</td>
-                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>{{ \Carbon\Carbon::parse($cppt->datetime)->translatedFormat('d F Y, H:i:s') }}</td>
-              </tr>
-              <tr>
-                <td style="width: 250px; font-weight: bold;">Profesional Pemberi Asuhan</td>
-                <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                <td>{{ ( $cppt->dokter != null ? $cppt->dokter->name : '~' ) }}</td>
-              </tr>
-            </table>
-            <div class="collapse" id="detailCollapse{{ $cppt->id }}">
-              <table style="width: 100%;">
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Assessment</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_assessment'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Diagnosis</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_diagnosis'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Intervensi</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_intervensi'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Intruksi PPA Termasuk Pasca Tindakan</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $information['cppt_intruksi_ppa'] ?? '~' }}</td>
-                </tr>
-                <tr>
-                  <td style="width: 250px; font-weight: bold;">Ditulis oleh</td>
-                  <td style="width: 020px; text-align: center; font-weight: bold;">:</td>
-                  <td>{{ $cppt->user->name }}</td>
-                </tr>
-              </table>
-              <hr>
-              <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
-                @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
-                    onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
-                    Verifikasi DPJP
-                  </button>
-                @endif
-              </div>
-            </div>
-          @default
-          <!-- Default case if needed -->
-        @endswitch
-        <div class="d-flex justify-content-end">
-          <button class="btn btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#detailCollapse{{ $cppt->id }}" aria-expanded="false" aria-controls="detailCollapse{{ $cppt->id }}">
-          <span class="toggle-text">
-            Detail <i class="fas fa-arrow-down ml-2"></i>
-          </span>
-          <script>
-            document.addEventListener('DOMContentLoaded', function () {
-              document.querySelectorAll('[data-bs-toggle="collapse"]').forEach(function(btn) {
-                var target = document.querySelector(btn.getAttribute('data-bs-target'));
-                var icon = btn.querySelector('i');
-                btn.addEventListener('click', function() {
-                  setTimeout(function() {
-                    if (target.classList.contains('show')) {
-                      icon.classList.remove('fa-arrow-down');
-                      icon.classList.add('fa-arrow-up');
-                    } else {
-                      icon.classList.remove('fa-arrow-up');
-                      icon.classList.add('fa-arrow-down');
-                    }
-                  }, 350);
-                });
-              });
-            });
-          </script>
-        </button>
-        </div>
-      </div>
-    </div>
-  </div>
-@endforeach
-
 <!-- Button trigger modal -->
 <div class="col-12 mb-4">
   <div class="col-12">
-
-        <div class="chart-container">
-          <canvas id="multipleLineChart"></canvas>
-        </div>
+        @if($detail->logRekamMedisCppt->count() > 0)
+          <div class="chart-container">
+            <canvas id="multipleLineChart"></canvas>
+          </div>
+        @else
+          <div class="alert alert-info text-center" role="alert">
+            Belum ada data intra anestesi yang dapat ditampilkan.
+          </div>
+        @endif
         <hr>
         <table class="table table-bordered table-striped">
           <thead class="text-center">
@@ -290,37 +38,57 @@
             </th>
           </thead>
           <tbody id="">
-            @for ($i = 0; $i < 10; $i++)
+            @php
+              $labels = [];
+              $sistoleData = [];
+              $diastoleData = [];
+              $nadiData = [];
+              $nafasData = [];
+              $spo2Data = [];
+              $suhuData = [];
+              $o2Data = [];
+              $n2oData = [];
+              $airData = [];
+            @endphp
+
+            @foreach($detail->logRekamMedisCppt as $cppt)
               @php
-                $time = \Carbon\Carbon::parse('10:00')->addMinutes(15 * $i)->format('H:i');
-                $sistole = 110 + ($i % 6) * 2;
-                $diastole = 70 + ($i % 5) * 2;
-                $nadi = 72 + ($i % 7) * 2;
-                $nafas = 16 + ($i % 4);
-                $spo2 = 97 + ($i % 3);
-                $o2 = ($i % 2) ? '1 L' : '-';
-                $n2o = '-';
-                $air = ($i % 3) == 0 ? '50 ml' : '-';
-                $inhalasi = ($i % 4) == 0 ? 'Yes' : '-';
-                $obat = ($i % 2) == 0 ? 'Fentanil 50mcg' : 'Propofol 20mg';
+                $information = json_decode($cppt->information, true);
+                if (is_array($information) && !empty($information['jam_intra_anestesi'])) {
+                  $rawTime = $information['jam_intra_anestesi'];
+                  try {
+                    $labels[] = \Carbon\Carbon::parse($rawTime)->format('H:i');
+                  } catch (\Exception $e) {
+                    $labels[] = $rawTime;
+                  }
+                  $sistoleData[] = isset($information['sistole']) ? (float)$information['sistole'] : null;
+                  $diastoleData[] = isset($information['diastole']) ? (float)$information['diastole'] : null;
+                  $nadiData[] = isset($information['nadi']) ? (float)$information['nadi'] : null;
+                  $nafasData[] = isset($information['nafas']) ? (float)$information['nafas'] : null;
+                  $spo2Data[] = isset($information['spo2']) ? (float)$information['spo2'] : null;
+                  $suhuData[] = isset($information['suhu']) ? (float)$information['suhu'] : null;
+                  $o2Data[] = isset($information['o2']) ? (float)$information['o2'] : null;
+                  $n2oData[] = isset($information['no2']) ? (float)$information['no2'] : null;
+                  $airData[] = isset($information['air']) ? (float)$information['air'] : null;
+                }
               @endphp
               <tr>
-                <td class="text-center">{{ $time }}</td>
-                <td class="text-center">{{ $sistole }}</td>
-                <td class="text-center">{{ $diastole }}</td>
-                <td class="text-center">{{ $nadi }}</td>
-                <td class="text-center">{{ $nafas }}</td>
-                <td class="text-center">{{ $spo2 }}</td>
-                <td class="text-center">{{ $o2 }}</td>
-                <td class="text-center">{{ $n2o }}</td>
-                <td class="text-center">{{ $air }}</td>
-                <td class="text-center">{{ $inhalasi }}</td>
-                <td class="text-left">{{ $obat }}</td>
+                <td class="text-center">{{ $rawTime }}</td>
+                <td class="text-center">{{ isset($information['sistole']) ? (float)$information['sistole'] : '' }}</td>
+                <td class="text-center">{{ isset($information['diastole']) ? (float)$information['diastole'] : '' }}</td>
+                <td class="text-center">{{ isset($information['nadi']) ? (float)$information['nadi'] : '' }}</td>
+                <td class="text-center">{{ isset($information['nafas']) ? (float)$information['nafas'] : '' }}</td>
+                <td class="text-center">{{ isset($information['spo2']) ? (float)$information['spo2'] : '' }}</td>
+                <td class="text-center">{{ isset($information['o2']) ? (float)$information['o2'] : '' }}</td>
+                <td class="text-center">{{ isset($information['no2']) ? (float)$information['no2'] : '' }}</td>
+                <td class="text-center">{{ isset($information['air']) ? (float)$information['air'] : '' }}</td>
+                <td class="text-center"></td>
+                <td class="text-left"></td>
                 <td class="text-center">
                   <button class="btn btn-xs btn-primary" title="Edit"><i class="fas fa-edit"></i></button>
                 </td>
               </tr>
-            @endfor
+            @endforeach
           </tbody>
         </table>
 
@@ -347,13 +115,19 @@
 
         <!-- Body -->
         <div class="modal-body p-4">
-          <form id="form_intra_anestesi">
+          <form id="form_intra_anestesi" method="POST" action="/logRekamMedisCppt">
+            @csrf
+            <input type="text" name="cppt_id" value="">
+            <input type="text" name="log_rekam_medis_id" value="{{ $detail->id ?? '' }}">
+            <input type="text" name="log_pendaftaran_id" value="{{ $detail->log_pendaftaran_id ?? '' }}">
+            <input type="text" name="dokter_id" value="">
+            <input type="text" name="tipe" value="Intra Anestesi">
             <div class="row">
               <div class="col-md-6 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Tanggal</label>
                   <div class="col-md-8 col-12">
-                    <input type="text" id="td" name="td" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required="" data-parsley-errors-messages-disabled="">
+                    <input type="text" name="tanggal_intra_anestesi" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled="">
                   </div>
                 </div>
               </div>
@@ -362,7 +136,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Jam</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Jam" value="" required="" data-parsley-errors-messages-disabled="">
+                        <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">WIB</span>
                       </div>
@@ -370,13 +144,15 @@
                   </div>
                 </div>
               </div>
-              <hr>
+              <div class="col-12">
+                <hr>
+              </div>
               <div class="col-md-6 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Sistole</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Sistole" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>
@@ -387,7 +163,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Diastole</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Diastole" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>
@@ -398,7 +174,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nadi</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Nadi" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="nadi" class="form-control" placeholder="Nadi" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">/menit</span>
                       </div>
@@ -409,7 +185,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nafas</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Nafas" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="nafas" class="form-control" placeholder="Nafas" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">%</span>
                       </div>
@@ -420,7 +196,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">SpO2</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="SpO2" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="spo2" class="form-control" placeholder="SpO2" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">/menit</span>
                       </div>
@@ -433,7 +209,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Suhu</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Suhu" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="suhu" class="form-control" placeholder="Suhu" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">C</span>
                       </div>
@@ -444,7 +220,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">O2</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="O2" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="o2" class="form-control" placeholder="O2" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -455,7 +231,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">N2O</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="NO2" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="no2" class="form-control" placeholder="NO2" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -466,7 +242,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Air</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" id="td" name="td" class="form-control" placeholder="Air" value="" required="" data-parsley-errors-messages-disabled="">
+                      <input type="text" name="air" class="form-control" placeholder="Air" value="" required data-parsley-errors-messages-disabled="">
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -474,20 +250,62 @@
                   </div>
                 </div>
               </div>
-              <hr>
+              <div class="col-12">
+                <hr>
+              </div>
               <div class="col-md-12 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-2 col-12 col-form-label" style="text-align: left;">Inhalasi</label>
-                  <div class="col-md-10 col-12">
-                    <input type="text" id="td" name="td" class="form-control input-full tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required="" data-parsley-errors-messages-disabled="">
+                  <div class="col-md-10 col-12" id="">
+                    <div class="input-group layanan" style="display: flex;">
+                      <div class="input-group-prepend">
+                        <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="">
+                          <i class="fas fa-plus"></i>
+                        </button>
+                      </div>
+                      <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
+                        <input type="text" name="inhalasi[]" class="form-control input-full" style="width: 100%;" placeholder="Inhalasi" onchange=""/>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
               <div class="col-md-12 col-12">
                 <div class="form-group form-inline">
-                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Obat dan Cairan</label>
-                  <div class="col-md-8 col-12">
-                    <input type="text" id="td" name="td" class="form-control input-full tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required="" data-parsley-errors-messages-disabled="">
+                  <label class="col-md-2 col-12 col-form-label" style="text-align: left;">Obat dan Cairan</label>
+                  <div class="col-md-10 col-12 table-responsive" id="">
+                    <table class="table" style="width: 100%;">
+                      <thead>
+                        <th style="width: 30%;">Obat</th>
+                        <th style="width: 30%;">Dosis</th>
+                        <th style="width: 40%;">Teknik Injeksi</th>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <input type="text" class="form-control input-full" name="obat[]" placeholder="Obat">
+                          </td>
+                          <td>
+                            <input type="text" class="form-control input-full" name="dosis[]" placeholder="Dosis">
+                          </td>
+                          <td>
+                            <div class="input-group layanan" style="display: flex;">
+                              <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
+                                <select id="" name="teknik_injeksi[]" class="form-control input-full select2 sebagai" style="width: 100%;display:block;" required>
+                                  <option value="Intravena">Intravena</option>
+                                  <option value="Intramuskular">Intramuskular</option>
+                                </select>
+                              </div>
+                              <div class="input-group-prepend">
+                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="">
+                                  <i class="fas fa-plus"></i>
+                                </button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>
@@ -498,7 +316,7 @@
         <!-- Footer -->
         <div class="modal-footer px-4">
           <button type="button" class="btn btn-warning" data-dismiss="modal" onclick="$('#IntraAnestesiModal').modal('hide');">Batal</button>
-          <button type="button" id="btn-simpan-intra-anestesi" form="formCppt" class="btn btn-secondary" data-form="form_cppt_dpjp">Simpan Intra Anestesi</button>
+          <button type="button" id="btn-simpan-intra-anestesi" form="formCppt" class="btn btn-secondary" data-form="form_intra_anestesi">Simpan Intra Anestesi</button>
         </div>
       </div>
     </div>
@@ -512,14 +330,24 @@
 	<script src="{{ asset('/atlantis/js/plugin/chart.js/chart.min.js') }}"></script>
 
   <script>
-    var multipleLineChart = document.getElementById('multipleLineChart').getContext('2d');
+    const chartCanvas = document.getElementById('multipleLineChart');
+    const chartLabels = @json($labels);
+    const chartSistoleData = @json($sistoleData);
+    const chartDiastoleData = @json($diastoleData);
+    const chartNadiData = @json($nadiData);
+    const chartNafasData = @json($nafasData);
+    const chartSpo2Data = @json($spo2Data);
+    const chartSuhuData = @json($suhuData);
 
-    var myMultipleLineChart = new Chart(multipleLineChart, {
-			type: 'line',
-			data: {
-				labels: ["10:00", "10:15", "10:30", "10:45", "11:00", "11:15", "11:30", "11:45", "12:00", "12:15", "12:30", "12:45"],
-				datasets:
-        [
+    if (chartCanvas && chartLabels.length) {
+      const multipleLineChart = chartCanvas.getContext('2d');
+
+      new Chart(multipleLineChart, {
+  			type: 'line',
+  			data: {
+          labels: chartLabels,
+  				datasets:
+          [
           {
             label: "Sistole",
             borderColor: "#ff1f1f", // merah terang
@@ -532,7 +360,7 @@
             backgroundColor: "transparent",
             fill: true,
             borderWidth: 3,
-            data: [110, 115, 120, 122, 125, 130, 128, 126, 124, 120, 118, 116]
+            data: chartSistoleData
           },
           {
             label: "Diastole",
@@ -546,7 +374,7 @@
             backgroundColor: "transparent",
             fill: true,
             borderWidth: 3,
-            data: [70, 72, 75, 77, 80, 82, 80, 78, 76, 74, 72, 70]
+            data: chartDiastoleData
           },
           {
             label: "Nadi",
@@ -560,7 +388,7 @@
             backgroundColor: "transparent",
             fill: true,
             borderWidth: 3,
-            data: [72, 74, 76, 80, 83, 85, 84, 82, 80, 78, 76, 74]
+            data: chartNadiData
           },
           {
             label: "Nafas",
@@ -574,7 +402,7 @@
             backgroundColor: "transparent",
             fill: true,
             borderWidth: 3,
-            data: [16, 17, 18, 19, 20, 19, 18, 18, 17, 17, 18, 17]
+            data: chartNafasData
           },
           {
             label: "SpO₂",
@@ -588,7 +416,7 @@
             backgroundColor: "transparent",
             fill: true,
             borderWidth: 3,
-            data: [97, 98, 98, 97, 99, 98, 98, 97, 99, 98, 97, 98]
+            data: chartSpo2Data
           },
           {
             label: "Suhu",
@@ -602,34 +430,35 @@
             backgroundColor: "transparent",
             fill: true,
             borderWidth: 3,
-            data: [36.5, 36.6, 36.7, 36.8, 36.9, 37.0, 36.8, 36.7, 36.6, 36.5, 36.7, 36.6]
+            data: chartSuhuData
           }
         ]
-			},
-			options : {
-				responsive: true,
-				maintainAspectRatio: false,
-				legend: {
-					position: 'top',
-				},
-				tooltips: {
-					bodySpacing: 4,
-					mode:"nearest",
-					intersect: 0,
-					position:"nearest",
-					xPadding:10,
-					yPadding:10,
-					caretPadding:10
+  			},
+  			options : {
+  				responsive: true,
+  				maintainAspectRatio: false,
+  				legend: {
+  					position: 'top',
+  				},
+  				tooltips: {
+  					bodySpacing: 4,
+  					mode:"nearest",
+  					intersect: 0,
+  					position:"nearest",
+  					xPadding:10,
+  					yPadding:10,
+  					caretPadding:10
 				},
 				layout:{
 					padding:{left:15,right:15,top:15,bottom:15}
 				}
 			}
 		});
+    }
 
-    $('#btn-simpan-cppt').on('click', function () {
+    $('#btn-simpan-intra-anestesi').on('click', function () {
       swal({
-        title: "Simpan data CPPT?",
+        title: "Simpan data Intra Anestesi?",
         type: "info",
         icon: "info",
         showCancelButton: true,
@@ -641,7 +470,7 @@
             className: 'btn btn-warning'
           },
           confirm: {
-            text: 'Simpan CPPT',
+            text: 'Simpan Intra Anestesi',
             className: 'btn btn-success'
           }
         }
