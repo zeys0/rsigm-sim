@@ -198,7 +198,7 @@ class PendaftaranService
 
         // Jika pendaftaran online, maka tidak memakai auth, jadi userId adalah pasien_id
         $userId     = (Auth::check() ? Auth::user()->id : $request->pasien_id);
-        $request->pasienType = ($request->pasienType == 'pasien_luar') ? $request->pasienType : 'pasien';
+        $request->pasien_type = ($request->pasien_type == 'pasien_luar') ? $request->pasien_type : 'pasien';
 
         if ($request->instalasi_pasien_luar == 'false') {
             if ($request->unit_id) {
@@ -253,7 +253,7 @@ class PendaftaranService
                         PendaftaranService::UNIT_ID_ORALSCREENING,
                         $pasienId,
                         '',
-                        'Oral Screening',
+                        'Asesmen Awal Gigi dan Mulut',
                         'log_oral_screening',
                         $oralScreeaningGetLastId->id,
                         ''

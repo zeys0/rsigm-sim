@@ -2092,6 +2092,20 @@
       ]
     ]
   },
+  "Monitor Intra Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Grafik Monitoring Anestesi"
+        },
+        {
+          "type": "form_intra_anestesi"
+        }
+      ]
+    ]
+  },
   "7. Laporan Tindakan Anestesi": {
     "type": "normal",
     "content": [

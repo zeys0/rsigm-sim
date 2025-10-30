@@ -173,7 +173,11 @@ class KaryawanController extends Controller
 
     public function data(Request $request)
     {
-        $data = Karyawan::where('users_groups_id', '<>', 2)->with('hakAkses')->get();
+        $data = Karyawan::where('users_groups_id', '<>', 2)
+            ->with('hakAkses')
+            ->get()
+            ->each
+            ->append('nama_spesialis', 'nama_hak_akses');
         return Datatables::of($data)
             ->addColumn(
                 'action',

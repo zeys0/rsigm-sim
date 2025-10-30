@@ -3,7 +3,7 @@
 
 namespace App\Repositories;
 
-use DB;
+use Illuminate\Support\Facades\DB;
 use App\Karyawan;
 use Illuminate\Http\Request;
 
@@ -32,7 +32,9 @@ class MahasiswaRepository
 
     public function getAllMahasiswa()
     {
-        return Karyawan::where('tipe', '=', 'Mahasiswa')->get();
+        return cache()->remember('all_mahasiswa', now()->addHours(24), function() {
+            return Karyawan::where('tipe', '=', 'Mahasiswa')->get();
+        });
     }
 
     public function getAllMahasiswaAsOptions()

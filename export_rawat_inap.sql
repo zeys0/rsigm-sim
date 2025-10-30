@@ -79,3 +79,8 @@ INSERT INTO master_unit
 	( departemen_id, tarif_jenis_id, unit, deskripsi, log_type, log_table, created_at, updated_at, deleted_at, sort_master_unit, rujukan, master_form)
 VALUES
 	(2, 1, 'IBS', 'Instalasi Bedah Sentral', 'Instalasi Bedah Sentral', 'log_rekam_medis', '2025-10-07 00:00:00', '2025-10-07 00:00:00', NULL, 0, 'Aktif', 'instalasi-bedah-sentral');
+
+
+-- Optimasi Tabel
+-- log_tindakan = penambahan index untuk optimasi load query
+-- log_billing_bayar = penambahan index untuk optimasi load query
