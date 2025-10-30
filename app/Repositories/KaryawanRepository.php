@@ -3,7 +3,7 @@
 
 namespace App\Repositories;
 
-use DB;
+use Illuminate\Support\Facades\DB;
 use App\Karyawan;
 use App\Users;
 use Illuminate\Http\Request;
@@ -29,12 +29,14 @@ class KaryawanRepository
                         ->limit($limit)
                         ->get();
         }
-        
+
     }
 
     public function getAllDokter()
     {
-        return Karyawan::where('tipe', '=', 'Dokter')->get();
+        return cache()->remember('all_dokter', now()->addHours(24), function() {
+            return Karyawan::where('tipe', '=', 'Dokter')->get();
+        });
     }
 
     public function getAllDokterAsOptions()
@@ -50,7 +52,9 @@ class KaryawanRepository
 
     public function getAllPerawat()
     {
-        return Karyawan::where('tipe', '=', 'Perawat')->get();
+        return cache()->remember('all_perawat', now()->addHours(24), function() {
+            return Karyawan::where('tipe', '=', 'Perawat')->get();
+        });
     }
 
     public function getPerawatbyName(string $query, int $limit, int $offset = 0)
@@ -76,14 +80,17 @@ class KaryawanRepository
 
     /**
      * Get semua tenaga medis
-     * 
+     *
      * @param none
-     * 
+     *
      * @return mixed
      */
     public function getTenagaMedis()
     {
-        return Users::where('deleted_at', '=', null)
-            ->where('tipe', '!=', 'Karyawan')->where('tipe', '<>', 'Mahasiswa')->get();
+        return cache()->remember('all_tenaga_medis', now()->addHours(24), function() {
+            return Users::where('deleted_at', '=', null)
+                ->where('tipe', '!=', 'Karyawan')
+                ->where('tipe', '<>', 'Mahasiswa')->get();
+        });
     }
 }
