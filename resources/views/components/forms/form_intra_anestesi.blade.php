@@ -82,10 +82,32 @@
                 <td class="text-center">{{ isset($information['o2']) ? (float)$information['o2'] : '' }}</td>
                 <td class="text-center">{{ isset($information['no2']) ? (float)$information['no2'] : '' }}</td>
                 <td class="text-center">{{ isset($information['air']) ? (float)$information['air'] : '' }}</td>
-                <td class="text-center"></td>
-                <td class="text-left"></td>
                 <td class="text-center">
-                  <button class="btn btn-xs btn-primary" title="Edit"><i class="fas fa-edit"></i></button>
+                  @if(isset($information['inhalasi']) && is_array($information['inhalasi']))
+                    <ul style="padding-left: 15px; text-align: left;">
+                      @foreach($information['inhalasi'] as $inhalasi)
+                        <li>{{ $inhalasi }}</li>
+                      @endforeach
+                    </ul>
+                  @endif
+                </td>
+                <td class="text-left">
+                  @if(isset($information['obat']) && is_array($information['obat']) && isset($information['dosis']) && is_array($information['dosis']) && isset($information['teknik_injeksi']) && is_array($information['teknik_injeksi']))
+                    <ul style="padding-left: 15px; text-align: left;">
+                      @for($i = 0; $i < count($information['obat']); $i++)
+                        <li>
+                          {{ $information['obat'][$i] ?? '' }} -
+                          {{ $information['dosis'][$i] ?? '' }} -
+                          {{ $information['teknik_injeksi'][$i] ?? '' }}
+                        </li>
+                      @endfor
+                    </ul>
+                  @endif
+                </td>
+                <td class="text-center">
+                  <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteIntraAnestesi(this);">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
                 </td>
               </tr>
             @endforeach
@@ -94,7 +116,7 @@
 
   </div>
   <hr>
-  <button type="button" class="btn btn-primary btn-border" onclick="$('#IntraAnestesiModal').modal('show');">
+  <button type="button" class="btn btn-primary btn-border" onclick="resetFormIntraAnestesi(); $('#IntraAnestesiModal').modal('show');">
     Tambah Intra Anestesi
   </button>
 </div>
@@ -115,19 +137,19 @@
 
         <!-- Body -->
         <div class="modal-body p-4">
-          <form id="form_intra_anestesi" method="POST" action="/logRekamMedisCppt">
+          <form id="form_intra_anestesi" method="POST" data-parsley-validate action="/logRekamMedisCppt">
             @csrf
-            <input type="text" name="cppt_id" value="">
-            <input type="text" name="log_rekam_medis_id" value="{{ $detail->id ?? '' }}">
-            <input type="text" name="log_pendaftaran_id" value="{{ $detail->log_pendaftaran_id ?? '' }}">
-            <input type="text" name="dokter_id" value="">
-            <input type="text" name="tipe" value="Intra Anestesi">
+            <input type="hidden" name="cppt_id" value="">
+            <input type="hidden" name="log_rekam_medis_id" value="{{ $detail->id ?? '' }}">
+            <input type="hidden" name="log_pendaftaran_id" value="{{ $detail->log_pendaftaran_id ?? '' }}">
+            <input type="hidden" name="dokter_id" value="">
+            <input type="hidden" name="tipe" value="Intra Anestesi">
             <div class="row">
               <div class="col-md-6 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Tanggal</label>
                   <div class="col-md-8 col-12">
-                    <input type="text" name="tanggal_intra_anestesi" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled="">
+                    <input type="text" name="tanggal_intra_anestesi" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
               </div>
@@ -136,7 +158,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Jam</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                        <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled="">
+                        <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">WIB</span>
                       </div>
@@ -152,7 +174,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Sistole</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>
@@ -163,7 +185,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Diastole</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>
@@ -174,7 +196,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nadi</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="nadi" class="form-control" placeholder="Nadi" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="nadi" class="form-control" placeholder="Nadi" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">/menit</span>
                       </div>
@@ -185,7 +207,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nafas</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="nafas" class="form-control" placeholder="Nafas" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="nafas" class="form-control" placeholder="Nafas" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">%</span>
                       </div>
@@ -196,7 +218,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">SpO2</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="spo2" class="form-control" placeholder="SpO2" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="spo2" class="form-control" placeholder="SpO2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">/menit</span>
                       </div>
@@ -209,7 +231,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Suhu</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="suhu" class="form-control" placeholder="Suhu" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="suhu" class="form-control" placeholder="Suhu" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">C</span>
                       </div>
@@ -220,7 +242,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">O2</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="o2" class="form-control" placeholder="O2" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="o2" class="form-control" placeholder="O2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -231,7 +253,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">N2O</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="no2" class="form-control" placeholder="NO2" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="no2" class="form-control" placeholder="NO2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -242,7 +264,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Air</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="air" class="form-control" placeholder="Air" value="" required data-parsley-errors-messages-disabled="">
+                      <input type="text" name="air" class="form-control" placeholder="Air" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -256,10 +278,10 @@
               <div class="col-md-12 col-12">
                 <div class="form-group form-inline">
                   <label class="col-md-2 col-12 col-form-label" style="text-align: left;">Inhalasi</label>
-                  <div class="col-md-10 col-12" id="">
-                    <div class="input-group layanan" style="display: flex;">
+                  <div class="col-md-10 col-12" id="inhalasi_container" name="inhalasi_container">
+                    <div class="input-group mb-2" style="display: flex;">
                       <div class="input-group-prepend">
-                        <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="">
+                        <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addInhalasi();">
                           <i class="fas fa-plus"></i>
                         </button>
                       </div>
@@ -274,7 +296,7 @@
                 <div class="form-group form-inline">
                   <label class="col-md-2 col-12 col-form-label" style="text-align: left;">Obat dan Cairan</label>
                   <div class="col-md-10 col-12 table-responsive" id="">
-                    <table class="table" style="width: 100%;">
+                    <table class="table" style="width: 100%;" id="table_teknik_injeksi">
                       <thead>
                         <th style="width: 30%;">Obat</th>
                         <th style="width: 30%;">Dosis</th>
@@ -297,7 +319,7 @@
                                 </select>
                               </div>
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="">
+                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -338,6 +360,40 @@
     const chartNafasData = @json($nafasData);
     const chartSpo2Data = @json($spo2Data);
     const chartSuhuData = @json($suhuData);
+
+    const elementInhalasi = `<div class="input-group mb-2" style="display: flex;">
+                              <div class="input-group-prepend">
+                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addInhalasi();">
+                                  <i class="fas fa-plus"></i>
+                                </button>
+                              </div>
+                              <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
+                                <input type="text" name="inhalasi[]" class="form-control input-full" style="width: 100%;" placeholder="Inhalasi" onchange=""/>
+                              </div>
+                            </div>`;
+    var rowTableObatCairan = `<tr>
+                                <td>
+                                  <input type="text" class="form-control input-full" name="obat[]" placeholder="Obat">
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control input-full" name="dosis[]" placeholder="Dosis">
+                                </td>
+                                <td>
+                                  <div class="input-group layanan" style="display: flex;">
+                                    <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
+                                      <select id="" name="teknik_injeksi[]" class="form-control input-full select2 sebagai" style="width: 100%;display:block;" required>
+                                        <option value="Intravena">Intravena</option>
+                                        <option value="Intramuskular">Intramuskular</option>
+                                      </select>
+                                    </div>
+                                    <div class="input-group-prepend">
+                                      <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                        <i class="fas fa-plus"></i>
+                                      </button>
+                                    </div>
+                                  </div>
+                                </td>
+                              </tr>`;
 
     if (chartCanvas && chartLabels.length) {
       const multipleLineChart = chartCanvas.getContext('2d');
@@ -457,26 +513,27 @@
     }
 
     $('#btn-simpan-intra-anestesi').on('click', function () {
-      swal({
-        title: "Simpan data Intra Anestesi?",
-        type: "info",
-        icon: "info",
-        showCancelButton: true,
-        showLoaderOnConfirm: true,
-        buttons: {
-          cancel: {
-            visible: true,
-            text: 'Tidak',
-            className: 'btn btn-warning'
-          },
-          confirm: {
-            text: 'Simpan Intra Anestesi',
-            className: 'btn btn-success'
+      const formName = $(this).data('form');
+      if ($('#' + formName).parsley().validate()==true){
+        swal({
+          title: "Simpan data Intra Anestesi?",
+          type: "info",
+          icon: "info",
+          showCancelButton: true,
+          showLoaderOnConfirm: true,
+          buttons: {
+            cancel: {
+              visible: true,
+              text: 'Tidak',
+              className: 'btn btn-warning'
+            },
+            confirm: {
+              text: 'Simpan Intra Anestesi',
+              className: 'btn btn-success'
+            }
           }
-        }
-      }).then((Confirm) => {
-        if (Confirm) {
-          const formName = $(this).data('form');
+        }).then((Confirm) => {
+          if (Confirm) {
             $('#overlay').show();
             $('#' + formName).ajaxForm({
               success: function (response) {
@@ -485,8 +542,9 @@
                     title: response.message,
                     type: 'success',
                     icon: 'success'
+                  }).then(function () {
+                    location.reload();
                   });
-                  $('#' + formName)[0].reset();
                 } else {
                   swal({
                     title: response.message,
@@ -506,141 +564,28 @@
               }
             }).submit();
           } else {
-          $('#overlay').hide();
-          swal.close();
-        }
-      });
+            $('#overlay').hide();
+            swal.close();
+          }
+        });
+      }
     });
 
-    function showFormCppt(thisForm) {
-      $('#overlay').show();
-      $.ajax({
-        method: 'GET',
-        url: '{{ url("logRekamMedisCppt") }}/' + $(thisForm).data('cppt_id'),
-        async: true,
-        dataType: 'json',
-        success: function (response) {
-          $('#overlay').hide();
-          if (response.status == true) {
-            switch (response.data.tipe) {
-              case 'CPPT DPJP':
-                $('#form_cppt_dpjp input[name="cppt_id"]').val(response.data.id);
-                $('#form_cppt_dpjp input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
-                $('#form_cppt_dpjp input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
-                $('#form_cppt_dpjp input[name="dokter_id"]').val(response.data.dokter_id);
-                $('#form_cppt_dpjp input[name="tipe"]').val(response.data.tipe);
-                $('#form_cppt_dpjp textarea[name="cppt_subjective"]').val(response.data.info.cppt_subjective);
-                $('#form_cppt_dpjp textarea[name="cppt_objective"]').val(response.data.info.cppt_objective);
-                $('#form_cppt_dpjp input[name="cppt_diagnosa_primer"]').val(response.data.info.cppt_diagnosa_primer);
-                $('#form_cppt_dpjp input[name="cppt_diagnosa_sekunder"]').val(response.data.info.cppt_diagnosa_sekunder);
-                $('#form_cppt_dpjp textarea[name="cppt_anjuran"]').val(response.data.info.cppt_anjuran);
-                $('#form_cppt_dpjp textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
+    function addInhalasi() {
+      $('#form_intra_anestesi').find('div[name="inhalasi_container"]').append(elementInhalasi);
+    }
 
-                // looping ICD9
-                $('#cppt_table_planning').html('');
-                for (let index = 0; index < response.data.log_icd9.length; index++) {
-                  let background = $('#cppt_table_planning').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
-                  let element = `<tr id="${response.data.log_icd9[index].id}" style='background: ${background}'>
-                      <td>
-                        <input type='hidden' name='icd9id[]' value='${response.data.log_icd9[index].icd9_id}'>
-                        <input type='hidden' name='icd9kode[]' value='${response.data.log_icd9[index].kode_icd9}'>
-                        ${response.data.log_icd9[index].kode_icd9}
-                      </td>
-                      <td>
-                        <input type='hidden' name='icd9nama[]' value='${response.data.log_icd9[index].nama_icd9}'>
-                        ${response.data.log_icd9[index].nama_icd9}
-                      </td>
-                      <td width="20px" style="vertical-align: middle !important; text-align: center;">
-                        <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)">
-                          <i class="fas fa-trash"></i>
-                        </button>
-                      </td>
-                    </tr>`
-                  $('#cppt_table_planning').append(element);
-                }
+    function addRowTeknikInjeksi() {
+      $('#table_teknik_injeksi tbody').append(rowTableObatCairan);
+    }
 
-                // looping ICD10
-                $('#cppt_table_assessment').html('');
-                for (let index = 0; index < response.data.log_icd10.length; index++) {
-                  let background = $('#cppt_table_assessment').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
-                  let element = `<tr id="${response.data.log_icd10[index].id}" style='background: ${background}'>
-                      <td>
-                        <input type='hidden' name='icd10id[]' value='${response.data.log_icd10[index].icd10_id}'>
-                        <input type='hidden' name='icd10kode[]' value='${response.data.log_icd10[index].kode_icd10}'>
-                        ${response.data.log_icd10[index].kode_icd10}
-                      </td>
-                      <td>
-                        <input type='hidden' name='icd10nama[]' value='${response.data.log_icd10[index].nama_icd10}'>
-                        ${response.data.log_icd10[index].nama_icd10}
-                      </td>
-                      <td width="20px" style="vertical-align: middle !important; text-align: center;">
-                        <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)">
-                          <i class="fas fa-trash"></i>
-                        </button>
-                      </td>
-                    </tr>`
-                  $('#cppt_table_assessment').append(element);
-                }
-                $('#cppt-dpjp-tab').trigger('click');
-                $('#cpptModal').modal('show');
-                break;
+    function resetFormIntraAnestesi() {
+      $('#form_intra_anestesi')[0].reset();
+      $('#form_intra_anestesi').find('div[name="inhalasi_container"]').html(elementInhalasi);
+      $('#table_teknik_injeksi tbody').html(rowTableObatCairan);
+    }
 
-              case 'CPPT Perawat':
-                $('#form_cppt_perawat input[name="cppt_id"]').val(response.data.id);
-                $('#form_cppt_perawat input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
-                $('#form_cppt_perawat input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
-                $('#form_cppt_perawat input[name="dokter_id"]').val(response.data.dokter_id);
-                $('#form_cppt_perawat input[name="tipe"]').val(response.data.tipe);
-                $('#form_cppt_perawat textarea[name="cppt_subjective"]').val(response.data.info.cppt_subjective);
-                $('#form_cppt_perawat textarea[name="cppt_objective"]').val(response.data.info.cppt_objective);
-                $('#form_cppt_perawat input[name="cppt_diagnosa"]').val(response.data.info.cppt_diagnosa);
-                $('#form_cppt_perawat input[name="cppt_planning"]').val(response.data.info.cppt_planning);
-                $('#form_cppt_perawat textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
-
-                $('#cppt-perawat-tab').trigger('click');
-                $('#cpptModal').modal('show');
-                break;
-
-              case 'CPPT ADIME Nutrisionis':
-                $('#form_cppt_nutrisionis input[name="cppt_id"]').val(response.data.id);
-                $('#form_cppt_nutrisionis input[name="log_rekam_medis_id"]').val(response.data.log_rekam_medis_id);
-                $('#form_cppt_nutrisionis input[name="log_pendaftaran_id"]').val(response.data.log_pendaftaran_id);
-                $('#form_cppt_nutrisionis input[name="dokter_id"]').val(response.data.dokter_id);
-                $('#form_cppt_nutrisionis input[name="tipe"]').val(response.data.tipe);
-                $('#form_cppt_nutrisionis input[name="cppt_assessment"]').val(response.data.info.cppt_assessment);
-                $('#form_cppt_nutrisionis input[name="cppt_diagnosis"]').val(response.data.info.cppt_diagnosis);
-                $('#form_cppt_nutrisionis input[name="cppt_intervensi"]').val(response.data.info.cppt_intervensi);
-                $('#form_cppt_nutrisionis input[name="cppt_monitoring_evaluasi"]').val(response.data.info.cppt_monitoring_evaluasi);
-                $('#form_cppt_nutrisionis textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
-
-                $('#cppt-nutrisionis-tab').trigger('click');
-                $('#cpptModal').modal('show');
-                break;
-
-              default:
-                break;
-            }
-          } else {
-            swal({
-              title: response.message,
-              text: response.error,
-              type: 'error',
-              icon: 'error'
-            });
-          }
-        },
-        error: function () {
-          swal({
-            title: response.message,
-            type: 'error',
-            icon: 'error'
-          });
-          $('#overlay').hide();
-        }
-      });
-    };
-
-    function deleteFormCppt(thisForm) {
+    function deleteIntraAnestesi(thisForm) {
       swal({
         title: 'Hapus data',
         text: "Apakah anda yakin akan menghapus data ini ?",
@@ -654,7 +599,7 @@
             className: 'btn btn-warning'
           },
           confirm: {
-            text: 'Hapus CPPT',
+            text: 'Hapus Intra Anestesi',
             className: 'btn btn-danger'
           }
         }
