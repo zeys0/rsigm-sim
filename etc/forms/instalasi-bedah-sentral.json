@@ -10,22 +10,22 @@
         {
           "type": "inputs.date",
           "label": "Tanggal Asesmen",
-          "name": "tanggal_asesmen"
+          "name": "apb_tanggal_asesmen"
         },
         {
           "type": "time",
           "label": "Jam asesmen",
-          "name": "jam_asesmen"
+          "name": "apb_jam_asesmen"
         },
         {
           "type": "textarea",
           "label": "Data Subjektif",
-          "name": "data_subjektif"
+          "name": "apb_data_subjektif"
         },
         {
           "type": "textarea",
           "label": "Data Objektif",
-          "name": "data_objektif"
+          "name": "apb_data_objektif"
         },
         {
           "type": "column_title",
@@ -34,6 +34,7 @@
         {
           "label": "",
           "type": "checkbox",
+          "formClass": "col-12",
           "options": [
             {
               "name": "apb_odontogram",
@@ -49,7 +50,27 @@
               "name": "apb_maxillofacial",
               "label": "Maxillofacial",
               "value": "Maxillofacial"
-            },
+            }
+          ]
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "",
+          "name": "apb_maxillofacial_image",
+          "image": "maxillofacial.png",
+          "width": 720,
+          "height": 300
+        },
+        {
+          "type": "column_sub_title",
+          "label": "",
+          "name": ""
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "apb_head_and_neck",
               "label": "Head and Neck",
@@ -60,15 +81,7 @@
         {
           "type": "canvas_drawer",
           "label": "",
-          "name": "maxillofacial-image",
-          "image": "maxillofacial.png",
-          "width": 720,
-          "height": 300
-        },
-        {
-          "type": "canvas_drawer",
-          "label": "",
-          "name": "head-and-neck-image",
+          "name": "apb_head_and_neck_image",
           "image": "head-and-neck.png",
           "width": 750,
           "height": 150
@@ -76,68 +89,79 @@
         {
           "type": "textarea",
           "label": "Catatan",
-          "name": "catatan"
+          "name": "apb_catatan"
         },
         {
           "type": "input",
           "label": "Diagnosa Pre Operasi",
-          "name": "diagnosa_pre_operasi"
+          "name": "apb_diagnosa_pre_operasi"
         },
         {
           "type": "input",
           "label": "Rencana Tindakan Operasi",
-          "name": "rencana_tindakan_operasi"
+          "name": "apb_rencana_tindakan_operasi"
         },
         {
           "type": "inputs.date",
           "label": "Tanggal Rencana Operasi",
-          "name": "tanggal_rencana_operasi"
+          "name": "apb_tanggal_rencana_operasi"
         },
         {
-          "type": "column_sub_title",
-          "label": "Estimasi Lama Operasi",
-          "name": "estimasi_lama_operasi"
+          "type": "column_title",
+          "label": "Estimasi Lama Operasi"
         },
         {
           "type": "time",
           "label": "Mulai",
-          "name": "mulai"
+          "name": "apb_jam_mulai"
         },
         {
           "type": "time",
           "label": "Selesai",
-          "name": "selesai"
+          "name": "apb_jam_selesai"
         },
         {
           "type": "inputs.measurement",
           "label": "Lama",
-          "name": "lama",
+          "name": "apb_lama",
           "unit": "Menit"
         },
         {
           "type": "radio",
           "label": "Ruang Operasi",
-          "name": "ruang_operasi",
+          "name": "apb_ruang_operasi",
           "options": [
             {
               "value": "Ok Mayor",
-              "label": "Ok Mayor"
+              "label": "Ok Mayor",
+              "show_note": false,
+              "noted_id": "apb_ruang_operasi_lainnya"
+
             },
             {
               "value": "Ok Minor",
-              "label": "Ok Minor"
+              "label": "Ok Minor",
+              "show_note": false,
+              "noted_id": "apb_ruang_operasi_lainnya"
             },
             {
               "value": "Lainnya",
               "label": "Lainnya",
-              "other": true
+              "show_note": true,
+              "noted_id": "apb_ruang_operasi_lainnya"
             }
           ]
         },
         {
           "type": "input",
+          "label": "",
+          "name": "apb_ruang_operasi_lainnya",
+          "show": false
+        },
+        {
+          "type": "input",
           "label": "Ditulis Oleh",
-          "name": "Ditulis oleh"
+          "name": "apb_ditulis_oleh"
         }
       ]
     ]
@@ -153,37 +177,37 @@
         {
           "type": "selects.dokter",
           "label": "Dokter Operator",
-          "name": "dokter_operator"
+          "name": "dokter_id"
         },
         {
           "type": "selects.dokter",
           "label": "Asisten Operator",
-          "name": "asisten_operator_1"
+          "name": "lp_asisten_operator_1"
         },
         {
           "type": "selects.dokter",
           "label": "Asisten Operator",
-          "name": "asisten_operator_2"
+          "name": "lp_asisten_operator_2"
         },
         {
           "type": "selects.dokter",
           "label": "Dokter Anesetesi",
-          "name": "dokter_anestesi"
+          "name": "lp_dokter_anestesi"
         },
         {
           "type": "selects.dokter",
           "label": "Penata Anestesi",
-          "name": "penata_anestesi"
+          "name": "lp_penata_anestesi"
         },
         {
           "type": "selects.perawat",
           "label": "Perawat Scrub",
-          "name": "perawat_scrub"
+          "name": "lp_perawat_scrub"
         },
         {
           "type": "selects.perawat",
           "label": "Sirculer",
-          "name": "sirculer"
+          "name": "lp_sirculer"
         },
         {
           "label": "",
@@ -202,12 +226,12 @@
         {
           "type": "input",
           "label": "Tindakan Operasi",
-          "name": "tindakan_operasi"
+          "name": "lp_tindakan_operasi"
         },
         {
           "type": "input",
           "label": "Diagnosa Post Operasi",
-          "name": "diagnosa_post_operasi"
+          "name": "lp_diagnosa_post_operasi"
         },
         {
           "label": "",
@@ -216,65 +240,98 @@
         {
           "label": "Jenis Operasi",
           "type": "radio",
-          "name": "Jenis Operasi",
-          "formClass": "col-md-6",
+          "name": "lp_jenis_operasi",
           "options": [
             {
               "value": "Cito",
-              "label": "Cito"
+              "label": "Cito",
+              "show_note": false,
+              "noted_id": "lp_jenis_operasi_lainnya"
             },
             {
               "value": "Efektif",
-              "label": "Efeketif"
+              "label": "Efeketif",
+              "show_note": false,
+              "noted_id": "lp_jenis_operasi_lainnya"
             },
             {
               "value": "Lainnya",
               "label": "Lainnya",
-              "other": true
+              "show_note": true,
+              "noted_id": "lp_jenis_operasi_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Jenis Operasi Lainnya",
+          "name": "lp_jenis_operasi_lainnya",
+          "show": false
         },
         {
           "label": "Ruang Tindakan",
           "type": "radio",
-          "name": "Ruang Tindakan",
-          "formClass": "col-md-6",
+          "name": "lp_ruang_tindakan",
           "options": [
             {
               "value": "OK Mayor",
-              "label": "OK Mayor"
+              "label": "OK Mayor",
+              "show_note": false,
+              "noted_id": "lp_ruang_tindakan_lainnya"
             },
             {
               "value": "OK Minor",
-              "label": "OK Minor"
+              "label": "OK Minor",
+              "show_note": false,
+              "noted_id": "lp_ruang_tindakan_lainnya"
             },
             {
               "value": "Lainnya",
               "label": "Lainnya",
-              "other": true
+              "show_note": true,
+              "noted_id": "lp_ruang_tindakan_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Ruang Tindakan Lainnya",
+          "name": "lp_ruang_tindakan_lainnya",
+          "show": false
+        },
+        {
           "label": "Jenis Anestesi",
           "type": "radio",
-          "name": "Jenis Anestesi",
-          "formClass": "col-md-6",
+          "name": "lp_jenis_anestesi",
           "options": [
             {
               "value": "General Anestesi",
-              "label": "General Anestesi"
+              "label": "General Anestesi",
+              "show_note": false,
+              "noted_id": "lp_jenis_anestesi_lainnya"
             },
             {
               "value": "Lokal Anestesi",
-              "label": "Lokal Anestesi"
+              "label": "Lokal Anestesi",
+              "show_note": false,
+              "noted_id": "lp_jenis_anestesi_lainnya"
             },
             {
               "value": "Lainnya",
               "label": "Lainnya",
-              "other": true
+              "show_note": true,
+              "noted_id": "lp_jenis_anestesi_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Jenis Anestesi Lainnya",
+          "name": "lp_jenis_anestesi_lainnya",
+          "show": false
         },
         {
           "label": "",
@@ -283,17 +340,17 @@
         {
           "type": "inputs.date",
           "label": "Tanggal Operasi",
-          "name": "tanggal_operasi"
+          "name": "lp_tanggal_operasi"
         },
         {
           "type": "time",
           "label": "Jam Operasi dimulai",
-          "name": "jam_mulai_operasi"
+          "name": "lp_jam_mulai"
         },
         {
           "type": "time",
           "label": "Jam Operasi Selesai",
-          "name": "jam_selesai_oeprasi"
+          "name": "lp_jam_selesai"
         },
         {
           "type": "inputs.measurement",
@@ -308,17 +365,17 @@
         {
           "type": "input",
           "label": "Spesimen yang diambil",
-          "name": "spesimen_yang_diambil"
+          "name": "lp_spesimen_yang_diambil"
         },
         {
           "type": "input",
           "label": "Spesimen dikirim ke",
-          "name": "spesimen_dikirim_ke"
+          "name": "lp_spesimen_dikirim_ke"
         },
         {
           "type": "file",
           "label": "No. Reg / Stiker Implan",
-          "name": "no_reg"
+          "name": "lp_no_reg"
         },
         {
           "label": "",
@@ -329,22 +386,22 @@
           "type": "checkbox",
           "options": [
             {
-              "name": "Odontogram",
+              "name": "lp_odontogram",
               "label": "Odontogram",
               "value": "Odontogram"
             },
             {
-              "name": "Peta Mukosa",
+              "name": "lp_peta_mukosa",
               "label": "Peta Mukosa",
               "value": "Peta Mukosa"
             },
             {
-              "name": "Maxillofacial",
+              "name": "lp_maxillofacial",
               "label": "Maxillofacial",
               "value": "Maxillofacial"
             },
             {
-              "name": "Head and Neck",
+              "name": "lp_head_and_neck",
               "label": "Head and Neck",
               "value": "Head and Neck"
             }
@@ -352,15 +409,26 @@
         },
         {
           "type": "canvas_drawer",
-          "label": "Maxillofacial",
+          "label": "",
           "name": "lp_maxillofacial_image",
           "image": "maxillofacial.png",
           "width": 720,
           "height": 300
         },
         {
+          "label": "",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "lp_head_and_neck",
+              "label": "Head and Neck",
+              "value": "Head and Neck"
+            }
+          ]
+        },
+        {
           "type": "canvas_drawer",
-          "label": "Head and Neck",
+          "label": "",
           "name": "lp_head_and_neck_image",
           "image": "head-and-neck.png",
           "width": 750,
@@ -373,39 +441,49 @@
         {
           "type": "textarea",
           "label": "Prosedur Operasi",
-          "name": "prosedur_operasi"
+          "name": "lp_prosedur_operasi"
         },
         {
           "label": "Komplikasi selama operasi",
           "type": "radio",
-          "name": "Komplikasi selama operasi",
+          "name": "lp_komplikasi_selama_operasi",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "lp_komplikasi_selama_operasi_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "lp_komplikasi_selama_operasi_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Komplikasi",
+          "name": "lp_komplikasi_selama_operasi_lainnya",
+          "show": false
+        },
+        {
           "type": "inputs.measurement",
           "label": "Jumlah Pendarahan",
-          "name": "jumlah_pendarahan",
+          "name": "lp_jumlah_pendarahan",
           "unit": "ml"
         },
         {
           "type": "file",
           "label": "Foto Klinis",
-          "name": "foto_klinis"
+          "name": "lp_foto_klinis"
         },
         {
-          "type": "selects.dokter",
+          "type": "input",
           "label": "Ditulis oleh",
-          "name": "ditulis_oleh"
+          "name": "lp_ditulis_oleh"
         }
       ]
     ]
@@ -417,19 +495,19 @@
         {
           "type": "input",
           "label": "Tanggal",
-          "name": "tanggal",
+          "name": "apa_tanggal",
           "class": "tanggal"
         },
         {
           "type": "input",
           "label": "Jam",
-          "name": "jam",
+          "name": "apa_jam",
           "class": "jam"
         },
         {
           "label": "Kelompok Usia",
           "type": "radio",
-          "name": "kelompok_usia",
+          "name": "apa_kelompok_usia",
           "options": [
             {
               "value": "Neonatus",
@@ -455,137 +533,187 @@
         {
           "label": "Riwayat Alergi",
           "type": "radio",
-          "name": "riwayat_alergi",
+          "name": "apa_riwayat_alergi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_riwayat_alergi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_riwayat_alergi_lainnya"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_riwayat_alergi",
-          "placeholder": "Catatan Riwayat Alergi"
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Alergi",
+          "name": "apa_riwayat_alergi_lainnya",
+          "show": false
         },
         {
           "label": "Riwayat Penyakit Penyerta",
           "type": "checkbox",
           "options": [
             {
-              "name": "riwayat_penyakit_penyerta_asma",
+              "name": "apa_riwayat_penyakit_penyerta_asma",
               "label": "Asma",
               "value": "Asma"
             },
             {
-              "name": "riwayat_penyakit_penyerta_hipertensi",
+              "name": "apa_riwayat_penyakit_penyerta_hipertensi",
               "label": "Hipertensi",
               "value": "Hipertensi"
             },
             {
-              "name": "riwayat_penyakit_penyerta_dm",
+              "name": "apa_riwayat_penyakit_penyerta_dm",
               "label": "DM",
               "value": "DM"
             },
             {
-              "name": "riwayat_penyakit_penyerta_ginjal",
+              "name": "apa_riwayat_penyakit_penyerta_ginjal",
               "label": "Ginjal",
               "value": "Ginjal"
             },
             {
-              "name": "riwayat_penyakit_penyerta_jantung",
+              "name": "apa_riwayat_penyakit_penyerta_jantung",
               "label": "Jantung",
               "value": "Jantung"
             },
             {
-              "name": "riwayat_penyakit_penyerta_paru",
+              "name": "apa_riwayat_penyakit_penyerta_paru",
               "label": "Paru",
               "value": "Paru"
-            }
-            ,
+            },
             {
-              "name": "riwayat_penyakit_penyerta_strock",
+              "name": "apa_riwayat_penyakit_penyerta_strock",
               "label": "Strock",
               "value": "Strock"
+            },
+            {
+              "name": "apa_riwayat_penyakit_penyerta_lainnya",
+              "label": "Lainnya",
+              "value": "Lainnya",
+              "show_note": true,
+              "noted_id": "apa_riwayat_penyakit_penyerta_lainnya_text"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "penyakit_penyerta_lainnya",
-          "placeholder": "Penyakti Penyerta Lainnya"
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Penyakit Penyerta Lainnya",
+          "name": "apa_riwayat_penyakit_penyerta_lainnya_text",
+          "show": false
         },
         {
           "label": "Obat Kontra Inidkasi Anestesi",
           "type": "radio",
-          "name": "obat_kontra_indikasi_anestasi",
+          "name": "apa_obat_kontra_indikasi_anestasi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_obat_kontra_indikasi_anestasi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_obat_kontra_indikasi_anestasi_lainnya"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_obat_kontra_indikasi_anestasi",
-          "placeholder": "Catatan"
+          "label": "",
+          "placeholder": "Sebutkan Obat Kontra Indikasi Anestesi",
+          "name": "apa_obat_kontra_indikasi_anestasi_lainnya",
+          "show": false
         },
         {
           "label": "Riwayat Penyalahgunaan Obat",
           "type": "radio",
-          "name": "riwayat_penyalahgunaan_obat",
+          "name": "apa_riwayat_penyalahgunaan_obat",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_riwayat_penyalahgunaan_obat_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_riwayat_penyalahgunaan_obat_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Penyalahgunaan Obat",
+          "name": "apa_riwayat_penyalahgunaan_obat_lainnya",
+          "show": false
         },
         {
           "label": "Riwayat Anestasi/Sedasi",
           "type": "radio",
-          "name": "riwayat_anestasi/sedasi",
+          "name": "apa_riwayat_anestasi_sedasi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_riwayat_anestasi_sedasi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_riwayat_anestasi_sedasi_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Anestasi/Sedasi",
+          "name": "apa_riwayat_anestasi_sedasi_lainnya",
+          "show": false
+        },
+        {
           "label": "Komplikasi",
           "type": "radio",
-          "name": "komplikasi",
+          "name": "apa_komplikasi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_komplikasi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_komplikasi_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Komplikasi",
+          "name": "apa_komplikasi_lainnya",
+          "show": false
         },
         {
           "label": "Pemeriksaan Tanda Vital",
@@ -2004,95 +2132,7 @@
       ]
     ]
   },
-  "6. Monitoring Intra Anestesi": {
-    "type": "normal",
-    "content": [
-      [
-        {
-          "label": "Monitoring Intra Anestesi",
-          "type": "column_title"
-        },
-        {
-          "type": "inputs.date",
-          "label": "Tanggal",
-          "name": "tanggal"
-        },
-        {
-          "type": "time",
-          "label": "Jam",
-          "name": "jam"
-        },
-        {
-          "label": "",
-          "type": "column_title"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Sistole",
-          "name": "td",
-          "unit": "mmHG",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "unit": "mmHG",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "unit": "/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "O2",
-          "name": "o2",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "N2O",
-          "name": "n2o",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "SpO2",
-          "name": "SpO2",
-          "unit": "%",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Napas",
-          "name": "Napas",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Air",
-          "name": "air",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        }
-      ]
-    ]
-  },
-  "Monitor Intra Anestesi": {
+  "6. Monitor Intra Anestesi": {
     "type": "normal",
     "content": [
       [

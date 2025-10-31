@@ -16,7 +16,7 @@
     placeholder="{{ $placeholder ?? $label }}"
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
     {{ isset($required) && $required ? 'required' : '' }}
-    @if(isset($show) && !$show) style="display: none;" @endif
+    @if(isset($show) && !$show && $value == '') style="display: none;" @endif
     data-parsley-errors-messages-disabled
   />
   @if($info != null)
