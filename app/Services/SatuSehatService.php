@@ -122,13 +122,17 @@ class SatuSehatService
     {
         DB::beginTransaction();
         try {
-            if ($request->status_diagnostic) {
-                $this->procedureRepository->create(
-                    $request->status_diagnostic,
-                    $request->log_pendaftaran_id
-                );
-
-            }
+            // if ($request->status_diagnostic) {
+                // $this->procedureRepository->create(
+                //     $request->status_diagnostic,
+                //     $request->log_pendaftaran_id
+                // );
+            // }
+            // Default to 'completed' for now
+            $this->procedureRepository->create(
+                'completed',
+                $request->log_pendaftaran_id
+            );
             DB::commit();
             $res = [
                 'status' => true,
