@@ -779,10 +779,10 @@
         },
         {
           "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
+          "label": "Pernapasan",
+          "name": "pernapasan",
           "formClass": "col-md-6",
-          "unit": "C"
+          "unit": "/mnt"
         },
         {
           "type": "inputs.measurement",
@@ -793,34 +793,21 @@
         },
         {
           "type": "inputs.measurement",
+          "label": "Suhu",
+          "name": "suhu",
+          "formClass": "col-md-6",
+          "unit": "C"
+        },
+        {
+          "type": "inputs.measurement",
           "label": "Berat Badan",
           "name": "berat_badan",
           "formClass": "col-md-6",
           "unit": "Kg"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Spo2",
-          "name": "spo2",
-          "formClass": "col-md-6",
-          "unit": "%"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Tinggi Badan",
-          "name": "tinggi_badan",
-          "formClass": "col-md-6",
-          "unit": "Cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "pernapasan",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
           "name": "assessment_nyeri",
+          "label": "Sekala Nyeri",
           "type": "assessment_nyeri"
         },
         {
@@ -828,87 +815,107 @@
           "type": "column_title"
         },
         {
+          "label": "Jantung",
+          "type": "column_sub_title"
+        },
+        {
           "label": "Bising",
           "type": "radio",
-          "name": "bising",
+          "name": "apa_jantung_bising",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_jantung_bising_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_jantung_bising_lainnya"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_bising",
-          "placeholder": "Catatan"
-        },
-        {
-          "label": "Vesikuler",
-          "type": "radio",
-          "name": "vesikuler",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
+          "label": "",
+          "placeholder": "Catatan Bising",
+          "name": "apa_jantung_bising_lainnya",
+          "show": false
         },
         {
           "label": "Gallop",
           "type": "radio",
-          "name": "gallop",
-          "formClass": "col-md-6",
+          "name": "apa_jantung_gallop",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "apa_jantung_gallop_lainnya"
             },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "apa_jantung_gallop_lainnya"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Catatan Gallop",
+          "name": "apa_jantung_gallop_lainnya",
+          "show": false
+        },
+        {
+          "label": "Paru",
+          "type": "column_sub_title"
+        },
+        {
+          "label": "Vesikuler",
+          "type": "radio",
+          "name": "apa_paru_vesikuler",
+          "options": [
             {
               "value": "Tidak Ada",
               "label": "Tidak Ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
             }
           ]
         },
         {
           "label": "Ronki",
           "type": "radio",
-          "name": "ronki",
-          "formClass": "col-md-6",
+          "name": "apa_paru_ronki",
           "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
             {
               "value": "Tidak Ada",
               "label": "Tidak Ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
             }
           ]
         },
         {
           "label": "Wheezing",
           "type": "radio",
-          "name": "wheezing",
-          "formClass": "col-md-6",
+          "name": "apa_paru_wheezing",
           "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
             {
               "value": "Tidak Ada",
               "label": "Tidak Ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
             }
           ]
         },
