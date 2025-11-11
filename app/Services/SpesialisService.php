@@ -143,19 +143,35 @@ class SpesialisService
                     $ktpNakes = $nakes->nik;
                     $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
                     if($updateLogPendaftaran){
-                        $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
+                        $this->satuSehatRepository->createLogSatuSehat(
+                            $uuid,
+                            $namaNakes,
+                            $ktpNakes,
+                            $logPendaftaran->pasien->nama,
+                            $logPendaftaran->pasien->ktp,
+                            $waktuDatang,
+                            $idLokasi,
+                            $namaLokasi,
+                            $tanggalKunjungan
+                        );
                     }
                 }
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
                 // create composition
-                $this->satuSehatService->createComposition($request);
+                $this->satuSehatService->createComposition($request->log_pendaftaran_id);
+                // create observation
+                $this->satuSehatService->createObservation($request->log_pendaftaran_id);
+                // create procedure
+                $this->satuSehatService->createProcedure($request);
 
                 Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
                     if(isset($request->icd10id)){
                         $conditionRepository->createCondition($request);
                     }
+
+
             }
 
             $this->logSpesialisRepository->update(
