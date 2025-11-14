@@ -44,6 +44,24 @@ class DatatableService
                     }
                 }
             )
+            ->addColumn(
+                'tanggal_tindakan',
+                function ($datum) {
+                    return $datum->info['tanggal_tindakan'] ?? '-';
+                }
+            )
+            ->addColumn(
+                'diagnosa',
+                function ($datum) {
+                    return $datum->info['lp_diagnosa_pre_operasi'] ?? '-';
+                }
+            )
+            ->addColumn(
+                'rencana_tindakan',
+                function ($datum) {
+                    return $datum->info['lp_rencana_tindakan_operasi'] ?? '-';
+                }
+            )
             ->addIndexColumn()
             ->make(true);
     }

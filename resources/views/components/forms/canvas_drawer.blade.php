@@ -44,35 +44,64 @@
   ];
 @endphp
 
-<div id="{{ $containerId }}" class="canvas-drawer-component {{ $formClass ?? '' }}">
-  <div class="form-group form-inline form-check">
-    <label class="col-md-4 col-form-label text-left">{{ $label }}</label>
-    <div class="col-md-8">
-      <img
-        data-role="preview"
-        id="{{ $previewId }}"
-        src="{{ $initialPreview }}"
-        alt="{{ $label ?? ($name ?? 'Canvas preview') }}"
-        style="border: 1px solid #000; width: 100%; height: auto;"
-      >
-      <br>
-      <input
-        type="hidden"
-        data-role="input"
-        id="{{ $inputId }}"
-        name="{{ $name }}"
-        value="{{ $initialValue }}"
-      >
-      <button
-        type="button"
-        class="btn btn-sm"
-        data-role="open"
-        @if(!empty($readonly)) disabled @endif
-        style="border: 1px solid #000; margin-top: 5px; font-weight: bold; background-color: #fff;"
-      >
-        Edit Gambar
-      </button>
-    </div>
+<div id="{{ $containerId }}" class="canvas-drawer-component">
+  <div class="form-group form-inline">
+    @if(!empty($label) || $label != '')
+      <label class="col-md-4 col-form-label text-left">{{ $label }}</label>
+      <div class="col-md-8">
+        <img
+          data-role="preview"
+          id="{{ $previewId }}"
+          src="{{ $initialPreview }}"
+          alt="{{ $label ?? ($name ?? 'Canvas preview') }}"
+          style="border: 1px solid #000; width: 100%; height: auto;"
+        >
+        <br>
+        <input
+          type="hidden"
+          data-role="input"
+          id="{{ $inputId }}"
+          name="{{ $name }}"
+          value="{{ $initialValue }}"
+        >
+        <button
+          type="button"
+          class="btn btn-sm"
+          data-role="open"
+          @if(!empty($readonly)) disabled @endif
+          style="border: 1px solid #000; margin-top: 5px; font-weight: bold; background-color: #fff;"
+        >
+          Edit Gambar
+        </button>
+      </div>
+    @else
+      <div class="col-12">
+        <img
+          data-role="preview"
+          id="{{ $previewId }}"
+          src="{{ $initialPreview }}"
+          alt="{{ $label ?? ($name ?? 'Canvas preview') }}"
+          style="border: 1px solid #000; width: 100%; height: auto;"
+        >
+        <br>
+        <input
+          type="hidden"
+          data-role="input"
+          id="{{ $inputId }}"
+          name="{{ $name }}"
+          value="{{ $initialValue }}"
+        >
+        <button
+          type="button"
+          class="btn btn-sm"
+          data-role="open"
+          @if(!empty($readonly)) disabled @endif
+          style="border: 1px solid #000; margin-top: 5px; font-weight: bold; background-color: #fff;"
+        >
+          Edit Gambar
+        </button>
+      </div>
+    @endif
   </div>
 
   <div

@@ -138,6 +138,7 @@
               'data'            => $data,
               'info'            => $formItem['information'] ?? null,
               'formClass'       => $formItem['formClass'] ?? 'col-12',
+              'show'            => $formItem['show'] ?? null,
               'detail'          => $detail ?? null,
             ]
           )

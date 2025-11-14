@@ -131,4 +131,9 @@ class LogRekamMedis extends Model
         return $this->hasMany('App\LogRekamMedisCppt', 'log_rekam_medis_id', 'id')
             ->orderBy('id', 'DESC');
     }
+
+    public function getInfoAttribute()
+    {
+        return json_decode($this->attributes['information'], true);
+    }
 }
