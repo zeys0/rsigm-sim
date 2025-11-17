@@ -321,8 +321,10 @@ class LogRekamMedisController extends Controller
                     $this->resepService->createLogResep($log_pendaftaran_id, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id, $request);
                 }
 
+                // create composition
+                $this->satuSehatService->createComposition($log_pendaftaran_id);
                 // create observation
-                $this->satuSehatService->createObservation($request);
+                $this->satuSehatService->createObservation($log_pendaftaran_id);
                 // create procedure
                 $this->satuSehatService->createProcedure($request);
 

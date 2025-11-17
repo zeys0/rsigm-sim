@@ -2,14 +2,16 @@
 
 namespace App\Services;
 
+use App\LogOralScreening;
+use App\LogRekamMedis;
 use App\Repositories\CompositionRepository;
 use App\Repositories\ObservationRepository;
 use App\Repositories\ProcedureRepository;
-use App\SatuSehatOrganisasi;
-use App\Repositories\SatuSehatOrganisasiRepository;
+use App\RiwayatPasien;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class SatuSehatService
 {
@@ -24,7 +26,69 @@ class SatuSehatService
         $this->procedureRepository = new ProcedureRepository();
     }
 
-    public function createObservation(Request $request)
+    public function createObservation(int $log_pendaftaran_id)
+    {
+        $dataRekamMedis = LogRekamMedis::where('log_pendaftaran_id', $log_pendaftaran_id)
+            ->where('tipe', 'Pemeriksaan Fisik')
+            ->first();
+
+        if ($dataRekamMedis != null) {
+            $information = json_decode($dataRekamMedis->information, true);
+            if(isset($information['nadi'])) {
+                $this->observationRepository->create(
+                    'nadi',
+                    $information['nadi'],
+                    'final',
+                    $log_pendaftaran_id
+                );
+            }
+            if(isset($information['pernafasan'])) {
+                $this->observationRepository->create(
+                    'pernafasan',
+                    $information['pernafasan'],
+                    'final',
+                    $log_pendaftaran_id
+                );
+            }
+            if(isset($information['td'])) {
+                $this->observationRepository->create(
+                    'sistole',
+                    $information['td'],
+                    'final',
+                    $log_pendaftaran_id
+                );
+            }
+            if(isset($information['sistole'])) {
+                $this->observationRepository->create(
+                    'sistole',
+                    $information['sistole'],
+                    'final',
+                    $log_pendaftaran_id
+                );
+            }
+            if(isset($information['diastole'])) {
+                $this->observationRepository->create(
+                    'diastole',
+                    $information['diastole'],
+                    'final',
+                    $log_pendaftaran_id
+                );
+            }
+            if(isset($information['suhu'])) {
+                $this->observationRepository->create(
+                    'suhu',
+                    $information['suhu'],
+                    'final',
+                    $log_pendaftaran_id
+                );
+            }
+            return true;
+        }
+
+        return false;
+    }
+
+    public function createObservationOld(Request $request)
     {
         DB::beginTransaction();
         try {
@@ -88,63 +152,50 @@ class SatuSehatService
         return $res;
     }
 
-    public function createComposition(Request $request)
+    public function createComposition(int $log_pendaftaran_id)
     {
-        DB::beginTransaction();
-        try {
-            $this->compositionRepository->create(
-                $request->text_diet ?? 'text diet',
-                $request->status_text_diet ?? 'additional',
-                $request->status_diet ?? '',
-                $request->log_pendaftaran_id
+        // Cari data ID Oral Screening dari RiwayatPasien, karena bisa jadi Oral Screening
+        // dari data pendaftaran yang lama, karena 1 Oral Screening bisa untuk beberapa pendaftaran
+
+        $getIdOralScreening = RiwayatPasien::where('log_pendaftaran_id', $log_pendaftaran_id)
+            ->where('log_type', 'Oral Screening')
+            ->first();
+        if ($getIdOralScreening == null) {
+            Log::info('Oral Screening not found for log_pendaftaran_id: ' . $log_pendaftaran_id);
+            return false;
+        }
+        // Data diet composition dari LogOralScreening
+        $dataCompotion = LogOralScreening::where('id', $getIdOralScreening->log_id)
+            ->first();
+
+        if ($dataCompotion != null) {
+            $information = json_decode($dataCompotion->information, true);
+            $compositionCreated = $this->compositionRepository->create(
+                $information['text_diet'] ?? 'text diet',
+                $information['status_text_diet'] ?? 'additional',
+                $information['status_diet'] ?? '',
+                $log_pendaftaran_id
             );
 
-            DB::commit();
-            $res = [
-                'status' => true,
-                'icon' => 'success',
-                'title' => 'Berhasil',
-                'message' => 'Observasi berhasil ditambahkan',
-            ];
-        } catch (Exception $e) {
-            DB::rollBack();
-            $res = [
-                'status' => false,
-                'icon' => 'error',
-                'title' => 'Terjadi Kesalahan Pada Aplikasi',
-                'message' => $e->getMessage(),
-            ];
+            if($compositionCreated) {
+                return true;
+            }
         }
-        return $res;
+        return false;
     }
 
     public function createProcedure(Request $request)
     {
-        DB::beginTransaction();
-        try {
-            if ($request->status_diagnostic) {
-                $this->procedureRepository->create(
-                    $request->status_diagnostic,
-                    $request->log_pendaftaran_id
-                );
+        $procedureCreated = $this->procedureRepository->create(
+            'completed',
+            $request->log_pendaftaran_id
+        );
 
-            }
-            DB::commit();
-            $res = [
-                'status' => true,
-                'icon' => 'success',
-                'title' => 'Berhasil',
-                'message' => 'Prosedur berhasil ditambahkan',
-            ];
-        } catch (Exception $e) {
-            DB::rollBack();
-            $res = [
-                'status' => false,
-                'icon' => 'error',
-                'title' => 'Terjadi Kesalahan Pada Aplikasi',
-                'message' => $e->getMessage(),
-            ];
+        Log::info('Procedure Created: ' . json_encode($procedureCreated));
+
+        if (!$procedureCreated) {
+            return false;
         }
-        return $res;
+        return true;
     }
 }

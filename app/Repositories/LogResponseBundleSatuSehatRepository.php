@@ -36,7 +36,6 @@ class LogResponseBundleSatuSehatRepository
         $akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
         return SatuSehat::where(DB::raw('LEFT(created_at, 10)'), '>=', $awal)
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', $akhir)
-            ->where('waktu_pulang', '!=', null)
             ->with('logPendaftaran.logResponBundleSatuSehat')
             ->with('logPendaftaran.pasien');
 
