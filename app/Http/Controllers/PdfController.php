@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
+use App\LogRekamMedis;
 use Illuminate\Support\Facades\Auth;
 
 use Carbon\Carbon;
@@ -48,6 +49,38 @@ class PdfController extends Controller
         $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
         $data['data']->informationDsc = json_decode($data['data']->log_spesialis[0]->information);
         $data['data']->pemeriksaanFisik = $this->getPemeriksaanFisik($data['data']);
+
+        $content = view($template, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
+        if (ob_get_contents()) ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
+    public function ibsAsesmenPraBedah($idPendaftaran, $namaFile)
+    {
+        $template = 'pdf.pdf_ibs_asesmen_pra_bedah';
+        $data['data'] = LogRekamMedis::where('log_pendaftaran_id', '=', $idPendaftaran)
+            ->where('tipe', '=', 'IBS')
+            ->first();
+        $data['dataDetail'] = json_decode($data['data']->information);
+        $data['data']->printedBy = Auth::user()->name;
+        $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+
+        // Siapkan data gambar base64 untuk ditampilkan di PDF
+        $maxillofacialImage = $data['dataDetail']->apb_maxillofacial_image ?? null;
+        if (!empty($maxillofacialImage)) {
+            $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
+                ? $maxillofacialImage
+                : 'data:image/png;base64,' . $maxillofacialImage;
+        }
+
+        $headNeckImage = $data['dataDetail']->apb_head_and_neck_image ?? null;
+        if (!empty($headNeckImage)) {
+            $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
+                ? $headNeckImage
+                : 'data:image/png;base64,' . $headNeckImage;
+        }
 
         $content = view($template, $data)->render();
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));

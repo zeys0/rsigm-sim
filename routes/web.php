@@ -1104,6 +1104,7 @@ Route::group(
                 Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
                 Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
                 Route::get('/suratPengantarRawatInap/{idPendaftaran}/{namaFile}', 'PdfController@pengantarRawatInap');
+                Route::get('/ibsAsesmenPraBedah/{idPendaftaran}/{namaFile}', 'PdfController@ibsAsesmenPraBedah');
             }
         );
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');

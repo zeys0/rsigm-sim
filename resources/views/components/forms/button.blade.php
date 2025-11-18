@@ -1,4 +1,4 @@
-<div class="col-12 text-right mb-4">
+<div class="col-12 text-right my-4">
   <button
     type="button"
     id="{{ $name }}"

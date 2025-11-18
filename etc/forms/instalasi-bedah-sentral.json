@@ -162,6 +162,15 @@
           "type": "input",
           "label": "Ditulis Oleh",
           "name": "apb_ditulis_oleh"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Asesmen Pra Bedah",
+          "name": "button_cetak_ibs_apb",
+          "url": "/pdf/ibsAsesmenPraBedah/"
         }
       ]
     ]
