@@ -57,29 +57,57 @@ class PdfController extends Controller
         $html2pdf->output();
     }
 
-    public function ibsAsesmenPraBedah($idPendaftaran, $namaFile)
+    public function ibs($reportType, $idPendaftaran, $namaFile)
     {
-        $template = 'pdf.pdf_ibs_asesmen_pra_bedah';
         $data['data'] = LogRekamMedis::where('log_pendaftaran_id', '=', $idPendaftaran)
-            ->where('tipe', '=', 'IBS')
-            ->first();
-        $data['dataDetail'] = json_decode($data['data']->information);
-        $data['data']->printedBy = Auth::user()->name;
-        $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+                ->where('tipe', '=', 'IBS')
+                ->first();
+            $data['dataDetail'] = json_decode($data['data']->information);
+            $data['data']->printedBy = Auth::user()->name;
+            $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
 
-        // Siapkan data gambar base64 untuk ditampilkan di PDF
-        $maxillofacialImage = $data['dataDetail']->apb_maxillofacial_image ?? null;
-        if (!empty($maxillofacialImage)) {
-            $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
-                ? $maxillofacialImage
-                : 'data:image/png;base64,' . $maxillofacialImage;
-        }
+        switch ($reportType) {
+            case 'praBedah':
+                // Siapkan data gambar base64 untuk ditampilkan di PDF
+                $maxillofacialImage = $data['dataDetail']->apb_maxillofacial_image ?? null;
+                if (!empty($maxillofacialImage)) {
+                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
+                        ? $maxillofacialImage
+                        : 'data:image/png;base64,' . $maxillofacialImage;
+                }
 
-        $headNeckImage = $data['dataDetail']->apb_head_and_neck_image ?? null;
-        if (!empty($headNeckImage)) {
-            $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
-                ? $headNeckImage
-                : 'data:image/png;base64,' . $headNeckImage;
+                $headNeckImage = $data['dataDetail']->apb_head_and_neck_image ?? null;
+                if (!empty($headNeckImage)) {
+                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
+                        ? $headNeckImage
+                        : 'data:image/png;base64,' . $headNeckImage;
+                }
+
+                $template = 'pdf.pdf_ibs_asesmen_pra_bedah';
+                break;
+
+            case 'laporanOperasi':
+                // Siapkan data gambar base64 untuk ditampilkan di PDF
+                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? null;
+                if (!empty($maxillofacialImage)) {
+                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
+                        ? $maxillofacialImage
+                        : 'data:image/png;base64,' . $maxillofacialImage;
+                }
+
+                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? null;
+                if (!empty($headNeckImage)) {
+                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
+                        ? $headNeckImage
+                        : 'data:image/png;base64,' . $headNeckImage;
+                }
+
+                $template = 'pdf.pdf_ibs_laporan_operasi';
+                break;
+
+            default:
+                # code...
+                break;
         }
 
         $content = view($template, $data)->render();
