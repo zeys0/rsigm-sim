@@ -1160,7 +1160,13 @@
           "name": "ditulis_oleh",
           "readonly": true,
           "placeholder": "Auto"
-      }
+        },
+        {
+          "type": "button",
+          "label": "Cetak Assesmen Pra Anestesi",
+          "name": "pdf_assesmen_pra_anestesi",
+          "url": "/pdf/ibs/assesmenPraAnestesi/"
+        }
       ]
     ]
   },
