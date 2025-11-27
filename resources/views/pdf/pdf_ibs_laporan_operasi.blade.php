@@ -85,7 +85,7 @@
         <td style="vertical-align: top; width: 38mm;">Dokter Operator</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($data->info['lp_dokter_operator']) ? $data->info['lp_dokter_operator'] : '' }}
         </td>
         <td style="vertical-align: top; width: 38mm;">Dokter Anestesi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>

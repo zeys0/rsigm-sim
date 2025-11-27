@@ -1605,7 +1605,13 @@
           "name": "ditulis_oleh",
           "readonly": true,
           "placeholder": "Auto"
-      }
+        },
+        {
+          "type": "button",
+          "label": "Cetak Asesmen Pra Induksi",
+          "name": "pdf_assesmen_pra_induksi",
+          "url": "/pdf/ibs/asesmenPraInduksi/"
+        }
       ]
     ]
   },
@@ -2156,6 +2162,12 @@
           "type": "selects.dokter",
           "label": "Ditulis Oleh",
           "name": "ditulis_oleh"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Surgical Safety Checklist",
+          "name": "pdf_surgical_safety_checklist",
+          "url": "/pdf/ibs/surgicalSavetyChecklist/"
         }
       ]
     ]
@@ -2711,6 +2723,12 @@
           "type": "selects.dokter",
           "label": "Ditulis Oleh",
           "name": "ditulis_oleh"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Laporan Tindakan Anestesi",
+          "name": "pdf_laporan_tindakan_anestesi",
+          "url": "/pdf/ibs/laporanTindakanAnestesi/"
         }
       ]
     ]
