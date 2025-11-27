@@ -162,7 +162,7 @@
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Estimasi Lama Operasi</td>
-        <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 06mm; text-align: center;"></td>
         <td style="vertical-align: top; width: 95mm;"></td>
       </tr>
       <tr>
@@ -183,14 +183,19 @@
         <td style="vertical-align: top; width: 75mm;">Lama</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['apb_lama']) ? $data->info['apb_lama'] : '' }}
+          {{ isset($data->info['apb_lama']) ? $data->info['apb_lama'] . ' menit' : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Ruang Operasi</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['apb_ruang_operasi']) ? $data->info['apb_ruang_operasi'] : '' }}
+          @if(isset($data->info['apb_ruang_operasi']))
+            {{ $data->info['apb_ruang_operasi'] }}
+            @if($data->info['apb_ruang_operasi'] == 'Lainnya')
+              , {{ isset($data->info['apb_ruang_operasi_lainnya']) ? $data->info['apb_ruang_operasi_lainnya'] : '' }}
+            @endif
+          @endif
         </td>
       </tr>
     </table>
