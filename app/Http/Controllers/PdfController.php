@@ -124,6 +124,44 @@ class PdfController extends Controller
                 $template = 'pdf.pdf_ibs_asesmen_pra_anestesi';
                 break;
 
+            case 'asesmenPraInduksi':
+                // Siapkan data gambar base64 untuk ditampilkan di PDF
+                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? null;
+                if (!empty($maxillofacialImage)) {
+                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
+                        ? $maxillofacialImage
+                        : 'data:image/png;base64,' . $maxillofacialImage;
+                }
+
+                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? null;
+                if (!empty($headNeckImage)) {
+                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
+                        ? $headNeckImage
+                        : 'data:image/png;base64,' . $headNeckImage;
+                }
+
+                $template = 'pdf.pdf_ibs_asesmen_pra_induksi';
+                break;
+
+            case 'laporanTindakanAnestesi':
+                // Siapkan data gambar base64 untuk ditampilkan di PDF
+                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? null;
+                if (!empty($maxillofacialImage)) {
+                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
+                        ? $maxillofacialImage
+                        : 'data:image/png;base64,' . $maxillofacialImage;
+                }
+
+                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? null;
+                if (!empty($headNeckImage)) {
+                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
+                        ? $headNeckImage
+                        : 'data:image/png;base64,' . $headNeckImage;
+                }
+
+                $template = 'pdf.pdf_ibs_asesmen_pasca_anestesi';
+                break;
+
             default:
                 # code...
                 break;
