@@ -85,48 +85,49 @@
         <td style="vertical-align: top; width: 45mm;">Tanggal dan Jam</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($data->info['ibs3_tanggal']) ?  \Carbon\Carbon::parse($data->info['ibs3_tanggal'])->locale('id')->translatedFormat('d F Y') : '' }},
+          {{ isset($data->info['ibs3_jam']) ? $data->info['ibs3_jam'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Obat Kontra Indikasi Anestesi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_dokter_anestesi']) ? $data->info['lp_dokter_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_obat_kontra_indikasi_anestasi']) ? $data->info['ibs3_obat_kontra_indikasi_anestasi'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Kelompok Usia</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['ibs3_kelompok_usia']) ? $data->info['ibs3_kelompok_usia'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Riwayat Penyelahagunaan Obat</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_riwayat_penyalahgunaan_obat']) ? $data->info['ibs3_riwayat_penyalahgunaan_obat'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Riwayat Alergi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_riwayat_alergi']) ? $data->info['ibs3_riwayat_alergi'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Riwayat Anestesi / Sedasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_riwayat_anestasi_sedasi']) ? $data->info['ibs3_riwayat_anestasi_sedasi'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Riwayat Penyakit Penyerta</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ '~' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Komplikasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_komplikasi']) ? $data->info['ibs3_komplikasi'] : '' }}
         </td>
       </tr>
     </table>
@@ -141,24 +142,26 @@
         <td style="vertical-align: top; width: 45mm;">Kesadaran</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($data->info['ibs3_kesadaran']) ? $data->info['ibs3_kesadaran'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Berat Badan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_dokter_anestesi']) ? $data->info['lp_dokter_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_berat_badan']) ? $data->info['ibs3_berat_badan'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">CGS</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          E: {{ isset($data->info['ibs3_gcs_e']) ? $data->info['ibs3_gcs_e'] : '' }},
+          M: {{ isset($data->info['ibs3_gcs_m']) ? $data->info['ibs3_gcs_m'] : '' }},
+          V: {{ isset($data->info['ibs3_gcs_v']) ? $data->info['ibs3_gcs_v'] : '' }}
         </td>
-        <td style="vertical-align: top; width: 55mm;">Berat Badan</td>
+        <td style="vertical-align: top; width: 55mm;">Pernapasan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_pernapasan']) ? $data->info['ibs3_pernapasan'] : '' }}
         </td>
       </tr>
       <tr>
@@ -170,26 +173,27 @@
         <td style="vertical-align: top; width: 55mm;">Tekanan Darah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_td']) ? $data->info['ibs3_td'] : '' }},
+          {{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Nadi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_nadi']) ? $data->info['ibs3_nadi'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Suhu</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_suhu']) ? $data->info['ibs3_suhu'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Skala Nyeri</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;" colspan="4">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_assessment_nyeri']) ? $data->info['ibs3_assessment_nyeri'] : '' }}
         </td>
       </tr>
       <tr>
@@ -213,24 +217,24 @@
         <td style="vertical-align: top; width: 45mm;">Bising</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['ibs3_jantung_bising']) ? $data->info['ibs3_jantung_bising'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Vesikuler</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_paru_vesikuler']) ? $data->info['ibs3_paru_vesikuler'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Gallop</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_jantung_gallop']) ? $data->info['ibs3_jantung_gallop'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Ronki</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_paru_ronki']) ? $data->info['ibs3_paru_ronki'] : '' }}
         </td>
       </tr>
       <tr>
@@ -240,7 +244,7 @@
         <td style="vertical-align: top; width: 55mm;">Wheezing</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_paru_wheezing']) ? $data->info['ibs3_paru_wheezing'] : '' }}
         </td>
       </tr>
     </table>
@@ -255,31 +259,31 @@
         <td style="vertical-align: top; width: 45mm;">Jalan Napas</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['ibs3_jalan_napas']) ? $data->info['ibs3_jalan_napas'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Mallampati</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          <img src="images/mallampati_design_class_1.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
-          <img src="images/mallampati_design_class_2.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
-          <img src="images/mallampati_design_class_3.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
-          <img src="images/mallampati_design_class_4.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+          <img src="images/mallampati_1.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+          <img src="images/mallampati_2.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+          <img src="images/mallampati_3.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+          <img src="images/mallampati_4.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Udem</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_udem']) ? $data->info['ibs3_udem'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Akar Dingin</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_akral_dingin']) ? $data->info['ibs3_akral_dingin'] : '' }}
         </td>
       </tr>
     </table>
@@ -294,35 +298,35 @@
         <td style="vertical-align: top; width: 45mm;">Gigi Palsu</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['ibs3_gigi_palsu']) ? $data->info['ibs3_gigi_palsu'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Ompong</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_ompong']) ? $data->info['ibs3_ompong'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Lain-lain</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_lain_lain']) ? $data->info['ibs3_lain_lain'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">ASA</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_asa']) ? $data->info['ibs3_asa'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Ditulis Oleh</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ '~' }}
         </td>
       </tr>
     </table>
@@ -337,28 +341,28 @@
         <td style="vertical-align: top; width: 45mm;">Umum</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['ibs3_umum_intubasi']) ? $data->info['ibs3_umum_intubasi'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Puasa</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['ibs3_mulai_puasa']) ? $data->info['ibs3_mulai_puasa'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Kebutuhan Darah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_kebutuhan_darah']) ? $data->info['ibs3_kebutuhan_darah'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Rencana Perawatan Pasca Tindakan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['ibs3_rencana_perawatan_pasca_tindakan']) ? $data->info['ibs3_rencana_perawatan_pasca_tindakan'] : '' }}
         </td>
       </tr>
     </table>
