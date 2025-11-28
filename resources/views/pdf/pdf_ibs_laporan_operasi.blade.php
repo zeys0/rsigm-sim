@@ -85,43 +85,43 @@
         <td style="vertical-align: top; width: 38mm;">Dokter Operator</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($dataDetail['dokter_operator_name']) ? $dataDetail['dokter_operator_name'] : '' }}
         </td>
         <td style="vertical-align: top; width: 38mm;">Dokter Anestesi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_dokter_anestesi']) ? $data->info['lp_dokter_anestesi'] : '' }}
+          {{ isset($dataDetail['dokter_anestesi_name']) ? $dataDetail['dokter_anestesi_name'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 38mm;">Asisten Operator</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($dataDetail['asisten_operator_1_name']) ? $dataDetail['asisten_operator_1_name'] : '' }}
         </td>
         <td style="vertical-align: top; width: 38mm;">Penata Anestesi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($dataDetail['penata_anestesi_name']) ? $dataDetail['penata_anestesi_name'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 38mm;">Asisten Operator</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($dataDetail['asisten_operator_2_name']) ? $dataDetail['asisten_operator_2_name'] : '' }}
         </td>
         <td style="vertical-align: top; width: 38mm;">Sirculer</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($dataDetail['sirculer_name']) ? $dataDetail['sirculer_name'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 38mm;">Perawat Scrub</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;" colspan="4">
-          {{ isset($data->info['lp_perawat_scrub']) ? $data->info['lp_perawat_scrub'] : '' }}
+          {{ isset($dataDetail['perawat_scrub_name']) ? $dataDetail['perawat_scrub_name'] : '' }}
         </td>
       </tr>
     </table>
