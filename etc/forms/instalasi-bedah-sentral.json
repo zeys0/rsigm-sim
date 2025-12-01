@@ -1777,14 +1777,177 @@
     "content": [
       [
         {
-          "type": "inputs.date",
-          "label": "Tanggal",
-          "name": "tanggal"
+          "type": "input",
+          "label": "Ruang Tindakan",
+          "name": "ibs6_ruang_tindakan"
         },
         {
-          "type": "selects.dokter",
+          "type": "column_title",
+          "label": "Ruang Pemulihan"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "ibs6_tanggal_masuk"
+        },
+        {
+          "type": "input",
+          "label": "Jam Masuk",
+          "name": "ibs6_jam_masuk"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Keluar",
+          "name": "ibs6_tanggal_keluar"
+        },
+        {
+          "type": "input",
+          "label": "Jam Keluar",
+          "name": "ibs6_jam_keluar"
+        },
+        {
+          "label": "Tindak Lanjut Perawatan",
+          "type": "radio",
+          "name": "ibs6_tindak_lanjut_perawatan",
+          "options": [
+            {
+              "value": "Rawat Jalan",
+              "label": "Rawat Jalan",
+              "show_note": false,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            },
+            {
+              "value": "Rawat Inap",
+              "label": "Rawat Inap",
+              "show_note": false,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            },
+            {
+              "value": "Rawat Intensif (ICU)",
+              "label": "Rawat Intensif (ICU)",
+              "show_note": false,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "show_note": true,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs6_tindak_lanjut_perawatan_lainnya",
+          "placeholder": "Tindak Lanjut Perawatan Lainnya",
+          "show": false
+        },
+        {
+          "type": "textarea",
+          "label": "Komplikasi dan penanganan yang terjadi di ruang pemulihan",
+          "name": "ibs6_komplikasi_dan_penanganan"
+        },
+        {
+          "type": "column_title",
+          "label": "Pemantauan Status Fisiologi dan Skoring Pemulihan (Tiap 15 Menit)"
+        },
+        {
+          "type": "column_title",
+          "label": "Ruang Perawatan"
+        },
+        {
+          "label": "Perintah",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "ibs6_perintah_makan_minum",
+              "label": "Jika sadar penuh, Mual(-), Muntah(-), Boleh makan minum sedikit - sedikit.",
+              "value": "Jika sadar penuh, Mual(-), Muntah(-), Boleh makan minum sedikit - sedikit."
+            },
+            {
+              "name": "ibs6_tirah_baring",
+              "label": "Tirah baring dengan posisi kepala Head up 30-40 atau bantal tinggi selama 24 jam pasca anestesi.",
+              "value": "Tirah baring dengan posisi kepala Head up 30-40 atau bantal tinggi selama 24 jam pasca anestesi."
+            },
+            {
+              "name": "ibs_oksigenasi",
+              "label": "Oksigenasi ... [L/Menit] dengan nasal kanul / Face mask selama ... [Jam] pasca operasi.",
+              "value": "Oksigenasi ... [L/Menit] dengan nasal kanul / Face mask selama ... [Jam] pasca operasi."
+            }
+          ]
+        },
+        {
+          "label": "Jika terdapat Mual / Muntah",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "ibs6_mual_muntah_odansetron",
+              "label": "Odansetron ... [Mg]",
+              "value": "Odansetron ... [Mg]"
+            },
+            {
+              "name": "ibs6_mual_muntah_1",
+              "label": "Lainnya ... [Mg]",
+              "value": "Lainnya ... [Mg]"
+            },
+            {
+              "name": "ibs6_mual_muntah_2",
+              "label": "Lainnya ... [Mg]",
+              "value": "Lainnya ... [Mg]"
+            },
+            {
+              "name": "ibs6_mual_muntah_3",
+              "label": "Lainnya ... [Mg]",
+              "value": "Lainnya ... [Mg]"
+            }
+          ]
+        },
+        {
+          "label": "Cara Pemberian",
+          "type": "radio",
+          "name": "ibs6_cara_pemberian",
+          "options": [
+            {
+              "value": "Intravena",
+              "label": "Intravena"
+            },
+            {
+              "value": "Peroral",
+              "label": "Peroral"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Perintah Lainnya",
+          "name": "ibs6_perintah_lainnya"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "input",
+          "label": "Program Cairan",
+          "name": "ibs6_program_cairan"
+        },
+        {
+          "type": "textarea",
+          "label": "Program Analgetik",
+          "name": "ibs6_program_analgetik_select"
+        },
+        {
+          "type": "textarea",
+          "label": "",
+          "name": "ibs6_program_analgetik_text",
+          "placeholder": "Program Analgetik"
+        },
+        {
+          "type": "textarea",
           "label": "Ditulis Oleh",
-          "name": "ditulis_oleh"
+          "name": "ibs6_ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
         },
         {
           "type": "button",
