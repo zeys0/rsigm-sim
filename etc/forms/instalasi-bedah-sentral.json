@@ -935,34 +935,48 @@
           ]
         },
         {
+          "label": "Jalan Nafas",
+          "type": "column_title"
+        },
+        {
           "type": "input",
           "label": "Jalan Napas",
           "name": "ibs3_jalan_napas"
         },
         {
           "label": "Mallampati",
-          "type": "checkbox_image",
+          "type": "radio_image",
           "options": [
-              {
-                  "src": "/images/mallampati_design_class_1.png",
-                  "name": "ibs3_mallampati_design_class_1",
-                  "value": "mallampati_design_class_1"
-              },
-              {
-                  "src": "/images/mallampati_design_class_2.png",
-                  "name": "ibs3_mallampati_design_class_2",
-                  "value": "mallampati_design_class_2"
-              },
-              {
-                  "src": "/images/mallampati_design_class_3.png",
-                  "name": "ibs3_mallampati_design_class_3",
-                  "value": "mallampati_design_class_3"
-              },
-              {
-                  "src": "/images/mallampati_design_class_4.png",
-                  "name": "ibs3_mallampati_design_class_4",
-                  "value": "mallampati_design_class_4"
-              }
+            {
+              "src": "/images/mallampati_1.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_1",
+              "label": "1"
+            },
+            {
+              "src": "/images/mallampati_2.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_2",
+              "label": "2"
+            },
+            {
+              "src": "/images/mallampati_3.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_3",
+              "label": "3"
+            },
+            {
+              "src": "/images/mallampati_4.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_4",
+              "label": "4"
+            },
+            {
+              "src": "/images/mallampati_5.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_5",
+              "label": "Tidak dapat dinilai"
+            }
           ]
         },
         {
@@ -971,20 +985,25 @@
           "name": "ibs3_udem",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_udem"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_udem"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
+          "label": "",
           "name": "ibs3_catatan_udem",
-          "placeholder": "Catatan"
+          "placeholder": "Catatan",
+          "show": false
         },
         {
           "label": "Akral Dingin",
@@ -992,14 +1011,29 @@
           "name": "ibs3_akral_dingin",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_akral_dingin"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_akral_dingin"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs3_catatan_akral_dingin",
+          "placeholder": "Catatan Akral Dingin",
+          "show": false
+        },
+        {
+          "label": "Gigi",
+          "type": "column_title"
         },
         {
           "label": "Gigi Palsu",
@@ -1007,14 +1041,25 @@
           "name": "ibs3_gigi_palsu",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_gigi_palsu"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_gigi_palsu"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs3_catatan_gigi_palsu",
+          "placeholder": "Catatan Gigi Palsu",
+          "show": false
         },
         {
           "label": "Ompong",
@@ -1022,14 +1067,25 @@
           "name": "ibs3_ompong",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_ompong"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_ompong"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs3_catatan_ompong",
+          "placeholder": "Catatan Ompong",
+          "show": false
         },
         {
           "type": "textarea",
@@ -1446,6 +1502,10 @@
           ]
         },
         {
+          "label": "Jalan Nafas",
+          "type": "column_title"
+        },
+        {
           "type": "input",
           "label": "Jalan Napas",
           "name": "jalan_napas"
@@ -1454,36 +1514,36 @@
           "label": "Mallampati",
           "type": "radio_image",
           "options": [
-              {
-                  "src": "/images/mallampati_1.png",
-                  "name": "ibs4_mallampati",
-                  "value": "mallampati_1",
-                  "label": "1"
-              },
-              {
-                  "src": "/images/mallampati_2.png",
-                  "name": "ibs4_mallampati",
-                  "value": "mallampati_2",
-                  "label": "2"
-              },
-              {
-                  "src": "/images/mallampati_3.png",
-                  "name": "ibs4_mallampati",
-                  "value": "mallampati_3",
-                  "label": "3"
-              },
-              {
-                  "src": "/images/mallampati_4.png",
-                  "name": "ibs4_mallampati",
-                  "value": "mallampati_4",
-                  "label": "4"
-              },
-              {
-                  "src": "/images/mallampati_5.png",
-                  "name": "ibs4_mallampati",
-                  "value": "mallampati_5",
-                  "label": "Tidak dapat dinilai"
-              }
+            {
+              "src": "/images/mallampati_1.png",
+              "name": "ibs4_mallampati",
+              "value": "mallampati_1",
+              "label": "1"
+            },
+            {
+              "src": "/images/mallampati_2.png",
+              "name": "ibs4_mallampati",
+              "value": "mallampati_2",
+              "label": "2"
+            },
+            {
+              "src": "/images/mallampati_3.png",
+              "name": "ibs4_mallampati",
+              "value": "mallampati_3",
+              "label": "3"
+            },
+            {
+              "src": "/images/mallampati_4.png",
+              "name": "ibs4_mallampati",
+              "value": "mallampati_4",
+              "label": "4"
+            },
+            {
+              "src": "/images/mallampati_5.png",
+              "name": "ibs4_mallampati",
+              "value": "mallampati_5",
+              "label": "Tidak dapat dinilai"
+            }
           ]
         },
         {
@@ -1537,6 +1597,10 @@
           "name": "ibs4_akral_catatan",
           "placeholder": "Catatan Akral",
           "show": false
+        },
+        {
+          "label": "Gigi",
+          "type": "column_title"
         },
         {
           "label": "Gigi Palsu",
@@ -1629,6 +1693,12 @@
           "type": "input",
           "label": "CT Scan",
           "name": "ibs4_ct_scan",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "input",
+          "label": "Panoramic",
+          "name": "ibs4_panoramic",
           "placeholder": "Keterangan"
         },
         {
