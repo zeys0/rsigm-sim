@@ -258,8 +258,8 @@
               "noted_id": "lp_jenis_operasi_lainnya"
             },
             {
-              "value": "Efektif",
-              "label": "Efeketif",
+              "value": "Elektif",
+              "label": "Elektif",
               "show_note": false,
               "noted_id": "lp_jenis_operasi_lainnya"
             },
@@ -276,38 +276,6 @@
           "label": "",
           "placeholder": "Sebutkan Jenis Operasi Lainnya",
           "name": "lp_jenis_operasi_lainnya",
-          "show": false
-        },
-        {
-          "label": "Ruang Tindakan",
-          "type": "radio",
-          "name": "lp_ruang_tindakan",
-          "options": [
-            {
-              "value": "OK Mayor",
-              "label": "OK Mayor",
-              "show_note": false,
-              "noted_id": "lp_ruang_tindakan_lainnya"
-            },
-            {
-              "value": "OK Minor",
-              "label": "OK Minor",
-              "show_note": false,
-              "noted_id": "lp_ruang_tindakan_lainnya"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "show_note": true,
-              "noted_id": "lp_ruang_tindakan_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Sebutkan Ruang Tindakan Lainnya",
-          "name": "lp_ruang_tindakan_lainnya",
           "show": false
         },
         {
@@ -340,6 +308,38 @@
           "label": "",
           "placeholder": "Sebutkan Jenis Anestesi Lainnya",
           "name": "lp_jenis_anestesi_lainnya",
+          "show": false
+        },
+        {
+          "label": "Ruang Tindakan",
+          "type": "radio",
+          "name": "lp_ruang_tindakan",
+          "options": [
+            {
+              "value": "OK Mayor",
+              "label": "OK Mayor",
+              "show_note": false,
+              "noted_id": "lp_ruang_tindakan_lainnya"
+            },
+            {
+              "value": "OK Minor",
+              "label": "OK Minor",
+              "show_note": false,
+              "noted_id": "lp_ruang_tindakan_lainnya"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "show_note": true,
+              "noted_id": "lp_ruang_tindakan_lainnya"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Ruang Tindakan Lainnya",
+          "name": "lp_ruang_tindakan_lainnya",
           "show": false
         },
         {
@@ -779,18 +779,21 @@
           "placeholder": "V"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
+          "type": "inputs.tekanan_darah",
+          "label": "Tekanan Darah",
           "name": "ibs3_td",
           "formClass": "col-md-6",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "ibs3_diastole",
-          "formClass": "col-md-6",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "items": [
+            {
+              "name": "ibs3_sistole",
+              "label": "Sistole"
+            },
+            {
+              "name": "ibs3_diastole",
+              "label": "Diastole"
+            }
+          ]
         },
         {
           "type": "inputs.measurement",
@@ -1333,18 +1336,21 @@
           "placeholder": "V"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
+          "type": "inputs.tekanan_darah",
+          "label": "Tekanan Darah",
           "name": "ibs4_td",
           "formClass": "col-md-6",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "ibs4_diastole",
-          "formClass": "col-md-6",
-          "unit": "mmHG"
+          "unit": "mmHG",
+          "items": [
+            {
+              "name": "ibs4_sistole",
+              "label": "Sistole"
+            },
+            {
+              "name": "ibs4_diastole",
+              "label": "Diastole"
+            }
+          ]
         },
         {
           "type": "inputs.measurement",
@@ -2108,18 +2114,21 @@
           "formClass": "col-md-6"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
+          "type": "inputs.tekanan_darah",
+          "label": "Tekanan Darah",
           "name": "ibs7_td",
+          "formClass": "col-md-6",
           "unit": "mmHG",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "ibs7_diastole",
-          "unit": "mmHG",
-          "formClass": "col-md-6"
+          "items": [
+            {
+              "name": "ibs7_sistole",
+              "label": "Sistole"
+            },
+            {
+              "name": "ibs7_diastole",
+              "label": "Diastole"
+            }
+          ]
         },
         {
           "label": "Golongan Darah",
