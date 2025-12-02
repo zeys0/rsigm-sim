@@ -358,8 +358,9 @@
                     title: response.message,
                     type: 'success',
                     icon: 'success'
-                  });
-                  $('#' + formName)[0].reset();
+                  }).then((Confirm) => {
+                    location.reload();
+                  })
                 } else {
                   swal({
                     title: response.message,
