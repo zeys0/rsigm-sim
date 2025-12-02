@@ -3266,20 +3266,67 @@
     "content": [
       [
         {
+          "type": "textarea",
+          "label": "Data Subjectif",
+          "name": "ibs9_data_subjectif"
+        },
+        {
+          "type": "textarea",
+          "label": "Data Objectif",
+          "name": "ibs9_data_objectif"
+        },
+        {
           "type": "inputs.date",
           "label": "Tanggal",
           "name": "tanggal"
         },
         {
-          "type": "selects.dokter",
-          "label": "Ditulis Oleh",
-          "name": "ditulis_oleh"
+          "label": "PRE OPERASI",
+          "type": "column_title"
         },
         {
-          "type": "button",
-          "label": "Cetak Laporan Tindakan Anestesi",
-          "name": "pdf_laporan_tindakan_anestesi",
-          "url": "/pdf/ibs/laporanTindakanAnestesi/"
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs9_jam_pre_operasi"
+        },
+        {
+          "type": "ibs.pre_operasi"
+        },
+        {
+          "label": "INTRA OPERASI",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs9_jam_intra_operasi"
+        },
+        {
+          "type": "ibs.intra_operasi"
+        },
+        {
+          "label": "POST OPERASI",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs9_jam_post_operasi"
+        },
+        {
+          "type": "ibs.post_operasi"
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan",
+          "name": "ibs9_keterangan"
+        },
+        {
+          "type": "input",
+          "label": "Ditulis Oleh",
+          "name": "ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
         }
       ]
     ]
