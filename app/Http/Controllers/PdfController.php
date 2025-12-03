@@ -5,19 +5,18 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
-use App\User;
 use Illuminate\Support\Facades\Auth;
-
-use Carbon\Carbon;
+use App\Repositories\KaryawanRepository;
 use Spipu\Html2Pdf\Html2Pdf;
-use ZipStream\Bigint;
 
 class PdfController extends Controller
 {
+    protected $karyawanRepository;
     public function __construct()
     {
         parent::__construct();
         // Code Here
+        $this->karyawanRepository = new KaryawanRepository();
     }
 
     public function index(Request $request)
@@ -63,101 +62,41 @@ class PdfController extends Controller
         $data['data'] = LogRekamMedis::where('log_pendaftaran_id', '=', $idPendaftaran)
                 ->where('tipe', '=', 'IBS')
                 ->first();
-            $data['dataDetail'] = json_decode($data['data']->information, true);
+            $data['dataDetail'] = json_decode($data['data']->information);
             $data['data']->printedBy = Auth::user()->name;
             $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
 
         switch ($reportType) {
             case 'praBedah':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
-                $maxillofacialImage = $data['dataDetail']->apb_maxillofacial_image ?? null;
-                if (!empty($maxillofacialImage)) {
-                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
-                        ? $maxillofacialImage
-                        : 'data:image/png;base64,' . $maxillofacialImage;
-                }
-
-                $headNeckImage = $data['dataDetail']->apb_head_and_neck_image ?? null;
-                if (!empty($headNeckImage)) {
-                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
-                        ? $headNeckImage
-                        : 'data:image/png;base64,' . $headNeckImage;
-                }
+                $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->apb_maxillofacial_image ?? null);
+                $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->apb_head_and_neck_image ?? null);
 
                 $template = 'pdf.pdf_ibs_asesmen_pra_bedah';
                 break;
 
             case 'laporanOperasi':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
-                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? null;
-                if (!empty($maxillofacialImage)) {
-                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
-                        ? $maxillofacialImage
-                        : 'data:image/png;base64,' . $maxillofacialImage;
-                }
-
-                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? null;
-                if (!empty($headNeckImage)) {
-                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
-                        ? $headNeckImage
-                        : 'data:image/png;base64,' . $headNeckImage;
-                }
-
-                // Find dokter operator name from dokter_id
-                if (isset($data['dataDetail']['dokter_id'])) {
-                    $dokter1 = User::where('id', $data['dataDetail']['dokter_id'])->first();
-                    $data['dataDetail']['dokter_operator_name'] = $dokter1 ? $dokter1->name : '';
-                } else {
-                    $data['dataDetail']['dokter_operator_name'] = '';
-                }
-
-                if (isset($data['dataDetail']['lp_asisten_operator_1'])) {
-                    $dokter2 = User::where('id', $data['dataDetail']['lp_asisten_operator_1'])->first();
-                    $data['dataDetail']['asisten_operator_1_name'] = $dokter2 ? $dokter2->name : '';
-                } else {
-                    $data['dataDetail']['asisten_operator_1_name'] = '';
-                }
-
-                if (isset($data['dataDetail']['lp_asisten_operator_2'])) {
-                    $dokter3 = User::where('id', $data['dataDetail']['lp_asisten_operator_2'])->first();
-                    $data['dataDetail']['asisten_operator_2_name'] = $dokter3 ? $dokter3->name : '';
-                } else {
-                    $data['dataDetail']['asisten_operator_2_name'] = '';
-                }
-
-                if (isset($data['dataDetail']['lp_dokter_anestesi'])) {
-                    $dokter4 = User::where('id', $data['dataDetail']['lp_dokter_anestesi'])->first();
-                    $data['dataDetail']['dokter_anestesi_name'] = $dokter4 ? $dokter4->name : '';
-                } else {
-                    $data['dataDetail']['dokter_anestesi_name'] = '';
-                }
-
-                if (isset($data['dataDetail']['lp_penata_anestesi'])) {
-                    $dokter5 = User::where('id', $data['dataDetail']['lp_penata_anestesi'])->first();
-                    $data['dataDetail']['penata_anestesi_name'] = $dokter5 ? $dokter5->name : '';
-                } else {
-                    $data['dataDetail']['penata_anestesi_name'] = '';
-                }
-
-                if (isset($data['dataDetail']['lp_perawat_scrub'])) {
-                    $dokter6 = User::where('id', $data['dataDetail']['lp_perawat_scrub'])->first();
-                    $data['dataDetail']['perawat_scrub_name'] = $dokter6 ? $dokter6->name : '';
-                } else {
-                    $data['dataDetail']['perawat_scrub_name'] = '';
-                }
-
-                if (isset($data['dataDetail']['lp_sirculer'])) {
-                    $dokter7 = User::where('id', $data['dataDetail']['lp_sirculer'])->first();
-                    $data['dataDetail']['sirculer_name'] = $dokter7 ? $dokter7->name : '';
-                } else {
-                    $data['dataDetail']['sirculer_name'] = '';
-                }
+                $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? null);
+                $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? null);
+                // Dapatkan nama-nama tenaga kesehatan berdasarkan ID
+                $data['dataDetail']->dokter_operator_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->dokter_id ?? 0);
+                $data['dataDetail']->asisten_operator_1_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_asisten_operator_1 ?? 0);
+                $data['dataDetail']->asisten_operator_2_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_asisten_operator_2 ?? 0);
+                $data['dataDetail']->dokter_anestesi_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
+                $data['dataDetail']->penata_anestesi_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_penata_anestesi ?? 0);
+                $data['dataDetail']->perawat_scrub_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_perawat_scrub ?? 0);
+                $data['dataDetail']->sirculer_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_sirculer ?? 0);
 
                 $template = 'pdf.pdf_ibs_laporan_operasi';
                 break;
 
             case 'assesmenPraAnestesi':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
+                // Siapkan data gambar base64 untuk ditampilkan di PDF
+                $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? null);
+                $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? null);
+
                 $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? null;
                 if (!empty($maxillofacialImage)) {
                     $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
@@ -269,5 +208,17 @@ class PdfController extends Controller
             $result .= 'Kesadaran : ' . ($getInformation->kesadaran ?? '-') . ' GCS';
         }
         return $result;
+    }
+
+    public function generateImageBase64(String $base64String)
+    {
+        $image = null;
+        if (!empty($base64String)) {
+            $image = strpos($base64String, 'data:image') === 0
+                ? $base64String
+                : 'data:image/png;base64,' . $base64String;
+        }
+
+        return $image;
     }
 }

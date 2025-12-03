@@ -6,7 +6,6 @@ namespace App\Repositories;
 use Illuminate\Support\Facades\DB;
 use App\Karyawan;
 use App\Users;
-use Illuminate\Http\Request;
 
 class KaryawanRepository
 {
@@ -92,5 +91,11 @@ class KaryawanRepository
                 ->where('tipe', '!=', 'Karyawan')
                 ->where('tipe', '<>', 'Mahasiswa')->get();
         });
+    }
+
+    public function getNakesNameByID(int $id): string
+    {
+        $data = Users::where('id', '=', $id)->first();
+        return $data ? $data->name : '';
     }
 }
