@@ -40,12 +40,32 @@
               "name": "apb_odontogram",
               "label": "Odontogram",
               "value": "Odontogram"
-            },
+            }
+          ]
+        },
+        {
+          "type": "odontogram"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "apb_peta_mukosa",
               "label": "Peta Mukosa",
               "value": "Peta Mukosa"
-            },
+            }
+          ]
+        },
+        {
+          "type": "mukosa"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "apb_maxillofacial",
               "label": "Maxillofacial",
