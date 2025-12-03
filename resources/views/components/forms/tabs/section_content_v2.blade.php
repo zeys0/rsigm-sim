@@ -11,7 +11,7 @@
             [
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $dataMukosa
+              'dataMukosa'  => isset($dataMukosa) ? $dataMukosa : []
             ]
           )
           @break
@@ -22,7 +22,7 @@
             [
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $dataOdontogram
+              'dataOdontogram'  => isset($dataOdontogram) ? $dataOdontogram : []
             ]
           )
           @break

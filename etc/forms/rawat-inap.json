@@ -1,5 +1,5 @@
 {
-  "Ringkasan Pasien Pulang": {
+  "1. Ringkasan Pasien Pulang": {
     "type": "normal",
     "content": [
       [
@@ -37,18 +37,21 @@
           "type": "column_title"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
+          "type": "inputs.tekanan_darah",
+          "label": "Tekanan Darah",
           "name": "td",
+          "formClass": "col-md-6",
           "unit": "mmHG",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "unit": "mmHG",
-          "formClass": "col-md-6"
+          "items": [
+            {
+              "name": "sistole",
+              "label": "Sistole"
+            },
+            {
+              "name": "diastole",
+              "label": "Diastole"
+            }
+          ]
         },
         {
           "type": "inputs.measurement",
@@ -269,7 +272,7 @@
       ]
     ]
   },
-  "Ringkasan Riwayat Masuk dan Keluar RS": {
+  "2. Ringkasan Riwayat Masuk dan Keluar RS": {
     "type": "normal",
     "content": [
       [
@@ -592,7 +595,7 @@
       ]
     ]
   },
-  "CPPT": {
+  "3. CPPT": {
     "type": "normal",
     "content": [
       [
@@ -615,7 +618,7 @@
       ]
     ]
   },
-  "Tindakan": {
+  "4. Tindakan": {
     "type": "table",
     "content": [
     ]

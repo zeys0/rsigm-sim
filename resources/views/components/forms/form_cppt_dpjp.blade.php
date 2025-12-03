@@ -100,34 +100,6 @@
     if (!$('#cppt_planning').hasClass("select2-hidden-accessible")) {
       $('#cppt_planning').select2({
         ajax: {
-          url: '{{ url("dataIcd/getIcd10") }}',
-          dataType: 'json',
-          type: 'GET',
-          delay: 500,
-          data: function (params) {
-            return {
-              q: params.term,
-              page: params.page || 30
-            };
-          },
-          processResults: function (data) {
-            return {
-              results: data // pastikan data format [{id, text}]
-            };
-          },
-          cache: true
-        },
-        placeholder: "Pilih ICD10",
-        minimumInputLength: 2,
-        allowClear: true,
-        width: '100%',
-        dropdownParent: $('#cpptModal') // penting biar muncul di atas modal
-      });
-    };
-
-    if (!$('#cppt_assessment').hasClass("select2-hidden-accessible")) {
-      $('#cppt_assessment').select2({
-        ajax: {
           url: '{{ url("dataIcd/getIcd9") }}',
           dataType: 'json',
           type: 'GET',
@@ -146,6 +118,34 @@
           cache: true
         },
         placeholder: "Pilih ICD9",
+        minimumInputLength: 2,
+        allowClear: true,
+        width: '100%',
+        dropdownParent: $('#cpptModal') // penting biar muncul di atas modal
+      });
+    };
+
+    if (!$('#cppt_assessment').hasClass("select2-hidden-accessible")) {
+      $('#cppt_assessment').select2({
+        ajax: {
+          url: '{{ url("dataIcd/getIcd10") }}',
+          dataType: 'json',
+          type: 'GET',
+          delay: 500,
+          data: function (params) {
+            return {
+              q: params.term,
+              page: params.page || 30
+            };
+          },
+          processResults: function (data) {
+            return {
+              results: data // pastikan data format [{id, text}]
+            };
+          },
+          cache: true
+        },
+        placeholder: "Pilih ICD10",
         minimumInputLength: 2,
         allowClear: true,
         width: '100%',
