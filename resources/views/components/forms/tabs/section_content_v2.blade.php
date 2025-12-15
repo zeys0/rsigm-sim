@@ -2,9 +2,22 @@
   <div class="row">
     @foreach ($column as $formItem)
       @switch($formItem['type'])
+        @case('column')
+          @include(
+            'components.forms.tabs.section_column',
+            [
+              'count'     => $formItem['count'] ?? 1,
+              'content'   => $formItem['content'] ?? [],
+              'data'      => $data,
+              'style'     => $formItem['style'] ?? ''
+            ]
+          )
+          @break
+
         @case('line')
           <hr>
           @break
+
         @case('mukosa')
           @include(
             'pages.odontogram.form_mukosa',

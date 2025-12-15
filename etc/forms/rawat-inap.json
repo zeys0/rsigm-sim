@@ -15,12 +15,12 @@
         {
           "type": "inputs.date",
           "label": "Tanggal Masuk",
-          "name": "ringkasan_pasian_pulang_tanggal_masuk"
+          "name": "rw1_tanggal_masuk"
         },
         {
           "type": "inputs.date",
           "label": "Tanggal Keluar",
-          "name": "ringkasan_pasian_pulang_tanggal_keluar"
+          "name": "rw1_tanggal_keluar"
         },
         {
           "type": "selects.kamar",
@@ -30,70 +30,74 @@
         {
           "type": "input",
           "label": "Riwayat Kesehatan",
-          "name": "riwayat_kesehatan"
+          "name": "rw1_riwayat_kesehatan"
         },
         {
           "label": "Kondisi Umum Pasien saat Pulang",
           "type": "column_title"
         },
         {
-          "type": "inputs.tekanan_darah",
-          "label": "Tekanan Darah",
-          "name": "td",
-          "formClass": "col-md-6",
-          "unit": "mmHG",
-          "items": [
-            {
-              "name": "sistole",
-              "label": "Sistole"
-            },
-            {
-              "name": "diastole",
-              "label": "Diastole"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "rw1_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Denyut Jantung",
+                "name": "rw1_nadi",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Pernapasan",
+                "name": "rw1_pernapasan",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "rw1_suhu",
+                "unit": "C"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "TB",
+                "name": "rw1_tb",
+                "unit": "cm"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "BB",
+                "name": "rw1_bb",
+                "unit": "kg"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Kesadaran",
+                "name": "rw1_kesadaran",
+                "unit": "GCS"
+              }
+            ]
           ]
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Denyut Jantung",
-          "name": "nadi",
-          "unit": "/mnt",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "TB",
-          "name": "tb",
-          "unit": "cm",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "pernapasan",
-          "unit": "/mnt",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "BB",
-          "name": "bb",
-          "unit": "kg",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Kesadaran",
-          "name": "kesadaran",
-          "unit": "GCS",
-          "formClass": "col-md-6"
         },
         {
           "label": "",
@@ -102,41 +106,45 @@
         {
           "type": "input",
           "label": "Pemeriksaan Diagnostik",
-          "name": "pemeriksaan_diagnostik"
+          "name": "rw1_pemeriksaan_diagnostik"
         },
         {
           "type": "input",
           "label": "Indikasi Dirawat",
-          "name": "indikasi_dirawat"
+          "name": "rw1_indikasi_dirawat"
         },
         {
           "type": "input",
           "label": "Diagnosa Masuk",
-          "name": "ringkasan_pulang_diagnosa_masuk"
+          "name": "rw1_diagnosa_masuk"
         },
         {
           "type": "input",
           "label": "Komorbiditas Lain",
-          "name": "komorbiditas_lain"
+          "name": "rw1_komorbiditas_lain"
         },
         {
           "type": "input",
           "label": "Prosedur terapi dan Tindakan",
-          "name": "prosedur_terapi_dan_tindakan"
+          "name": "rw1_prosedur_terapi_dan_tindakan"
         },
         {
           "type": "textarea",
           "label": "Obat yang Diberikan Selama Perawatan",
-          "name": "obat_yang_diberikan"
+          "name": "rw1_obat_yang_diberikan"
         },
         {
-          "type": "resep",
-          "content": []
+          "label": "Obat yang dibawa pulang",
+          "type": "column_title"
+        },
+        {
+          "type": "form_resep_json",
+          "name": "rw1_resep_"
         },
         {
           "label": "Keadaan Keluar",
           "type": "radio",
-          "name": "ringkasan_pulang_keadaan_keluar",
+          "name": "rw1_keadaan_keluar",
           "options": [
             {
               "value": "Sembuh",
@@ -159,7 +167,7 @@
         {
           "label": "Cara Pulang",
           "type": "radio",
-          "name": "ringkasan_pulang_cara_pulang",
+          "name": "rw1_cara_pulang",
           "options": [
             {
               "value": "Lari/Kabur",
@@ -182,7 +190,7 @@
         {
           "type": "input",
           "label": "Dirujuk Ke",
-          "name": "dirujuk_ke"
+          "name": "rw1_dirujuk_ke"
         },
         {
           "label": "Instruksi Tindak Lanjut",
@@ -195,44 +203,48 @@
         {
           "type": "selects.dokter",
           "label": "Nama Dokter",
-          "name": "jadwal_kontrol_dokter_id"
+          "name": "rw1_jk_dokter_id"
         },
         {
           "type": "inputs.date",
           "label": "Tanggal Masuk",
-          "name": "jadwal_kontrol_tanggal_masuk"
+          "name": "rw1_jk_tanggal_masuk"
         },
         {
           "type": "time",
           "label": "Jam",
-          "name": "jam"
+          "name": "rw1_jk_jam"
         },
         {
           "type": "selects.unit",
           "label": "Poli Tujuan",
-          "name": "poli_tujuan"
+          "name": "rw1_jk_poli_tujuan"
+        },
+        {
+          "type": "column_title",
+          "label": ""
         },
         {
           "label": "Edukasi",
           "type": "checkbox",
           "options": [
             {
-              "name": "diet",
+              "name": "rw1_edukasi_diet",
               "label": "Diet",
               "value": "Diet"
             },
             {
-              "name": "ibadah",
+              "name": "rw1_edukasi_ibadah",
               "label": "Ibadah",
               "value": "Ibadah"
             },
             {
-              "name": "perawatan_luka",
+              "name": "rw1_edukasi_perawatan_luka",
               "label": "Perawatan Luka",
               "value": "Perawatan Luka"
             },
             {
-              "name": "penggunaan_alat",
+              "name": "rw1_edukasi_penggunaan_alat",
               "label": "Penggunaan Alat",
               "value": "Penggunaan Alat"
             }
@@ -241,33 +253,41 @@
         {
           "label": "Rehabilitasi Medik Lainnya",
           "type": "input",
-          "name": "rehabilitasi_medik_lainnya"
+          "name": "rw1_rehabilitasi_medik_lainnya"
         },
         {
           "label": "Disertakan Waktu Pulang",
           "type": "checkbox",
           "options": [
             {
-              "name": "lab",
+              "name": "rw1_lab",
               "label": "Lab",
-              "value": "Lab"
+              "value": "Lab",
+              "show_note": false,
+              "noted_id": "rw1_waktu_pulang_lainnya"
             },
             {
-              "name": "rontgen",
+              "name": "rw1_rontgen",
               "label": "Rontgen",
-              "value": "Rontgen"
+              "value": "Rontgen",
+              "show_note": false,
+              "noted_id": "rw1_waktu_pulang_lainnya"
             },
             {
-              "name": "disertakan_lainnya",
+              "name": "rw1_disertakan_lainnya",
               "label": "Lainnya",
-              "value": "Lainnya"
+              "value": "Lainnya",
+              "show_note": true,
+              "noted_id": "rw1_waktu_pulang_lainnya"
             }
           ]
         },
         {
-          "label": "Disertakan Waktu Pulang Lainnya",
           "type": "input",
-          "name": "value_of_disertakan_lainnya"
+          "label": "",
+          "name": "rw1_waktu_pulang_lainnya",
+          "placeholder": "Disertakan waktu pulang lainnya",
+          "show": true
         }
       ]
     ]
