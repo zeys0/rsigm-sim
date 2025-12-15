@@ -1,10 +1,23 @@
-<div class="col-md-{{ 12 / sizeof($tab) }}" data="test">
+<div class="col-md-12" style="{{ $style ?? '' }}">
   <div class="row" style="margin-left: 0px; margin-right: 0px;">
     @foreach ($column as $formItem)
       @switch($formItem['type'])
+        @case('column')
+          @include(
+            'components.forms.tabs.section_column',
+            [
+              'tab'       => $tab,
+              'tabIndex'  => $tabIndex,
+              'column'    => $formItem,
+              'data'      => $data
+            ]
+          )
+          @break
+
         @case('line')
           <hr>
           @break
+
         @case('mukosa')
           @include(
             'pages.odontogram.form_mukosa',
@@ -79,7 +92,7 @@
           )
           @break
 
-          @case('info_clinical_status')
+        @case('info_clinical_status')
           @include('pages.satusehat.info_clinical_status')
           @break
 

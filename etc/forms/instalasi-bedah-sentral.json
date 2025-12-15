@@ -131,20 +131,33 @@
           "label": "Estimasi Lama Operasi"
         },
         {
-          "type": "time",
-          "label": "Mulai",
-          "name": "apb_jam_mulai"
-        },
-        {
-          "type": "time",
-          "label": "Selesai",
-          "name": "apb_jam_selesai"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lama",
-          "name": "apb_lama",
-          "unit": "Menit"
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "time",
+                "label": "Mulai",
+                "name": "apb_jam_mulai"
+              }
+            ],
+            [
+              {
+                "type": "time",
+                "label": "Selesai",
+                "name": "apb_jam_selesai"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Lama",
+                "name": "apb_lama",
+                "unit": "Menit"
+              }
+            ]
+          ]
         },
         {
           "type": "radio",
@@ -204,39 +217,51 @@
           "type": "column_title"
         },
         {
-          "type": "selects.dokter",
-          "label": "Dokter Operator",
-          "name": "dokter_id"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Asisten Operator",
-          "name": "lp_asisten_operator_1"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Asisten Operator",
-          "name": "lp_asisten_operator_2"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Dokter Anesetesi",
-          "name": "lp_dokter_anestesi"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Penata Anestesi",
-          "name": "lp_penata_anestesi"
-        },
-        {
-          "type": "selects.perawat",
-          "label": "Perawat Scrub",
-          "name": "lp_perawat_scrub"
-        },
-        {
-          "type": "selects.perawat",
-          "label": "Sirculer",
-          "name": "lp_sirculer"
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "selects.dokter",
+                "label": "Dokter Operator",
+                "name": "dokter_id"
+              },
+              {
+                "type": "selects.dokter",
+                "label": "Asisten Operator",
+                "name": "lp_asisten_operator_1"
+              },
+              {
+                "type": "selects.dokter",
+                "label": "Asisten Operator",
+                "name": "lp_asisten_operator_2"
+              },
+              {
+                "type": "selects.perawat",
+                "label": "Perawat Scrub",
+                "name": "lp_perawat_scrub"
+              }
+            ],
+            [
+              {
+                "type": "selects.dokter",
+                "label": "Dokter Anesetesi",
+                "name": "lp_dokter_anestesi"
+              },
+              {
+                "type": "selects.dokter",
+                "label": "Penata Anestesi",
+                "name": "lp_penata_anestesi"
+              },
+
+              {
+                "type": "selects.perawat",
+                "label": "Sirculer",
+                "name": "lp_sirculer"
+              }
+            ]
+          ]
         },
         {
           "label": "",
@@ -267,100 +292,111 @@
           "type": "column_title"
         },
         {
-          "label": "Jenis Operasi",
-          "type": "radio",
-          "name": "lp_jenis_operasi",
-          "options": [
-            {
-              "value": "Cito",
-              "label": "Cito",
-              "show_note": false,
-              "noted_id": "lp_jenis_operasi_lainnya"
-            },
-            {
-              "value": "Elektif",
-              "label": "Elektif",
-              "show_note": false,
-              "noted_id": "lp_jenis_operasi_lainnya"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "show_note": true,
-              "noted_id": "lp_jenis_operasi_lainnya"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Jenis Operasi",
+                "type": "radio",
+                "name": "lp_jenis_operasi",
+                "options": [
+                  {
+                    "value": "Cito",
+                    "label": "Cito",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_operasi_lainnya"
+                  },
+                  {
+                    "value": "Elektif",
+                    "label": "Elektif",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_operasi_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "lp_jenis_operasi_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Sebutkan Jenis Operasi Lainnya",
+                "name": "lp_jenis_operasi_lainnya",
+                "show": false
+              },
+              {
+                "label": "Jenis Anestesi",
+                "type": "radio",
+                "name": "lp_jenis_anestesi",
+                "options": [
+                  {
+                    "value": "General Anestesi",
+                    "label": "General Anestesi",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_anestesi_lainnya"
+                  },
+                  {
+                    "value": "Lokal Anestesi",
+                    "label": "Lokal Anestesi",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_anestesi_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "lp_jenis_anestesi_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Sebutkan Jenis Anestesi Lainnya",
+                "name": "lp_jenis_anestesi_lainnya",
+                "show": false
+              }
+            ],
+            [
+              {
+                "label": "Ruang Tindakan",
+                "type": "radio",
+                "name": "lp_ruang_tindakan",
+                "options": [
+                  {
+                    "value": "OK Mayor",
+                    "label": "OK Mayor",
+                    "show_note": false,
+                    "noted_id": "lp_ruang_tindakan_lainnya"
+                  },
+                  {
+                    "value": "OK Minor",
+                    "label": "OK Minor",
+                    "show_note": false,
+                    "noted_id": "lp_ruang_tindakan_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "lp_ruang_tindakan_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Sebutkan Ruang Tindakan Lainnya",
+                "name": "lp_ruang_tindakan_lainnya",
+                "show": false
+              }
+            ]
           ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Sebutkan Jenis Operasi Lainnya",
-          "name": "lp_jenis_operasi_lainnya",
-          "show": false
-        },
-        {
-          "label": "Jenis Anestesi",
-          "type": "radio",
-          "name": "lp_jenis_anestesi",
-          "options": [
-            {
-              "value": "General Anestesi",
-              "label": "General Anestesi",
-              "show_note": false,
-              "noted_id": "lp_jenis_anestesi_lainnya"
-            },
-            {
-              "value": "Lokal Anestesi",
-              "label": "Lokal Anestesi",
-              "show_note": false,
-              "noted_id": "lp_jenis_anestesi_lainnya"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "show_note": true,
-              "noted_id": "lp_jenis_anestesi_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Sebutkan Jenis Anestesi Lainnya",
-          "name": "lp_jenis_anestesi_lainnya",
-          "show": false
-        },
-        {
-          "label": "Ruang Tindakan",
-          "type": "radio",
-          "name": "lp_ruang_tindakan",
-          "options": [
-            {
-              "value": "OK Mayor",
-              "label": "OK Mayor",
-              "show_note": false,
-              "noted_id": "lp_ruang_tindakan_lainnya"
-            },
-            {
-              "value": "OK Minor",
-              "label": "OK Minor",
-              "show_note": false,
-              "noted_id": "lp_ruang_tindakan_lainnya"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "show_note": true,
-              "noted_id": "lp_ruang_tindakan_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Sebutkan Ruang Tindakan Lainnya",
-          "name": "lp_ruang_tindakan_lainnya",
-          "show": false
         },
         {
           "label": "",
@@ -799,49 +835,56 @@
           "placeholder": "V"
         },
         {
-          "type": "inputs.tekanan_darah",
-          "label": "Tekanan Darah",
-          "name": "ibs3_td",
-          "formClass": "col-md-6",
-          "unit": "mmHG",
-          "items": [
-            {
-              "name": "ibs3_sistole",
-              "label": "Sistole"
-            },
-            {
-              "name": "ibs3_diastole",
-              "label": "Diastole"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "ibs3_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "ibs3_sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "ibs3_diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Nadi",
+                "name": "ibs3_nadi",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Berat Badan",
+                "name": "ibs3_berat_badan",
+                "unit": "Kg"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Pernapasan",
+                "name": "ibs3_pernapasan",
+                "unit": "/mnt"
+              },
+
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "ibs3_suhu",
+                "unit": "C"
+              }
+            ]
           ]
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "ibs3_pernapasan",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "ibs3_nadi",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "ibs3_suhu",
-          "formClass": "col-md-6",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Berat Badan",
-          "name": "ibs3_berat_badan",
-          "formClass": "col-md-6",
-          "unit": "Kg"
         },
         {
           "name": "ibs3_assessment_nyeri",
@@ -853,108 +896,119 @@
           "type": "column_title"
         },
         {
-          "label": "Jantung",
-          "type": "column_sub_title"
-        },
-        {
-          "label": "Bising",
-          "type": "radio",
-          "name": "ibs3_jantung_bising",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada",
-              "show_note": false,
-              "noted_id": "ibs3_jantung_bising_lainnya"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada",
-              "show_note": true,
-              "noted_id": "ibs3_jantung_bising_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Catatan Bising",
-          "name": "ibs3_jantung_bising_lainnya",
-          "show": false
-        },
-        {
-          "label": "Gallop",
-          "type": "radio",
-          "name": "ibs3_jantung_gallop",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada",
-              "show_note": false,
-              "noted_id": "ibs3_jantung_gallop_lainnya"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada",
-              "show_note": true,
-              "noted_id": "ibs3_jantung_gallop_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Catatan Gallop",
-          "name": "ibs3_jantung_gallop_lainnya",
-          "show": false
-        },
-        {
-          "label": "Paru",
-          "type": "column_sub_title"
-        },
-        {
-          "label": "Vesikuler",
-          "type": "radio",
-          "name": "ibs3_paru_vesikuler",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
-          ]
-        },
-        {
-          "label": "Ronki",
-          "type": "radio",
-          "name": "ibs3_paru_ronki",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
-          ]
-        },
-        {
-          "label": "Wheezing",
-          "type": "radio",
-          "name": "ibs3_paru_wheezing",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Jantung",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Bising",
+                "type": "radio",
+                "name": "ibs3_jantung_bising",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs3_jantung_bising_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs3_jantung_bising_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Bising",
+                "name": "ibs3_jantung_bising_lainnya",
+                "show": false
+              },
+              {
+                "label": "Gallop",
+                "type": "radio",
+                "name": "ibs3_jantung_gallop",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs3_jantung_gallop_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs3_jantung_gallop_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Gallop",
+                "name": "ibs3_jantung_gallop_lainnya",
+                "show": false
+              }
+            ],
+            [
+              {
+                "label": "Paru",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Vesikuler",
+                "type": "radio",
+                "name": "ibs3_paru_vesikuler",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Ronki",
+                "type": "radio",
+                "name": "ibs3_paru_ronki",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Wheezing",
+                "type": "radio",
+                "name": "ibs3_paru_wheezing",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
@@ -1151,86 +1205,93 @@
           "type": "column_title"
         },
         {
-          "label": "Umum",
-          "type": "checkbox",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "name": "ibs3_umum_intubasi",
-              "label": "Intubasi",
-              "value": "Intubasi"
-            },
-            {
-              "name": "ibs3_umum_lma",
-              "label": "LMA",
-              "value": "LMA"
-            },
-            {
-              "name": "ibs3_umum_tiva",
-              "label": "TIVA",
-              "value": "TIVA"
-            }
-          ]
-        },
-        {
-          "label": "Kebutuhan Darah",
-          "type": "radio",
-          "name": "ibs3_kebutuhan_darah",
-          "formClass":"col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": " ",
-          "name": "ibs3_catatan_umum",
-          "formClass":"col-md-6",
-          "placeholder": "Lainnya"
-        },
-        {
-          "type": "input",
-          "label": " ",
-          "name": "ibs3_catatan_kebutuhan_darah",
-          "formClass":"col-md-6",
-          "placeholder": "Catatan"
-        },
-        {
-          "type": "input",
-          "label": "Mulai Puasa",
-          "name": "ibs3_mulai_puasa",
-          "class": "jam"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lama Puasa",
-          "name": "ibs3_lama_puasa",
-          "unit": "Jam"
-        },
-        {
-          "label": "Rencana Perawatan Pasca Tindakan",
-          "type": "radio",
-          "name": "ibs3_rencana_perawatan_pasca_tindakan",
-          "options": [
-            {
-              "value": "Rawat Inap",
-              "label": "Rawat Inap"
-            },
-            {
-              "value": "Rawat Jalan",
-              "label": "Rawat Jalan"
-            },
-            {
-              "value": "ICU",
-              "label": "ICU"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Umum",
+                "type": "checkbox",
+                "options": [
+                  {
+                    "name": "ibs3_umum_intubasi",
+                    "label": "Intubasi",
+                    "value": "Intubasi"
+                  },
+                  {
+                    "name": "ibs3_umum_lma",
+                    "label": "LMA",
+                    "value": "LMA"
+                  },
+                  {
+                    "name": "ibs3_umum_tiva",
+                    "label": "TIVA",
+                    "value": "TIVA"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": " ",
+                "name": "ibs3_catatan_umum",
+                "placeholder": "Lainnya"
+              },
+              {
+                "type": "input",
+                "label": "Mulai Puasa",
+                "name": "ibs3_mulai_puasa",
+                "class": "jam"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Lama Puasa",
+                "name": "ibs3_lama_puasa",
+                "unit": "Jam"
+              }
+            ],
+            [
+              {
+                "label": "Kebutuhan Darah",
+                "type": "radio",
+                "name": "ibs3_kebutuhan_darah",
+                "options": [
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  },
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": " ",
+                "name": "ibs3_catatan_kebutuhan_darah",
+                "placeholder": "Catatan"
+              },
+              {
+                "label": "Rencana Perawatan Pasca Tindakan",
+                "type": "radio",
+                "name": "ibs3_rencana_perawatan_pasca_tindakan",
+                "options": [
+                  {
+                    "value": "Rawat Inap",
+                    "label": "Rawat Inap"
+                  },
+                  {
+                    "value": "Rawat Jalan",
+                    "label": "Rawat Jalan"
+                  },
+                  {
+                    "value": "ICU",
+                    "label": "ICU"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
@@ -1356,63 +1417,67 @@
           "placeholder": "V"
         },
         {
-          "type": "inputs.tekanan_darah",
-          "label": "Tekanan Darah",
-          "name": "ibs4_td",
-          "formClass": "col-md-6",
-          "unit": "mmHG",
-          "items": [
-            {
-              "name": "ibs4_sistole",
-              "label": "Sistole"
-            },
-            {
-              "name": "ibs4_diastole",
-              "label": "Diastole"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "ibs4_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "ibs4_sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "ibs4_diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Nadi",
+                "name": "ibs4_nadi",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Spo2",
+                "name": "ibs4_spo2",
+                "unit": "%"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Pernapasan",
+                "name": "ibs4_pernapasan",
+                "unit": "/mnt"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "ibs4_suhu",
+                "unit": "C"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Berat Badan",
+                "name": "ibs4_berat_badan",
+                "unit": "Kg"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Tinggi Badan",
+                "name": "ibs4_tinggi_badan",
+                "unit": "Cm"
+              }
+            ]
           ]
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "ibs4_suhu",
-          "formClass": "col-md-6",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "ibs4_nadi",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Berat Badan",
-          "name": "ibs4_berat_badan",
-          "formClass": "col-md-6",
-          "unit": "Kg"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Spo2",
-          "name": "ibs4_spo2",
-          "formClass": "col-md-6",
-          "unit": "%"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Tinggi Badan",
-          "name": "ibs4_tinggi_badan",
-          "formClass": "col-md-6",
-          "unit": "Cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "ibs4_pernapasan",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
         },
         {
           "name": "ibs4_assessment_nyeri",
@@ -1423,108 +1488,119 @@
           "type": "column_title"
         },
         {
-          "label": "Jantung",
-          "type": "column_sub_title"
-        },
-        {
-          "label": "Bising",
-          "type": "radio",
-          "name": "ibs4_jantung_bising",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada",
-              "show_note": false,
-              "noted_id": "ibs4_jantung_bising_lainnya"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada",
-              "show_note": true,
-              "noted_id": "ibs4_jantung_bising_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Catatan Bising",
-          "name": "ibs4_jantung_bising_lainnya",
-          "show": false
-        },
-        {
-          "label": "Gallop",
-          "type": "radio",
-          "name": "ibs4_jantung_gallop",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada",
-              "show_note": false,
-              "noted_id": "ibs4_jantung_gallop_lainnya"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada",
-              "show_note": true,
-              "noted_id": "ibs4_jantung_gallop_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "placeholder": "Catatan Gallop",
-          "name": "ibs4_jantung_gallop_lainnya",
-          "show": false
-        },
-        {
-          "label": "Paru",
-          "type": "column_sub_title"
-        },
-        {
-          "label": "Vesikuler",
-          "type": "radio",
-          "name": "ibs4_paru_vesikuler",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
-          ]
-        },
-        {
-          "label": "Ronki",
-          "type": "radio",
-          "name": "ibs4_paru_ronki",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
-          ]
-        },
-        {
-          "label": "Wheezing",
-          "type": "radio",
-          "name": "ibs4_paru_wheezing",
-          "options": [
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Jantung",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Bising",
+                "type": "radio",
+                "name": "ibs4_jantung_bising",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs4_jantung_bising_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs4_jantung_bising_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Bising",
+                "name": "ibs4_jantung_bising_lainnya",
+                "show": false
+              },
+              {
+                "label": "Gallop",
+                "type": "radio",
+                "name": "ibs4_jantung_gallop",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs4_jantung_gallop_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs4_jantung_gallop_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Gallop",
+                "name": "ibs4_jantung_gallop_lainnya",
+                "show": false
+              }
+            ],
+            [
+              {
+                "label": "Paru",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Vesikuler",
+                "type": "radio",
+                "name": "ibs4_paru_vesikuler",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Ronki",
+                "type": "radio",
+                "name": "ibs4_paru_ronki",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Wheezing",
+                "type": "radio",
+                "name": "ibs4_paru_wheezing",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
