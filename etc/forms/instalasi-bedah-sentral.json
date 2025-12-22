@@ -570,10 +570,9 @@
           "class": "tanggal"
         },
         {
-          "type": "input",
+          "type": "time",
           "label": "Jam",
-          "name": "ibs3_jam",
-          "class": "jam"
+          "name": "ibs3_jam"
         },
         {
           "label": "Kelompok Usia",
@@ -1238,10 +1237,9 @@
                 "placeholder": "Lainnya"
               },
               {
-                "type": "input",
+                "type": "time",
                 "label": "Mulai Puasa",
-                "name": "ibs3_mulai_puasa",
-                "class": "jam"
+                "name": "ibs3_mulai_puasa"
               },
               {
                 "type": "inputs.measurement",
@@ -1321,10 +1319,9 @@
           "class": "tanggal"
         },
         {
-          "type": "input",
+          "type": "time",
           "label": "Jam",
-          "name": "ibs4_jam",
-          "class": "jam"
+          "name": "ibs4_jam"
         },
         {
           "type": "input",
@@ -1893,7 +1890,7 @@
           "name": "ibs6_tanggal_masuk"
         },
         {
-          "type": "input",
+          "type": "time",
           "label": "Jam Masuk",
           "name": "ibs6_jam_masuk"
         },
@@ -1903,7 +1900,7 @@
           "name": "ibs6_tanggal_keluar"
         },
         {
-          "type": "input",
+          "type": "time",
           "label": "Jam Keluar",
           "name": "ibs6_jam_keluar"
         },

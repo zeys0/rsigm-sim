@@ -1715,5 +1715,21 @@
     });
   };
 
+  function svgToBase64(svgEl) {
+    const serializer = new XMLSerializer();
+    let source = serializer.serializeToString(svgEl);
+
+    // Pastikan xmlns ada
+    if (!source.match(/^<svg[^>]+xmlns="/)) {
+      source = source.replace(
+        /^<svg/,
+        '<svg xmlns="http://www.w3.org/2000/svg"'
+      );
+    }
+
+    // Encode
+    return 'data:image/svg+xml;base64,' +
+      btoa(unescape(encodeURIComponent(source)));
+  };
 </script>
 @endpush
