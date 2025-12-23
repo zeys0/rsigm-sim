@@ -69,8 +69,8 @@
                   <td style="width: 250px; font-weight: bold; vertical-align: top;">Assessment/Diagnosa</td>
                   <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
                   <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
-                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
+                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
+                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
                     @endfor
                   </td>
                 </tr>
@@ -88,8 +88,8 @@
                   <td style="width: 250px; font-weight: bold; vertical-align: top;">Planning</td>
                   <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
                   <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
-                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
+                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
+                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
                     @endfor
                   </td>
                 </tr>
@@ -410,10 +410,10 @@
                 $('#form_cppt_dpjp textarea[name="cppt_anjuran"]').val(response.data.info.cppt_anjuran);
                 $('#form_cppt_dpjp textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
 
-                // looping ICD9
+                // looping ICD10
                 $('#cppt_table_planning').html('');
                 for (let index = 0; index < response.data.log_icd9.length; index++) {
-                  let background = $('#cppt_table_planning').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+                  let background = $('#cppt_table_assessment').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
                   let element = `<tr id="${response.data.log_icd9[index].id}" style='background: ${background}'>
                       <td>
                         <input type='hidden' name='icd9id[]' value='${response.data.log_icd9[index].icd9_id}'>
@@ -430,31 +430,32 @@
                         </button>
                       </td>
                     </tr>`
-                  $('#cppt_table_planning').append(element);
+                  $('#cppt_table_assessment').append(element);
                 }
 
-                // looping ICD10
+                // looping ICD9
                 $('#cppt_table_assessment').html('');
                 for (let index = 0; index < response.data.log_icd10.length; index++) {
-                  let background = $('#cppt_table_assessment').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+                  let background = $('#cppt_table_planning').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
                   let element = `<tr id="${response.data.log_icd10[index].id}" style='background: ${background}'>
                       <td>
-                        <input type='hidden' name='icd10id[]' value='${response.data.log_icd10[index].icd10_id}'>
-                        <input type='hidden' name='icd10kode[]' value='${response.data.log_icd10[index].kode_icd10}'>
+                        <input type='hidden' name='icd9id[]' value='${response.data.log_icd10[index].icd9_id}'>
+                        <input type='hidden' name='icd9kode[]' value='${response.data.log_icd10[index].kode_icd10}'>
                         ${response.data.log_icd10[index].kode_icd10}
                       </td>
                       <td>
-                        <input type='hidden' name='icd10nama[]' value='${response.data.log_icd10[index].nama_icd10}'>
+                        <input type='hidden' name='icd9nama[]' value='${response.data.log_icd10[index].nama_icd10}'>
                         ${response.data.log_icd10[index].nama_icd10}
                       </td>
                       <td width="20px" style="vertical-align: middle !important; text-align: center;">
-                        <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)">
+                        <button class="btn btn-danger btn-xs" onclick="removeIcd9(this)">
                           <i class="fas fa-trash"></i>
                         </button>
                       </td>
                     </tr>`
-                  $('#cppt_table_assessment').append(element);
+                  $('#cppt_table_planning').append(element);
                 }
+
                 $('#cppt-dpjp-tab').trigger('click');
                 $('#cpptModal').modal('show');
                 break;
@@ -591,7 +592,7 @@
     };
 
     function setDokter() {
-      const dokterId = $('#dokter_id').val();
+      const dokterId = $('.rawat_inap_cppt_pemberi_asuhan').val();
       if (!dokterId) {
         swal({
           title: 'Pilih Dokter Terlebih Dahulu',

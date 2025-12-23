@@ -64,6 +64,13 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'components.forms.selects.nakes',
+            function ($view) use ($karyawanRepository) {
+                $view->with('nakesList', $karyawanRepository->getAllNakesAsOptions());
+            }
+        );
+
+        View::composer(
             'components.forms.selects.unit',
             function ($view) use ($masterUnitRepository) {
                 $view->with('unitList', $masterUnitRepository->getAllUnitAsOptions());

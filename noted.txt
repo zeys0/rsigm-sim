@@ -119,3 +119,10 @@ where lb.pembayaran_status is not null
 update log_billing lb
 set lb.status = 'Done'
 where lb.pembayaran_status = 'Done'
+
+
+CREATE INDEX log_rekam_medis_cppt_user_id_IDX USING BTREE ON rsigm_sim.log_rekam_medis_cppt (user_id);
+CREATE INDEX log_rekam_medis_cppt_dokter_id_IDX USING BTREE ON rsigm_sim.log_rekam_medis_cppt (dokter_id);
+CREATE INDEX log_rekam_medis_cppt_log_pendaftaran_id_IDX USING BTREE ON rsigm_sim.log_rekam_medis_cppt (log_pendaftaran_id);
+CREATE INDEX log_rekam_medis_cppt_log_rekam_medis_id_IDX USING BTREE ON rsigm_sim.log_rekam_medis_cppt (log_rekam_medis_id);
+CREATE INDEX log_rekam_medis_cppt_verified_by_IDX USING BTREE ON rsigm_sim.log_rekam_medis_cppt (verified_by);

@@ -118,11 +118,9 @@
     function template(data) {
       if (data.master_obat_satuan != null) {
         return '<b>' + data.text + '</b><br>' +
-          'Satuan : ' + data.master_obat_satuan['nama_satuan'] + '<br>' +
-          'Harga : Rp. ' + numeral(data.harga_jual).format();
+          'Satuan : ' + data.master_obat_satuan['nama_satuan'] ;
       }
-      return '<b>' + data.text + '</b><br>' +
-        'Harga : Rp. ' + numeral(data.harga_jual).format();
+      return '<b>' + data.text + '</b>';
     };
   }
 
