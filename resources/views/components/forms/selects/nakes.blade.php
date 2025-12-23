@@ -5,5 +5,5 @@
   'readonly' => isset($readonly) ? $readonly : false,
   'required' => isset($required) ? $required : false,
   'options' => $nakesList,
-  'class' => 'select2'
+  'class' => 'select2 ' . (isset($formClass) ? $formClass : '')
 ])

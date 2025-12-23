@@ -592,7 +592,7 @@
     };
 
     function setDokter() {
-      const dokterId = $('#dokter_id').val();
+      const dokterId = $('.rawat_inap_cppt_pemberi_asuhan').val();
       if (!dokterId) {
         swal({
           title: 'Pilih Dokter Terlebih Dahulu',

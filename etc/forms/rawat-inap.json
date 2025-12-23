@@ -687,6 +687,7 @@
           "type": "selects.nakes",
           "label": "Profesional Pemberi Asuhan",
           "name": "cppt_dokter_id",
+          "formClass": "rawat_inap_cppt_pemberi_asuhan",
           "required": true
         },
         {
