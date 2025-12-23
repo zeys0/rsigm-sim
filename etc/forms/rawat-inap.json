@@ -684,7 +684,7 @@
           "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
         },
         {
-          "type": "selects.dokter",
+          "type": "selects.nakes",
           "label": "Profesional Pemberi Asuhan",
           "name": "cppt_dokter_id",
           "required": true
