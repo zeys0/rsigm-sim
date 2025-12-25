@@ -40,6 +40,17 @@
           )
           @break
 
+        @case('odontogram_v2')
+          @include(
+            'pages.odontogram.form_odontogram_v2',
+            [
+              'log_type'    => $riwayatPasien->tipe,
+              'riwayatId'   => $riwayatPasien->id,
+              'dataOdontogram'  => isset($dataOdontogram) ? $dataOdontogram : []
+            ]
+          )
+          @break
+
         @case('assessment_nyeri')
           @include(
             'pages.oral_screening.form_assessment_nyeri',
