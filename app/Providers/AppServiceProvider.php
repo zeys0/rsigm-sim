@@ -126,8 +126,8 @@ class AppServiceProvider extends ServiceProvider
                 $masterTarifId = $data['master_tarif_id'] ?? null;
 
                 $view->with('tindakanList', $masterDataService->getTindakan($logType, $masterTarifId))
-                     ->with('dokterList', $karyawanRepository->getAllDokter())
-                     ->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
+                    ->with('dokterList', $karyawanRepository->getAllDokter())
+                    ->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
             }
         );
 
@@ -155,14 +155,16 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.odontogram.form_odontogram',
             function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'))
+                    ->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
 
         View::composer(
             'pages.odontogram.form_odontogram_v2',
             function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'))
+                    ->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
 
@@ -170,20 +172,6 @@ class AppServiceProvider extends ServiceProvider
             'pages.tindakan.form_tindakan_v2',
             function ($view) use ($masterDataService) {
                 $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
-            }
-        );
-
-        View::composer(
-            'pages.odontogram.form_odontogram',
-            function ($view) use ($masterDataService) {
-                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
-            }
-        );
-
-        View::composer(
-            'pages.odontogram.form_odontogram_v2',
-            function ($view) use ($masterDataService) {
-                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
 

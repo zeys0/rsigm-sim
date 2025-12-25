@@ -3,10 +3,11 @@
 <script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_002.js') }}" type="text/javascript"></script>
 <script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_004.js') }}" type="text/javascript"></script>
 <script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_003.js') }}" type="text/javascript"></script>
-
 <div class="col-md-12">
+  <strong>Odontogram</strong>
+  <hr>
   <center>
-  <div id="svgselect" style="width: 610px; height: 230px;"> <!-- background-color:red -->
+  <div id="svgselect" style="width: 610px; height: 230px;">
     <svg version="1.1" height="100%" width="100%">
       <g transform="scale(1.5)" id="gmain">
         <polygon points="0,74 410,74" fill="white" stroke="navy" stroke-width="0.3" opacity="1" onclick="ganti(this);"></polygon>
@@ -614,6 +615,9 @@
           </tbody>
         </table>
       </div>
+    </div>
+    <div class="col-md-12 text-right" style="font-size: 10px; color: #c1c1c1;">
+      Odontogram V2
     </div>
   </div>
 </div>

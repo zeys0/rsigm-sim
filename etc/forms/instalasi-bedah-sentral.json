@@ -37,14 +37,15 @@
           "formClass": "col-12",
           "options": [
             {
-              "name": "apb_odontogram",
+              "name": "apb_odontogram_check",
               "label": "Odontogram",
               "value": "Odontogram"
             }
           ]
         },
         {
-          "type": "odontogram"
+          "name": "apb_odontogram",
+          "type": "odontogram_v2"
         },
         {
           "label": "",
@@ -59,6 +60,7 @@
           ]
         },
         {
+          "name": "apb_peta_mukosa",
           "type": "mukosa"
         },
         {
@@ -449,26 +451,44 @@
         {
           "label": "",
           "type": "checkbox",
+          "formClass": "col-12",
           "options": [
             {
-              "name": "lp_odontogram",
+              "name": "lp_odontogram_check",
               "label": "Odontogram",
               "value": "Odontogram"
-            },
+            }
+          ]
+        },
+        {
+          "name": "lp_odontogram",
+          "type": "odontogram_v2"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "lp_peta_mukosa",
               "label": "Peta Mukosa",
               "value": "Peta Mukosa"
-            },
+            }
+          ]
+        },
+        {
+          "name": "lp_peta_mukosa",
+          "type": "mukosa"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "lp_maxillofacial",
               "label": "Maxillofacial",
               "value": "Maxillofacial"
-            },
-            {
-              "name": "lp_head_and_neck",
-              "label": "Head and Neck",
-              "value": "Head and Neck"
             }
           ]
         },
@@ -481,8 +501,14 @@
           "height": 300
         },
         {
+          "type": "column_sub_title",
+          "label": "",
+          "name": ""
+        },
+        {
           "label": "",
           "type": "checkbox",
+          "formClass": "col-12",
           "options": [
             {
               "name": "lp_head_and_neck",
@@ -888,7 +914,7 @@
         {
           "name": "ibs3_assessment_nyeri",
           "label": "Sekala Nyeri",
-          "type": "assessment_nyeri"
+          "type": "assessment_nyeri_5"
         },
         {
           "label": "Pemeriksaan Fisik",
@@ -1478,7 +1504,8 @@
         },
         {
           "name": "ibs4_assessment_nyeri",
-          "type": "assessment_nyeri"
+          "label": "Sekala Nyeri",
+          "type": "assessment_nyeri_5"
         },
         {
           "label": "Pemeriksaan Fisik",

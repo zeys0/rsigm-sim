@@ -149,7 +149,7 @@
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Tanggal</label>
                   <div class="col-md-8 col-12">
-                    <input type="text" name="tanggal_intra_anestesi" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
+                    <input type="text" name="tanggal_intra_anestesi" class="form-control input-full tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
               </div>
@@ -158,7 +158,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Jam</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                        <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled>
+                      <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">WIB</span>
                       </div>
@@ -170,22 +170,17 @@
                 <hr>
               </div>
               <div class="col-md-6 col-12">
-                <div class="form-group form-inline">
-                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Sistole</label>
-                  <div class="col-md-8 col-12">
+                <div class="form-group form-inline {{ $formClass ?? 'col-12' }}">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">
+                    Tekanan Darah
+                  </label>
+                  <div class="col-md-8">
                     <div class="input-group">
-                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
-                      <div class="input-group-append">
-                        <span class="input-group-text">mmHG</span>
+                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
+                      <div class="input-group-append input-group-prepend">
+                        <span class="input-group-text" style="padding: 4px;">/</span>
                       </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group form-inline">
-                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Diastole</label>
-                  <div class="col-md-8 col-12">
-                    <div class="input-group">
-                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>

@@ -625,6 +625,9 @@
         </table>
       </div>
     </div>
+    <div class="col-md-12 text-right" style="font-size: 10px; color: #c1c1c1;">
+      Odontogram V1
+    </div>
   </div>
 </div>
 
