@@ -888,7 +888,7 @@
         {
           "name": "ibs3_assessment_nyeri",
           "label": "Sekala Nyeri",
-          "type": "assessment_nyeri"
+          "type": "assessment_nyeri_5"
         },
         {
           "label": "Pemeriksaan Fisik",
@@ -1478,7 +1478,8 @@
         },
         {
           "name": "ibs4_assessment_nyeri",
-          "type": "assessment_nyeri"
+          "label": "Sekala Nyeri",
+          "type": "assessment_nyeri_5"
         },
         {
           "label": "Pemeriksaan Fisik",
