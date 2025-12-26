@@ -2194,60 +2194,64 @@
           "type": "column_title"
         },
         {
-          "type": "input",
-          "label": "Kondisi Umum",
-          "name": "ibs7_kondisi_umum",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "ibs7_nadi",
-          "unit": "X/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Hb",
-          "name": "ibs7_hb",
-          "unit": "mg/DL",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "ibs7_suhu",
-          "unit": "C",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "input",
-          "label": "Ht",
-          "name": "ibs7_ht",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "RR",
-          "name": "ibs7_rr",
-          "unit": "X/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.tekanan_darah",
-          "label": "Tekanan Darah",
-          "name": "ibs7_td",
-          "formClass": "col-md-6",
-          "unit": "mmHG",
-          "items": [
-            {
-              "name": "ibs7_sistole",
-              "label": "Sistole"
-            },
-            {
-              "name": "ibs7_diastole",
-              "label": "Diastole"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "input",
+                "label": "Kondisi Umum",
+                "name": "ibs7_kondisi_umum"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Hb",
+                "name": "ibs7_hb",
+                "unit": "mg/DL"
+              },
+              {
+                "type": "input",
+                "label": "Ht",
+                "name": "ibs7_ht"
+              },
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "ibs7_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "ibs7_sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "ibs7_diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Nadi",
+                "name": "ibs7_nadi",
+                "unit": "X/menit"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "ibs7_suhu",
+                "unit": "C"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "RR",
+                "name": "ibs7_rr",
+                "unit": "X/menit"
+              }
+            ]
           ]
         },
         {
@@ -2364,155 +2368,160 @@
           "type": "column_title"
         },
         {
-          "label": "Intravena",
-          "type": "radio",
-          "name": "ibs7_intravena",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Drip",
-              "label": "Drip",
-              "show_note": false,
-              "noted_id": "ibs7_intravena_lainnya"
-            },
-            {
-              "value": "Intermiten",
-              "label": "Intermiten",
-              "show_note": false,
-              "noted_id": "ibs7_intravena_lainnya"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "show_note": true,
-              "noted_id": "ibs7_intravena_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "name": "ibs7_intravena_lainnya",
-          "placeholder": "Lainnya",
-          "formClass": "col-md-6",
-          "show": false
-        },
-        {
-          "label": "Posisi Pasien",
-          "type": "radio",
-          "name": "ibs7_posisi_pasien",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Terlentang",
-              "label": "Terlentang",
-              "show_note": false,
-              "noted_id": "ibs7_posisi_pasien_lainnya"
-            },
-            {
-              "value": "Tengkurap",
-              "label": "Tengkurap",
-              "show_note": false,
-              "noted_id": "ibs7_posisi_pasien_lainnya"
-            },
-            {
-              "value": "Miring",
-              "label": "Miring",
-              "show_note": false,
-              "noted_id": "ibs7_posisi_pasien_lainnya"
-            },
-            {
-              "value": "Duduk",
-              "label": "Duduk",
-              "show_note": false,
-              "noted_id": "ibs7_posisi_pasien_lainnya"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "show_note": true,
-              "noted_id": "ibs7_posisi_pasien_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "name": "ibs7_posisi_pasien_lainnya",
-          "placeholder": "Lainnya",
-          "formClass": "col-md-6",
-          "show": false
-        },
-        {
-          "label": "Umum Inhalasi",
-          "type": "radio",
-          "name": "ibs7_umum_inhalasi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Semi Closed",
-              "label": "Semi Closed"
-            },
-            {
-              "value": "Semi Open",
-              "label": "Semi Open"
-            },
-            {
-              "value": "Closed",
-              "label": "Closed"
-            },
-            {
-              "value": "Spontan",
-              "label": "Spontan"
-            },
-            {
-              "value": "Bantu",
-              "label": "Bantu"
-            },
-            {
-              "value": "Kendali dengan ETT no.",
-              "label": "Kendali dengan ETT no."
-            },
-            {
-              "value": "LMA no.",
-              "label": "LMA no."
-            },
-            {
-              "value": "NPA no.",
-              "label": "NPA no."
-            },
-            {
-              "value": "Masker dengan mesin",
-              "label": "Masker dengan mesin"
-            },
-            {
-              "value": "Manual",
-              "label": "Manual"
-            }
-          ]
-        },
-        {
-          "label": "Obat Inhalasi Maintenance",
-          "type": "radio",
-          "name": "ibs7_obat_inhalasi_maintenance",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Sevoflurane",
-              "label": "Sevoflurane"
-            },
-            {
-              "value": "O2",
-              "label": "O2"
-            },
-            {
-              "value": "N2O",
-              "label": "N2O"
-            },
-            {
-              "value": "Air",
-              "label": "Air"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Intravena",
+                "type": "radio",
+                "name": "ibs7_intravena",
+                "options": [
+                  {
+                    "value": "Drip",
+                    "label": "Drip",
+                    "show_note": false,
+                    "noted_id": "ibs7_intravena_lainnya"
+                  },
+                  {
+                    "value": "Intermiten",
+                    "label": "Intermiten",
+                    "show_note": false,
+                    "noted_id": "ibs7_intravena_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "ibs7_intravena_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "name": "ibs7_intravena_lainnya",
+                "placeholder": "Lainnya",
+                "show": false
+              },
+              {
+                "label": "Umum Inhalasi",
+                "type": "radio",
+                "name": "ibs7_umum_inhalasi",
+                "options": [
+                  {
+                    "value": "Semi Closed",
+                    "label": "Semi Closed"
+                  },
+                  {
+                    "value": "Semi Open",
+                    "label": "Semi Open"
+                  },
+                  {
+                    "value": "Closed",
+                    "label": "Closed"
+                  },
+                  {
+                    "value": "Spontan",
+                    "label": "Spontan"
+                  },
+                  {
+                    "value": "Bantu",
+                    "label": "Bantu"
+                  },
+                  {
+                    "value": "Kendali dengan ETT no.",
+                    "label": "Kendali dengan ETT no."
+                  },
+                  {
+                    "value": "LMA no.",
+                    "label": "LMA no."
+                  },
+                  {
+                    "value": "NPA no.",
+                    "label": "NPA no."
+                  },
+                  {
+                    "value": "Masker dengan mesin",
+                    "label": "Masker dengan mesin"
+                  },
+                  {
+                    "value": "Manual",
+                    "label": "Manual"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "label": "Posisi Pasien",
+                "type": "radio",
+                "name": "ibs7_posisi_pasien",
+                "options": [
+                  {
+                    "value": "Terlentang",
+                    "label": "Terlentang",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Tengkurap",
+                    "label": "Tengkurap",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Miring",
+                    "label": "Miring",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Duduk",
+                    "label": "Duduk",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "name": "ibs7_posisi_pasien_lainnya",
+                "placeholder": "Lainnya",
+                "show": false
+              },
+              {
+                "label": "Obat Inhalasi Maintenance",
+                "type": "radio",
+                "name": "ibs7_obat_inhalasi_maintenance",
+                "options": [
+                  {
+                    "value": "Sevoflurane",
+                    "label": "Sevoflurane"
+                  },
+                  {
+                    "value": "O2",
+                    "label": "O2"
+                  },
+                  {
+                    "value": "N2O",
+                    "label": "N2O"
+                  },
+                  {
+                    "value": "Air",
+                    "label": "Air"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
@@ -2525,156 +2534,160 @@
           "type": "column_title"
         },
         {
-          "label": "Tangan",
-          "type": "radio",
-          "name": "ibs7_tangan",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Kanan",
-              "label": "Kanan"
-            },
-            {
-              "value": "Kiri",
-              "label": "Kiri"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Tangan",
+                "type": "radio",
+                "name": "ibs7_tangan",
+                "options": [
+                  {
+                    "value": "Kanan",
+                    "label": "Kanan"
+                  },
+                  {
+                    "value": "Kiri",
+                    "label": "Kiri"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "Lokasi",
+                "name": "ibs7_lokasi_tangan"
+              },
+              {
+                "label": "Kaki",
+                "type": "radio",
+                "name": "ibs7_kaki",
+                "options": [
+                  {
+                    "value": "Kanan",
+                    "label": "Kanan"
+                  },
+                  {
+                    "value": "Kiri",
+                    "label": "Kiri"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "Lokasi",
+                "name": "ibs7_lokasi_kaki"
+              }
+            ],
+            [
+              {
+                "label": "CVC",
+                "type": "radio",
+                "name": "ibs7_cvc",
+                "options": [
+                  {
+                    "value": "Tidak",
+                    "label": "Tidak",
+                    "show_note": false,
+                    "noted_id": "ibs7_cvc_lainnya"
+                  },
+                  {
+                    "value": "Ya",
+                    "label": "Ya",
+                    "show_note": true,
+                    "noted_id": "ibs7_cvc_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "name": "ibs7_cvc_lainnya",
+                "placeholder": "Terpasang di",
+                "show": false
+              }
+            ]
           ]
         },
         {
-          "label": "Kaki",
-          "type": "radio",
-          "name": "ibs7_kaki",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Kanan",
-              "label": "Kanan"
-            },
-            {
-              "value": "Kiri",
-              "label": "Kiri"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Cairan Masuk",
+                "type": "column_title"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "RL",
+                "name": "ibs7_rl",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "NaCl",
+                "name": "ibs7_nacl",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Koloid",
+                "name": "ibs7_koloid",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Komponen Darah",
+                "name": "ibs7_komponen_darah",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Lainnya",
+                "name": "ibs7_lainnya_masuk",
+                "unit": "ml"
+              }
+            ],
+            [
+              {
+                "label": "Cairan Keluar",
+                "type": "column_title"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Urine",
+                "name": "ibs7_urine",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Pendarahan",
+                "name": "ibs7_pendarahan",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Lainnya",
+                "name": "ibs7_lainnya_keluar",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Total",
+                "name": "ibs7_total",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Balance Cairan +/-",
+                "name": "ibs7_balance_cairan",
+                "unit": "ml"
+              }
+            ]
           ]
-        },
-        {
-          "type": "input",
-          "label": "Lokasi",
-          "name": "ibs7_lokasi_tangan",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "input",
-          "label": "Lokasi",
-          "name": "ibs7_lokasi_kaki",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "CVC",
-          "type": "radio",
-          "name": "ibs7_cvc",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Tidak",
-              "label": "Tidak",
-              "show_note": false,
-              "noted_id": "ibs7_cvc_lainnya"
-            },
-            {
-              "value": "Ya",
-              "label": "Ya",
-              "show_note": true,
-              "noted_id": "ibs7_cvc_lainnya"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": "",
-          "name": "ibs7_cvc_lainnya",
-          "placeholder": "Terpasang di",
-          "formClass": "col-md-6",
-          "show": false
-        },
-        {
-          "label": "Cairan Masuk",
-          "type": "column_title",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "Cairan Keluar",
-          "type": "column_title",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "RL",
-          "name": "ibs7_rl",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Urine",
-          "name": "ibs7_urine",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "NaCl",
-          "name": "ibs7_nacl",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pendarahan",
-          "name": "ibs7_pendarahan",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Koloid",
-          "name": "ibs7_koloid",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lainnya",
-          "name": "ibs7_lainnya_keluar",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Komponen Darah",
-          "name": "ibs7_komponen_darah",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Total",
-          "name": "ibs7_total",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lainnya",
-          "name": "ibs7_lainnya_masuk",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Balance Cairan +/-",
-          "name": "ibs7_balance_cairan",
-          "unit": "ml",
-          "formClass": "col-md-6"
         },
         {
           "type": "input",
@@ -2995,7 +3008,7 @@
               "value": "Ya",
               "label": "Ya",
               "show_note": true,
-              "noted_id": "ibs8_tindakan_risko_tinggi_time_out_lainnya"
+              "noted_id": "ibs8_tindakan_risiko_tinggi_time_out_lainnya"
             }
           ]
         },
