@@ -85,35 +85,35 @@
         <td style="vertical-align: top; width: 70mm;">Nama Dokter</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Tanggal Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_tanggal_masuk']) ? $data->info['rw1_tanggal_masuk'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Tanggal keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['rw1_tanggal_keluar']) ? $data->info['rw1_tanggal_keluar'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Ruang</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['kamar_id']) ? $data->info['kamar_id'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Riwayat Kesehatan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['rw1_riwayat_kesehatan']) ? $data->info['rw1_riwayat_kesehatan'] : '' }}
         </td>
       </tr>
     </table>
@@ -128,36 +128,36 @@
         <td style="vertical-align: top; width: 40mm;">Tekanan Darah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($data->info['sistole']) ? $data->info['sistole'] : '' }} / {{ isset($data->info['diastole']) ? $data->info['diastole'] : '' }} mmHg
         </td>
         <td style="vertical-align: top; width: 30mm;">Suhu</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_dokter_anestesi']) ? $data->info['lp_dokter_anestesi'] : '' }}
+          {{ isset($data->info['rw1_suhu']) ? $data->info['rw1_suhu'] : '' }} C
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 40mm;">Denyut Jantung</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['rw1_nadi']) ? $data->info['rw1_nadi'] : '' }} / Menit
         </td>
         <td style="vertical-align: top; width: 30mm;">BB</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['rw1_bb']) ? $data->info['rw1_bb'] : '' }} kg
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 40mm;">Pernapasan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_pernapasan']) ? $data->info['rw1_pernapasan'] : '' }} / Menit
         </td>
         <td style="vertical-align: top; width: 30mm;">TB</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['rw1_tb']) ? $data->info['rw1_tb'] : '' }} cm
         </td>
       </tr>
     </table>
@@ -167,42 +167,42 @@
         <td style="vertical-align: top; width: 70mm;">Pemeriksaan Diagnostik</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['rw1_pemeriksaan_diagnostik']) ? $data->info['rw1_pemeriksaan_diagnostik'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Indikasi Dirawat</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['rw1_indikasi_dirawat']) ? $data->info['rw1_indikasi_dirawat'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Diagnosa Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_diagnosa_masuk']) ? $data->info['rw1_diagnosa_masuk'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Komorbiditas Lain</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['rw1_komorbiditas_lain']) ? $data->info['rw1_komorbiditas_lain'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Prosedur Terapi dan Tindakan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['rw1_prosedur_terapi_dan_tindakan']) ? $data->info['rw1_prosedur_terapi_dan_tindakan'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Obat Yang Diberikan Selama Perawatan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_sirculer']) ? $data->info['lp_sirculer'] : '' }}
+          {{ isset($data->info['rw1_obat_yang_diberikan']) ? $data->info['rw1_obat_yang_diberikan'] : '' }}
         </td>
       </tr>
     </table>
@@ -212,21 +212,21 @@
         <td style="vertical-align: top; width: 70mm;">Keadaan Keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          {{ isset($data->info['rw1_keadaan_keluar']) ? $data->info['rw1_keadaan_keluar'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Cara Pulang</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['rw1_cara_pulang']) ? $data->info['rw1_cara_pulang'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Dirujuk Ke</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_dirujuk_ke']) ? $data->info['rw1_dirujuk_ke'] : '' }}
         </td>
       </tr>
     </table>
@@ -242,28 +242,28 @@
         <td style="vertical-align: top; width: 70mm;">Nama Dokter</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['rw1_jk_dokter_id']) ? $data->info['rw1_jk_dokter_id'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Tanggal Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_jk_tanggal_masuk']) ? $data->info['rw1_jk_tanggal_masuk'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Jam</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_penata_anestesi']) ? $data->info['lp_penata_anestesi'] : '' }}
+          {{ isset($data->info['rw1_jk_jam']) ? $data->info['rw1_jk_jam'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Poli Tujuan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_jk_poli_tujuan']) ? $data->info['rw1_jk_poli_tujuan'] : '' }}
         </td>
       </tr>
     </table>
@@ -275,10 +275,26 @@
         <td style="vertical-align: top; width: 100mm;">
           <table class="opt">
             <tr class="line">
-              <td width="25%"><img class="ck" src="images/uncheck.png"> Diet</td>
-              <td width="25%"><img class="ck" src="images/uncheck.png"> Ibadah</td>
-              <td width="50%"><img class="ck" src="images/uncheck.png"> Perawatan Luka</td>
-              <td width="50%"><img class="ck" src="images/check.png"> Penggunaan Alat</td>
+              @if(isset($data->info['rw1_edukasi_diet']) && $data->info['rw1_edukasi_diet'] == 'on')
+                <td width="25%"><img class="ck" src="images/check.png"> Diet</td>
+              @else
+                <td width="25%"><img class="ck" src="images/uncheck.png"> Diet</td>
+              @endif
+              @if(isset($data->info['rw1_edukasi_ibadah']) && $data->info['rw1_edukasi_ibadah'] == 'on')
+                <td width="25%"><img class="ck" src="images/check.png"> Ibadah</td>
+              @else
+                <td width="25%"><img class="ck" src="images/uncheck.png"> Ibadah</td>
+              @endif
+              @if(isset($data->info['rw1_edukasi_perawatan_luka']) && $data->info['rw1_edukasi_perawatan_luka'] == 'on')
+                <td width="50%"><img class="ck" src="images/check.png"> Perawatan Luka</td>
+              @else
+                <td width="50%"><img class="ck" src="images/uncheck.png"> Perawatan Luka</td>
+              @endif
+              @if(isset($data->info['rw1_edukasi_penggunaan_alat']) && $data->info['rw1_edukasi_penggunaan_alat'] == 'on')
+                <td width="50%"><img class="ck" src="images/check.png"> Penggunaan Alat</td>
+              @else
+                <td width="50%"><img class="ck" src="images/uncheck.png"> Penggunaan Alat</td>
+              @endif
             </tr>
           </table>
         </td>
@@ -287,7 +303,7 @@
         <td style="vertical-align: top; width: 70mm;">Rehabilitasi Medik Lainnya</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['rw1_rehabilitasi_medik_lainnya']) ? $data->info['rw1_rehabilitasi_medik_lainnya'] : '' }}
         </td>
       </tr>
       <tr>
@@ -296,9 +312,22 @@
         <td style="vertical-align: top; width: 100mm;">
           <table class="opt">
             <tr class="line">
-              <td width="25%"><img class="ck" src="images/uncheck.png"> Lab</td>
-              <td width="25%"><img class="ck" src="images/uncheck.png"> Rontgen</td>
-              <td width="50%"><img class="ck" src="images/uncheck.png"> jika diisi lainnya</td>
+              @if(isset($data->info['rw1_lab']) && $data->info['rw1_lab'] == 'on')
+                <td width="25%"><img class="ck" src="images/check.png"> Lab</td>
+              @else
+                <td width="25%"><img class="ck" src="images/uncheck.png"> Lab</td>
+              @endif
+              @if(isset($data->info['rw1_rontgen']) && $data->info['rw1_rontgen'] == 'on')
+                <td width="25%"><img class="ck" src="images/check.png"> Rontgen</td>
+              @else
+                <td width="25%"><img class="ck" src="images/uncheck.png"> Rontgen</td>
+              @endif
+              @if(isset($data->info['rw1_disertakan_lainnya']) && $data->info['rw1_disertakan_lainnya'] == 'on')
+                <td width="50%">
+                  <img class="ck" src="images/check.png">
+                  {{ isset($data->info['rw1_waktu_pulang_lainnya']) ? $data->info['rw1_waktu_pulang_lainnya'] : '' }}
+                </td>
+              @endif
             </tr>
           </table>
         </td>

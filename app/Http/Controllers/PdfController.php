@@ -179,6 +179,7 @@ class PdfController extends Controller
                 break;
 
             case 'ringkasanPasienPulang':
+                // dd($data);
                 $template = 'pdf.pdf_rawat_inap_ringkasan_pasien_pulang';
                 break;
 
