@@ -164,6 +164,37 @@ class PdfController extends Controller
         $html2pdf->output();
     }
 
+    public function rawatInap($reportType, $idPendaftaran, $namaFile)
+    {
+        $data['data'] = LogRekamMedis::where('log_pendaftaran_id', '=', $idPendaftaran)
+                ->where('tipe', '=', 'Rawat Inap')
+                ->first();
+            $data['dataDetail'] = json_decode($data['data']->information);
+            $data['data']->printedBy = Auth::user()->name;
+            $data['data']->printDate = date('d/m/Y H:i:s', strtotime(now()));
+
+        switch ($reportType) {
+            case 'riwayatMasukKeluarRS':
+                $template = 'pdf.pdf_rawat_inap_ringkasan_keluar_masuk';
+                break;
+
+            case 'ringkasanPasienPulang':
+                // dd($data);
+                $template = 'pdf.pdf_rawat_inap_ringkasan_pasien_pulang';
+                break;
+
+            default:
+                # code...
+                break;
+        }
+
+        $content = view($template, $data)->render();
+        $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
+        if (ob_get_contents()) ob_end_clean();
+        $html2pdf->writeHTML($content);
+        $html2pdf->output();
+    }
+
     public function pengantarRawatInap($idPendaftaran, $namaFile)
     {
         $template = 'pdf.pdf_surat_pengantar_rawat_inap';

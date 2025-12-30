@@ -1105,6 +1105,7 @@ Route::group(
                 Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
                 Route::get('/suratPengantarRawatInap/{idPendaftaran}/{namaFile}', 'PdfController@pengantarRawatInap');
                 Route::get('/ibs/{reportType}/{idPendaftaran}/{namaFile}', 'PdfController@ibs');
+                Route::get('/rawatInap/{reportType}/{idPendaftaran}/{namaFile}', 'PdfController@rawatInap');
             }
         );
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');

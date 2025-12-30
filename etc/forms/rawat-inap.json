@@ -288,6 +288,12 @@
           "name": "rw1_waktu_pulang_lainnya",
           "placeholder": "Disertakan waktu pulang lainnya",
           "show": true
+        },
+        {
+          "type": "button",
+          "label": "Cetak Ringkasan Pasien Pulang",
+          "name": "pdf_ringkasan_pasien_pulang",
+          "url": "/pdf/rawatInap/ringkasanPasienPulang/"
         }
       ]
     ]
@@ -671,6 +677,12 @@
           "name": "rw2_alergi_ada",
           "placeholder": "Alergi",
           "show": false
+        },
+        {
+          "type": "button",
+          "label": "Cetak Riwayat Masuk dan Keluar RS",
+          "name": "pdf_riwayat_masuk_keluar_rs",
+          "url": "/pdf/rawatInap/riwayatMasukKeluarRS/"
         }
       ]
     ]
