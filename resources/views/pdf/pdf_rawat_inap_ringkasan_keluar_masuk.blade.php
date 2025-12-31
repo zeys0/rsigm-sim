@@ -121,12 +121,12 @@
         <td style="vertical-align: top; width: 35mm;">Tanggal Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['rw2_tanggal_masuk']) ? $data->info['rw2_tanggal_masuk'] : '' }}
+          {{ isset($data->info['rw2_tanggal_masuk']) ? \Carbon\Carbon::parse($data->info['rw2_tanggal_masuk'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
         <td style="vertical-align: top; width: 35mm;">Tanggal Keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['rw2_tanggal_keluar']) ? $data->info['rw2_tanggal_keluar'] : '' }}
+          {{ isset($data->info['rw2_tanggal_keluar']) ? \Carbon\Carbon::parse($data->info['rw2_tanggal_keluar'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
       </tr>
       <tr>
@@ -148,7 +148,7 @@
         <td style="vertical-align: top; width: 50mm;">Cara Masuk RS / Dikirim Oleh</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;" colspan="4">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($data->info['rw2_cara_masuk_rs']) ? $data->info['rw2_cara_masuk_rs'] : '' }}
         </td>
       </tr>
       <tr>
@@ -160,19 +160,19 @@
         <td style="vertical-align: top; width: 50mm;">Ruang Dirawat</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;">
-          {{ isset($data->info['rw2_ruang_dirawat']) ? $data->info['rw2_ruang_dirawat'] : '' }}
+          {{ isset($dataDetail->nama_kamar) ? $dataDetail->nama_kamar : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 50mm;">Lama Dirawat (Hari)</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;">
-          {{ isset($data->info['rw2_lama_dirawat']) ? $data->info['rw2_lama_dirawat'] : '' }}
+          {{ isset($data->info['rw2_lama_dirawat']) ? $data->info['rw2_lama_dirawat'] : '' }} Hari
         </td>
         <td style="vertical-align: top; width: 50mm;">Kelas</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;">
-          {{ isset($data->info['rw2_kelas']) ? $data->info['rw2_kelas'] : '' }}
+          {{ isset($dataDetail->nama_kelas) ? $dataDetail->nama_kelas : '' }}
         </td>
       </tr>
       <tr>
@@ -204,21 +204,27 @@
     <table cellpadding="1" cellspacing="2" style="margin-top: 5mm;">
       <tr>
         <td style="vertical-align: top; width: 58mm; text-align: center; vertical-align: bottom;">
-          Dokter yang menerima <br>/ memeriksa<br><br><br><br>
-          @if(isset($data->dokter))
-            <b>{{ $data->dokter->name ?? '' }}</b>
+          Dokter yang menerima <br>/ memeriksa<br><br><br>
+          @if(isset($dataDetail->rw2_dokter_penerima_name) || $dataDetail->rw2_dokter_penerima_name != '')
+            <u><b>{{ $dataDetail->rw2_dokter_penerima_name ?? '' }}</b></u><br>
+            <span><b>SIP. {{ $dataDetail->rw2_dokter_penerima_sip ?? '' }}</b></span>
           @else
             <i style="color: red;">Dokter belum diisi</i>
           @endif
         </td>
         <td style="vertical-align: top; width: 58mm; text-align: center; vertical-align: bottom;">
           Setuju untuk dirawat<br>
-          (nama & tanda tangan pasien / wakilnya)<br><br><br><br>
+          (nama & tanda tangan pasien / wakilnya)<br><br><br>
           <b>(................................................)</b>
         </td>
         <td style="vertical-align: top; width: 58mm; text-align: center; vertical-align: bottom;">
-          Petugas IGD / Poli<br><br><br><br>
-          (................................................)
+          Petugas IGD / Poli<br><br><br>
+          @if(isset($dataDetail->rw2_petugas_igd_name) || $dataDetail->rw2_petugas_igd_name != '')
+            <u><b>{{ $dataDetail->rw2_petugas_igd_name ?? '' }}</b></u><br>
+            <span><b>SIP. {{ $dataDetail->rw2_petugas_igd_sip ?? '' }}</b></span>
+          @else
+            <i style="color: red;">Dokter belum diisi</i>
+          @endif
         </td>
       </tr>
     </table>
@@ -282,12 +288,12 @@
         <td style="vertical-align: top; width: 50mm;">Tanggal Operasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;">
-          {{ isset($data->info['rw2_tanggal_operasi_1']) ? $data->info['rw2_tanggal_operasi_1'] : '' }}
+          {{ isset($data->info['rw2_tanggal_operasi_1']) ? \Carbon\Carbon::parse($data->info['rw2_tanggal_operasi_1'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
         <td style="vertical-align: top; width: 50mm;">Tanggal Operasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;">
-          {{ isset($data->info['rw2_tanggal_operasi_2']) ? $data->info['rw2_tanggal_operasi_2'] : '' }}
+          {{ isset($data->info['rw2_tanggal_operasi_2']) ? \Carbon\Carbon::parse($data->info['rw2_tanggal_operasi_2'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
       </tr>
     </table>
@@ -326,13 +332,19 @@
     <table cellpadding="1" cellspacing="2" style="margin-top: 5mm;">
       <tr>
         <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-          Perawat ruangan yang menerima<br><br><br><br>
-          (................................................)
+          Perawat ruangan yang menerima<br><br><br>
+          @if(isset($dataDetail->rw2_perawat_name) || $dataDetail->rw2_perawat_name != '')
+            <u><b>{{ $dataDetail->rw2_perawat_name ?? '' }}</b></u><br>
+            <span><b>SIP. {{ $dataDetail->rw2_perawat_sip }}</b></span>
+          @else
+            <i style="color: red;">Dokter belum diisi</i>
+          @endif
         </td>
         <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-          Dokter yang merawat<br><br><br><br>
-          @if(isset($data->dokter))
-            <b>{{ $data->dokter->name ?? '' }}</b>
+          Dokter yang merawat<br><br><br>
+          @if(isset($dataDetail->rw2_dokter_perawat_name) || $dataDetail->rw2_dokter_perawat_name != '')
+            <u><b>{{ $dataDetail->rw2_dokter_perawat_name ?? '' }}</b></u><br>
+            <span><b>SIP. {{ $dataDetail->rw2_dokter_perawat_sip }}</b></span>
           @else
             <i style="color: red;">Dokter belum diisi</i>
           @endif
