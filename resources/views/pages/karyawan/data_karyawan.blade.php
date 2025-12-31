@@ -134,6 +134,24 @@
                   <input id="nama_dokter_bpjs" name="nama_dokter_bpjs" type="hidden">
                 </div>
               </div>
+              <div class="form-group form-inline">
+                <label class="col-md-4 col-form-label" style="text-align: left;">Nomor SIP</label>
+                <div class="col-md-8 p-0">
+                  <input type="text" id="sip_nomor" name="sip_nomor" class="form-control input-full" placeholder="Nomor SIP"/>
+                </div>
+              </div>
+              <div class="form-group form-inline">
+                <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Terbit SIP</label>
+                <div class="col-md-8 p-0">
+                  <input type="text" id="sip_terbit" name="sip_terbit" class="form-control input-full tanggal" placeholder="Tanggal Terbit SIP"/>
+                </div>
+              </div>
+              <div class="form-group form-inline">
+                <label class="col-md-4 col-form-label" style="text-align: left;">Tanggal Expired SIP</label>
+                <div class="col-md-8 p-0">
+                  <input type="text" id="sip_expired" name="sip_expired" class="form-control input-full tanggal" placeholder="Tanggal Expired SIP"/>
+                </div>
+              </div>
             </div>
           </div>
         </form>
@@ -219,6 +237,9 @@
       $('#spesialis_id').val($(this).data('spesialis')).trigger('change');
       $('#hak_akses').val($(this).data('hakakses')).trigger('change');
       $('#dpjp_bpjs').val($(this).data('kodebpjs')).trigger('change');
+      $('#sip_nomor').val($(this).data('sip_nomor'));
+      $('#sip_terbit').val($(this).data('sip_terbit'));
+      $('#sip_expired').val($(this).data('sip_expired'));
       $('#btn-simpan').removeAttr('disabled');
       $('#form-detail').parsley().validate();
       $('#modal-detail').modal('show');

@@ -109,4 +109,10 @@ class KaryawanRepository
         $data = Users::where('id', '=', $id)->first();
         return $data ? $data->name : '';
     }
+
+    public function getNakesByID(int $id)
+    {
+        $data = Users::where('id', '=', $id)->first();
+        return $data;
+    }
 }

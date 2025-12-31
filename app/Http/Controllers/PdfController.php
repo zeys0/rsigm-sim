@@ -5,18 +5,24 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
+use App\Kamar;
+use App\KamarType;
 use Illuminate\Support\Facades\Auth;
 use App\Repositories\KaryawanRepository;
+use App\Repositories\MasterUnitRepository;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class PdfController extends Controller
 {
     protected $karyawanRepository;
+    protected $masterUnitRepository;
+
     public function __construct()
     {
         parent::__construct();
         // Code Here
         $this->karyawanRepository = new KaryawanRepository();
+        $this->masterUnitRepository = new MasterUnitRepository();
     }
 
     public function index(Request $request)
@@ -92,7 +98,6 @@ class PdfController extends Controller
                 break;
 
             case 'assesmenPraAnestesi':
-                // Siapkan data gambar base64 untuk ditampilkan di PDF
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? '');
                 $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? '');
@@ -175,11 +180,50 @@ class PdfController extends Controller
 
         switch ($reportType) {
             case 'riwayatMasukKeluarRS':
+                $data['dataDetail']->nama_kamar = $this->getKamarNameByID($data['dataDetail']->rw2_ruang_dirawat ?? 0);
+                $data['dataDetail']->nama_kelas = $this->getKelasNameByID($data['dataDetail']->rw2_kelas ?? 0);
+
+                $dataDokterPenerima = $this->karyawanRepository->getNakesByID($data['dataDetail']->rw2_dokter_penerima_id ?? 0);
+                if ($dataDokterPenerima != null) {
+                    $data['dataDetail']->rw2_dokter_penerima_name = $dataDokterPenerima->name;
+                    $data['dataDetail']->rw2_dokter_penerima_sip = $dataDokterPenerima->sip_nomor;
+                } else {
+                    $data['dataDetail']->rw2_dokter_penerima_name = '';
+                    $data['dataDetail']->rw2_dokter_penerima_sip= '';
+                }
+                $dataPetugasIgd = $this->karyawanRepository->getNakesByID($data['dataDetail']->rw2_petugas_igd_id ?? 0);
+                if ($dataPetugasIgd != null) {
+                    $data['dataDetail']->rw2_petugas_igd_name = $dataPetugasIgd->name;
+                    $data['dataDetail']->rw2_petugas_igd_sip = $dataPetugasIgd->sip_nomor;
+                } else {
+                    $data['dataDetail']->rw2_petugas_igd_name = '';
+                    $data['dataDetail']->rw2_petugas_igd_sip= '';
+                }
+                $dataPerawat = $this->karyawanRepository->getNakesByID($data['dataDetail']->rw2_perawat_id ?? 0);
+                if ($dataPerawat != null) {
+                    $data['dataDetail']->rw2_perawat_name = $dataPerawat->name;
+                    $data['dataDetail']->rw2_perawat_sip = $dataPerawat->sip_nomor;
+                } else {
+                    $data['dataDetail']->rw2_perawat_name = '';
+                    $data['dataDetail']->rw2_perawat_sip= '';
+                }
+                $dataDokterPerawat = $this->karyawanRepository->getNakesByID($data['dataDetail']->rw2_dokter_perawat ?? 0);
+                if ($dataDokterPerawat != null) {
+                    $data['dataDetail']->rw2_dokter_perawat_name = $dataDokterPerawat->name;
+                    $data['dataDetail']->rw2_dokter_perawat_sip = $dataDokterPerawat->sip_nomor;
+                } else {
+                    $data['dataDetail']->rw2_dokter_perawat_name = '';
+                    $data['dataDetail']->rw2_dokter_perawat_sip= '';
+                }
+
                 $template = 'pdf.pdf_rawat_inap_ringkasan_keluar_masuk';
                 break;
 
             case 'ringkasanPasienPulang':
-                // dd($data);
+                $data['dataDetail']->nama_kamar = $this->getKamarNameByID($data['dataDetail']->kamar_id ?? 0);
+                $data['dataDetail']->nama_dokter = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->dokter_id ?? 0);
+                $data['dataDetail']->jk_nama_dokter = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->rw1_jk_dokter_id ?? 0);
+                $data['dataDetail']->jk_nama_poli = $this->masterUnitRepository->getNameByID($data['dataDetail']->rw1_jk_poli_tujuan ?? 0);
                 $template = 'pdf.pdf_rawat_inap_ringkasan_pasien_pulang';
                 break;
 
@@ -251,5 +295,17 @@ class PdfController extends Controller
         }
 
         return $image;
+    }
+
+    public function getKamarNameByID(int $id): string
+    {
+        $data = Kamar::where('id', '=', $id)->first();
+        return $data ? $data->nomor : '';
+    }
+
+    public function getKelasNameByID(int $id): string
+    {
+        $data = KamarType::where('id', '=', $id)->first();
+        return $data ? $data->keterangan : '';
     }
 }
