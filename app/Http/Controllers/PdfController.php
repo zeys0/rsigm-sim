@@ -5,18 +5,23 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
+use App\Kamar;
 use Illuminate\Support\Facades\Auth;
 use App\Repositories\KaryawanRepository;
+use App\Repositories\MasterUnitRepository;
 use Spipu\Html2Pdf\Html2Pdf;
 
 class PdfController extends Controller
 {
     protected $karyawanRepository;
+    protected $masterUnitRepository;
+
     public function __construct()
     {
         parent::__construct();
         // Code Here
         $this->karyawanRepository = new KaryawanRepository();
+        $this->masterUnitRepository = new MasterUnitRepository();
     }
 
     public function index(Request $request)
@@ -92,7 +97,6 @@ class PdfController extends Controller
                 break;
 
             case 'assesmenPraAnestesi':
-                // Siapkan data gambar base64 untuk ditampilkan di PDF
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? '');
                 $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? '');
@@ -180,6 +184,10 @@ class PdfController extends Controller
 
             case 'ringkasanPasienPulang':
                 // dd($data);
+                $data['dataDetail']->nama_kamar = $this->getKamarNameByID($data['dataDetail']->kamar_id ?? 0);
+                $data['dataDetail']->nama_dokter = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->dokter_id ?? 0);
+                $data['dataDetail']->jk_nama_dokter = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->rw1_jk_dokter_id ?? 0);
+                $data['dataDetail']->jk_nama_poli = $this->masterUnitRepository->getNameByID($data['dataDetail']->rw1_jk_poli_tujuan ?? 0);
                 $template = 'pdf.pdf_rawat_inap_ringkasan_pasien_pulang';
                 break;
 
@@ -251,5 +259,11 @@ class PdfController extends Controller
         }
 
         return $image;
+    }
+
+    public function getKamarNameByID(int $id): string
+    {
+        $data = Kamar::where('id', '=', $id)->first();
+        return $data ? $data->nomor : '';
     }
 }

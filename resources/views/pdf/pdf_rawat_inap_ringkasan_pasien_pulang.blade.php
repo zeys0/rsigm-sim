@@ -85,28 +85,28 @@
         <td style="vertical-align: top; width: 70mm;">Nama Dokter</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($dataDetail->nama_dokter) ? $dataDetail->nama_dokter : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Tanggal Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['rw1_tanggal_masuk']) ? $data->info['rw1_tanggal_masuk'] : '' }}
+          {{ isset($data->info['rw1_tanggal_masuk']) ? \Carbon\Carbon::parse($data->info['rw1_tanggal_masuk'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Tanggal keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['rw1_tanggal_keluar']) ? $data->info['rw1_tanggal_keluar'] : '' }}
+          {{ isset($data->info['rw1_tanggal_keluar']) ? \Carbon\Carbon::parse($data->info['rw1_tanggal_keluar'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Ruang</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['kamar_id']) ? $data->info['kamar_id'] : '' }}
+          {{ isset($dataDetail->nama_kamar) ? $dataDetail->nama_kamar : '' }}
         </td>
       </tr>
       <tr>
@@ -242,14 +242,14 @@
         <td style="vertical-align: top; width: 70mm;">Nama Dokter</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['rw1_jk_dokter_id']) ? $data->info['rw1_jk_dokter_id'] : '' }}
+          {{ isset($dataDetail->jk_nama_dokter) ? $dataDetail->jk_nama_dokter : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 70mm;">Tanggal Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['rw1_jk_tanggal_masuk']) ? $data->info['rw1_jk_tanggal_masuk'] : '' }}
+          {{ isset($data->info['rw1_jk_tanggal_masuk']) ? \Carbon\Carbon::parse($data->info['rw1_jk_tanggal_masuk'])->locale('id')->translatedFormat('d F Y') : '-'}}
         </td>
       </tr>
       <tr>
@@ -263,7 +263,7 @@
         <td style="vertical-align: top; width: 70mm;">Poli Tujuan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
-          {{ isset($data->info['rw1_jk_poli_tujuan']) ? $data->info['rw1_jk_poli_tujuan'] : '' }}
+          {{ isset($dataDetail->jk_nama_poli) ? $dataDetail->jk_nama_poli : '' }}
         </td>
       </tr>
     </table>
@@ -344,9 +344,12 @@
         </td>
         <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
           Semarang, {{ \Carbon\Carbon::parse($data->created_at)->locale('id')->translatedFormat('d F Y') }}<br>
-          Dokter Spesialis Anestesi<br><br><br><br><br>
+          Dokter<br><br><br><br><br>
           @if(isset($data->dokter))
-            <b>{{ $data->dokter->name ?? '' }}</b>
+            <u><b>{{ $data->dokter->name ?? '' }}</b></u><br>
+            @if(isset($data->dokter->sip_nomor))
+              <span><b>SIP. {{ $data->dokter->sip_nomor }}</b></span>
+            @endif
           @else
             <i style="color: red;">Dokter belum diisi</i>
           @endif

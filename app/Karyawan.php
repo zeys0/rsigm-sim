@@ -24,7 +24,10 @@ class Karyawan extends Model
         'spesialis_id',
         'deposit',
         'kode_dokter_bpjs',
-        'nama_dokter_bpjs'
+        'nama_dokter_bpjs',
+        'sip_nomor',
+        'sip_terbit',
+        'sip_expired'
     ];
 
     protected $hidden = [
