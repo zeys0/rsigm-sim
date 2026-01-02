@@ -106,12 +106,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setAsDefault(`{{ $cppt->id }}`, `CPPT`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -162,12 +168,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setAsDefault(`{{ $cppt->id }}`, `CPPT`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -218,12 +230,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setAsDefault(`{{ $cppt->id }}`, `CPPT`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -584,8 +602,6 @@
     };
 
     function setVerification(cpptId, tipe) {
-      console.log(cpptId);
-      console.log(tipe);
       $('#verification_id').val(cpptId);
       $('#verification_type').val(tipe);
       $('#modal-verification').modal('show');
