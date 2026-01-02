@@ -493,7 +493,7 @@
           ]
         },
         {
-          "label": "Cara Pulang Rumah Sakit",
+          "label": "Cara Keluar Rumah Sakit",
           "type": "radio",
           "name": "rw2_cara_pulang",
           "options": [
