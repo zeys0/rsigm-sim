@@ -198,7 +198,7 @@
       </tr>
       <tr>
         <td style="vertical-align: top; text-align: center;" colspan="6">
-          <img src="images/assessment_nyeri.jpeg" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 120mm;">
+          <img src="images/assesment_nyeri_5.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 120mm;">
         </td>
       </tr>
     </table>
