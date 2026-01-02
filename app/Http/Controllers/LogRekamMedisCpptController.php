@@ -151,6 +151,25 @@ class LogRekamMedisCpptController extends Controller
 
     }
 
+    public function setDefaultCppt(Request $request)
+    {
+        // Set all to false first
+        LogRekamMedisCppt::where('log_rekam_medis_id',$request->rekam_medis_id)
+            ->update(
+                [
+                    'is_default' => false
+                ]
+            );
+
+        // Set selected to true
+        LogRekamMedisCppt::where('id',$request->cppt_id)
+            ->update(
+                [
+                    'is_default' => true
+                ]
+            );
+    }
+
     public function destroy(Request $request, $id)
     {
 

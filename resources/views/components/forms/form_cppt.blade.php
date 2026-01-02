@@ -15,7 +15,12 @@
     <div class="card" style="box-shadow: 1px 1px 3px 0px rgba(69, 65, 78, .5); border: solid 1px #eaebef;">
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
+          <h3 style="color: #28a745;">
+            @if($cppt->is_default)
+              <span class="badge badge-success" style="font-size: 14px; margin-right: 5px;"><i class="fa fa-certificate" aria-hidden="true"></i> Default</span>
+            @endif
+            {{ $cppt->tipe }}
+          </h3>
           <div>
             <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
               <i class="fas fa-edit"></i>
@@ -112,7 +117,7 @@
                     Cetak CPPT
                   </button>
                   <button type="button" class="btn btn-default btn-border"
-                    onclick="setAsDefault(`{{ $cppt->id }}`, `CPPT`);">
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
                     Set Default CPPT
                   </button>
                 </div>
@@ -174,7 +179,7 @@
                     Cetak CPPT
                   </button>
                   <button type="button" class="btn btn-default btn-border"
-                    onclick="setAsDefault(`{{ $cppt->id }}`, `CPPT`);">
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
                     Set Default CPPT
                   </button>
                 </div>
@@ -236,7 +241,7 @@
                     Cetak CPPT
                   </button>
                   <button type="button" class="btn btn-default btn-border"
-                    onclick="setAsDefault(`{{ $cppt->id }}`, `CPPT`);">
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
                     Set Default CPPT
                   </button>
                 </div>
@@ -625,5 +630,71 @@
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
       $('#cpptModal').modal('show');
     }
+
+    function setDefaultCppt(rekamMedisId, cpptId) {
+      swal({
+        title: 'Set Default CPPT',
+        text: "Apakah anda menjadikan CPPT ini sebagai Default ?",
+        type: 'info',
+        icon: "info",
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Batal',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Set Default CPPT',
+            className: 'btn btn-info'
+          }
+        }
+      }).then((Delete) => {
+        if (Delete) {
+          $('#overlay').show();
+          $.ajax({
+            type: 'POST',
+            url: '{{ url("logRekamMedisCppt/setDefaultCppt") }}',
+            data: {
+              "_token": "{{ csrf_token() }}",
+              "cppt_id": cpptId,
+              "rekam_medis_id": rekamMedisId
+            },
+            async: true,
+            dataType: 'json',
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.message,
+                  text: response.error,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+              $('#overlay').hide();
+            }
+          });
+        } else {
+          swal.close();
+        }
+      });
+    };
+
   </script>
 @endpush

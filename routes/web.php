@@ -84,7 +84,9 @@ Route::group(
         Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
         Route::prefix('logRekamMedisCppt')->group(
             function () {
+                Route::post('/setDefaultCppt', 'LogRekamMedisCpptController@setDefaultCppt');
                 Route::get('/print/{id}', 'LogRekamMedisCpptController@print');
+
             }
         );
 
