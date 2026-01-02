@@ -294,7 +294,10 @@
           Semarang, {{ \Carbon\Carbon::parse($data->created_at)->locale('id')->translatedFormat('d F Y') }}<br>
           DPJP<br><br><br><br><br>
           @if(isset($data->dokter))
-            <b>{{ $data->dokter->name ?? '' }}</b>
+            <u><b>{{ $data->dokter->name ?? '' }}</b></u><br>
+            @if(isset($data->dokter->sip_nomor))
+              <span><b>SIP. {{ $data->dokter->sip_nomor }}</b></span>
+            @endif
           @else
             <i style="color: red;">Dokter belum diisi</i>
           @endif
