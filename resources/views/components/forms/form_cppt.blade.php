@@ -15,7 +15,12 @@
     <div class="card" style="box-shadow: 1px 1px 3px 0px rgba(69, 65, 78, .5); border: solid 1px #eaebef;">
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
+          <h3 style="color: #28a745;">
+            @if($cppt->is_default)
+              <span class="badge badge-success" style="font-size: 14px; margin-right: 5px;"><i class="fa fa-certificate" aria-hidden="true"></i> Default</span>
+            @endif
+            {{ $cppt->tipe }}
+          </h3>
           <div>
             <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
               <i class="fas fa-edit"></i>
@@ -106,12 +111,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -162,12 +173,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -218,12 +235,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -584,8 +607,6 @@
     };
 
     function setVerification(cpptId, tipe) {
-      console.log(cpptId);
-      console.log(tipe);
       $('#verification_id').val(cpptId);
       $('#verification_type').val(tipe);
       $('#modal-verification').modal('show');
@@ -609,5 +630,71 @@
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
       $('#cpptModal').modal('show');
     }
+
+    function setDefaultCppt(rekamMedisId, cpptId) {
+      swal({
+        title: 'Set Default CPPT',
+        text: "Apakah anda menjadikan CPPT ini sebagai Default ?",
+        type: 'info',
+        icon: "info",
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Batal',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Set Default CPPT',
+            className: 'btn btn-info'
+          }
+        }
+      }).then((Delete) => {
+        if (Delete) {
+          $('#overlay').show();
+          $.ajax({
+            type: 'POST',
+            url: '{{ url("logRekamMedisCppt/setDefaultCppt") }}',
+            data: {
+              "_token": "{{ csrf_token() }}",
+              "cppt_id": cpptId,
+              "rekam_medis_id": rekamMedisId
+            },
+            async: true,
+            dataType: 'json',
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.message,
+                  text: response.error,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+              $('#overlay').hide();
+            }
+          });
+        } else {
+          swal.close();
+        }
+      });
+    };
+
   </script>
 @endpush

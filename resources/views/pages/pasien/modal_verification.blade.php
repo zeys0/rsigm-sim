@@ -58,6 +58,7 @@
             });
             location.reload();
           } else {
+            $('#overlay').hide();
             swal({
               title: response.message,
               type: 'error',
@@ -66,6 +67,7 @@
           }
         },
         error: function(xhr) {
+          $('#overlay').hide();
           swal({
             title: 'Terjadi kesalahan pada server!',
             type: 'error',
