@@ -74,7 +74,7 @@
   </div>
   <hr>
   <button type="button" class="btn btn-primary btn-border" onclick="resetFisiologiSkoringPemulihan(); $('#FisiologiSkoringPemulihan').modal('show');">
-    Tambah Data Pemantauan Status Fisiologi dan Skoring Pemulihan
+    Tambah Pemantauan Status Fisiologi dan Skoring Pemulihan
   </button>
 </div>
 
@@ -214,23 +214,22 @@
                       <tbody>
                         <tr>
                           <td>
-                            <input type="text" class="form-control input-full" name="obat[]" placeholder="Obat">
+                            <div class="input-group layanan" style="display: flex;">
+                              <div class="input-group-prepend">
+                                <button class="btn btn-success" type="button" style="height: 42px; margin-right: 5px; width: 58px;" onclick="addRowFisiologiSkoring();">
+                                  <i class="fas fa-plus"></i>
+                                </button>
+                              </div>
+                              <div style="flex-grow: 2; flex-basis: 5em;">
+                                <input type="text" class="form-control input-full" name="obat[]" placeholder="Obat">
+                              </div>
+                            </div>
                           </td>
                           <td>
                             <input type="text" class="form-control input-full" name="dosis[]" placeholder="Dosis">
                           </td>
                           <td>
-
-                            <div class="input-group layanan" style="display: flex;">
-                              <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
-                                <input type="text" class="form-control input-full" name="rute[]" placeholder="Rute">
-                              </div>
-                              <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowFisiologiSkoring();">
-                                  <i class="fas fa-plus"></i>
-                                </button>
-                              </div>
-                            </div>
+                            <input type="text" class="form-control input-full" name="rute[]" placeholder="Rute">
                           </td>
                         </tr>
                       </tbody>
@@ -256,23 +255,22 @@
   <script>
     var rowTableFisiologiSkoring = `<tr>
                                       <td>
-                                        <input type="text" class="form-control input-full" name="obat[]" placeholder="Obat">
+                                        <div class="input-group layanan" style="display: flex;">
+                                          <div class="input-group-prepend">
+                                            <button class="btn btn-default" type="button" style="height: 42px; margin-right: 5px; width: 58px;" onclick="addRowFisiologiSkoring();">
+                                              <i class="fas fa-plus"></i>
+                                            </button>
+                                          </div>
+                                          <div style="flex-grow: 2; flex-basis: 5em;">
+                                            <input type="text" class="form-control input-full" name="obat[]" placeholder="Obat">
+                                          </div>
+                                        </div>
                                       </td>
                                       <td>
                                         <input type="text" class="form-control input-full" name="dosis[]" placeholder="Dosis">
                                       </td>
                                       <td>
-
-                                        <div class="input-group layanan" style="display: flex;">
-                                          <div style="flex-grow: 2; flex-basis: 5em; padding-right: 5px;">
-                                            <input type="text" class="form-control input-full" name="rute[]" placeholder="Rute">
-                                          </div>
-                                          <div class="input-group-prepend">
-                                            <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowFisiologiSkoring();">
-                                              <i class="fas fa-plus"></i>
-                                            </button>
-                                          </div>
-                                        </div>
+                                        <input type="text" class="form-control input-full" name="rute[]" placeholder="Rute">
                                       </td>
                                     </tr>`;
 

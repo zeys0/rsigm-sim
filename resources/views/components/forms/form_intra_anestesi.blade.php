@@ -318,7 +318,7 @@
                                 </select>
                               </div>
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                <button class="btn btn-success btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -362,7 +362,7 @@
 
     const elementInhalasi = `<div class="input-group mb-2" style="display: flex;">
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addInhalasi();">
+                                <button class="btn btn-success" type="button" style="height: 42px;" onclick="addInhalasi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -386,7 +386,7 @@
                                       </select>
                                     </div>
                                     <div class="input-group-prepend">
-                                      <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                      <button class="btn btn-success" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                         <i class="fas fa-plus"></i>
                                       </button>
                                     </div>
