@@ -106,7 +106,7 @@
               {!! isset($data['ibs9_post_check_10']) && $data['ibs9_post_check_10'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <input type="text" class="form-control" placeholder="Lainnya" />
+              <input type="text" id="ibs9_post_input_1" name="ibs9_post_input_1" class="form-control" placeholder="Lainnya" value="{{ $data['ibs9_post_input_1'] ?? '' }}"/>
             </span>
           </label>
         </div>
@@ -189,7 +189,7 @@
             />
             <span class="form-check-sign">
               Aldrete score<br>
-              <input type="text" id="" name="" value="" class="form-control" placeholder="Aldrete score" >
+              <input type="text" id="ibs9_post_input_2" name="ibs9_post_input_2" class="form-control" placeholder="Aldrete score" value="{{ $data['ibs9_post_input_2'] ?? '' }}"/>
             </span>
           </label>
           <label class="form-check-label d-flex">
@@ -221,7 +221,7 @@
               {!! isset($data['ibs9_post_check_24']) && $data['ibs9_post_check_24'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <input type="text" class="form-control" placeholder="Lainnya" />
+              <input type="text" id="ibs9_post_input_3" name="ibs9_post_input_3" class="form-control" placeholder="Lainnya" value="{{ $data['ibs9_post_input_3'] ?? '' }}"/>
             </span>
           </label>
         </div>
@@ -276,7 +276,7 @@
             />
             <span class="form-check-sign">
               Kolaborasi pemberian analgesik<br>
-              <input type="text" class="form-control" placeholder="Pemberian Analgetik" />
+              <input type="text" id="ibs9_post_input_4" name="ibs9_post_input_4" class="form-control" placeholder="Pemberian Analgetik" value="{{ $data['ibs9_post_input_4'] ?? '' }}"/>
             </span>
           </label>
         </div>
@@ -289,7 +289,7 @@
             />
             <span class="form-check-sign">
               Skala nyeri<br>
-              <input type="text" class="form-control" placeholder="Skala nyeri" />
+              <input type="text" id="ibs9_post_input_5" name="ibs9_post_input_5" class="form-control" placeholder="Skala nyeri" value="{{ $data['ibs9_post_input_5'] ?? '' }}"/>
             </span>
           </label>
           <label class="form-check-label d-flex">
@@ -333,7 +333,7 @@
               {!! isset($data['ibs9_post_check_37']) && $data['ibs9_post_check_37'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <input type="text" class="form-control" placeholder="Lainnya" />
+              <input type="text" id="ibs9_post_input_6" name="ibs9_post_input_6" class="form-control" placeholder="Lainnya" value="{{ $data['ibs9_post_input_6'] ?? '' }}"/>
             </span>
           </label>
         </div>
@@ -357,7 +357,7 @@
             <input type="checkbox" id="ibs9_post_check_39" name="ibs9_post_check_39" class="form-check-input"
               {!! isset($data['ibs9_post_check_39']) && $data['ibs9_post_check_39'] == 'on' ? 'checked="checked" ' : '' !!}
             />
-            <span class="form-check-sign">Management muntah</span>
+            <span class="form-check-sign">Manajemen muntah</span>
           </label>
           <label class="form-check-label d-flex">
             <input type="checkbox" id="ibs9_post_check_40" name="ibs9_post_check_40" class="form-check-input"
@@ -381,7 +381,7 @@
             />
             <span class="form-check-sign">
               Berkolaborasi pemberian obat antiemetic<br>
-              <input type="text" class="form-control" placeholder="Obat Antiemetic" />
+              <input type="text" id="ibs9_post_input_7" name="ibs9_post_input_7" class="form-control" placeholder="Obat Antiemetic" value="{{ $data['ibs9_post_input_7'] ?? '' }}"/>
             </span>
           </label>
         </div>
@@ -411,7 +411,7 @@
               {!! isset($data['ibs9_post_check_46']) && $data['ibs9_post_check_46'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <input type="text" class="form-control" placeholder="Lainnya" />
+              <input type="text" id="ibs9_post_input_8" name="ibs9_post_input_8" class="form-control" placeholder="Lainnya" value="{{ $data['ibs9_post_input_8'] ?? '' }}"/>
             </span>
           </label>
         </div>
@@ -425,7 +425,7 @@
               {!! isset($data['ibs9_post_check_47']) && $data['ibs9_post_check_47'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <textarea class="form-control" id="" name="" rows="4" placeholder=""></textarea>
+              <textarea class="form-control" id="ibs9_post_area_1" name="ibs9_post_area_1" rows="4" placeholder="">{{ $data['ibs9_post_area_1'] ?? '' }}</textarea>
             </span>
           </label>
         </div>
@@ -437,7 +437,7 @@
               {!! isset($data['ibs9_post_check_48']) && $data['ibs9_post_check_48'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <textarea class="form-control" id="" name="" rows="4" placeholder=""></textarea>
+              <textarea class="form-control" id="ibs9_post_area_2" name="ibs9_post_area_2" rows="4" placeholder="">{{ $data['ibs9_post_area_2'] ?? '' }}</textarea>
             </span>
           </label>
         </div>
@@ -449,7 +449,7 @@
               {!! isset($data['ibs9_post_check_49']) && $data['ibs9_post_check_49'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <textarea class="form-control" id="" name="" rows="4" placeholder=""></textarea>
+              <textarea class="form-control" id="ibs9_post_area_3" name="ibs9_post_area_3" rows="4" placeholder="">{{ $data['ibs9_post_area_3'] ?? '' }}</textarea>
             </span>
           </label>
         </div>
@@ -461,7 +461,7 @@
               {!! isset($data['ibs9_post_check_50']) && $data['ibs9_post_check_50'] == 'on' ? 'checked="checked" ' : '' !!}
             />
             <span class="form-check-sign">
-              <textarea class="form-control" id="" name="" rows="4" placeholder=""></textarea>
+              <textarea class="form-control" id="ibs9_post_area_4" name="ibs9_post_area_4" rows="4" placeholder="">{{ $data['ibs9_post_area_4'] ?? '' }}</textarea>
             </span>
           </label>
         </div>
