@@ -485,7 +485,7 @@
             <input type="checkbox" id="ibs9_intra_check_64" name="ibs9_intra_check_64" class="form-check-input"
             {!! isset($data['ibs9_intra_check_64']) && $data['ibs9_intra_check_64'] == 'on' ? 'checked="checked" ' : '' !!}
             />
-            <span class="form-check-sign">Prosedur dan alt terjaga sterilitasnya</span>
+            <span class="form-check-sign">Prosedur dan alat terjaga sterilitasnya</span>
           </label>
           <label class="form-check-label d-flex">
             <input type="checkbox" id="ibs9_intra_check_65" name="ibs9_intra_check_65" class="form-check-input"

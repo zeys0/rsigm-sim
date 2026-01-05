@@ -1979,6 +1979,9 @@
           "label": "Pemantauan Status Fisiologi dan Skoring Pemulihan (Tiap 15 Menit)"
         },
         {
+          "type": "form_fisiologi_skoring_pemulihan"
+        },
+        {
           "type": "column_title",
           "label": "Ruang Perawatan"
         },

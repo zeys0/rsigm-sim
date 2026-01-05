@@ -318,6 +318,9 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 125mm;">
           {{ isset($data->info['rw2_penyakit_menular']) ? $data->info['rw2_penyakit_menular'] : '' }}
+          @if(isset($data->info['rw2_penyakit_menular']) && $data->info['rw2_penyakit_menular'] == 'Ada')
+            , {{ isset($data->info['rw2_penyakit_menular_ada']) ? $data->info['rw2_penyakit_menular_ada'] : '' }}
+          @endif
         </td>
       </tr>
       <tr>
@@ -325,6 +328,9 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 125mm;">
           {{ isset($data->info['rw2_alergi']) ? $data->info['rw2_alergi'] : '' }}
+          @if(isset($data->info['rw2_alergi']) && $data->info['rw2_alergi'] == 'Ada')
+            , {{ isset($data->info['rw2_alergi_ada']) ? $data->info['rw2_alergi_ada'] : '' }}
+          @endif
         </td>
       </tr>
     </table>

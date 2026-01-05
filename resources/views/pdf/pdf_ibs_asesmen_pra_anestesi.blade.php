@@ -198,7 +198,7 @@
       </tr>
       <tr>
         <td style="vertical-align: top; text-align: center;" colspan="6">
-          <img src="images/assessment_nyeri.jpeg" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 120mm;">
+          <img src="images/assesment_nyeri_5.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 120mm;">
         </td>
       </tr>
     </table>
@@ -375,7 +375,10 @@
           Semarang, {{ \Carbon\Carbon::parse($data->created_at)->locale('id')->translatedFormat('d F Y') }}<br>
           Dokter Spesialis Anestesi<br><br><br><br><br>
           @if(isset($data->dokter))
-            <b>{{ $data->dokter->name ?? '' }}</b>
+            <u><b>{{ $data->dokter->name ?? '' }}</b></u><br>
+            @if(isset($data->dokter->sip_nomor))
+              <span><b>SIP. {{ $data->dokter->sip_nomor }}</b></span>
+            @endif
           @else
             <i style="color: red;">Dokter belum diisi</i>
           @endif

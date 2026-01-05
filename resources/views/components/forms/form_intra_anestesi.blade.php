@@ -10,7 +10,11 @@
 <!-- Button trigger modal -->
 <div class="col-12 mb-4">
   <div class="col-12">
-        @if($detail->logRekamMedisCppt->count() > 0)
+        @if(
+          $detail->logRekamMedisCppt
+            ->where('tipe', 'Intra Anestesi')
+            ->count() > 0
+        )
           <div class="chart-container">
             <canvas id="multipleLineChart"></canvas>
           </div>
@@ -51,7 +55,7 @@
               $airData = [];
             @endphp
 
-            @foreach($detail->logRekamMedisCppt as $cppt)
+            @foreach($detail->logRekamMedisCppt->where('tipe', 'Intra Anestesi') as $cppt)
               @php
                 $information = json_decode($cppt->information, true);
                 if (is_array($information) && !empty($information['jam_intra_anestesi'])) {
@@ -314,7 +318,7 @@
                                 </select>
                               </div>
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                <button class="btn btn-success btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -358,7 +362,7 @@
 
     const elementInhalasi = `<div class="input-group mb-2" style="display: flex;">
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addInhalasi();">
+                                <button class="btn btn-success" type="button" style="height: 42px;" onclick="addInhalasi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -382,7 +386,7 @@
                                       </select>
                                     </div>
                                     <div class="input-group-prepend">
-                                      <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                      <button class="btn btn-success" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                         <i class="fas fa-plus"></i>
                                       </button>
                                     </div>

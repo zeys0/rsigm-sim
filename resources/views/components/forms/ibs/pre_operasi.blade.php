@@ -277,7 +277,7 @@
             <input type="checkbox" id="ibs9_pre_check_26" name="ibs9_pre_check_26" class="form-check-input"
               {!! isset($data['ibs9_pre_check_26']) && $data['ibs9_pre_check_26'] == 'on' ? 'checked=\"checked\" ' : '' !!}
             />
-            <span class="form-check-sign">Kurang pengetahuan berhubungan dengan prosedur pembedahanan</span>
+            <span class="form-check-sign">Kurang pengetahuan berhubungan dengan prosedur pembedahan</span>
           </label>
         </div>
       </td>
