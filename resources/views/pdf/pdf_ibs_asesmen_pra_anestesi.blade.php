@@ -91,7 +91,11 @@
         <td style="vertical-align: top; width: 55mm;">Obat Kontra Indikasi Anestesi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_obat_kontra_indikasi_anestasi']) ? $data->info['ibs3_obat_kontra_indikasi_anestasi'] : '' }}
+          @if(isset($data->info['ibs3_obat_kontra_indikasi_anestasi_lainnya']) && $data->info['ibs3_obat_kontra_indikasi_anestasi'] == 'Ada')
+            {{ $data->info['ibs3_obat_kontra_indikasi_anestasi_lainnya'] }}
+          @else
+            {{ isset($data->info['ibs3_obat_kontra_indikasi_anestasi']) ? $data->info['ibs3_obat_kontra_indikasi_anestasi'] : '' }}
+          @endif
         </td>
       </tr>
       <tr>
@@ -103,19 +107,31 @@
         <td style="vertical-align: top; width: 55mm;">Riwayat Penyelahagunaan Obat</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_riwayat_penyalahgunaan_obat']) ? $data->info['ibs3_riwayat_penyalahgunaan_obat'] : '' }}
+          @if(isset($data->info['ibs3_riwayat_penyalahgunaan_obat_lainnya']) && $data->info['ibs3_riwayat_penyalahgunaan_obat'] == 'Ada')
+            {{ $data->info['ibs3_riwayat_penyalahgunaan_obat_lainnya'] }}
+          @else
+            {{ isset($data->info['ibs3_riwayat_penyalahgunaan_obat']) ? $data->info['ibs3_riwayat_penyalahgunaan_obat'] : '' }}
+          @endif
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Riwayat Alergi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs3_riwayat_alergi']) ? $data->info['ibs3_riwayat_alergi'] : '' }}
+          @if(isset($data->info['ibs3_riwayat_alergi_lainnya']) && $data->info['ibs3_riwayat_alergi'] == 'Ada')
+            {{ $data->info['ibs3_riwayat_alergi_lainnya'] }}
+          @else
+            {{ isset($data->info['ibs3_riwayat_alergi']) ? $data->info['ibs3_riwayat_alergi'] : '' }}
+          @endif
         </td>
         <td style="vertical-align: top; width: 55mm;">Riwayat Anestesi / Sedasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_riwayat_anestasi_sedasi']) ? $data->info['ibs3_riwayat_anestasi_sedasi'] : '' }}
+          @if(isset($data->info['ibs3_riwayat_anestasi_sedasi_lainnya']) && $data->info['ibs3_riwayat_anestasi_sedasi'] == 'Ada')
+            {{ $data->info['ibs3_riwayat_anestasi_sedasi_lainnya'] }}
+          @else
+            {{ isset($data->info['ibs3_riwayat_anestasi_sedasi']) ? $data->info['ibs3_riwayat_anestasi_sedasi'] : '' }}
+          @endif
         </td>
       </tr>
       <tr>
@@ -127,7 +143,11 @@
         <td style="vertical-align: top; width: 55mm;">Komplikasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_komplikasi']) ? $data->info['ibs3_komplikasi'] : '' }}
+          @if(isset($data->info['ibs3_komplikasi_lainnya']) && $data->info['ibs3_komplikasi'] == 'Ada')
+            {{ $data->info['ibs3_komplikasi_lainnya'] }}
+          @else
+            {{ isset($data->info['ibs3_komplikasi']) ? $data->info['ibs3_komplikasi'] : '' }}
+          @endif
         </td>
       </tr>
     </table>
@@ -168,13 +188,14 @@
         <td style="vertical-align: top; width: 45mm;">Tekanan Darah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs3_sistole']) ? $data->info['ibs3_sistole'] : '' }}/
+          {{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }}
         </td>
         <td style="vertical-align: top; width: 55mm;">Tekanan Darah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_td']) ? $data->info['ibs3_td'] : '' }},
-          {{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }}
+          {{ isset($data->info['ibs3_td']) ? $data->info['ibs3_td'] : '' }}
+          /{{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }}
         </td>
       </tr>
       <tr>

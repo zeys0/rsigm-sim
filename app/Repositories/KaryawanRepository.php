@@ -101,7 +101,7 @@ class KaryawanRepository
                 'label' => $dokter['name'],
             ];
         };
-        return array_map($optionsMapper, $this->getAllDokter()->toArray());
+        return array_map($optionsMapper, $this->getTenagaMedis()->toArray());
     }
 
     public function getNakesNameByID(int $id): string

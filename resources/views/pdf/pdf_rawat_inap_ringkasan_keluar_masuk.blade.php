@@ -156,6 +156,9 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 30mm;">
           {{ isset($data->info['rw2_ditanggung_oleh']) ? $data->info['rw2_ditanggung_oleh'] : '' }}
+          @if(isset($data->info['rw2_ditanggung_oleh_asuransi']) && $data->info['rw2_ditanggung_oleh'] == 'Asuransi')
+            , {{ $data->info['rw2_ditanggung_oleh_asuransi'] }}
+          @endif
         </td>
         <td style="vertical-align: top; width: 50mm;">Ruang Dirawat</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>

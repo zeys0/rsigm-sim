@@ -22,6 +22,13 @@
           name="{{ $option['name'] }}"
           class="form-check-input"
           {!! isset($value[$option['name']]) && $value[$option['name']] == 'on' ? 'checked="checked" ' : '' !!}
+          @if(isset($option['show_note']) && isset($option['noted_id']))
+            @if($option['show_note'] === true)
+              onclick="if(this.checked) { $(`#{{ $option['noted_id'] }}`).show(); } else { $(`#{{ $option['noted_id'] }}`).hide(); }"
+            @else
+              onclick="if(this.checked) { $(`#{{ $option['noted_id'] }}`).hide(); } else { $(`#{{ $option['noted_id'] }}`).show(); }"
+            @endif
+          @endif
           data-parsley-errors-messages-disabled
         />
       <span class="form-check-sign">{{ $option['label'] }}</span>
