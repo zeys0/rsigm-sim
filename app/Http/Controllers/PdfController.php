@@ -138,6 +138,14 @@ class PdfController extends Controller
                 $template = 'pdf.pdf_ibs_asesmen_pra_induksi';
                 break;
 
+            case 'monitorIntraAnestesi':
+                return '<h1>PDF Monitor Intra Anestesi belum tersedia</h1>';
+                break;
+
+            case 'assesmenPascaAnestesi':
+                $template = 'pdf.pdf_ibs_asesmen_pasca_anestesi';
+                break;
+
             case 'laporanTindakanAnestesi':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
                 $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? '';

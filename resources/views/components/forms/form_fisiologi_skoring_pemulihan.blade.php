@@ -19,6 +19,7 @@
             <th>Saturasi Oksigen<br>(%)</th>
             <th>Skala Nyeri<br>(1-10)</th>
             <th>Skoring</th>
+            <th>Skor</th>
             <th>Keterangan Obat Masuk<br>(Obat, Dosis, Rute)</th>
             <th style="width: 50px">
               <i class="icon-grid"></i>
@@ -48,6 +49,7 @@
                 <td class="text-center">{{ isset($information['oksigen']) ? (float)$information['oksigen'] : '' }}</td>
                 <td class="text-center">{{ isset($information['skala_nyeri']) ? (float)$information['skala_nyeri'] : '' }}</td>
                 <td class="text-center">{{ isset($information['skoring']) ? (float)$information['skoring'] : '' }}</td>
+                <td class="text-center">{{ isset($information['nilai_skor']) ? (float)$information['nilai_skor'] : '' }}</td>
                 <td class="text-left">
                   @if(isset($information['obat']) && is_array($information['obat']) && isset($information['dosis']) && is_array($information['dosis']) && isset($information['rute']) && is_array($information['rute']))
                     <ul style="padding-left: 15px; text-align: left;">

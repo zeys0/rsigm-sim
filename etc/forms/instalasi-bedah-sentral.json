@@ -2081,8 +2081,8 @@
         {
           "type": "button",
           "label": "Cetak Laporan Tindakan Anestesi",
-          "name": "pdf_laporan_tindakan_anestesi",
-          "url": "/pdf/ibs/laporanTindakanAnestesi/"
+          "name": "pdf_assesmen_pasca_anestesi",
+          "url": "/pdf/ibs/assesmenPascaAnestesi/"
         }
       ]
     ]

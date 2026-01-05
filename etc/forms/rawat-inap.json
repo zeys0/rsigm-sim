@@ -165,7 +165,7 @@
           ]
         },
         {
-          "label": "Cara Pulang",
+          "label": "Cara Keluar Rumah Sakit",
           "type": "radio",
           "name": "rw1_cara_pulang",
           "options": [
