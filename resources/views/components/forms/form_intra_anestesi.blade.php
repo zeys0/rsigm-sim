@@ -10,7 +10,11 @@
 <!-- Button trigger modal -->
 <div class="col-12 mb-4">
   <div class="col-12">
-        @if($detail->logRekamMedisCppt->count() > 0)
+        @if(
+          $detail->logRekamMedisCppt
+            ->where('tipe', 'Intra Anestesi')
+            ->count() > 0
+        )
           <div class="chart-container">
             <canvas id="multipleLineChart"></canvas>
           </div>
@@ -51,7 +55,7 @@
               $airData = [];
             @endphp
 
-            @foreach($detail->logRekamMedisCppt as $cppt)
+            @foreach($detail->logRekamMedisCppt->where('tipe', 'Intra Anestesi') as $cppt)
               @php
                 $information = json_decode($cppt->information, true);
                 if (is_array($information) && !empty($information['jam_intra_anestesi'])) {
