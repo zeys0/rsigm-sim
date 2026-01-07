@@ -2439,11 +2439,19 @@
                   },
                   {
                     "value": "LMA no.",
-                    "label": "LMA no."
+                    "label": "LMA no.",
+                    "input": {
+                      "name": "ibs7_umum_inhalasi_lma_no",
+                      "placeholder": "no."
+                    }
                   },
                   {
                     "value": "NPA no.",
-                    "label": "NPA no."
+                    "label": "NPA no.",
+                    "input": {
+                      "name": "ibs7_umum_inhalasi_npa_no",
+                      "placeholder": "no."
+                    }
                   },
                   {
                     "value": "Masker dengan mesin",
@@ -2508,19 +2516,39 @@
                 "options": [
                   {
                     "value": "Sevoflurane",
-                    "label": "Sevoflurane"
+                    "label": "Sevoflurane",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_sevoflurane",
+                      "placeholder": "Sevoflurane",
+                      "unit": "%"
+                    }
                   },
                   {
                     "value": "O2",
-                    "label": "O2"
+                    "label": "O2",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_o2",
+                      "placeholder": "O2",
+                      "unit": "L/menit"
+                    }
                   },
                   {
                     "value": "N2O",
-                    "label": "N2O"
+                    "label": "N2O",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_n2o",
+                      "placeholder": "N2O",
+                      "unit": "L/menit"
+                    }
                   },
                   {
                     "value": "Air",
-                    "label": "Air"
+                    "label": "Air",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_air",
+                      "placeholder": "Air",
+                      "unit": "L/menit"
+                    }
                   }
                 ]
               }

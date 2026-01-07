@@ -16,9 +16,7 @@
           id="{{ $name }}"
           name="{{ $name }}"
           value="{{ isset($option['value']) ? $option['value'] : (isset($option['label']) ? $option['label'] : '') }}"
-          {!! ((isset($option['value']) && $value == $option['value']) ||
-               (isset($option['label']) && $value == $option['label']))
-                ? 'checked="checked"' : '' !!}
+          {!! ((isset($option['value']) && $value == $option['value']) || (isset($option['label']) && $value == $option['label'])) ? 'checked="checked"' : '' !!}
           {!! isset($readonly) && $readonly ? 'disabled="disabled"' : '' !!}
           data-parsley-errors-messages-disabled
           data-score="{{ isset($option['score']) ? $option['score'] : '' }}"
@@ -31,6 +29,16 @@
           @endif
         />
         <span class="form-radio-sign ml-2">{{ $option['label'] ?? $option['value'] }} {{isset($option['score']) ? " | skor " . $option['score'] : ""}}</span>
+        @if(isset($option['input']))
+          <input
+            type="text"
+            name="{{ $option['input']['name'] ?? '' }}"
+            placeholder="{{ $option['input']['placeholder'] ?? '' }}"
+            class="form-control"
+            style="width: 100%; margin: 2px 0px 2px 8px;"
+            value="{{ $data[$option['input']['name']] ?? '' }}"
+          />
+        @endif
       </label>
     @endforeach
   </div>
