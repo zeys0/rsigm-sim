@@ -2001,8 +2001,38 @@
             },
             {
               "name": "ibs_oksigenasi",
-              "label": "Oksigenasi ... [L/Menit] dengan nasal kanul / Face mask selama ... [Jam] pasca operasi.",
-              "value": "Oksigenasi ... [L/Menit] dengan nasal kanul / Face mask selama ... [Jam] pasca operasi."
+              "label": "",
+              "value": "ibs_oksigenasi",
+              "content": [
+                {
+                  "type": "text",
+                  "label": "Oksigenasi"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs_oksigenasi_value",
+                  "placeholder": "Oksigenasi",
+                  "unit": "L/Menit",
+                  "style": "width: 150px;"
+                },
+                {
+                  "type": "text",
+                  "label": "dengan nasal kanul / Face mask selama"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_oksigenasi_jam",
+                  "placeholder": "Jam",
+                  "unit": "Jam",
+                  "style": "width: 120px;"
+                },
+                {
+                  "type": "text",
+                  "label": "pasca operasi."
+                }
+              ]
             }
           ]
         },
@@ -2012,23 +2042,93 @@
           "options": [
             {
               "name": "ibs6_mual_muntah_odansetron",
-              "label": "Odansetron ... [Mg]",
-              "value": "Odansetron ... [Mg]"
+              "label": "",
+              "value": "ibs6_mual_muntah_odansetron",
+              "content": [
+                {
+                  "type": "text",
+                  "label": "Odansetron"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_odansetron_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
             },
             {
               "name": "ibs6_mual_muntah_1",
-              "label": "Lainnya ... [Mg]",
-              "value": "Lainnya ... [Mg]"
+              "label": "",
+              "value": "ibs6_mual_muntah_1",
+              "content": [
+                {
+                  "type": "text",
+                  "label": ""
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_1_lainnya_1",
+                  "placeholder": "Lainnya"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_1_lainnya_1_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
             },
             {
               "name": "ibs6_mual_muntah_2",
-              "label": "Lainnya ... [Mg]",
-              "value": "Lainnya ... [Mg]"
+              "label": "",
+              "value": "ibs6_mual_muntah_2",
+              "content": [
+                {
+                  "type": "text",
+                  "label": ""
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_2_lainnya_1",
+                  "placeholder": "Lainnya"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_2_lainnya_1_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
             },
             {
               "name": "ibs6_mual_muntah_3",
-              "label": "Lainnya ... [Mg]",
-              "value": "Lainnya ... [Mg]"
+              "label": "",
+              "value": "ibs6_mual_muntah_3",
+              "content": [
+                {
+                  "type": "text",
+                  "label": ""
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_3_lainnya_1",
+                  "placeholder": "Lainnya"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_3_lainnya_1_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
             }
           ]
         },
@@ -2520,7 +2620,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_sevoflurane",
                       "placeholder": "Sevoflurane",
-                      "unit": "%"
+                      "unit": "% V/V"
                     }
                   },
                   {
@@ -2529,7 +2629,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_o2",
                       "placeholder": "O2",
-                      "unit": "L/menit"
+                      "unit": "L"
                     }
                   },
                   {
@@ -2538,7 +2638,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_n2o",
                       "placeholder": "N2O",
-                      "unit": "L/menit"
+                      "unit": "L"
                     }
                   },
                   {
@@ -2547,7 +2647,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_air",
                       "placeholder": "Air",
-                      "unit": "L/menit"
+                      "unit": "L"
                     }
                   }
                 ]

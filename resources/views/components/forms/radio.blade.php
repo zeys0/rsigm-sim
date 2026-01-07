@@ -30,14 +30,29 @@
         />
         <span class="form-radio-sign ml-2">{{ $option['label'] ?? $option['value'] }} {{isset($option['score']) ? " | skor " . $option['score'] : ""}}</span>
         @if(isset($option['input']))
-          <input
-            type="text"
-            name="{{ $option['input']['name'] ?? '' }}"
-            placeholder="{{ $option['input']['placeholder'] ?? '' }}"
-            class="form-control"
-            style="width: 100%; margin: 2px 0px 2px 8px;"
-            value="{{ $data[$option['input']['name']] ?? '' }}"
-          />
+          @if(isset($option['input']['unit']))
+            <div class="input-group" style="margin: 2px 0px 2px 8px;">
+              <input
+                type="text"
+                name="{{ $option['input']['name'] ?? '' }}"
+                class="form-control"
+                placeholder="{{ $option['input']['placeholder'] ?? '' }}"
+                value="{{ $data[$option['input']['name']] ?? '' }}"
+              />
+              <div class="input-group-append">
+                <span class="input-group-text">{{ $option['input']['unit'] ?? '' }}</span>
+              </div>
+            </div>
+          @else
+            <input
+              type="text"
+              name="{{ $option['input']['name'] ?? '' }}"
+              placeholder="{{ $option['input']['placeholder'] ?? '' }}"
+              class="form-control"
+              style="width: 100%; margin: 2px 0px 2px 8px;"
+              value="{{ $data[$option['input']['name']] ?? '' }}"
+            />
+          @endif
         @endif
       </label>
     @endforeach
