@@ -1048,6 +1048,7 @@
         {
           "label": "Mallampati",
           "type": "radio_image",
+          "name": "ibs3_mallampati",
           "options": [
             {
               "src": "/images/mallampati_1.png",
@@ -1639,34 +1640,30 @@
         {
           "label": "Mallampati",
           "type": "radio_image",
+          "name": "ibs4_mallampati",
           "options": [
             {
               "src": "/images/mallampati_1.png",
-              "name": "ibs4_mallampati",
               "value": "mallampati_1",
               "label": "1"
             },
             {
               "src": "/images/mallampati_2.png",
-              "name": "ibs4_mallampati",
               "value": "mallampati_2",
               "label": "2"
             },
             {
               "src": "/images/mallampati_3.png",
-              "name": "ibs4_mallampati",
               "value": "mallampati_3",
               "label": "3"
             },
             {
               "src": "/images/mallampati_4.png",
-              "name": "ibs4_mallampati",
               "value": "mallampati_4",
               "label": "4"
             },
             {
               "src": "/images/mallampati_5.png",
-              "name": "ibs4_mallampati",
               "value": "mallampati_5",
               "label": "Tidak dapat dinilai"
             }
@@ -2398,6 +2395,7 @@
         {
           "label": "Mallampati",
           "type": "radio_image",
+          "name": "ibs7_mallampati",
           "options": [
             {
               "src": "/images/mallampati_1.png",

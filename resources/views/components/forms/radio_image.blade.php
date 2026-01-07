@@ -19,10 +19,11 @@
         <div style="width: 100%; text-align: center;">
           <input
             type="radio"
-            id="{{ $option['name'] }}"
-            name="{{ $option['name'] }}"
+            id="{{ $name }}"
+            name="{{ $name }}"
+            value="{{ isset($option['value']) ? $option['value'] : (isset($option['label']) ? $option['label'] : '') }}"
             class="form-check-input "
-            {!! isset($value[$option['name']]) && $value[$option['name']] == 'on' ? 'checked="checked" ' : '' !!}
+            {!! ((isset($option['value']) && $value == $option['value']) || (isset($option['label']) && $value == $option['label'])) ? 'checked="checked"' : '' !!}
           />
           <br>
           {{ $option['label'] }}
