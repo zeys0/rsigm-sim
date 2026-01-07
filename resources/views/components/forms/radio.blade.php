@@ -7,9 +7,9 @@
     'required'=> isset($required) && $required ? 'required' : ''
   ]
 )
-  <div class="form-check" style="justify-content: left;">
+  <div class="form-check" style="justify-content: left; width: 100%;">
     @foreach($options as $option)
-      <label class="form-radio-label" style="cursor: pointer;">
+      <label class="form-radio-label" style="cursor: pointer; width: 100%;">
         <input
           class="form-radio-input"
           type="radio"
@@ -31,6 +31,16 @@
           @endif
         />
         <span class="form-radio-sign ml-2">{{ $option['label'] ?? $option['value'] }} {{isset($option['score']) ? " | skor " . $option['score'] : ""}}</span>
+        @if(isset($option['input']))
+          <input
+            type="text"
+            name="{{ $option['input']['name'] ?? '' }}"
+            placeholder="{{ $option['input']['placeholder'] ?? '' }}"
+            class="form-control m-2"
+            style="display: inline-block; width: auto; flex: 1;"
+            value="{{ $data[$option['input']['name']] ?? '' }}"
+          />
+        @endif
       </label>
     @endforeach
   </div>
