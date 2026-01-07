@@ -138,7 +138,47 @@
         <td style="vertical-align: top; width: 45mm;">Riwayat Penyakit Penyerta</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ '~' }}
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_asma'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Asma</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Asma</div>
+          @endif
+
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_hipertensi'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Hipertensi</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Hipertensi</div>
+          @endif
+
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_dm'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">DM</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">DM</div>
+          @endif
+
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_ginjal'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Ginjal</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Ginjal</div>
+          @endif
+
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_jantung'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Jantung</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Jantung</div>
+          @endif
+
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_paru'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Paru</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Paru</div>
+          @endif
+
+          @if(($data->info['ibs3_riwayat_penyakit_penyerta_strock'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Strock</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Strock</div>
+          @endif
         </td>
         <td style="vertical-align: top; width: 55mm;">Komplikasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
@@ -161,13 +201,8 @@
       <tr>
         <td style="vertical-align: top; width: 45mm;">Kesadaran</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 39mm;">
+        <td style="vertical-align: top; width: 39mm;" colspan="4">
           {{ isset($data->info['ibs3_kesadaran']) ? $data->info['ibs3_kesadaran'] : '' }}
-        </td>
-        <td style="vertical-align: top; width: 55mm;">Berat Badan</td>
-        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_berat_badan']) ? $data->info['ibs3_berat_badan'] : '' }}
         </td>
       </tr>
       <tr>
@@ -178,36 +213,34 @@
           M: {{ isset($data->info['ibs3_gcs_m']) ? $data->info['ibs3_gcs_m'] : '' }},
           V: {{ isset($data->info['ibs3_gcs_v']) ? $data->info['ibs3_gcs_v'] : '' }}
         </td>
-        <td style="vertical-align: top; width: 55mm;">Pernapasan</td>
+        <td style="vertical-align: top; width: 55mm;">Berat Badan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_pernapasan']) ? $data->info['ibs3_pernapasan'] : '' }}
+          {{ isset($data->info['ibs3_berat_badan']) ? $data->info['ibs3_berat_badan'] : '' }} kg
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Tekanan Darah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs3_sistole']) ? $data->info['ibs3_sistole'] : '' }}/
-          {{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }}
+          {{ isset($data->info['ibs3_sistole']) ? $data->info['ibs3_sistole'] : '' }} / {{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }} mmHg
         </td>
-        <td style="vertical-align: top; width: 55mm;">Tekanan Darah</td>
+        <td style="vertical-align: top; width: 55mm;">Pernapasan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_td']) ? $data->info['ibs3_td'] : '' }}
-          /{{ isset($data->info['ibs3_diastole']) ? $data->info['ibs3_diastole'] : '' }}
+          {{ isset($data->info['ibs3_pernapasan']) ? $data->info['ibs3_pernapasan'] : '' }} /menit
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Nadi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs3_nadi']) ? $data->info['ibs3_nadi'] : '' }}
+          {{ isset($data->info['ibs3_nadi']) ? $data->info['ibs3_nadi'] : '' }} /menit
         </td>
         <td style="vertical-align: top; width: 55mm;">Suhu</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 27mm;">
-          {{ isset($data->info['ibs3_suhu']) ? $data->info['ibs3_suhu'] : '' }}
+          {{ isset($data->info['ibs3_suhu']) ? $data->info['ibs3_suhu'] : '' }} C
         </td>
       </tr>
       <tr>
@@ -219,7 +252,71 @@
       </tr>
       <tr>
         <td style="vertical-align: top; text-align: center;" colspan="6">
-          <img src="images/assesment_nyeri_5.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 120mm;">
+          <img src="images/assesment_nyeri_5.png" alt="Skala Nyeri" style="width: 120mm;">
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; text-align: center;" colspan="6">
+          <table>
+            <tr>
+              <td style="text-align: center; width: 30mm; font-size: 10px;">
+              </td>
+              <td style="text-align: center; width: 15mm; font-size: 10px;">
+                Tidak Sakit
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                Nyeri Ringan
+              </td>
+              <td style="text-align: center; width: 30mm; font-size: 10px;">
+                Nyeri Sedang
+              </td>
+              <td style="text-align: center; width: 25mm; font-size: 10px;">
+                Nyeri Berat
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                Tak Tertahankan
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; width: 30mm;">
+              </td>
+              <td style="text-align: center; width: 15mm;">
+                @if(($data->info['ibs3_assessment_nyeri'] ?? '') == 'Tidak Sakit')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_assessment_nyeri'] ?? '') == 'Nyeri Ringan')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_assessment_nyeri'] ?? '') == 'Nyeri Sedang')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_assessment_nyeri'] ?? '') == 'Nyeri Berat')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @endif
+              </td>
+              <td>
+                @if(($data->info['ibs3_assessment_nyeri'] ?? '') == 'Tak Tertahankan')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;">
+                @endif
+              </td>
+            </tr>
+          </table>
         </td>
       </tr>
     </table>
@@ -239,6 +336,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
           {{ isset($data->info['ibs3_jantung_bising']) ? $data->info['ibs3_jantung_bising'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_jantung_bising_lainnya']) && $data->info['ibs3_jantung_bising'] == 'Ada')
+            {{ $data->info['ibs3_jantung_bising_lainnya'] }}
+          @endif
         </td>
         <td style="vertical-align: top; width: 55mm;">Vesikuler</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
@@ -251,6 +352,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
           {{ isset($data->info['ibs3_jantung_gallop']) ? $data->info['ibs3_jantung_gallop'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_jantung_gallop_lainnya']) && $data->info['ibs3_jantung_gallop'] == 'Ada')
+            {{ $data->info['ibs3_jantung_gallop_lainnya'] }}
+          @endif
         </td>
         <td style="vertical-align: top; width: 55mm;">Ronki</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
@@ -287,10 +392,69 @@
         <td style="vertical-align: top; width: 45mm;">Mallampati</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          <img src="images/mallampati_1.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
-          <img src="images/mallampati_2.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
-          <img src="images/mallampati_3.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
-          <img src="images/mallampati_4.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <table>
+            <tr>
+              <td style="text-align: center; width: 30mm; font-size: 10px;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_1.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_2.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_3.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_4.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; width: 30mm;">
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_mallampati'] ?? '') == 'mallampati_1')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 1
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 1
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_mallampati'] ?? '') == 'mallampati_2')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 2
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 2
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_mallampati'] ?? '') == 'mallampati_3')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 3
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 3
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs3_mallampati'] ?? '') == 'mallampati_4')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 4
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 4
+                @endif
+              </td>
+              <td>
+                @if(($data->info['ibs3_mallampati'] ?? '') == 'mallampati_5')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> Tidak dapat dinilai
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> Tidak dapat dinilai
+                @endif
+              </td>
+            </tr>
+          </table>
         </td>
       </tr>
       <tr>
@@ -298,6 +462,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
           {{ isset($data->info['ibs3_udem']) ? $data->info['ibs3_udem'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_catatan_udem']) && $data->info['ibs3_udem'] == 'Ada')
+            {{ $data->info['ibs3_catatan_udem'] }}
+          @endif
         </td>
       </tr>
       <tr>
@@ -305,6 +473,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
           {{ isset($data->info['ibs3_akral_dingin']) ? $data->info['ibs3_akral_dingin'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_catatan_akral_dingin']) && $data->info['ibs3_akral_dingin'] == 'Ada')
+            {{ $data->info['ibs3_catatan_akral_dingin'] }}
+          @endif
         </td>
       </tr>
     </table>
@@ -320,6 +492,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
           {{ isset($data->info['ibs3_gigi_palsu']) ? $data->info['ibs3_gigi_palsu'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_catatan_gigi_palsu']) && $data->info['ibs3_gigi_palsu'] == 'Ada')
+            {{ $data->info['ibs3_catatan_gigi_palsu'] }}
+          @endif
         </td>
       </tr>
       <tr>
@@ -327,6 +503,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
           {{ isset($data->info['ibs3_ompong']) ? $data->info['ibs3_ompong'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_catatan_ompong']) && $data->info['ibs3_ompong'] == 'Ada')
+            {{ $data->info['ibs3_catatan_ompong'] }}
+          @endif
         </td>
       </tr>
       <tr>
@@ -362,7 +542,23 @@
         <td style="vertical-align: top; width: 45mm;">Umum</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
-          {{ isset($data->info['ibs3_umum_intubasi']) ? $data->info['ibs3_umum_intubasi'] : '' }}
+          @if(($data->info['ibs3_umum_intubasi'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Intubasi</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Intubasi</div>
+          @endif
+
+          @if(($data->info['ibs3_umum_lma'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">LMA</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">LMA</div>
+          @endif
+
+          @if(($data->info['ibs3_umum_tiva'] ?? '') == 'on')
+            <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">TIVA</div>
+          @else
+            <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">TIVA</div>
+          @endif
         </td>
       </tr>
       <tr>
