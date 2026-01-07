@@ -2802,7 +2802,7 @@
                 "unit": "ml"
               },
               {
-                "type": "inputs.measurement",
+                "type": "inputs.label_custom",
                 "label": {
                   "type" : "text",
                   "placeholder" : "Lainnya",
