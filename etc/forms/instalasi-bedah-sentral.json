@@ -2774,8 +2774,12 @@
                 "unit": "ml"
               },
               {
-                "type": "inputs.measurement",
-                "label": "Lainnya",
+                "type": "inputs.label_custom",
+                "label": {
+                  "type" : "text",
+                  "placeholder" : "Lainnya",
+                  "name" : "ibs7_lainnya_masuk_text"
+                },
                 "name": "ibs7_lainnya_masuk",
                 "unit": "ml"
               }
@@ -2799,7 +2803,11 @@
               },
               {
                 "type": "inputs.measurement",
-                "label": "Lainnya",
+                "label": {
+                  "type" : "text",
+                  "placeholder" : "Lainnya",
+                  "name" : "ibs7_lainnya_keluar_text"
+                },
                 "name": "ibs7_lainnya_keluar",
                 "unit": "ml"
               },
