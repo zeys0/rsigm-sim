@@ -7,18 +7,16 @@
     'required'=> isset($required) && $required ? 'required' : ''
   ]
 )
-  <div class="form-check" style="justify-content: left; width: 100%;">
+  <div class="form-check" style="justify-content: left;">
     @foreach($options as $option)
-      <label class="form-radio-label" style="cursor: pointer; width: 100%;">
+      <label class="form-radio-label" style="cursor: pointer;">
         <input
           class="form-radio-input"
           type="radio"
           id="{{ $name }}"
           name="{{ $name }}"
           value="{{ isset($option['value']) ? $option['value'] : (isset($option['label']) ? $option['label'] : '') }}"
-          {!! ((isset($option['value']) && $value == $option['value']) ||
-               (isset($option['label']) && $value == $option['label']))
-                ? 'checked="checked"' : '' !!}
+          {!! ((isset($option['value']) && $value == $option['value']) || (isset($option['label']) && $value == $option['label'])) ? 'checked="checked"' : '' !!}
           {!! isset($readonly) && $readonly ? 'disabled="disabled"' : '' !!}
           data-parsley-errors-messages-disabled
           data-score="{{ isset($option['score']) ? $option['score'] : '' }}"
@@ -36,8 +34,8 @@
             type="text"
             name="{{ $option['input']['name'] ?? '' }}"
             placeholder="{{ $option['input']['placeholder'] ?? '' }}"
-            class="form-control m-2"
-            style="display: inline-block; width: auto; flex: 1;"
+            class="form-control"
+            style="width: 100%; margin: 2px 0px 2px 8px;"
             value="{{ $data[$option['input']['name']] ?? '' }}"
           />
         @endif
