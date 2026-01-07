@@ -31,7 +31,46 @@
           @endif
           data-parsley-errors-messages-disabled
         />
-      <span class="form-check-sign">{{ $option['label'] }}</span>
+        @if(isset($option['content']))
+          @foreach($option['content'] as $content)
+            @switch($content['type'])
+              @case('text')
+                <span class="form-check-sign">{{ $content['label'] }}</span>
+                @break
+
+              @case('input')
+                @if(isset($content['unit']))
+                  <div class="input-group" style="margin: 2px 8px; {{ $content['style'] ?? '' }}">
+                    <input
+                      type="text"
+                      name="{{ $content['name'] ?? '' }}"
+                      class="form-control"
+                      placeholder="{{ $content['placeholder'] ?? '' }}"
+                      value="{{ $data[$content['name']] ?? '' }}"
+                    />
+                    <div class="input-group-append">
+                      <span class="input-group-text">{{ $content['unit'] ?? '' }}</span>
+                    </div>
+                  </div>
+                @else
+                  <input
+                    type="text"
+                    name="{{ $content['name'] ?? '' }}"
+                    placeholder="{{ $content['placeholder'] ?? '' }}"
+                    class="form-control"
+                    style="margin: 2px 8px; {{ $content['style'] ?? '' }}"
+                    value="{{ $data[$content['name']] ?? '' }}"
+                  />
+                @endif
+                @break
+
+              @default
+              <span class="form-check-sign">{{ $option['label'] }}</span>
+            @endswitch
+          @endforeach
+        @else
+          <span class="form-check-sign">{{ $option['label'] }}</span>
+        @endif
       </label>
     @endforeach
     @if (isset($checkboxEtcName))
