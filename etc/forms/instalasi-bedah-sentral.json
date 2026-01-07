@@ -2520,7 +2520,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_sevoflurane",
                       "placeholder": "Sevoflurane",
-                      "unit": "%"
+                      "unit": "% V/V"
                     }
                   },
                   {
@@ -2529,7 +2529,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_o2",
                       "placeholder": "O2",
-                      "unit": "L/menit"
+                      "unit": "L"
                     }
                   },
                   {
@@ -2538,7 +2538,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_n2o",
                       "placeholder": "N2O",
-                      "unit": "L/menit"
+                      "unit": "L"
                     }
                   },
                   {
@@ -2547,7 +2547,7 @@
                     "input": {
                       "name": "ibs7_obat_inhalasi_maintenance_air",
                       "placeholder": "Air",
-                      "unit": "L/menit"
+                      "unit": "L"
                     }
                   }
                 ]
