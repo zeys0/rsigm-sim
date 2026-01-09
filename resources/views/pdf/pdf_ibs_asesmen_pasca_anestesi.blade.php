@@ -44,7 +44,7 @@
   <!-- content page  -->
     <div style="width: 176mm; font-weight: bold;">
       <div style="width: 100%; text-align: center; padding: 3mm; font-size: 16px;">
-        ASESSMEN PASCA ANESTESI
+        LAPORAN TINDAKAN ANESTESI
       </div>
       <hr>
         <table cellpadding="1" cellspacing="2">
@@ -80,12 +80,80 @@
       <hr>
     </div>
 
+    @php
+      function getLainnyaText($data, $mainKey, $lainnyaKey, $triggerWord = 'ya', $separator = ', ') {
+          $mainValue = $data->info[$mainKey] ?? '';
+          $lainnyaValue = $data->info[$lainnyaKey] ?? '';
+          
+          if (!empty($lainnyaValue) && str_contains(strtolower($mainValue), strtolower($triggerWord))) {
+              return $mainValue . $separator . $lainnyaValue;
+          }
+          
+          return $mainValue;
+      }
+    @endphp
+
     <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
       <tr>
-        <td style="vertical-align: top; width: 45mm;">Ruang Tindakan</td>
+        <td style="vertical-align: top; width: 45mm;">Tanggal</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs6_ruang_tindakan']) ? $data->info['ibs6_ruang_tindakan'] : '' }}
+          {{ isset($data->info['ibs7_tanggal']) ?  \Carbon\Carbon::parse($data->info['ibs7_tanggal'])->locale('id')->translatedFormat('d F Y') : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Jenis Operasi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_jenis_operasi']) ? $data->info['ibs7_jenis_operasi'] : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Alergi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ getLainnyaText($data, 'ibs7_alergi', 'ibs7_alergi_lainnya', 'ada') }}
+        </td>
+      </tr>
+    </table>
+
+    <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
+      <tr>
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="6">
+          Tindakan Anestesi
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Jam Mulai</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_jam_mulai']) ? $data->info['ibs7_jam_mulai'] : '' }}
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Diagnosa</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_diagnosa']) ? $data->info['ibs7_diagnosa'] : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Selesai</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_jam_selesai']) ? $data->info['ibs7_jam_selesai'] : '' }}
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Tindakan Operasi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_tindakan_operasi']) ? $data->info['ibs7_tindakan_operasi'] : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Lama</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_lama']) ? $data->info['ibs7_lama'] . ' Menit' : '' }}
         </td>
       </tr>
     </table>
@@ -93,195 +161,409 @@
     <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
       <tr>
         <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
-          Ruang Pemulihan
+          Premedikasi
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Masuk</td>
+        <td style="vertical-align: top; width: 45mm;">Tanggal dan Jam</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+        <td style="vertical-align: top; width: 125mm;">
+          {{ (isset($data->info['ibs7_tanggal_premedikasi']) ? \Carbon\Carbon::parse($data->info['ibs7_tanggal_premedikasi'])->locale('id')->translatedFormat('d F Y') : '') . ', ' . (isset($data->info['ibs7_jam_premedikasi']) ? $data->info['ibs7_jam_premedikasi'] . ' WIB' : '') }}
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Keluar</td>
+        <td style="vertical-align: top; width: 45mm;">Obat Premedikasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+        <td style="vertical-align: top; width: 125mm;">
+          {{ isset($data->info['ibs7_obat_premedikasi']) ? $data->info['ibs7_obat_premedikasi'] : '' }}
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 100mm;">Tindak Lanjut Perawatan</td>
+        <td style="vertical-align: top; width: 45mm;">Oksigenasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top; width: 100mm;">Komplikasi dan Penanganan yang terjadi diruang pemulihan</td>
-        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+        <td style="vertical-align: top; width: 125mm;">
+          {{ isset($data->info['ibs7_oksigenasi']) ? $data->info['ibs7_oksigenasi'] . ' L/menit' : '' }}
         </td>
       </tr>
     </table>
 
     <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
       <tr>
-        <td style="vertical-align: top;font-weight: bold; width: 178mm; border-bottom: solid 1px black; padding: 2mm 0mm;">
-          Log Pemantauan Status Fisiologi dan Skoring Pemulihan (Tiap 15 Menit)
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="6">
+          Data Dasar
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Kondisi Umum</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_kondisi_umum']) ? $data->info['ibs7_kondisi_umum'] : '' }}
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Suhu</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_suhu']) ? $data->info['ibs7_suhu'] : '' }}
+          @if(isset($data->info['ibs7_suhu']))
+            <b>C</b>
+          @endif
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">HB</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_hb']) ? $data->info['ibs7_hb'] : '' }}
+          mg/dL
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">RR</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_rr']) ? $data->info['ibs7_rr'] : '' }}
+          X/menit
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">HT</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_ht']) ? $data->info['ibs7_ht'] : '' }}
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Golongan</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_golongan_darah']) ? $data->info['ibs7_golongan_darah'] : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Tekanan Darah</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ (isset($data->info['ibs7_sistole']) ? $data->info['ibs7_sistole'] : '') . ' / ' . (isset($data->info['ibs7_diastole']) ? $data->info['ibs7_diastole'] : '') }}
+          mmHg
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Resus</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_rhesus']) ? $data->info['ibs7_rhesus'] : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Nadi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_nadi']) ? $data->info['ibs7_nadi'] : '' }}
+          X/menit
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">ASA</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_asa']) ? $data->info['ibs7_asa'] : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Mallampati</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+        </td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <table>
+            <tr>
+              <td style="text-align: center; width: 30mm; font-size: 10px;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_1.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_2.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_3.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+                <img src="images/mallampati_4.png" alt="Skala Nyeri" style="margin-bottom: 5mm; width: 20mm;">
+              </td>
+              <td style="text-align: center; width: 20mm; font-size: 10px;">
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; width: 30mm;">
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs7_mallampati'] ?? '') == 'mallampati_1')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 1
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 1
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs7_mallampati'] ?? '') == 'mallampati_2')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 2
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 2
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs7_mallampati'] ?? '') == 'mallampati_3')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 3
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 3
+                @endif
+              </td>
+              <td style="text-align: center;">
+                @if(($data->info['ibs7_mallampati'] ?? '') == 'mallampati_4')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 4
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> 4
+                @endif
+              </td>
+              <td>
+                @if(($data->info['ibs7_mallampati'] ?? '') == 'mallampati_5')
+                  <img src="images/radio-check.png" style="width: 15px; margin: 2px 5px 0px 0px;"> Tidak dapat dinilai
+                @else
+                  <img src="images/radio-uncheck.png" style="width: 15px; margin: 2px 5px 0px 0px;"> Tidak dapat dinilai
+                @endif
+              </td>
+            </tr>
+          </table>
         </td>
       </tr>
     </table>
 
-    <table cellpadding="0" cellspacing="0" style="margin-bottom: 2mm; border-collapse:collapse;">
+    <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
       <tr>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Jam
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Tekanan<br>
-          Darah<br>
-          (mmhg)
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Nadi<br>
-          (X/menit)
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Frekuensi<br>
-          Nafas<br>
-          (X/menit)
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Saturasi<br>
-          Oksigen<br>
-          (%)
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Skala<br>
-          Nyeri<br>
-          (1-10)
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Skoring
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 15mm; border: solid;">
-          Skor
-        </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 40mm; border: solid;">
-          Keterangan Obat Masuk (Nama, Dosis, Rute)
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
+          Teknik Anestesi
         </td>
       </tr>
-      @foreach($data->logRekamMedisCppt->where('tipe', 'Fisiologi dan Skoring') as $cppt)
-        @php
-          $information = json_decode($cppt->information, true);
-          if (is_array($information) && !empty($information['jam_fisiologi_skoring'])) {
-            $rawTime = $information['jam_fisiologi_skoring'];
-            try {
-              $labels[] = \Carbon\Carbon::parse($rawTime)->format('H:i');
-            } catch (\Exception $e) {
-              $labels[] = $rawTime;
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Intravena</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 125mm;">
+          {{ isset($data->info['ibs7_intravena']) ? $data->info['ibs7_intravena'] : '' }}
+        </td>
+      </tr>
+
+      @php
+        function getUmumInhalasiText($inhalasi, $data) {
+            switch(true) {
+                case strpos(strtolower($inhalasi), 'lma') !== false:
+                    return $inhalasi . ($data->info['ibs7_umum_inhalasi_lma_no'] ?? '');
+                case strpos(strtolower($inhalasi), 'npa') !== false:
+                    return $inhalasi . ($data->info['ibs7_umum_inhalasi_npa_no'] ?? '');
             }
-          }
-        @endphp
-        <tr>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ $rawTime }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['sistole']) ? (float)$information['sistole'] : '' }} /
-            {{ isset($information['diastole']) ? (float)$information['diastole'] : '' }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['nadi']) ? (float)$information['nadi'] : '' }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['nafas']) ? (float)$information['nafas'] : '' }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['oksigen']) ? (float)$information['oksigen'] : '' }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['skala_nyeri']) ? (float)$information['skala_nyeri'] : '' }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['skoring']) ? (float)$information['skoring'] : '' }}
-          </td>
-          <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['nilai_skor']) ? (float)$information['nilai_skor'] : '' }}
-          </td>
-          <td style="vertical-align: top; width: 40mm; border: solid;">
-            @if(isset($information['obat']) && is_array($information['obat']) && isset($information['dosis']) && is_array($information['dosis']) && isset($information['rute']) && is_array($information['rute']))
-              @for($i = 0; $i < count($information['obat']); $i++)
-                {{ $information['obat'][$i] ?? '' }},
-                {{ $information['dosis'][$i] ?? '' }},
-                {{ $information['rute'][$i] ?? '' }}<br>
-              @endfor
-            @endif
-          </td>
-        </tr>
-      @endforeach
+        }
+      @endphp
+
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Umum Inhalasi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 125mm;">
+          Kendali dengan 
+          {{ (isset($data->info['ibs7_umum_inhalasi']) ? getUmumInhalasiText($data->info['ibs7_umum_inhalasi'], $data) : '')  }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Posisi Pasien</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 125mm;">
+          {{ isset($data->info['ibs7_posisi_pasien']) ? $data->info['ibs7_posisi_pasien'] : '' }}
+        </td>
+      </tr>
+
+      @php
+        function getObatInhalasiText($obat, $data) {
+            switch(strtolower($obat)) {
+          case 'sevoflurane':
+              return $obat . ' ' . ($data->info['ibs7_obat_inhalasi_maintenance_sevoflurane'] ?? '') . (isset($data->info['ibs7_obat_inhalasi_maintenance_sevoflurane']) ? '% V/V' : '');
+          case 'o2':
+              return $obat . ' ' . ($data->info['ibs7_obat_inhalasi_maintenance_o2'] ?? '') . (isset($data->info['ibs7_obat_inhalasi_maintenance_o2']) ? ' L' : '');
+          case 'n2o':
+             return $obat . ' ' . ($data->info['ibs7_obat_inhalasi_maintenance_n2o'] ?? '') . (isset($data->info['ibs7_obat_inhalasi_maintenance_n2o']) ? ' L' : '');
+          case 'air':
+              return $obat . ' ' . ($data->info['ibs7_obat_inhalasi_maintenance_air'] ?? '') . (isset($data->info['ibs7_obat_inhalasi_maintenance_air']) ? ' L' : '');
+          default:
+              return $obat;
+            }
+        }
+      @endphp
+
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Obat Inhalasi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 125mm;">
+          {{ isset($data->info['ibs7_obat_inhalasi_maintenance']) ? getObatInhalasiText($data->info['ibs7_obat_inhalasi_maintenance'], $data) : '' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Kompilasi Akut Anestesi dan Penanganan</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 125mm;">
+          {{ isset($data->info['ibs7_komplikasi_akut_anestesi_dan_penanganan']) ? $data->info['ibs7_komplikasi_akut_anestesi_dan_penanganan'] : '' }}
+        </td>
+      </tr>
     </table>
 
     <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
       <tr>
-        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
-          Ruang Perawatan
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="6">
+          Infus
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 60mm;">Perintah</td>
+        <td style="vertical-align: top; width: 45mm;">Tangan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_tangan']) ? $data->info['ibs7_tangan'] : '' }}
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Kaki</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_kaki']) ? $data->info['ibs7_kaki'] : '' }}
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 60mm;">TJika terdapat Mual / Muntal</td>
+        <td style="vertical-align: top; width: 45mm;">Lokasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_lokasi_tangan']) ? $data->info['ibs7_lokasi_tangan'] : '' }}
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Lokasi</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_lokasi_kaki']) ? $data->info['ibs7_lokasi_kaki'] : '' }}
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 60mm;">Cara Pemberian</td>
+        <td style="vertical-align: top; width: 45mm;">CVC</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top; width: 60mm;">Perintah lainnya</td>
-        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top; width: 60mm;">Program Analgetik</td>
-        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_cvc']) ? $data->info['ibs7_cvc'] : '' }}
         </td>
       </tr>
     </table>
 
+    <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
+      <tr>
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="6">
+          Cairan Masuk
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">RL</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_rl']) ? $data->info['ibs7_rl'] : '' }}
+          ml
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Urine</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_urine']) ? $data->info['ibs7_urine'] : '' }}
+          ml
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">NaCl</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_nacl']) ? $data->info['ibs7_nacl'] : '' }}
+          ml
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Pendarahan</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_pendarahan']) ? $data->info['ibs7_pendarahan'] : '' }}
+          ml
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Koloid</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_koloid']) ? $data->info['ibs7_koloid'] : '' }}
+          ml
+        </td>
+
+        @if(isset($data->info['ibs7_lainnya_keluar_text']))
+          <td style="vertical-align: top; width: 45mm;">{{ isset($data->info['ibs7_lainnya_keluar_text']) ? $data->info['ibs7_lainnya_keluar_text'] : '' }}</td>
+          <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+          <td style="vertical-align: top; width: 39mm;">
+            {{ isset($data->info['ibs7_lainnya_keluar']) ? $data->info['ibs7_lainnya_keluar'] : '' }}
+            ml
+          </td>
+        @endif
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 45mm;">Komponen Darah</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_komponen_darah']) ? $data->info['ibs7_komponen_darah'] : '' }}
+          ml
+        </td>
+
+        <td style="vertical-align: top; width: 45mm;">Total</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_total']) ? $data->info['ibs7_total'] : '' }}
+          ml
+        </td>
+      </tr>
+      <tr>
+        @if(isset($data->info['ibs7_lainnya_masuk_text']))
+          <td style="vertical-align: top; width: 45mm;">{{ isset($data->info['ibs7_lainnya_masuk_text']) ? $data->info['ibs7_lainnya_masuk_text'] : '' }}</td>
+          <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+          <td style="vertical-align: top; width: 39mm;">
+            {{ isset($data->info['ibs7_lainnya_masuk']) ? $data->info['ibs7_lainnya_masuk'] : '' }}
+            ml
+          </td>
+        @endif
+
+        <td style="vertical-align: top; width: 45mm;">Balance Cairan +/- </td>
+        <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
+        <td style="vertical-align: top; width: 39mm;">
+          {{ isset($data->info['ibs7_balance_cairan']) ? $data->info['ibs7_balance_cairan'] : '' }}
+          ml
+        </td>
+      </tr>
+    </table>
 
     <table cellpadding="1" cellspacing="2" style="margin-top: 5mm;">
       <tr>
         <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-        </td>
-        <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-          Semarang, {{ \Carbon\Carbon::parse($data->created_at)->locale('id')->translatedFormat('d F Y') }}<br>
-          Dokter Spesialis Anestesi<br><br><br><br><br>
-          @if(isset($data->dokter))
-            <u><b>{{ $data->dokter->name ?? '' }}</b></u><br>
-            @if(isset($data->dokter->sip_nomor))
-              <span><b>SIP. {{ $data->dokter->sip_nomor }}</b></span>
+          Dokter Spesialis Anestesi
+          <br><br><br><br><br>
+           @if(isset($dataDetail->dokter_anestesi) && $dataDetail->dokter_anestesi != null)
+            <u><b>{{ $dataDetail->dokter_anestesi->name ?? '' }}</b></u><br>
+            @if(isset($dataDetail->dokter_anestesi->sip_nomor))
+              <span><b>SIP. {{ $dataDetail->dokter_anestesi->sip_nomor }}</b></span>
             @endif
           @else
             <i style="color: red;">Dokter belum diisi</i>
+          @endif
+        </td>
+
+        <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
+          Semarang, {{ \Carbon\Carbon::parse($data->created_at)->locale('id')->translatedFormat('d F Y') }}<br>
+          Penata Anestesi
+          <br><br><br><br><br>
+          @if(isset($dataDetail->penata_anestesi) && $dataDetail->penata_anestesi != null)
+            <u><b>{{ $dataDetail->penata_anestesi->name ?? '' }}</b></u><br>
+            @if(isset($dataDetail->penata_anestesi->sip_nomor))
+              <span><b>SIP. {{ $dataDetail->penata_anestesi->sip_nomor }}</b></span>
+            @endif
+          @else
+            <i style="color: red;">Penata Anestesi belum diisi</i>
           @endif
         </td>
       </tr>

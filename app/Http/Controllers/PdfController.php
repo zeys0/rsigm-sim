@@ -162,6 +162,9 @@ class PdfController extends Controller
                         : 'data:image/png;base64,' . $headNeckImage;
                 }
 
+                $data['dataDetail']->dokter_anestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
+                $data['dataDetail']->penata_anestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_penata_anestesi ?? 0);
+
                 $template = 'pdf.pdf_ibs_asesmen_pasca_anestesi';
                 break;
 
