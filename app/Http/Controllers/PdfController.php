@@ -165,6 +165,13 @@ class PdfController extends Controller
                 $template = 'pdf.pdf_ibs_asesmen_pasca_anestesi';
                 break;
 
+            case 'surgicalSafetyChecklist':
+                $data['dataDetail']->dokter_anestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
+                $data['dataDetail']->sirculer = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_sirculer ?? 0);
+
+                $template = 'pdf.pdf_ibs_surgical_safety_checklist';
+                break;
+
             default:
                 # code...
                 break;

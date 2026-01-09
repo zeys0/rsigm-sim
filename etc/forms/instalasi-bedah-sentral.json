@@ -2965,7 +2965,7 @@
               "noted_id": "ibs8_riwayat_alergi_in_lainnya"
             },
             {
-              "value": "Tidak, jenis",
+              "value": "Ya, jenis",
               "label": "Ya, jenis",
               "show_note": true,
               "noted_id": "ibs8_riwayat_alergi_in_lainnya"
@@ -3118,7 +3118,8 @@
           "options": [
             {
               "name": "ibs8_baca_verbal_time_out",
-              "label": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan"
+              "label": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan",
+              "value": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan"
             }
           ]
         },
@@ -3415,7 +3416,8 @@
           "options": [
             {
               "name": "baca_verbal_sign_out",
-              "label": "Nama prosedur tindakan sudah dicatat"
+              "label": "Nama prosedur tindakan sudah dicatat",
+              "value" : "Nama prosedur tindakan sudah dicatat"
             }
           ]
         },
@@ -3486,7 +3488,7 @@
         {
           "type": "radio",
           "label": "Apakah ada catatan khusus untuk proses recovery dan penanganan perawatan pasien ini?",
-          "name": "ibs8_kondisi_yang_diperhatikan_perawat_time_out",
+          "name": "ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out",
           "options": [
             {
               "value": "Ya",
@@ -3535,7 +3537,7 @@
           "type": "button",
           "label": "Cetak Surgical Safety Checklist",
           "name": "pdf_surgical_safety_checklist",
-          "url": "/pdf/ibs/surgicalSavetyChecklist/"
+          "url": "/pdf/ibs/surgicalSafetyChecklist/"
         }
       ]
     ]
