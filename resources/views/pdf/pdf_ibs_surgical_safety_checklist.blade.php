@@ -291,7 +291,7 @@
         <td style="vertical-align: top; width: 75mm;">Sebutkan nama dan peran tim pembedahan</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          @if(!empty($data->info['ibs8_sebut_nama_peran_time_out']))
+          @if(!empty($data->info['ibs8_baca_verbal_time_out']))
             <div><img src="images/check.png" style="width: 15px; margin-right: 5px;"></div>
           @else
             <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"></div>
@@ -457,7 +457,7 @@
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
                 <td style="width: 4mm; vertical-align: top;">
-                  @if(!empty($data->info['ibs8_sebut_nama_peran_sign_out']))
+                  @if(!empty($data->info['ibs8_baca_verbal_sign_out']))
                     <div><img src="images/check.png" style="width: 15px; margin-right: 5px;"></div>
                   @else
                     <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;"></div>
