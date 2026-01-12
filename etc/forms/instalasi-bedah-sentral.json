@@ -3114,7 +3114,6 @@
         {
           "type": "checkbox",
           "label": "Sebutkan nama dan peran tim pembedahan",
-          "name": "ibs8_sebut_nama_peran_time_out",
           "options": [
             {
               "name": "ibs8_baca_verbal_time_out",
@@ -3412,10 +3411,9 @@
         {
           "type": "checkbox",
           "label": "Sircular melakukan konfirmasi secara verbal, bersama dengan tim",
-          "name": "ibs8_sebut_nama_peran_sign_out",
           "options": [
             {
-              "name": "baca_verbal_sign_out",
+              "name": "ibs8_baca_verbal_sign_out",
               "label": "Nama prosedur tindakan sudah dicatat",
               "value" : "Nama prosedur tindakan sudah dicatat"
             }
