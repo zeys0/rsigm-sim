@@ -80,6 +80,22 @@
       <hr>
     </div>
 
+     @php
+      function getLainnyaText($data, $mainKey, $lainnyaKey, $triggerWord = 'ya', $separator = ', ') {
+          $mainValue = $data->info[$mainKey] ?? '';
+          $lainnyaValue = $data->info[$lainnyaKey] ?? '';
+
+          if (
+              !empty($lainnyaValue) &&
+              strpos(strtolower($mainValue), strtolower($triggerWord)) !== false
+          ) {
+              return $mainValue . $separator . $lainnyaValue;
+          }
+
+          return $mainValue;
+      }
+    @endphp
+
     <table cellpadding="1" cellspacing="2">
       <tr>
         <td style="vertical-align: top; width: 25mm;">Diagnosa</td>
@@ -159,28 +175,28 @@
         <td style="vertical-align: top; width: 75mm;">Apakah Lokasi gigi sudah ditandai (Site Marking)</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_site_marking_in']) ? $data->info['ibs8_site_marking_in'] : '' }}{{ isset($data->info['ibs8_site_marking_in_lainnya']) && !empty($data->info['ibs8_site_marking_in_lainnya']) && isset($data->info['ibs8_site_marking_in']) && str_contains(strtolower($data->info['ibs8_site_marking_in']), 'ya') ? ', ' . $data->info['ibs8_site_marking_in_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_site_marking_in']) ? getLainnyaText($data, 'ibs8_site_marking_in', 'ibs8_site_marking_in_lainnya') : '' }}
         </td>
       </tr>
        <tr>
         <td style="vertical-align: top; width: 75mm;">Apakah alat dan obat-obatan sudah lengkap</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_obat_lengkap_in']) ? $data->info['ibs8_obat_lengkap_in'] : '' }}{{ isset($data->info['ibs8_obat_lengkap_in_lainnya']) && !empty($data->info['ibs8_obat_lengkap_in_lainnya']) && isset($data->info['ibs8_obat_lengkap_in']) && str_contains(strtolower($data->info['ibs8_obat_lengkap_in']), 'ya') ? ', ' . $data->info['ibs8_obat_lengkap_in_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_obat_lengkap_in']) ? getLainnyaText($data, 'ibs8_obat_lengkap_in', 'ibs8_obat_lengkap_in_lainnya', 'tidak') : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Apakah pasien memiliki riwayat alergi?</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_riwayat_alergi_in']) ? $data->info['ibs8_riwayat_alergi_in'] : '' }}{{ isset($data->info['ibs8_riwayat_alergi_in_lainnya']) && !empty($data->info['ibs8_riwayat_alergi_in_lainnya']) && isset($data->info['ibs8_riwayat_alergi_in']) && str_contains(strtolower($data->info['ibs8_riwayat_alergi_in']), 'ya') ? ' ' . $data->info['ibs8_riwayat_alergi_in_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_riwayat_alergi_in']) ? getLainnyaText($data, 'ibs8_riwayat_alergi_in', 'ibs8_riwayat_alergi_in_lainnya') : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Apakah pasien memiliki riwayat asma?</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_riwayat_asma_in']) ? $data->info['ibs8_riwayat_asma_in'] : '' }}{{ isset($data->info['ibs8_riwayat_asma_in_lainnya']) && !empty($data->info['ibs8_riwayat_asma_in_lainnya']) && isset($data->info['ibs8_riwayat_asma_in']) && str_contains(strtolower($data->info['ibs8_riwayat_asma_in']), 'ya') ? ', ' . $data->info['ibs8_riwayat_asma_in_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_riwayat_asma_in']) ? getLainnyaText($data, 'ibs8_riwayat_asma_in', 'ibs8_riwayat_asma_in_lainnya') : '' }}
         </td>
       </tr>
       <tr>
@@ -194,7 +210,7 @@
         <td style="vertical-align: top; width: 75mm;">Dokumen pemeriksaan penunjan yang diperlukan (Hasil radiologi, dll)</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_dokumen_pemeriksaan_in']) ? $data->info['ibs8_dokumen_pemeriksaan_in'] : '' }}{{ isset($data->info['ibs8_dokumen_pemeriksaan_in_lainnya']) && !empty($data->info['ibs8_dokumen_pemeriksaan_in_lainnya']) && isset($data->info['ibs8_dokumen_pemeriksaan_in']) && str_contains(strtolower($data->info['ibs8_dokumen_pemeriksaan_in']), 'ya') ? ', ' . $data->info['ibs8_dokumen_pemeriksaan_in_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_dokumen_pemeriksaan_in']) ?  getLainnyaText($data, 'ibs8_dokumen_pemeriksaan_in', 'ibs8_dokumen_pemeriksaan_in_lainnya') : '' }}
         </td>
       </tr>
       <tr>
@@ -208,7 +224,7 @@
         <td style="vertical-align: top; width: 75mm;">Apakah ada rencana pemasangan implant?</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_rencana_pemasangan_implant_in']) ? $data->info['ibs8_rencana_pemasangan_implant_in'] : '' }}{{ isset($data->info['ibs8_rencana_pemasangan_implant_in_lainnya']) && !empty($data->info['ibs8_rencana_pemasangan_implant_in_lainnya']) && isset($data->info['ibs8_rencana_pemasangan_implant_in']) && str_contains(strtolower($data->info['ibs8_rencana_pemasangan_implant_in']), 'ya') ? ', ' . $data->info['ibs8_rencana_pemasangan_implant_in_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_rencana_pemasangan_implant_in']) ? getLainnyaText($data, 'ibs8_rencana_pemasangan_implant_in', 'ibs8_rencana_pemasangan_implant_in_lainnya', 'ada') : '' }}
         </td>
       </tr>
     </table>
@@ -300,7 +316,7 @@
         <td style="vertical-align: top; width: 75mm;">Profilaksi antibiotic sudah diberikan 1 jam sebelumnya?</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_prolifaksi_antibiotik_time_out']) ? $data->info['ibs8_prolifaksi_antibiotik_time_out'] : '' }}{{ isset($data->info['ibs8_prolifaksi_antibiotik_time_out_lainnya']) && !empty($data->info['ibs8_prolifaksi_antibiotik_time_out_lainnya']) && isset($data->info['ibs8_prolifaksi_antibiotik_time_out']) && str_contains(strtolower($data->info['ibs8_prolifaksi_antibiotik_time_out']), 'ya') ? ', ' . $data->info['ibs8_prolifaksi_antibiotik_time_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_prolifaksi_antibiotik_time_out']) ? getLainnyaText($data, 'ibs8_prolifaksi_antibiotik_time_out', 'ibs8_prolifaksi_antibiotik_time_out_lainnya') : '' }}
         </td>
       </tr>
       <tr>
@@ -314,21 +330,21 @@
         <td style="vertical-align: top; width: 75mm;">Sudah diantisipasi pendarahan</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_antisipasi_perdarahan_time_out']) ? $data->info['ibs8_antisipasi_perdarahan_time_out'] : '' }}{{ isset($data->info['ibs8_antisipasi_perdarahan_time_out_lainnya']) && !empty($data->info['ibs8_antisipasi_perdarahan_time_out_lainnya']) && isset($data->info['ibs8_antisipasi_perdarahan_time_out']) && str_contains(strtolower($data->info['ibs8_antisipasi_perdarahan_time_out']), 'ya') ? ', ' . $data->info['ibs8_antisipasi_perdarahan_time_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_antisipasi_perdarahan_time_out']) ?  getLainnyaText($data, 'ibs8_antisipasi_perdarahan_time_out', 'ibs8_antisipasi_perdarahan_time_out_lainnya') : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Ada perhatian atau kekhawatiran untuk pasien ini</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_perhatian_terhadap_pasien_time_out']) ? $data->info['ibs8_perhatian_terhadap_pasien_time_out'] : '' }}{{ isset($data->info['ibs8_perhatian_terhadap_pasien_time_out_lainnya']) && !empty($data->info['ibs8_perhatian_terhadap_pasien_time_out_lainnya']) && isset($data->info['ibs8_perhatian_terhadap_pasien_time_out']) && str_contains(strtolower($data->info['ibs8_perhatian_terhadap_pasien_time_out']), 'ya') ? ', ' . $data->info['ibs8_perhatian_terhadap_pasien_time_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_perhatian_terhadap_pasien_time_out']) ?  getLainnyaText($data, 'ibs8_perhatian_terhadap_pasien_time_out', 'ibs8_perhatian_terhadap_pasien_time_out_lainnya') : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Transfusi Darah</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_transfusi_darah']) ? $data->info['ibs8_transfusi_darah'] : '' }}{{ isset($data->info['ibs8_transfusi_darah_lainnya']) && !empty($data->info['ibs8_transfusi_darah_lainnya']) && isset($data->info['ibs8_transfusi_darah']) && str_contains(strtolower($data->info['ibs8_transfusi_darah']), 'ya') ? ', ' . $data->info['ibs8_transfusi_darah_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_transfusi_darah']) ? getLainnyaText($data, 'ibs8_transfusi_darah', 'ibs8_transfusi_darah_lainnya') : '' }}
         </td>
       </tr>
 
@@ -336,7 +352,7 @@
         <td style="vertical-align: top; width: 75mm; font-weight: bold; padding-top: 2mm;">Dokter Anestesi :</td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 75mm;">Ada khal khusus untuk diperhatikan pada pasien</td>
+        <td style="vertical-align: top; width: 75mm;">Ada hal khusus untuk diperhatikan pada pasien</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
           {{ isset($data->info['ibs8_hal_khusus_anestesi_time_out']) ? $data->info['ibs8_hal_khusus_anestesi_time_out'] : '' }}
@@ -385,7 +401,7 @@
         <td style="vertical-align: top; width: 75mm;">Ada kesiapan / kondisi peralatan yang harus diperhatikan</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out']) ? $data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out'] : '' }}{{ isset($data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya']) && !empty($data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya']) && isset($data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out']) && str_contains(strtolower($data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out']), 'ya') ? ', ' . $data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_kondisi_yang_diperhatikan_perawat_time_out']) ? getLainnyaText($data, 'ibs8_kondisi_yang_diperhatikan_perawat_time_out', 'ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya') : '' }}
         </td>
       </tr>
       <tr>
@@ -487,7 +503,7 @@
         <td style="vertical-align: top; width: 75mm;">Apakah ada masalah dengan peralatan yang harus ditangani?</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_masalah_peralatan_sign_out']) ? $data->info['ibs8_masalah_peralatan_sign_out'] : '' }}{{ isset($data->info['ibs8_masalah_peralatan_sign_out_lainnya']) && !empty($data->info['ibs8_masalah_peralatan_sign_out_lainnya']) && isset($data->info['ibs8_masalah_peralatan_sign_out']) && str_contains(strtolower($data->info['ibs8_masalah_peralatan_sign_out']), 'ya') ? ', ' . $data->info['ibs8_masalah_peralatan_sign_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_masalah_peralatan_sign_out']) ?  getLainnyaText($data, 'ibs8_masalah_peralatan_sign_out', 'ibs8_masalah_peralatan_sign_out_lainnya') : '' }}
         </td>
       </tr>
 
@@ -498,14 +514,14 @@
         <td style="vertical-align: top; width: 75mm;">Apakah ada catatan khusus untuk proses recovery dan penanganan perawatan pasien ini</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out']) ? $data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out'] : '' }}{{ isset($data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out_lainnya']) && !empty($data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out_lainnya']) && isset($data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out']) && str_contains(strtolower($data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out']), 'ya') ? ', ' . $data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out']) ? getLainnyaText($data, 'ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out', 'ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out_lainnya') : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Throat Pack</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['ibs8_throat_pack_sign_out']) ? $data->info['ibs8_throat_pack_sign_out'] : '' }}{{ isset($data->info['ibs8_throat_pack_sign_out_lainnya']) && !empty($data->info['ibs8_throat_pack_sign_out_lainnya']) && isset($data->info['ibs8_throat_pack_sign_out']) && str_contains(strtolower($data->info['ibs8_throat_pack_sign_out']), 'ya') ? ', ' . $data->info['ibs8_throat_pack_sign_out_lainnya'] : '' }}
+          {{ isset($data->info['ibs8_throat_pack_sign_out']) ?  getLainnyaText($data, 'ibs8_throat_pack_sign_out', 'ibs8_throat_pack_sign_out_lainnya', 'ada') : ''}}
         </td>
       </tr>
     </table>
