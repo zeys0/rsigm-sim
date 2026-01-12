@@ -85,8 +85,8 @@
           $mainValue = $data->info[$mainKey] ?? '';
           $lainnyaValue = $data->info[$lainnyaKey] ?? '';
           
-          if (!empty($lainnyaValue) && str_contains(strtolower($mainValue), strtolower($triggerWord))) {
-              return $mainValue . $separator . $lainnyaValue;
+          if (!empty($lainnyaValue) && strpos(strtolower($mainValue), strtolower($triggerWord)) !== false) {
+            return $mainValue . $separator . $lainnyaValue;
           }
           
           return $mainValue;
