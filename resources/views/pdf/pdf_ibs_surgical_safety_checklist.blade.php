@@ -464,7 +464,7 @@
                   @endif
                 </td>
                 <td style="padding-left: 2mm;">
-                  Konfirmasi Verbal
+                  Nama prosedur tindakan sudah dicatat
                 </td>
               </tr>
             </table>
