@@ -121,6 +121,10 @@
         input[type="radio"] {
           filter: hue-rotate(270deg);
         }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+          white-space: nowrap !important;
+        }
     </style>
     @yield("css")
 </head>

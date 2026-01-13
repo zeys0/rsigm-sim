@@ -176,6 +176,7 @@ class LogRekamMedisController extends Controller
         LogLabDentalRepository $logLabDentalRepository
     )
     {
+        dd($request->odontogram);
         // Note : UnitID (6) adalah Lab. Dental dimana tidak ada DokterID
         if ((!isset($request->dokter_id) || $request->dokter_id == null) && $request->unit_id != 6) {
             $response = [

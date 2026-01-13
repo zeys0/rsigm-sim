@@ -654,7 +654,7 @@ class PendaftaranController extends Controller
         $riwayatPasienList  = array();
         $idDokterInterpretasi = null;
         $isMhsBaru = $this->checkIsMhsBaru();
-
+        // dd($logPendaftaran);
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
