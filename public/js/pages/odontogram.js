@@ -21,29 +21,35 @@
     }
 
     if (ketemu==0) {
-      var action  =   "deleteRowTableOdontogram(this, '" + prefixName + "')";
-      var tambah 	=   '<tr>' +
-                  '<td style="text-align: left;">' +
-                    '<input type="hidden" name="odontogram[' + prefixName + '][posisi_gigi][]" value="' + nomorGigi + '">' + nomorGigi +
-                  '</td>'+
-                  '<td>'+
-                    '<select name="odontogram[' + prefixName + '][diagnosa_id][]" class="form-control select2diagnosa" style="width: 100%">' +
-                    '</select>'+
-                  '</td>'+
-                  '<td>'+
-                    '<select name="odontogram[' + prefixName + '][terapi_id][]" class="form-control select2tindakan" style="width: 100%">' +
-                    '</select>'+
-                  '</td>'+
-                  '<td style="text-align: center;">'+
-                    '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action +';">' +
-                    '<i class="icon-trash"></i>'+
-                    '</button>'+
-                  '</td>'+
-                  '</tr>';  $('#' + tableNameId).append(tambah);
+      var action  =  "deleteRowTableOdontogram(this, '" + prefixName + "')";
+      var tambah 	=  '<tr>' +
+                      '<td style="text-align: left;">' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][posisi_gigi][]" value="' + nomorGigi + '">' + nomorGigi +
+                      '</td>' +
+                      '<td>' +
+                        '<select name="odontogram[' + prefixName + '][diagnosa_id][]" class="form-control select2diagnosa" style="width: 100%" required data-parsley-errors-messages-disabled>' +
+                        '</select>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][kode_diagnosa][]" value="-"/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][nama_diagnosa][]" value="-"/>' +
+                      '</td>' +
+                      '<td>' +
+                        '<select name="odontogram[' + prefixName + '][terapi_id][]" class="form-control select2tindakan" style="width: 100%" required data-parsley-errors-messages-disabled>' +
+                        '</select>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][kode_terapi][]" value="-"/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][nama_terapi][]" value="-"/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][simbol_terapi][]" value="-"/>' +
+                      '</td>' +
+                      '<td style="text-align: center;">' +
+                        '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
+                        '<i class="icon-trash"></i>' +
+                        '</button>' +
+                      '</td>' +
+                    '</tr>';
+        $('#' + tableNameId).append(tambah);
 
         $('.select2diagnosa').select2({
           ajax: {
-            url: '/dataIcd/getIcd10',
+            url: '/select2/diagnosa',
             dataType: 'json',
             type: 'GET',
             delay: 500,
@@ -67,7 +73,7 @@
 
         $('.select2tindakan').select2({
           ajax: {
-            url: '/dataIcd/getIcd9',
+            url: '/select2/tindakan',
             dataType: 'json',
             type: 'GET',
             delay: 500,
@@ -87,6 +93,19 @@
           placeholder: "Pilih Terapi",
           minimumInputLength: 2,
           allowClear: true
+        });
+
+        $('.select2diagnosa').on('select2:select', function (e) {
+          var data = e.params.data;
+          $(this).closest('td').find('input[name*="kode_diagnosa"]').val(data.kode_diagnosa);
+          $(this).closest('td').find('input[name*="nama_diagnosa"]').val(data.diagnosa);
+        });
+
+        $('.select2tindakan').on('select2:select', function (e) {
+          var data = e.params.data;
+          $(this).closest('td').find('input[name*="kode_terapi"]').val(data.kode_tindakan);
+          $(this).closest('td').find('input[name*="nama_terapi"]').val(data.tindakan);
+          $(this).closest('td').find('input[name*="simbol_terapi"]').val(data.simbol_odontogram);
         });
     } else {
       document.getElementById(tableNameId).deleteRow(removeIndex);
