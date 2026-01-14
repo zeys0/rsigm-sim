@@ -100,28 +100,32 @@
         <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          {{ isset($data->info['ibs6_tanggal_masuk']) ? \Carbon\Carbon::parse($data->info['ibs6_tanggal_masuk'])->translatedFormat('d/m/Y') : '' }}
+          ,
+          {{ isset($data->info['ibs6_jam_masuk']) ? $data->info['ibs6_jam_masuk'] : '' }} WIB
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-        <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+       <td style="vertical-align: top; width: 70mm;">
+          {{ isset($data->info['ibs6_tanggal_keluar']) ? \Carbon\Carbon::parse($data->info['ibs6_tanggal_keluar'])->translatedFormat('d/m/Y') : '' }}
+          ,
+          {{ isset($data->info['ibs6_jam_keluar']) ? $data->info['ibs6_jam_keluar'] : '' }} WIB
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 100mm;">Tindak Lanjut Perawatan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs6_tindak_lanjut_perawatan']) ? $data->info['ibs6_tindak_lanjut_perawatan'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 100mm;">Komplikasi dan Penanganan yang terjadi diruang pemulihan</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs6_komplikasi_dan_penanganan']) ? $data->info['ibs6_komplikasi_dan_penanganan'] : '' }}
         </td>
       </tr>
     </table>
@@ -213,11 +217,18 @@
           </td>
           <td style="vertical-align: top; width: 40mm; border: solid;">
             @if(isset($information['obat']) && is_array($information['obat']) && isset($information['dosis']) && is_array($information['dosis']) && isset($information['rute']) && is_array($information['rute']))
+            <table cellpadding="0" cellspacing="0">
               @for($i = 0; $i < count($information['obat']); $i++)
-                {{ $information['obat'][$i] ?? '' }},
-                {{ $information['dosis'][$i] ?? '' }},
-                {{ $information['rute'][$i] ?? '' }}<br>
+                <tr>
+                  <td style="vertical-align: top; width: 5mm;"> - </td>
+                  <td style="vertical-align: top; width: 30mm;">
+                    {{ $information['obat'][$i] ?? '' }},
+                    {{ $information['dosis'][$i] ?? '' }},
+                    {{ $information['rute'][$i] ?? '' }}<br>
+                  </td>
+                </tr>
               @endfor
+            </table>
             @endif
           </td>
         </tr>
@@ -234,35 +245,96 @@
         <td style="vertical-align: top; width: 60mm;">Perintah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['dokter_id']) ? $data->info['dokter_id'] : '' }}
+          @if(isset($data->info['ibs6_perintah_makan_minum']) || isset($data->info['ibs6_tirah_baring']))
+          <table cellpadding="1" cellspacing="0">
+            @isset($data->info['ibs6_perintah_makan_minum'])  
+              <tr>
+                <td style="vertical-align: top; width: 5mm;"> - </td>
+                <td style="vertical-align: top; width: 105mm;">Jika sadar penuh, Mual(-), Muntah(-), Boleh makan minum sedikit - sedikit.</td>
+              </tr>
+            @endisset
+
+            @isset($data->info['ibs6_tirah_baring'])
+              <tr>
+                <td style="vertical-align: top; width: 5mm;"> - </td>
+                <td style="vertical-align: top; width: 105mm;">Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi</td>
+              </tr>
+            @endisset
+          </table>
+          @endif
         </td>
       </tr>
+
+      @php
+        $mual_muntah_items = [];
+
+        if (!empty($data->info)) {
+          foreach ($data->info as $key => $value) {
+            if (preg_match('/ibs6_mual_muntah_(\d+)_lainnya_1$/', $key, $matches)) {
+              $index = (int) $matches[1];
+
+              if (!isset($mual_muntah_items[$index])) {
+                $mual_muntah_items[$index] = [];
+              }
+              $mual_muntah_items[$index]['lainnya'] = $value;
+            }
+
+            if (preg_match('/ibs6_mual_muntah_(\d+)_lainnya_1_value$/', $key, $matches)) {
+              $index = (int) $matches[1];
+
+              if (!isset($mual_muntah_items[$index])) {
+                $mual_muntah_items[$index] = [];
+              }
+              $mual_muntah_items[$index]['value'] = $value;
+            }
+          }
+        }
+      @endphp
+
       <tr>
-        <td style="vertical-align: top; width: 60mm;">TJika terdapat Mual / Muntal</td>
+        <td style="vertical-align: top; width: 60mm;">Jika terdapat Mual / Muntah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_1']) ? $data->info['lp_asisten_operator_1'] : '' }}
+          @foreach ($mual_muntah_items as $item)
+            <table cellpadding="1" cellspacing="0">
+              <tr>
+                <td style="vertical-align: top; width: 5mm;"> - </td>
+                <td style="vertical-align: top; width: 105mm;">
+                  {{ isset($item['lainnya']) ? $item['lainnya'] : '' }} : 
+                  {{ (isset($item['value']) ? $item['value'] . ' mg' : '') }}
+                </td>
+              </tr>
+            </table>
+          @endforeach
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 60mm;">Cara Pemberian</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs6_cara_pemberian']) ? $data->info['ibs6_cara_pemberian'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 60mm;">Perintah lainnya</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs6_perintah_lainnya']) ? $data->info['ibs6_perintah_lainnya'] : 'Tidak ada' }}
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; width: 60mm; padding-top: 2mm;">Program Cairan</td>
+        <td style="vertical-align: top; width: 02mm; text-align: center; padding-top: 2mm;">:</td>
+        <td style="vertical-align: top; width: 110mm; padding-top: 2mm;">
+          {{ isset($data->info['ibs6_program_cairan']) ? $data->info['ibs6_program_cairan'] : '' }}
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 60mm;">Program Analgetik</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 110mm;">
-          {{ isset($data->info['lp_asisten_operator_2']) ? $data->info['lp_asisten_operator_2'] : '' }}
+          {{ isset($data->info['ibs6_program_analgetik_select']) ? $data->info['ibs6_program_analgetik_select'] : '' }}
+          {{ isset($data->info['ibs6_program_analgetik_text']) ? $data->info['ibs6_program_analgetik_text'] : '' }}
         </td>
       </tr>
     </table>
