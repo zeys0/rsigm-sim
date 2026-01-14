@@ -52,6 +52,8 @@ Route::group(
         Route::prefix('select2')->group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
+                Route::get('diagnosa', 'DiagnosaController@select2');
+                Route::get('tindakan', 'TindakanController@select2');
             }
         );
 

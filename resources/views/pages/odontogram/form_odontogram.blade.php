@@ -1,9 +1,3 @@
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery-1.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_002.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_004.js') }}" type="text/javascript"></script>
-<script src="{{ asset('odontogram/odontogram-master/old/odontograma_archivos/jquery_003.js') }}" type="text/javascript"></script>
-
 <div class="col-md-12">
   <strong>Odontogram</strong>
   <hr>

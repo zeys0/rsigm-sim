@@ -48,6 +48,13 @@ class MasterDataService
         });
     }
 
+    public function select2Diagnosa($logType)
+    {
+        return cache()->remember('get_diagnosa', now()->addHours(24), function() {
+            return DB::select("SELECT * FROM master_diagnosa WHERE deleted_at IS NULL ORDER BY diagnosa;");
+        });
+    }
+
     public function getBahan()
     {
         return MasterBahan::all();

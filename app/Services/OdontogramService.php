@@ -27,7 +27,8 @@ class OdontogramService
             WHERE log_odontogram_id IN (
                 SELECT id FROM log_odontogram
                 WHERE log_type='$logType'
-                AND log_id=$logID
+                    AND log_id=$logID
+                    AND form_id IS NULL
             );"
         );
 
@@ -127,6 +128,92 @@ class OdontogramService
         $result = [
             "odontrogramID" => $logOdontogramId,
             "mukosaID" => $logMukosaId
+        ];
+
+        return $result;
+    }
+
+    public function saveV2(Request $request, String $logType, String $logTable, String $logID)
+    {
+        $logMukosaId        = null;
+        $logOdontogramId    = null;
+
+        // validasi dulu apakah data ada atau tidak, jika ada maka di delete dulu
+        $dataOdontogram = $request->odontogram;
+        // $dataMukosa     = $request->mukosa;
+
+        foreach($dataOdontogram as $tipe => $odontogram) {
+            // dd($odontogram);
+            if (isset($odontogram['diagnosa_id'])) {
+            // dd('here 2');
+                $posisiGigi     = $odontogram['posisi_gigi'];
+                $diagnosaId     = $odontogram['diagnosa_id'];
+                $kodeDiagnosa   = $odontogram['kode_diagnosa'];
+                $namaDiagnosa   = $odontogram['nama_diagnosa'];
+                $terapiId       = $odontogram['terapi_id'];
+                $kodeTerapi     = $odontogram['kode_terapi'];
+                $namaTerapi     = $odontogram['nama_terapi'];
+                $simbolTerapi   = $odontogram['simbol_terapi'];
+                $tipeForm       = $tipe;
+
+
+                $logOdontogram = LogOdontogram::where('log_type', '=', $logType)
+                    ->where('log_id', '=', $logID)
+                    ->where('keterangan', '=', 'Odontogram')
+                    ->where('form_id', '=', $tipeForm)
+                    ->first();
+
+                // dd($logOdontogram);
+                if ($logOdontogram == null) {
+                    $logOdontogramId = LogOdontogram::create(
+                        [
+                            'log_type'      => $logType,
+                            'log_table'     => $logTable,
+                            'log_id'        => $logID,
+                            'keterangan'    => 'Odontogram',        // Odontogram atau Mukosa
+                            'form_id'       => $tipeForm ?? null,   // Nama Form (Rawat Inap dan IBS)
+                            'user_id'       => Auth::user()->id,
+                            'pasien_id'     => $request->pasien_id
+                        ]
+                    )->id;
+                } else {
+                    $logOdontogramId = $logOdontogram->id;
+                }
+
+                DB::delete(
+            "DELETE FROM log_odontogram_detail
+                    WHERE log_odontogram_id IN (
+                        SELECT id FROM log_odontogram
+                        WHERE log_type='$logType'
+                            AND log_id=$logID
+                            AND form_id='$tipe'
+                    );"
+                );
+
+                // dd($diagnosaId);
+                for ($i = 0; $i < count($diagnosaId); $i++) {
+                    if ($diagnosaId[$i] !== null) {
+                        $detailCreated = LogOdontogramDetail::create(
+                            [
+                                'log_odontogram_id' => $logOdontogramId,
+                                'posisi_gigi'       => $posisiGigi[$i],
+                                'diagnosa_id'       => $diagnosaId[$i],
+                                'kode_diagnosa'     => $kodeDiagnosa[$i],
+                                'diagnosa'          => $namaDiagnosa[$i],
+                                'tindakan_id'       => isset($terapiId[$i]) ? $terapiId[$i] : null,
+                                'kode_tindakan'     => isset($kodeTerapi[$i]) ? $kodeTerapi[$i] : null,
+                                'tindakan'          => isset($namaTerapi[$i]) ? $namaTerapi[$i] : null,
+                                'simbol_odontogram' => isset($simbolTerapi[$i]) ? $simbolTerapi[$i] : null
+                            ]
+                        );
+                    }
+                }
+            }
+        }
+
+        $result = [
+            "odontrogramID" => $logOdontogramId
+            // "mukosaID" => $logMukosaId
         ];
 
         return $result;
