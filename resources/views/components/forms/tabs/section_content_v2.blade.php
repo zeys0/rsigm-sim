@@ -47,7 +47,7 @@
               'name'        => $formItem['name'] ?? null,
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataOdontogram'  => isset($dataOdontogram) ? $dataOdontogram : []
+              'dataOdontogram'  => $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
             ]
           )
           @break

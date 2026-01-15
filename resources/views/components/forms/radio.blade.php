@@ -13,7 +13,6 @@
         <input
           class="form-radio-input"
           type="radio"
-          id="{{ $name }}"
           name="{{ $name }}"
           value="{{ isset($option['value']) ? $option['value'] : (isset($option['label']) ? $option['label'] : '') }}"
           {!! ((isset($option['value']) && $value == $option['value']) || (isset($option['label']) && $value == $option['label'])) ? 'checked="checked"' : '' !!}
