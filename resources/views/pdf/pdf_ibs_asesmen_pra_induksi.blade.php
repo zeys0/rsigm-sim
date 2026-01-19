@@ -84,11 +84,11 @@
       function getLainnyaText($data, $mainKey, $lainnyaKey, $triggerWord = 'ya', $separator = ', ') {
           $mainValue = $data->info[$mainKey] ?? '';
           $lainnyaValue = $data->info[$lainnyaKey] ?? '';
-          
+
           if (!empty($lainnyaValue) && strpos(strtolower($mainValue), strtolower($triggerWord)) !== false) {
             return $mainValue . $separator . $lainnyaValue;
           }
-          
+
           return $mainValue;
       }
     @endphp
@@ -105,7 +105,11 @@
         <td style="vertical-align: top; width: 42mm;">Alergi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 42mm;">
-          {{ getLainnyaText($data, 'ibs4_alergi', 'ibs4_alergi_lainnya') }}
+          @if(isset($data->info['ibs4_alergi']) && $data->info['ibs4_alergi'] == 'Ada')
+            {{ $data->info['ibs4_catatan_alergi'] ?? '' }}
+          @else
+            $data->info['ibs4_alergi']
+          @endif
         </td>
       </tr>
       <tr>
@@ -287,7 +291,7 @@
         <td style="vertical-align: top; width: 45mm; padding-top: 2mm;"><u><b>Jantung</b></u></td>
         <td style="vertical-align: top; width: 02mm; text-align: center;"></td>
         <td style="vertical-align: top; width: 39mm;">
-          
+
         </td>
 
         <td style="vertical-align: top; width: 45mm; padding-top: 2mm;"><u><b>Paru</b></u></td>
@@ -326,7 +330,7 @@
         <td style="vertical-align: top; width: 45mm; padding-top: 2mm;"><u><b>Jalan Nafas</b></u></td>
         <td style="vertical-align: top; width: 02mm; text-align: center;"></td>
         <td style="vertical-align: top; width: 39mm;">
-          
+
         </td>
 
         <td style="vertical-align: top; width: 45mm; padding-top: 2mm;"><u><b>Gigi</b></u></td>
@@ -352,7 +356,7 @@
         <td style="vertical-align: top; width: 45mm;">Mallampati</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          
+
         </td>
 
         <td style="vertical-align: top; width: 45mm;">Ompong</td>
@@ -428,14 +432,14 @@
         <td style="vertical-align: top; width: 45mm; padding-top: 2mm;"><u><b>Ekstremitas</b></u></td>
         <td style="vertical-align: top; width: 02mm; text-align: center;"></td>
         <td style="vertical-align: top; width: 39mm;">
-          
+
         </td>
       </tr>
       <tr>
         <td style="vertical-align: top; width: 45mm;">Udem</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs4_udem']) ? getLainnyaText($data, 'ibs4_udem', 'ibs4_udem_catatan', 'ada') : '' }} 
+          {{ isset($data->info['ibs4_udem']) ? getLainnyaText($data, 'ibs4_udem', 'ibs4_udem_catatan', 'ada') : '' }}
         </td>
       </tr>
        <tr>
@@ -457,7 +461,7 @@
         <td style="vertical-align: top; width: 45mm;">Laboratorium</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          Hb : {{ isset($data->info['ibs4_laboratorium_hb']) ? $data->info['ibs4_laboratorium_hb'] : '' }} 
+          Hb : {{ isset($data->info['ibs4_laboratorium_hb']) ? $data->info['ibs4_laboratorium_hb'] : '' }}
           <b>g/dL</b>
         </td>
 
@@ -484,7 +488,7 @@
         <td style="vertical-align: top; width: 45mm;"></td>
         <td style="vertical-align: top; width: 02mm; text-align: center;"></td>
         <td style="vertical-align: top; width: 39mm;">
-          Ur/Cr : {{ isset($data->info['ibs4_laboratorium_ur/cr']) ? $data->info['ibs4_laboratorium_ur/cr'] : '' }} 
+          Ur/Cr : {{ isset($data->info['ibs4_laboratorium_ur/cr']) ? $data->info['ibs4_laboratorium_ur/cr'] : '' }}
           <b>mg/dL</b>
         </td>
 
