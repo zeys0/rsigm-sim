@@ -1596,21 +1596,6 @@
                 ]
               },
               {
-                "label": "Ronki",
-                "type": "radio",
-                "name": "ibs4_paru_ronki",
-                "options": [
-                  {
-                    "value": "Tidak Ada",
-                    "label": "Tidak Ada"
-                  },
-                  {
-                    "value": "Ada",
-                    "label": "Ada"
-                  }
-                ]
-              },
-              {
                 "label": "Wheezing",
                 "type": "radio",
                 "name": "ibs4_paru_wheezing",
@@ -1635,7 +1620,7 @@
         {
           "type": "input",
           "label": "Jalan Napas",
-          "name": "jalan_napas"
+          "name": "ibs4_jalan_napas"
         },
         {
           "label": "Mallampati",
@@ -1993,8 +1978,8 @@
             },
             {
               "name": "ibs6_tirah_baring",
-              "label": "Tirah baring dengan posisi kepala Head up 30-40 atau bantal tinggi selama 24 jam pasca anestesi.",
-              "value": "Tirah baring dengan posisi kepala Head up 30-40 atau bantal tinggi selama 24 jam pasca anestesi."
+              "label": "Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi.",
+              "value": "Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi."
             },
             {
               "name": "ibs_oksigenasi",
