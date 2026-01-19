@@ -1635,7 +1635,7 @@
         {
           "type": "input",
           "label": "Jalan Napas",
-          "name": "jalan_napas"
+          "name": "ibs4_jalan_napas"
         },
         {
           "label": "Mallampati",

@@ -343,7 +343,7 @@
         <td style="vertical-align: top; width: 45mm;">Jalan Napas</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs4_nadi']) ? $data->info['ibs4_nadi'] : '' }} /Menit
+          {{ isset($data->info['ibs4_jalan_nafas']) ? $data->info['ibs4_jalan_nafas'] : '' }} /Menit
         </td>
 
         <td style="vertical-align: top; width: 45mm;">Gigi Palsu</td>
