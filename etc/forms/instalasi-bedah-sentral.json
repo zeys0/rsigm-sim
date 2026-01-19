@@ -1596,21 +1596,6 @@
                 ]
               },
               {
-                "label": "Ronki",
-                "type": "radio",
-                "name": "ibs4_paru_ronki",
-                "options": [
-                  {
-                    "value": "Tidak Ada",
-                    "label": "Tidak Ada"
-                  },
-                  {
-                    "value": "Ada",
-                    "label": "Ada"
-                  }
-                ]
-              },
-              {
                 "label": "Wheezing",
                 "type": "radio",
                 "name": "ibs4_paru_wheezing",
