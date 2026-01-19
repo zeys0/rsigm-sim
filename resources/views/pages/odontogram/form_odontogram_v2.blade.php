@@ -3,7 +3,7 @@
   <hr>
   <center>
   <div id="odontogram_{{ $name }}" style="width: 610px; height: 230px;">
-    <svg version="1.1" height="100%" width="100%">
+    <svg version="1.1" id="svg_{{ $name }}" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
       <g transform="scale(1.5)" id="gmain">
         <polygon points="0,74 410,74" fill="white" stroke="navy" stroke-width="0.3" opacity="1"></polygon>
         <polygon points="203,0 203,150" fill="white" stroke="navy" stroke-width="0.3" opacity="1"></polygon>
@@ -533,6 +533,7 @@
       </g>
     </svg>
   </div>
+  <input type="hidden" id="odontogram_{{ $name }}_base64" name="odontogram_{{ $name }}_base64" value=""/>
   </center>
 </div style="margin-bottom: 20px;">
 <div class="col-12">
