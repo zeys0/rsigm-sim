@@ -48,7 +48,7 @@
                 <td class="text-center">{{ isset($information['nafas']) ? (float)$information['nafas'] : '' }}</td>
                 <td class="text-center">{{ isset($information['oksigen']) ? (float)$information['oksigen'] : '' }}</td>
                 <td class="text-center">{{ isset($information['skala_nyeri']) ? (float)$information['skala_nyeri'] : '' }}</td>
-                <td class="text-center">{{ isset($information['skoring']) ? (float)$information['skoring'] : '' }}</td>
+                <td class="text-center">{{ isset($information['skoring']) ? $information['skoring'] : '' }}</td>
                 <td class="text-center">{{ isset($information['nilai_skor']) ? (float)$information['nilai_skor'] : '' }}</td>
                 <td class="text-left">
                   @if(isset($information['obat']) && is_array($information['obat']) && isset($information['dosis']) && is_array($information['dosis']) && isset($information['rute']) && is_array($information['rute']))

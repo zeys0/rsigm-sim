@@ -210,7 +210,7 @@
             {{ isset($information['skala_nyeri']) ? (float)$information['skala_nyeri'] : '' }}
           </td>
           <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
-            {{ isset($information['skoring']) ? (float)$information['skoring'] : '' }}
+            {{ isset($information['skoring']) ? $information['skoring'] : '' }}
           </td>
           <td style="vertical-align: top; text-align: center; width: 15mm; border: solid;">
             {{ isset($information['nilai_skor']) ? (float)$information['nilai_skor'] : '' }}
