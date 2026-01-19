@@ -110,6 +110,18 @@
       </tr>
       <tr>
         <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
+          ODONTOGRAM
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top; text-align: center;" colspan="3">
+          @if (!empty($data->odontogramImage))
+            <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="margin-bottom: 5mm; width: 200mm;">
+          @endif
+        </td>
+      </tr>
+      <tr>
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
           MAXILLOFACIAL
         </td>
       </tr>
