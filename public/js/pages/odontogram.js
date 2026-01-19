@@ -29,15 +29,15 @@
                       '<td>' +
                         '<select name="odontogram[' + prefixName + '][diagnosa_id][]" class="form-control select2diagnosa" style="width: 100%" required data-parsley-errors-messages-disabled>' +
                         '</select>' +
-                        '<input type="hidden" name="odontogram[' + prefixName + '][kode_diagnosa][]" value="-"/>' +
-                        '<input type="hidden" name="odontogram[' + prefixName + '][nama_diagnosa][]" value="-"/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][kode_diagnosa][]" value=""/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][nama_diagnosa][]" value=""/>' +
                       '</td>' +
                       '<td>' +
                         '<select name="odontogram[' + prefixName + '][terapi_id][]" class="form-control select2tindakan" style="width: 100%" required data-parsley-errors-messages-disabled>' +
                         '</select>' +
-                        '<input type="hidden" name="odontogram[' + prefixName + '][kode_terapi][]" value="-"/>' +
-                        '<input type="hidden" name="odontogram[' + prefixName + '][nama_terapi][]" value="-"/>' +
-                        '<input type="hidden" name="odontogram[' + prefixName + '][simbol_terapi][]" value="-"/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][kode_terapi][]" value=""/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][nama_terapi][]" value=""/>' +
+                        '<input type="hidden" name="odontogram[' + prefixName + '][simbol_terapi][]" value=""/>' +
                       '</td>' +
                       '<td style="text-align: center;">' +
                         '<button data-gigi="' + nomorGigi + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
@@ -131,47 +131,46 @@
     document.getElementById(tableNameId).deleteRow(i);
   };
 
-  function tag_odontogram(posisiGigi) {
-    console.log(posisiGigi);
-    var lenOfText   = (posisiGigi).length;
-    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '';
-    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi);
-    console.log(parent);
-    children        = parent.querySelectorAll('polygon');
+  function tagDiagnosaOdontogram(elementOdontogram, prefixName) {
+    var odontogramId = 'odontogram_' + prefixName;
+    var lenOfText   = (elementOdontogram).length;
+    nomorGigi       = (elementOdontogram).substr(0,3) + '';
+    sisiGigi        = (elementOdontogram).substr(5, lenOfText-4);
+    var odontogramMain = document.getElementById(odontogramId);
+    var parent = odontogramMain.querySelector(`[data-tooth="${nomorGigi}"]`);
+    var children = parent.querySelectorAll('polygon');
     for (let index = 0; index < children.length; index++) {
-      if (children[index].id==sisiGigi){
+      if (norm(children[index].getAttribute('data-surface')) == norm(sisiGigi)){
         children[index].attributes['fill'].nodeValue='red';
       }
     }
   };
 
-  function tag_odontogram_id_terapi(posisiGigi) {
-    var lenOfText   = (posisiGigi).length;
-    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '';
-    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi);
-    children        = parent.querySelectorAll('polygon');
+  function tagTerapiOdontogram(elementOdontogram, prefixName) {
+    var odontogramId = 'odontogram_' + prefixName;
+    var lenOfText   = (elementOdontogram).length;
+    nomorGigi       = (elementOdontogram).substr(0,3) + '';
+    sisiGigi        = (elementOdontogram).substr(5, lenOfText-4);
+    var odontogramMain = document.getElementById(odontogramId);
+    var parent = odontogramMain.querySelector(`[data-tooth="${nomorGigi}"]`);
+    var children = parent.querySelectorAll('polygon');
     for (let index = 0; index < children.length; index++) {
-      if (children[index].id==sisiGigi){
+      if (norm(children[index].getAttribute('data-surface')) == norm(sisiGigi)){
         children[index].attributes['fill'].nodeValue='#8d9498';
       }
     }
   };
 
-  function tag_odontogram_id_cabut(posisiGigi) {
-    var lenOfText   = (posisiGigi).length;
-    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '';
-    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi);
+  function tagCabutOdontogram(elementOdontogram, prefixName) {
+    var odontogramId = 'odontogram_' + prefixName;
+    var lenOfText   = (elementOdontogram).length;
+    nomorGigi       = (elementOdontogram).substr(0,3) + '';
+    sisiGigi        = (elementOdontogram).substr(5, lenOfText-4);
+    var odontogramMain = document.getElementById(odontogramId);
+    var parent = odontogramMain.querySelector(`[data-tooth="${nomorGigi}"]`);
     children        = parent.querySelectorAll('line');
     for (let index = 0; index < children.length; index++) {
-      if (children[index].id=='CABUT1'){
-        children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
-      }
-      if (children[index].id=='CABUT2'){
-        children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
-      }
+      children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
     }
   };
 

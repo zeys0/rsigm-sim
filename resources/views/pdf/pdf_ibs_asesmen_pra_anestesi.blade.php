@@ -573,6 +573,10 @@
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 127mm;">
           {{ isset($data->info['ibs3_kebutuhan_darah']) ? $data->info['ibs3_kebutuhan_darah'] : '' }}
+          ,
+          @if(isset($data->info['ibs3_kebutuhan_darah']) && $data->info['ibs3_kebutuhan_darah'] == 'Ada')
+            {{ $data->info['ibs3_catatan_kebutuhan_darah'] }}
+          @endif
         </td>
       </tr>
       <tr>

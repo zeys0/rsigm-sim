@@ -539,30 +539,6 @@
   <div class="dropdown-divider"></div>
 </div>
 
-@php
-  $selectDiagnosa   = '<select class="form-control" name="diagnosa_id[]">';
-    $selectDiagnosa .= '<option value="" selected>-- Pilih Diagnosa --</option>';
-    foreach ($diagnosaList as $diagnosaList1) {
-      $selectDiagnosa .= '<option value="' . $diagnosaList1->id . '">' . $diagnosaList1->diagnosa . '</option>';
-    }
-  $selectDiagnosa   .= '</select>';
-@endphp
-
-@if (substr($riwayatPasien->tipe, 0, 14) != "Oral Screening")
-  @php
-    $selectTindakan   = '<td><select class="form-control" name="terapi_id[]">';
-      $selectTindakan .= '<option value="" selected>-- Pilih Terapi --</option>';
-      foreach ($tindakanList as $tindakanList1) {
-        $selectTindakan .= '<option value="' . $tindakanList1->id . '">' . $tindakanList1->tindakan . '</option>';
-      }
-    $selectTindakan   .= '</select></td>';
-  @endphp
-@else
-  @php
-    $selectTindakan   = '';
-  @endphp
-@endif
-
 <div class="col-md-12">
   <div class="form-group">
     <div class="col-md-12">
@@ -581,26 +557,42 @@
             @if($dataOdontogram!=null)
               @foreach($dataOdontogram->odontogram_detail as $dataOdontogram1)
                 <tr>
-                  <td style="text-align: left;">
-                    <input type="hidden" name="posisi_gigi[]" value="{{ $dataOdontogram1->posisi_gigi }}">
+                  <td style="text-align: left; width: 30%;">
+                    <input type="hidden" name="odontogram[{{ $name }}][posisi_gigi][]" value="{{ $dataOdontogram1->posisi_gigi }}">
                     {{ $dataOdontogram1->posisi_gigi }}
                   </td>
-                  <td>
-                    <input type="hidden" name="diagnosa_id[]" value="{{ $dataOdontogram1->diagnosa_id }}">
-                    {{ $dataOdontogram1->diagnosa->diagnosa }}
-                  </td>
-                  @if (substr($riwayatPasien->tipe, 0, 14) != "Oral Screening")
-                    @if ($dataOdontogram1->tindakan != null)
-                    <td>
-                      <input type="hidden" name="terapi_id[]" value="{{ $dataOdontogram1->tindakan_id }}">
-                      {{ $dataOdontogram1->tindakan->tindakan }}
+                  @if (substr($riwayatPasien->tipe, 0, 14) == "Oral Screening")
+                    <td style="width: 60%;">
+                      {{ $dataOdontogram1->diagnosa }}
+                      <input type="hidden" name="odontogram[{{ $name }}][diagnosa_id][]" value="{{ $dataOdontogram1->diagnosa_id }}"/>
+                      <input type="hidden" name="odontogram[{{ $name }}][kode_diagnosa][]" value="{{ $dataOdontogram1->kode_diagnosa }}"/>
+                      <input type="hidden" name="odontogram[{{ $name }}][nama_diagnosa][]" value="{{ $dataOdontogram1->diagnosa }}"/>
                     </td>
-                    @else
-                      {!! ($dataOdontogram1->tindakan != null ? $dataOdontogram1->tindakan->tindakan : $selectTindakan ) !!}
-                    @endif
+                  @else
+                    <td style="width: 30%;">
+                      {{ $dataOdontogram1->diagnosa }}
+                      <input type="hidden" name="odontogram[{{ $name }}][diagnosa_id][]" value="{{ $dataOdontogram1->diagnosa_id }}"/>
+                      <input type="hidden" name="odontogram[{{ $name }}][kode_diagnosa][]" value="{{ $dataOdontogram1->kode_diagnosa }}"/>
+                      <input type="hidden" name="odontogram[{{ $name }}][nama_diagnosa][]" value="{{ $dataOdontogram1->diagnosa }}"/>
+                    </td>
+                    <td style="width: 30%;">
+                      @if ($dataOdontogram1->tindakan != null)
+                        {{ $dataOdontogram1->tindakan }}
+                        <input type="hidden" name="odontogram[{{ $name }}][terapi_id][]" value="{{ $dataOdontogram1->tindakan_id }}">
+                        <input type="hidden" name="odontogram[{{ $name }}][kode_terapi][]" value="{{ $dataOdontogram1->kode_diagnosa }}"/>
+                        <input type="hidden" name="odontogram[{{ $name }}][nama_terapi][]" value="{{ $dataOdontogram1->diagnosa }}"/>
+                        <input type="hidden" name="odontogram[{{ $name }}][simbol_terapi][]" value="{{ $dataOdontogram1->simbol_odontogram }}"/>
+                      @else
+                        <select name="odontogram[{{ $name }}][terapi_id][]" class="form-control select2tindakan" style="width: 100%" required data-parsley-errors-messages-disabled>
+                        </select>
+                        <input type="hidden" name="odontogram[{{ $name }}][kode_terapi][]" value=""/>
+                        <input type="hidden" name="odontogram[{{ $name }}][nama_terapi][]" value=""/>
+                        <input type="hidden" name="odontogram[{{ $name }}][simbol_terapi][]" value=""/>
+                      @endif
+                    </td>
                   @endif
-                  <td style="text-align: center;">
-                    <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="deleteRowTableOdontogram(this, `tabel_{{ $name }}`);">
+                  <td style="text-align: center; width: 10%;">
+                    <button data-gigi="{{ $dataOdontogram1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="deleteRowTableOdontogram(this, `{{ $name }}`);">
                       <i class="icon-trash"></i>
                     </button>
                   </td>
@@ -620,50 +612,6 @@
 <script src="{{ asset('js/pages/odontogram.js') }}" type="text/javascript"></script>
 
 <script type="text/javascript">
-  function tag_odontogram(posisiGigi) {
-    console.log(posisiGigi);
-    var lenOfText   = (posisiGigi).length;
-    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '';
-    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi);
-    console.log(parent);
-    children        = parent.querySelectorAll('polygon');
-    for (let index = 0; index < children.length; index++) {
-      if (children[index].id==sisiGigi){
-        children[index].attributes['fill'].nodeValue='red';
-      }
-    }
-  };
-
-  function tag_odontogram_id_terapi(posisiGigi) {
-    var lenOfText   = (posisiGigi).length;
-    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '';
-    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi);
-    children        = parent.querySelectorAll('polygon');
-    for (let index = 0; index < children.length; index++) {
-      if (children[index].id==sisiGigi){
-        children[index].attributes['fill'].nodeValue='#8d9498';
-      }
-    }
-  };
-
-  function tag_odontogram_id_cabut(posisiGigi) {
-    var lenOfText   = (posisiGigi).length;
-    nomorGigi       = 'P' + (posisiGigi).substr(0,2) + '';
-    sisiGigi        = (posisiGigi).substr(5, lenOfText-4);
-    parent          = document.getElementById(nomorGigi);
-    children        = parent.querySelectorAll('line');
-    for (let index = 0; index < children.length; index++) {
-      if (children[index].id=='CABUT1'){
-        children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
-      }
-      if (children[index].id=='CABUT2'){
-        children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
-      }
-    }
-  };
-
   function convertSvgToImage() {
     var canvas = document.getElementById("mycanvas");
     var img    = canvas.toDataURL("image/png");
@@ -672,13 +620,15 @@
 @if($dataOdontogram!=null)
   @foreach($dataOdontogram->odontogram_detail as $dataOdontogram2)
     @if (!empty($dataOdontogram2->tindakan_id))
-      @if ($dataOdontogram2->tindakan->simbol_odontogram=='Cabut')
-        <script>tag_odontogram_id_cabut('{{ $dataOdontogram2->posisi_gigi }}');</script>
+      {{-- dd('tagTerapiOdontogram', $dataOdontogram2->posisi_gigi, $dataOdontogram->form_id) --}}
+      @if ($dataOdontogram2->simbol_odontogram=='Cabut')
+        <script>tagCabutOdontogram('{{ $dataOdontogram2->posisi_gigi }}', '{{ $dataOdontogram->form_id }}');</script>
       @else
-        <script>tag_odontogram_id_terapi('{{ $dataOdontogram2->posisi_gigi }}');</script>
+        <script>tagTerapiOdontogram('{{ $dataOdontogram2->posisi_gigi }}', '{{ $dataOdontogram->form_id }}');</script>
       @endif
     @else
-      <script>tag_odontogram('{{ $dataOdontogram2->posisi_gigi }}');</script>
+      {{ dd('tagDiagnosaOdontogram', $dataOdontogram2->posisi_gigi, $dataOdontogram->form_id) }}
+      <script>tagDiagnosaOdontogram('{{ $dataOdontogram2->posisi_gigi }}', '{{ $dataOdontogram->form_id }}');</script>
     @endif
   @endforeach
 @endif
