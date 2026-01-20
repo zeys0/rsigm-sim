@@ -140,7 +140,7 @@
           Pemeriksaan Tanda Vital
         </td>
       </tr>
-       <tr>
+      <tr>
         <td style="vertical-align: top; width: 45mm;">Kesadaran</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
