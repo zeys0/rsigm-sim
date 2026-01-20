@@ -3,7 +3,7 @@
   <hr>
   <center>
   <div id="odontogram_{{ $name }}" style="width: 610px; height: 230px;">
-    <svg version="1.1" height="100%" width="100%">
+    <svg version="1.1" id="svg_{{ $name }}" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
       <g transform="scale(1.5)" id="gmain">
         <polygon points="0,74 410,74" fill="white" stroke="navy" stroke-width="0.3" opacity="1"></polygon>
         <polygon points="203,0 203,150" fill="white" stroke="navy" stroke-width="0.3" opacity="1"></polygon>
@@ -533,6 +533,7 @@
       </g>
     </svg>
   </div>
+  <input type="hidden" id="odontogram_{{ $name }}_base64" name="odontogram_{{ $name }}_base64" value=""/>
   </center>
 </div style="margin-bottom: 20px;">
 <div class="col-12">
@@ -579,8 +580,8 @@
                       @if ($dataOdontogram1->tindakan != null)
                         {{ $dataOdontogram1->tindakan }}
                         <input type="hidden" name="odontogram[{{ $name }}][terapi_id][]" value="{{ $dataOdontogram1->tindakan_id }}">
-                        <input type="hidden" name="odontogram[{{ $name }}][kode_terapi][]" value="{{ $dataOdontogram1->kode_diagnosa }}"/>
-                        <input type="hidden" name="odontogram[{{ $name }}][nama_terapi][]" value="{{ $dataOdontogram1->diagnosa }}"/>
+                        <input type="hidden" name="odontogram[{{ $name }}][kode_terapi][]" value="{{ $dataOdontogram1->kode_tindakan }}"/>
+                        <input type="hidden" name="odontogram[{{ $name }}][nama_terapi][]" value="{{ $dataOdontogram1->tindakan }}"/>
                         <input type="hidden" name="odontogram[{{ $name }}][simbol_terapi][]" value="{{ $dataOdontogram1->simbol_odontogram }}"/>
                       @else
                         <select name="odontogram[{{ $name }}][terapi_id][]" class="form-control select2tindakan" style="width: 100%" required data-parsley-errors-messages-disabled>
@@ -620,7 +621,6 @@
 @if($dataOdontogram!=null)
   @foreach($dataOdontogram->odontogram_detail as $dataOdontogram2)
     @if (!empty($dataOdontogram2->tindakan_id))
-      {{-- dd('tagTerapiOdontogram', $dataOdontogram2->posisi_gigi, $dataOdontogram->form_id) --}}
       @if ($dataOdontogram2->simbol_odontogram=='Cabut')
         <script>tagCabutOdontogram('{{ $dataOdontogram2->posisi_gigi }}', '{{ $dataOdontogram->form_id }}');</script>
       @else

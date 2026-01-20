@@ -110,6 +110,37 @@
       </tr>
       <tr>
         <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
+          ODONTOGRAM
+        </td>
+      </tr>
+    </table>
+    @if (!empty($data->odontogramImage))
+      <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
+    @endif
+    <table cellpadding="1" cellspacing="2">
+      @if($data->odontogram != null)
+        @foreach($data->odontogram->odontogram_detail as $dataOdontogram1)
+          <tr>
+            <td style="width: 45mm; vertical-align: top;">
+              {{ $dataOdontogram1->posisi_gigi }}
+            </td>
+            <td style="width: 64mm; vertical-align: top;">
+              {{ $dataOdontogram1->diagnosa }}
+            </td>
+            <td style="width: 64mm; vertical-align: top;">
+              @if ($dataOdontogram1->tindakan != null)
+                {{ $dataOdontogram1->tindakan }}
+              @else
+                ~
+              @endif
+            </td>
+          </tr>
+        @endforeach
+      @endif
+    </table>
+    <table cellpadding="1" cellspacing="2">
+      <tr>
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
           MAXILLOFACIAL
         </td>
       </tr>
