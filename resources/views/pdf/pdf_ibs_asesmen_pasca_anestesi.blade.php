@@ -260,6 +260,13 @@
                 <td style="vertical-align: top; width: 105mm;">Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi</td>
               </tr>
             @endisset
+
+            @isset($data->info['ibs6_oksigenasi'])
+              <tr>
+                <td style="vertical-align: top; width: 5mm;"> - </td>
+                <td style="vertical-align: top; width: 105mm;">Oksigenasi {{ $data->info['ibs6_oksigenasi_value'] ?? '' }} L/Menit dengan nasal kanul / Face mask selama {{ $data->info['ibs6_oksigenasi_jam'] ?? '' }} Jam Pasca Operasi</td>
+              </tr>
+            @endisset
           </table>
           @endif
         </td>
@@ -295,6 +302,17 @@
         <td style="vertical-align: top; width: 60mm;">Jika terdapat Mual / Muntah</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 110mm;">
+          @if(isset($data->info['ibs6_mual_muntah_odansetron']))
+            <table cellpadding="1" cellspacing="0">
+              <tr>
+                <td style="vertical-align: top; width: 5mm;"> - </td>
+                <td style="vertical-align: top; width: 105mm;">
+                  Odansetron :
+                  {{ $data->info['ibs6_mual_muntah_odansetron_value'] . ' mg' ?? '' }}
+                </td>
+              </tr>
+            </table>
+          @endif
           @foreach ($mual_muntah_items as $item)
             <table cellpadding="1" cellspacing="0">
               <tr>
