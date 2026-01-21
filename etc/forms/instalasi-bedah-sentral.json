@@ -248,7 +248,7 @@
             [
               {
                 "type": "selects.dokter",
-                "label": "Dokter Anesetesi",
+                "label": "Dokter Anestesi",
                 "name": "lp_dokter_anestesi"
               },
               {
@@ -1982,9 +1982,9 @@
               "value": "Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi."
             },
             {
-              "name": "ibs_oksigenasi",
+              "name": "ibs6_oksigenasi",
               "label": "",
-              "value": "ibs_oksigenasi",
+              "value": "ibs6_oksigenasi",
               "content": [
                 {
                   "type": "text",
@@ -1993,7 +1993,7 @@
                 {
                   "type": "input",
                   "label": "",
-                  "name": "ibs_oksigenasi_value",
+                  "name": "ibs6_oksigenasi_value",
                   "placeholder": "Oksigenasi",
                   "unit": "L/Menit",
                   "style": "width: 150px;"
@@ -2162,7 +2162,7 @@
         },
         {
           "type": "button",
-          "label": "Cetak Laporan Tindakan Anestesi",
+          "label": "Cetak Asesmen Pasca Anestesi",
           "name": "pdf_assesmen_pasca_anestesi",
           "url": "/pdf/ibs/assesmenPascaAnestesi/"
         }
