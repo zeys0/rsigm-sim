@@ -320,10 +320,10 @@
           {{ isset($data->info['ibs4_jantung_gallop']) ? getLainnyaText($data, 'ibs4_jantung_gallop', 'ibs4_jantung_gallop_lainnya', 'ada') : '' }}
         </td>
 
-        <td style="vertical-align: top; width: 45mm;">Ronki</td>
+        <td style="vertical-align: top; width: 45mm;">Wheezing</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs4_paru_ronki']) ? getLainnyaText($data, 'ibs4_paru_ronki', 'ibs4_paru_ronki_lainnya', 'ada') : '' }}
+          {{ isset($data->info['ibs4_paru_wheezing']) ? getLainnyaText($data, 'ibs4_paru_wheezing', 'ibs4_paru_wheezing_lainnya', 'ada') : '' }}
         </td>
       </tr>
       <tr>
@@ -343,7 +343,7 @@
         <td style="vertical-align: top; width: 45mm;">Jalan Napas</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
-          {{ isset($data->info['ibs4_jalan_nafas']) ? $data->info['ibs4_jalan_nafas'] : '' }} /Menit
+          {{ isset($data->info['ibs4_jalan_napas']) ? $data->info['ibs4_jalan_napas'] : '' }}
         </td>
 
         <td style="vertical-align: top; width: 45mm;">Gigi Palsu</td>
