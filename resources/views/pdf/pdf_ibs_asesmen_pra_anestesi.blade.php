@@ -182,9 +182,9 @@
 
           @if(!empty($data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text']))
             @if(($data->info['ibs3_riwayat_penyakit_penyerta_lainnya'] ?? '') == 'on')
-              <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">{{ $data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text'] ?? '' }}</div>
+              <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Lainnya, {{ $data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text'] ?? '' }}</div>
             @else
-              <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">{{ $data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text'] ?? '' }}</div>
+              <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Lainnya, {{ $data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text'] ?? '' }}</div>
             @endif
           @endif
         </td>
