@@ -29,6 +29,18 @@
           )
           @break
 
+        @case('mukosa_v2')
+          @include(
+            'pages.odontogram.form_mukosa_v2',
+            [
+              'name'        => $formItem['name'] ?? null,
+              'log_type'    => $riwayatPasien->tipe,
+              'riwayatId'   => $riwayatPasien->id,
+              'dataMukosa'  => $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
+            ]
+          )
+          @break
+
         @case('odontogram')
           @include(
             'pages.odontogram.form_odontogram',

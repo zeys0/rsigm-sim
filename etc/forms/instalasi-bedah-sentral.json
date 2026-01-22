@@ -61,7 +61,7 @@
         },
         {
           "name": "apb_peta_mukosa",
-          "type": "mukosa"
+          "type": "mukosa_v2"
         },
         {
           "label": "",
@@ -478,8 +478,9 @@
         },
         {
           "name": "lp_peta_mukosa",
-          "type": "mukosa"
+          "type": "mukosa_v2"
         },
+
         {
           "label": "",
           "type": "checkbox",

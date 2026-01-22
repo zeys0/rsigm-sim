@@ -228,3 +228,93 @@ async function svgToBase64(prefixName, scale = 1) {
   console.log(result);
   document.getElementById(`odontogram_${prefixName}_base64`).value = result;
 }
+
+function changeColorMukosa(elementMukosa, prefixName) {
+  var nomorMukosa = $(elementMukosa).attr('data-surface');
+  var sector = $(elementMukosa);
+  var parent = elementMukosa.parentNode;
+  console.log($(this).attr('data-surface'));
+  if ($(elementMukosa).attr('stroke') == 'red') {
+    if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
+      var target1 = parent.querySelector(`[data-surface="M30"]`);
+      var target2 = parent.querySelector(`[data-surface="M30a"]`);
+      $(target1).attr('stroke', 'blue');
+      $(target2).attr('stroke', 'blue');
+    }
+
+    if (nomorMukosa=='M31' || nomorMukosa=='M31a') {
+      var target1 = parent.querySelector(`[data-surface="M31"]`);
+      var target2 = parent.querySelector(`[data-surface="M31a"]`);
+      $(target1).attr('stroke', 'blue');
+      $(target2).attr('stroke', 'blue');
+    }
+
+    if (nomorMukosa=='M32' || nomorMukosa=='M32a') {
+      var target1 = parent.querySelector(`[data-surface="M32"]`);
+      var target2 = parent.querySelector(`[data-surface="M32a"]`);
+      $(target1).attr('stroke', 'blue');
+      $(target2).attr('stroke', 'blue');
+    }
+
+    sector.attr('stroke', 'blue');
+  } else {
+    if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
+      var target1 = parent.querySelector(`[data-surface="M30"]`);
+      var target2 = parent.querySelector(`[data-surface="M30a"]`);
+      $(target1).attr('stroke', 'red');
+      $(target2).attr('stroke', 'red');
+    }
+
+    if (nomorMukosa=='M31' || nomorMukosa=='M31a') {
+      var target1 = parent.querySelector(`[data-surface="M31"]`);
+      var target2 = parent.querySelector(`[data-surface="M31a"]`);
+      $(target1).attr('stroke', 'red');
+      $(target2).attr('stroke', 'red');
+    }
+
+    if (nomorMukosa=='M32' || nomorMukosa=='M32a') {
+      var target1 = parent.querySelector(`[data-surface="M32"]`);
+      var target2 = parent.querySelector(`[data-surface="M32a"]`);
+      $(target1).attr('stroke', 'red');
+      $(target2).attr('stroke', 'red');
+    }
+
+    sector.attr('stroke', 'red');
+  }
+  addRowIntoTableMukosa(nomorMukosa, prefixName);
+}
+
+function addRowIntoTableMukosa(nomorMukosa, prefixName) {
+  var tableNameId = 'table_mukosa_' + prefixName;
+  var rows        = document.getElementById(tableNameId).rows.length;
+  var ketemu      = 0;
+  var removeIndex = 0;
+
+  for (i = 1; i < rows; i++) {
+    if (nomorMukosa==document.getElementById(tableNameId).rows[i].cells[0].getElementsByTagName("input")[0].value){
+      ketemu++;
+      removeIndex = i;
+    }
+  }
+
+  if (ketemu==0) {
+    var action  =  "deleteRowTableMukosa(this, '" + prefixName + "')";
+    var tambah 	=  '<tr>' +
+                    '<td style="text-align: left;">' +
+                      '<input type="hidden" name="mukosa[' + prefixName + '][posisi_gigi][]" value="' + nomorMukosa + '">' + nomorMukosa +
+                    '</td>' +
+                    '<td>' +
+                      '<input class="form-control input-full" name="mukosa[' + prefixName + '][keterangan_mukosa][]" placeholder="Keterangan">' +
+                    '</td>'+
+                    '<td style="text-align: center;">' +
+                      '<button data-gigi="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
+                      '<i class="icon-trash"></i>' +
+                      '</button>' +
+                    '</td>' +
+                  '</tr>';
+      $('#' + tableNameId).append(tambah);
+  } else {
+    document.getElementById(tableNameId).deleteRow(removeIndex);
+  }
+  svgToBase64(prefixName);
+}
