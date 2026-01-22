@@ -110,7 +110,7 @@ function addRowIntoTableOdontogram(nomorGigi, prefixName) {
   } else {
     document.getElementById(tableNameId).deleteRow(removeIndex);
   }
-  svgToBase64(prefixName);
+  svgToBase64(`svg_${prefixName}`, `odontogram_${prefixName}_base64`);
 }
 
 function deleteRowTableOdontogram(r, prefixName) {
@@ -130,7 +130,7 @@ function deleteRowTableOdontogram(r, prefixName) {
     }
   }
   document.getElementById(tableNameId).deleteRow(i);
-  svgToBase64(prefixName);
+  svgToBase64(`svg_${prefixName}`, `odontogram_${prefixName}_base64`);
 };
 
 function tagDiagnosaOdontogram(elementOdontogram, prefixName) {
@@ -146,7 +146,7 @@ function tagDiagnosaOdontogram(elementOdontogram, prefixName) {
       children[index].attributes['fill'].nodeValue='red';
     }
   }
-  svgToBase64(prefixName);
+  svgToBase64(`svg_${prefixName}`, `odontogram_${prefixName}_base64`);
 };
 
 function tagTerapiOdontogram(elementOdontogram, prefixName) {
@@ -162,7 +162,7 @@ function tagTerapiOdontogram(elementOdontogram, prefixName) {
       children[index].attributes['fill'].nodeValue='#8d9498';
     }
   }
-  svgToBase64(prefixName);
+  svgToBase64(`svg_${prefixName}`, `odontogram_${prefixName}_base64`);
 };
 
 function tagCabutOdontogram(elementOdontogram, prefixName) {
@@ -176,7 +176,7 @@ function tagCabutOdontogram(elementOdontogram, prefixName) {
   for (let index = 0; index < children.length; index++) {
     children[index].attributes['style'].nodeValue='stroke:rgb(0,0,0); stroke-width:3; display: block;';
   }
-  svgToBase64(prefixName);
+  svgToBase64(`svg_${prefixName}`, `odontogram_${prefixName}_base64`);
 };
 
 function norm(str) {
@@ -185,9 +185,9 @@ function norm(str) {
     .trim();
 }
 
-async function svgToBase64(prefixName, scale = 1) {
+async function svgToBase64(sourceObject, targetObject, scale = 1) {
   // const svg = document.getElementById(svgId);
-  const svg = document.getElementById(`svg_${prefixName}`);
+  const svg = document.getElementById(sourceObject);
 
   // pastikan xmlns ada
   if (!svg.getAttribute("xmlns")) {
@@ -223,64 +223,13 @@ async function svgToBase64(prefixName, scale = 1) {
 
   URL.revokeObjectURL(url);
 
-  // return canvas.toDataURL("image/png");
   var result = canvas.toDataURL("image/png");
-  console.log(result);
-  document.getElementById(`odontogram_${prefixName}_base64`).value = result;
+  document.getElementById(targetObject).value = result;
 }
 
 function changeColorMukosa(elementMukosa, prefixName) {
   var nomorMukosa = $(elementMukosa).attr('data-surface');
-  var sector = $(elementMukosa);
-  var parent = elementMukosa.parentNode;
-  console.log($(this).attr('data-surface'));
-  if ($(elementMukosa).attr('stroke') == 'red') {
-    if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
-      var target1 = parent.querySelector(`[data-surface="M30"]`);
-      var target2 = parent.querySelector(`[data-surface="M30a"]`);
-      $(target1).attr('stroke', 'blue');
-      $(target2).attr('stroke', 'blue');
-    }
-
-    if (nomorMukosa=='M31' || nomorMukosa=='M31a') {
-      var target1 = parent.querySelector(`[data-surface="M31"]`);
-      var target2 = parent.querySelector(`[data-surface="M31a"]`);
-      $(target1).attr('stroke', 'blue');
-      $(target2).attr('stroke', 'blue');
-    }
-
-    if (nomorMukosa=='M32' || nomorMukosa=='M32a') {
-      var target1 = parent.querySelector(`[data-surface="M32"]`);
-      var target2 = parent.querySelector(`[data-surface="M32a"]`);
-      $(target1).attr('stroke', 'blue');
-      $(target2).attr('stroke', 'blue');
-    }
-
-    sector.attr('stroke', 'blue');
-  } else {
-    if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
-      var target1 = parent.querySelector(`[data-surface="M30"]`);
-      var target2 = parent.querySelector(`[data-surface="M30a"]`);
-      $(target1).attr('stroke', 'red');
-      $(target2).attr('stroke', 'red');
-    }
-
-    if (nomorMukosa=='M31' || nomorMukosa=='M31a') {
-      var target1 = parent.querySelector(`[data-surface="M31"]`);
-      var target2 = parent.querySelector(`[data-surface="M31a"]`);
-      $(target1).attr('stroke', 'red');
-      $(target2).attr('stroke', 'red');
-    }
-
-    if (nomorMukosa=='M32' || nomorMukosa=='M32a') {
-      var target1 = parent.querySelector(`[data-surface="M32"]`);
-      var target2 = parent.querySelector(`[data-surface="M32a"]`);
-      $(target1).attr('stroke', 'red');
-      $(target2).attr('stroke', 'red');
-    }
-
-    sector.attr('stroke', 'red');
-  }
+  tagMukosa(nomorMukosa, prefixName);
   addRowIntoTableMukosa(nomorMukosa, prefixName);
 }
 
@@ -298,23 +247,87 @@ function addRowIntoTableMukosa(nomorMukosa, prefixName) {
   }
 
   if (ketemu==0) {
-    var action  =  "deleteRowTableMukosa(this, '" + prefixName + "')";
+    var action  =  "hapusRowMukosa(this, '" + prefixName + "')";
     var tambah 	=  '<tr>' +
-                    '<td style="text-align: left;">' +
+                    '<td style="text-align: center;">' +
                       '<input type="hidden" name="mukosa[' + prefixName + '][posisi_gigi][]" value="' + nomorMukosa + '">' + nomorMukosa +
                     '</td>' +
                     '<td>' +
                       '<input class="form-control input-full" name="mukosa[' + prefixName + '][keterangan_mukosa][]" placeholder="Keterangan">' +
                     '</td>'+
                     '<td style="text-align: center;">' +
-                      '<button data-gigi="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
-                      '<i class="icon-trash"></i>' +
-                      '</button>' +
+                      '<button data-surface="' + nomorMukosa + '" type="button" class="btn btn-danger btn-xs btn-round" onclick="' + action + ';">' +
+                        '<i class="icon-trash"></i>' +
+                      '</button>'
                     '</td>' +
                   '</tr>';
       $('#' + tableNameId).append(tambah);
   } else {
     document.getElementById(tableNameId).deleteRow(removeIndex);
   }
-  svgToBase64(prefixName);
+  svgToBase64(`svg_mukosa_${prefixName}`, `mukosa_${prefixName}_base64`);
 }
+
+function tagMukosa(nomorMukosa, prefixName) {
+  var parent = document.getElementById(`svg_mukosa_` + prefixName);
+  console.log('PARENT : ', parent);
+  var target = parent.querySelector(`[data-surface="` + nomorMukosa + `"]`);
+  console.log('MUKOSA : ', target);
+  if (target.getAttribute('stroke') == 'red') {
+    if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
+      var target1 = parent.querySelector(`[data-surface="M30"]`);
+      var target2 = parent.querySelector(`[data-surface="M30a"]`);
+      target1.attributes['stroke'].nodeValue='blue';
+      target2.attributes['stroke'].nodeValue='blue';
+    }
+
+    if (nomorMukosa=='M31' || nomorMukosa=='M31a') {
+      var target1 = parent.querySelector(`[data-surface="M31"]`);
+      var target2 = parent.querySelector(`[data-surface="M31a"]`);
+      target1.attributes['stroke'].nodeValue='blue';
+      target2.attributes['stroke'].nodeValue='blue';
+    }
+
+    if (nomorMukosa=='M32' || nomorMukosa=='M32a') {
+      var target1 = parent.querySelector(`[data-surface="M32"]`);
+      var target2 = parent.querySelector(`[data-surface="M32a"]`);
+      target1.attributes['stroke'].nodeValue='blue';
+      target2.attributes['stroke'].nodeValue='blue';
+    }
+
+    target.attributes['stroke'].nodeValue='blue';
+  } else {
+    if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
+      var target1 = parent.querySelector(`[data-surface="M30"]`);
+      var target2 = parent.querySelector(`[data-surface="M30a"]`);
+      target1.attributes['stroke'].nodeValue='red';
+      target2.attributes['stroke'].nodeValue='red';
+    }
+
+    if (nomorMukosa=='M31' || nomorMukosa=='M31a') {
+      var target1 = parent.querySelector(`[data-surface="M31"]`);
+      var target2 = parent.querySelector(`[data-surface="M31a"]`);
+      target1.attributes['stroke'].nodeValue='red';
+      target2.attributes['stroke'].nodeValue='red';
+    }
+
+    if (nomorMukosa=='M32' || nomorMukosa=='M32a') {
+      var target1 = parent.querySelector(`[data-surface="M32"]`);
+      var target2 = parent.querySelector(`[data-surface="M32a"]`);
+      target1.attributes['stroke'].nodeValue='red';
+      target2.attributes['stroke'].nodeValue='red';
+    }
+
+    target.attributes['stroke'].nodeValue='red';
+  }
+};
+
+function hapusRowMukosa(r, prefixName) {
+  var tableNameId = 'table_mukosa_' + prefixName;
+  var i = r.parentNode.parentNode.rowIndex;
+  var nomorMukosa = ($(r).attr('data-surface'));
+  tagMukosa(nomorMukosa, prefixName);
+
+  document.getElementById(tableNameId).deleteRow(i);
+  svgToBase64(`svg_mukosa_${prefixName}`, `mukosa_${prefixName}_base64`);
+};

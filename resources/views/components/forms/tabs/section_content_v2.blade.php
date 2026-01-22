@@ -37,6 +37,7 @@
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
               'dataMukosa'  => $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
+              'data'        => $data
             ]
           )
           @break
@@ -56,10 +57,11 @@
           @include(
             'pages.odontogram.form_odontogram_v2',
             [
-              'name'        => $formItem['name'] ?? null,
-              'log_type'    => $riwayatPasien->tipe,
-              'riwayatId'   => $riwayatPasien->id,
-              'dataOdontogram'  => $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
+              'name'          => $formItem['name'] ?? null,
+              'log_type'      => $riwayatPasien->tipe,
+              'riwayatId'     => $riwayatPasien->id,
+              'dataOdontogram'=> $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
+              'data'          => $data
             ]
           )
           @break

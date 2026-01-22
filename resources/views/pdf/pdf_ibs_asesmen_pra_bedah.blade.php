@@ -117,6 +117,11 @@
     @if (!empty($data->odontogramImage))
       <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
     @endif
+
+    @if (!empty($data->mukosaImage))
+      <div style=""></div>
+      <img src="{{ $data->mukosaImage }}" alt="Mukosa Image" style="display: block; width: 100mm; margin: 5mm 0mm 0mm 30mm;">
+    @endif
     <table cellpadding="1" cellspacing="2">
       @if($data->odontogram != null)
         @foreach($data->odontogram->odontogram_detail as $dataOdontogram1)

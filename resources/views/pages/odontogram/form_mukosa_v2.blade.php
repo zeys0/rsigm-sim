@@ -7,15 +7,23 @@
     font-weight:normal;
   }
 
-  .mukosa-svg {
+  /* .mukosa-svg {
     background-image: url('{{ asset("images/mukosa.jpg") }}')
-  }
+  } */
 </style>
+
+@php
+  $path = public_path('images/mukosa.jpg');
+  $type = pathinfo($path, PATHINFO_EXTENSION);
+  $dataImage = file_get_contents($path);
+  $base64mukosa = 'data:image/' . $type . ';base64,' . base64_encode($dataImage);
+@endphp
 
 <div class="col-md-12">
   <center>
-    <div id="mkosa_{{ $name }}" style="width: 600px; height: 400px;">
+    <div id="mukosa_{{ $name }}" style="width: 600px; height: 400px;">
       <svg id="svg_mukosa_{{ $name }}" class="mukosa-svg" version="1.1" height="100%" width="100%">
+        <image href="{{ $base64mukosa }}" x="0" y="-65" width="660" height="560" />
         <text x="45" y="185" class="track" stroke="blue" data-surface="M1" onclick="changeColorMukosa(this, `{{ $name }}`);">1</text>
         <text x="105" y="185" class="track" stroke="blue" data-surface="M2" onclick="changeColorMukosa(this, `{{ $name }}`);">2</text>
         <text x="385" y="185" class="track" stroke="blue" data-surface="M3" onclick="changeColorMukosa(this, `{{ $name }}`);">3</text>
@@ -66,6 +74,7 @@
         <text x="507" y="385" class="track" stroke="blue" data-surface="M43" onclick="changeColorMukosa(this, `{{ $name }}`);">43</text>
       </svg>
     </div>
+    <input type="hidden" id="mukosa_{{ $name }}_base64" name="mukosa_{{ $name }}_base64" value="{{ $data['mukosa_' . $name . '_base64'] ?? '' }}"/>
   </center>
 </div style="margin-bottom: 20px;">
 <div class="col-12">
@@ -90,10 +99,11 @@
                     {{ $dataMukosa1->posisi_gigi }}
                   </td>
                   <td>
-                      <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
-                      {{ $dataMukosa1->keterangan_odontogram_detail }}</td>
+                    <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
+                    {{ $dataMukosa1->keterangan_odontogram_detail }}
+                  </td>
                   <td style="text-align: center;">
-                    <button id="M{{ $dataMukosa1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapus_row_mukosa(this, 'tabel-data-mukosa');">
+                    <button data-surface="{{ $dataMukosa1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapusRowMukosa(this, `{{ $name }}`);">
                       <i class="icon-trash"></i>
                     </button>
                   </td>
@@ -107,32 +117,8 @@
   </div>
 </div>
 
-<script type="text/javascript">
-  function hapus_row_mukosa(r, tableNameId) {
-    var i         = r.parentNode.parentNode.rowIndex;
-    var nomorGigi = $(r).attr('id');
-    if (nomorGigi=='M30' || nomorGigi=='M30a') {
-      $('#M30').attr('stroke', 'blue');
-      $('#M30a').attr('stroke', 'blue');
-    }
-    if (nomorGigi=='M31' || nomorGigi=='M31a') {
-      $('#M31').attr('stroke', 'blue');
-      $('#M31a').attr('stroke', 'blue');
-    }
-    if (nomorGigi=='M32' || nomorGigi=='M32a') {
-      $('#M32').attr('stroke', 'blue');
-      $('#M32a').attr('stroke', 'blue');
-    }
-    $('#' + nomorGigi).attr('stroke', 'blue');
-    document.getElementById(tableNameId).deleteRow(i);
-  };
-
-  function tag_mukosa(posisiGigi) {
-    $('#' + posisiGigi).attr('stroke', 'red');
-  };
-</script>
 @if($dataMukosa!=null)
   @foreach($dataMukosa->odontogram_detail as $dataMukosa2)
-    <script>tag_mukosa('M{{ $dataMukosa2->posisi_gigi }}');</script>
+    <script>tagMukosa('{{ $dataMukosa2->posisi_gigi }}', '{{ $name }}');</script>
   @endforeach
 @endif
