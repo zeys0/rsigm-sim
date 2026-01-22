@@ -179,6 +179,14 @@
           @else
             <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Strock</div>
           @endif
+
+          @if(!empty($data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text']))
+            @if(($data->info['ibs3_riwayat_penyakit_penyerta_lainnya'] ?? '') == 'on')
+              <div><img src="images/check.png" style="width: 15px; margin-right: 5px;">Lainnya, {{ $data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text'] ?? '' }}</div>
+            @else
+              <div><img src="images/uncheck.png" style="width: 15px; margin-right: 5px;">Lainnya, {{ $data->info['ibs3_riwayat_penyakit_penyerta_lainnya_text'] ?? '' }}</div>
+            @endif
+          @endif
         </td>
         <td style="vertical-align: top; width: 55mm;">Komplikasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
