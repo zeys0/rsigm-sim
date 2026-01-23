@@ -151,7 +151,7 @@
     @endif
 
     <!-- Jika ada data mukosa -->
-     @if($data->mukosa != null)
+    @if($data->mukosa != null)
       <table cellpadding="1" cellspacing="2">
         <tr>
           <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
@@ -184,6 +184,7 @@
         @endforeach
       </table>
     @endif
+
     <table cellpadding="1" cellspacing="2">
       <tr>
         <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">

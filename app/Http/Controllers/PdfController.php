@@ -75,6 +75,7 @@ class PdfController extends Controller
         switch ($reportType) {
             case 'praBedah':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
+                // Penamaan variable disesuaikan dengan yang ada di JSON
                 $data['data']->odontogramImage = $this->generateImageBase64($data['dataDetail']->odontogram_apb_odontogram_base64 ?? '');
                 $data['data']->mukosaImage = $this->generateImageBase64($data['dataDetail']->mukosa_apb_peta_mukosa_base64 ?? '');
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->apb_maxillofacial_image ?? '');
@@ -85,6 +86,9 @@ class PdfController extends Controller
 
             case 'laporanOperasi':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
+                // Penamaan variable disesuaikan dengan yang ada di JSON
+                $data['data']->odontogramImage = $this->generateImageBase64($data['dataDetail']->odontogram_lp_odontogram_base64 ?? '');
+                $data['data']->mukosaImage = $this->generateImageBase64($data['dataDetail']->mukosa_lp_peta_mukosa_base64 ?? '');
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? '');
                 $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? '');
                 // Dapatkan nama-nama tenaga kesehatan berdasarkan ID
