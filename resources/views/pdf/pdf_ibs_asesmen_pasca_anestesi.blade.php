@@ -108,7 +108,7 @@
       <tr>
         <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
-       <td style="vertical-align: top; width: 70mm;">
+      <td style="vertical-align: top; width: 70mm;">
           {{ isset($data->info['ibs6_tanggal_keluar']) ? \Carbon\Carbon::parse($data->info['ibs6_tanggal_keluar'])->translatedFormat('d/m/Y') : '' }}
           ,
           {{ isset($data->info['ibs6_jam_keluar']) ? $data->info['ibs6_jam_keluar'] : '' }} WIB
@@ -247,7 +247,7 @@
         <td style="vertical-align: top; width: 110mm;">
           @if(isset($data->info['ibs6_perintah_makan_minum']) || isset($data->info['ibs6_tirah_baring']))
           <table cellpadding="1" cellspacing="0">
-            @isset($data->info['ibs6_perintah_makan_minum'])  
+            @isset($data->info['ibs6_perintah_makan_minum'])
               <tr>
                 <td style="vertical-align: top; width: 5mm;"> - </td>
                 <td style="vertical-align: top; width: 105mm;">Jika sadar penuh, Mual(-), Muntah(-), Boleh makan minum sedikit - sedikit.</td>
@@ -318,7 +318,7 @@
               <tr>
                 <td style="vertical-align: top; width: 5mm;"> - </td>
                 <td style="vertical-align: top; width: 105mm;">
-                  {{ isset($item['lainnya']) ? $item['lainnya'] : '' }} : 
+                  {{ isset($item['lainnya']) ? $item['lainnya'] : '' }} :
                   {{ (isset($item['value']) ? $item['value'] . ' mg' : '') }}
                 </td>
               </tr>

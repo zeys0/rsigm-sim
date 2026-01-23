@@ -145,7 +145,28 @@ class PdfController extends Controller
                 break;
 
             case 'monitorIntraAnestesi':
-                return '<h1>PDF Monitor Intra Anestesi belum tersedia</h1>';
+                // Siapkan data gambar base64 untuk ditampilkan di PDF
+                // Penamaan variable disesuaikan dengan yang ada di JSON
+                $data['data']->grafikImage = $this->generateImageBase64($data['dataDetail']->ibs5_form_intra_anestesi_base64 ?? '');
+
+                $dataDokterAnestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
+                if ($dataDokterAnestesi != null) {
+                    $data['data']->dokter_anestesi_name = $dataDokterAnestesi->name;
+                    $data['data']->dokter_anestesi_sip = $dataDokterAnestesi->sip_nomor;
+                } else {
+                    $data['data']->dokter_anestesi_name = '';
+                    $data['data']->dokter_anestesi_sip= '';
+                }
+
+                $dataPenataAnestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
+                if ($dataPenataAnestesi != null) {
+                    $data['data']->penata_anestesi_name = $dataPenataAnestesi->name;
+                    $data['data']->penata_anestesi_sip = $dataPenataAnestesi->sip_nomor;
+                } else {
+                    $data['data']->penata_anestesi_name = '';
+                    $data['data']->penata_anestesi_sip= '';
+                }
+                $template = 'pdf.pdf_ibs_monitoring_intra_anestesi';
                 break;
 
             case 'assesmenPascaAnestesi':
