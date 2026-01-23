@@ -75,7 +75,6 @@ class PdfController extends Controller
         switch ($reportType) {
             case 'praBedah':
                 // Siapkan data gambar base64 untuk ditampilkan di PDF
-                // dd($data['dataDetail']->odontogram_apb_odontogram_base64);
                 $data['data']->odontogramImage = $this->generateImageBase64($data['dataDetail']->odontogram_apb_odontogram_base64 ?? '');
                 $data['data']->mukosaImage = $this->generateImageBase64($data['dataDetail']->mukosa_apb_peta_mukosa_base64 ?? '');
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->apb_maxillofacial_image ?? '');
