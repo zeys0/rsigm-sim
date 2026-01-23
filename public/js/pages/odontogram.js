@@ -270,9 +270,7 @@ function addRowIntoTableMukosa(nomorMukosa, prefixName) {
 
 function tagMukosa(nomorMukosa, prefixName) {
   var parent = document.getElementById(`svg_mukosa_` + prefixName);
-  console.log('PARENT : ', parent);
   var target = parent.querySelector(`[data-surface="` + nomorMukosa + `"]`);
-  console.log('MUKOSA : ', target);
   if (target.getAttribute('stroke') == 'red') {
     if (nomorMukosa=='M30' || nomorMukosa=='M30a') {
       var target1 = parent.querySelector(`[data-surface="M30"]`);

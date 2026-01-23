@@ -1876,7 +1876,14 @@
           "label": "Grafik Monitoring Anestesi"
         },
         {
-          "type": "form_intra_anestesi"
+          "type": "form_intra_anestesi",
+          "name": "ibs5_form_intra_anestesi"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Monitoring Anestesi",
+          "name": "pdf_assesmen_pra_induksi",
+          "url": "/pdf/ibs/monitorIntraAnestesi/"
         }
       ]
     ]

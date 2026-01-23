@@ -18,6 +18,7 @@
           <div class="chart-container">
             <canvas id="multipleLineChart"></canvas>
           </div>
+          <input type="hidden" id="{{ $name }}_base64" name="{{ $name }}_base64" value=""/>
         @else
           <div class="alert alert-info text-center" role="alert">
             Belum ada data intra anestesi yang dapat ditampilkan.
@@ -397,118 +398,126 @@
     if (chartCanvas && chartLabels.length) {
       const multipleLineChart = chartCanvas.getContext('2d');
 
-      new Chart(multipleLineChart, {
-  			type: 'line',
-  			data: {
+      var chart = new Chart(multipleLineChart, {
+        type: 'line',
+        data: {
           labels: chartLabels,
-  				datasets:
+        datasets:
           [
-          {
-            label: "Sistole",
-            borderColor: "#ff1f1f", // merah terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#ff1f1f",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartSistoleData
+            {
+              label: "Sistole",
+              borderColor: "#ff1f1f", // merah terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#ff1f1f",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartSistoleData
+            },
+            {
+              label: "Diastole",
+              borderColor: "#00ff7f", // hijau neon
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#00ff7f",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartDiastoleData
+            },
+            {
+              label: "Nadi",
+              borderColor: "#ff8c00", // oranye terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#ff8c00",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartNadiData
+            },
+            {
+              label: "Nafas",
+              borderColor: "#00bfff", // biru muda terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#00bfff",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartNafasData
+            },
+            {
+              label: "SpO₂",
+              borderColor: "#9400d3", // ungu terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#9400d3",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartSpo2Data
+            },
+            {
+              label: "Suhu",
+              borderColor: "#ffd700", // kuning keemasan
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#ffd700",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartSuhuData
+            }
+          ]
+        },
+        options : {
+          responsive: true,
+          // responsive: false,        // 🔥 PENTING
+          devicePixelRatio: 2,      // 🔥 BIAR TAJAM
+          maintainAspectRatio: false,
+          legend: {
+            position: 'top',
           },
-          {
-            label: "Diastole",
-            borderColor: "#00ff7f", // hijau neon
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#00ff7f",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartDiastoleData
+          tooltips: {
+            bodySpacing: 4,
+            mode:"nearest",
+            intersect: 0,
+            position:"nearest",
+            xPadding:10,
+            yPadding:10,
+            caretPadding:10
           },
-          {
-            label: "Nadi",
-            borderColor: "#ff8c00", // oranye terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#ff8c00",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartNadiData
+          layout:{
+            padding:{left:15,right:15,top:15,bottom:15}
           },
-          {
-            label: "Nafas",
-            borderColor: "#00bfff", // biru muda terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#00bfff",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartNafasData
-          },
-          {
-            label: "SpO₂",
-            borderColor: "#9400d3", // ungu terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#9400d3",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartSpo2Data
-          },
-          {
-            label: "Suhu",
-            borderColor: "#ffd700", // kuning keemasan
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#ffd700",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartSuhuData
+          animation: {
+            onComplete: function () {
+              const base64Image = chart.toBase64Image('image/png', 1);
+              $('#{{ $name }}_base64').val(base64Image);
+            }
           }
-        ]
-  			},
-  			options : {
-  				responsive: true,
-  				maintainAspectRatio: false,
-  				legend: {
-  					position: 'top',
-  				},
-  				tooltips: {
-  					bodySpacing: 4,
-  					mode:"nearest",
-  					intersect: 0,
-  					position:"nearest",
-  					xPadding:10,
-  					yPadding:10,
-  					caretPadding:10
-				},
-				layout:{
-					padding:{left:15,right:15,top:15,bottom:15}
-				}
-			}
-		});
+        }
+      });
     }
 
     $('#btn-simpan-intra-anestesi').on('click', function () {
