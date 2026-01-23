@@ -140,13 +140,9 @@ class OdontogramService
 
         // validasi dulu apakah data ada atau tidak, jika ada maka di delete dulu
         $dataOdontogram = $request->odontogram;
-        // $dataMukosa     = $request->mukosa;
-        // dd($dataOdontogram);
         if ($dataOdontogram != null) {
             foreach($dataOdontogram as $tipe => $odontogram) {
-                // dd($odontogram);
                 if (isset($odontogram['diagnosa_id'])) {
-                // dd('here 2');
                     $posisiGigi     = $odontogram['posisi_gigi'];
                     $diagnosaId     = $odontogram['diagnosa_id'];
                     $kodeDiagnosa   = $odontogram['kode_diagnosa'];
@@ -164,7 +160,6 @@ class OdontogramService
                         ->where('form_id', '=', $tipeForm)
                         ->first();
 
-                    // dd($logOdontogram);
                     if ($logOdontogram == null) {
                         $logOdontogramId = LogOdontogram::create(
                             [
@@ -191,7 +186,6 @@ class OdontogramService
                         );"
                     );
 
-                    // dd($diagnosaId);
                     for ($i = 0; $i < count($diagnosaId); $i++) {
                         if ($diagnosaId[$i] !== null) {
                             $detailCreated = LogOdontogramDetail::create(
@@ -211,15 +205,72 @@ class OdontogramService
                     }
                 }
             }
-
-            $result = [
-                "odontrogramID" => $logOdontogramId
-                // "mukosaID" => $logMukosaId
-            ];
-
-            return $result;
         }
 
+        // validasi dulu apakah data ada atau tidak, jika ada maka di delete dulu
+        $dataMukosa = $request->mukosa;
+        // dd($dataMukosa);
+        if ($dataMukosa != null) {
+            foreach($dataMukosa as $tipe => $mukosa) {
+                if (isset($mukosa['posisi_gigi'])) {
+                    $posisiGigi         = $mukosa['posisi_gigi'];
+                    $keteranganMukosa   = $mukosa['keterangan_mukosa'];
+                    $tipeForm           = $tipe;
+
+
+                    $logOdontogram = LogOdontogram::where('log_type', '=', $logType)
+                        ->where('log_id', '=', $logID)
+                        ->where('keterangan', '=', 'Mukosa')
+                        ->where('form_id', '=', $tipeForm)
+                        ->first();
+
+                    if ($logOdontogram == null) {
+                        $logMukosaId = LogOdontogram::create(
+                            [
+                                'log_type'      => $logType,
+                                'log_table'     => $logTable,
+                                'log_id'        => $logID,
+                                'keterangan'    => 'Mukosa',        // Odontogram atau Mukosa
+                                'form_id'       => $tipeForm ?? null,   // Nama Form (Rawat Inap dan IBS)
+                                'user_id'       => Auth::user()->id,
+                                'pasien_id'     => $request->pasien_id
+                            ]
+                        )->id;
+                    } else {
+                        $logMukosaId = $logOdontogram->id;
+                    }
+
+                    DB::delete(
+                "DELETE FROM log_odontogram_detail
+                        WHERE log_odontogram_id IN (
+                            SELECT id FROM log_odontogram
+                            WHERE log_type='$logType'
+                                AND log_id=$logID
+                                AND form_id='$tipe'
+                        );"
+                    );
+
+                    // dd($diagnosaId);
+                    for ($i = 0; $i < count($posisiGigi); $i++) {
+                        if ($posisiGigi[$i] !== null) {
+                            $detailCreated2 = LogOdontogramDetail::create(
+                                [
+                                    'log_odontogram_id'             => $logMukosaId,
+                                    'posisi_gigi'                   => $posisiGigi[$i],
+                                    'keterangan_odontogram_detail'  => $keteranganMukosa[$i]
+                                ]
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        $result = [
+            "odontrogramID" => $logOdontogramId ?? null,
+            "mukosaID" => $logMukosaId ?? null
+        ];
+
+        return $result;
     }
 
     public function createFromLastData(String $logType, String $logTable, String $logID, String $pasienID)

@@ -179,15 +179,15 @@
                   <div class="col-md-8 form-inline">
                     <div class="form-check" style="justify-content: left;">
                       <label class="form-radio-label" style="cursor: pointer;">
-                        <input class="form-radio-input" type="radio" name="skoring" value="Rawat Jalan" data-parsley-errors-messages-disabled="" data-parsley-multiple="skoring">
+                        <input class="form-radio-input" type="radio" name="skoring" value="Bromage" data-parsley-errors-messages-disabled="" data-parsley-multiple="skoring">
                         <span class="form-radio-sign ml-2">Bromage </span>
                       </label>
                       <label class="form-radio-label" style="cursor: pointer;">
-                        <input class="form-radio-input" type="radio" name="skoring" value="Rawat Inap" data-parsley-errors-messages-disabled="" data-parsley-multiple="skoring">
+                        <input class="form-radio-input" type="radio" name="skoring" value="Alderete" data-parsley-errors-messages-disabled="" data-parsley-multiple="skoring">
                         <span class="form-radio-sign ml-2">Alderete </span>
                       </label>
                       <label class="form-radio-label" style="cursor: pointer;">
-                        <input class="form-radio-input" type="radio" name="skoring" value="Rawat Intensif (ICU)" data-parsley-errors-messages-disabled="" data-parsley-multiple="skoring">
+                        <input class="form-radio-input" type="radio" name="skoring" value="Steward" data-parsley-errors-messages-disabled="" data-parsley-multiple="skoring">
                         <span class="form-radio-sign ml-2">Steward </span>
                       </label>
                     </div>
