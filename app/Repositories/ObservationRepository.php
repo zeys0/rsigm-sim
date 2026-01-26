@@ -5,7 +5,6 @@ namespace App\Repositories;
 use App\Observation;
 use App\LogPendaftaran;
 use App\SatuSehat;
-use Illuminate\Support\Facades\DB;
 use Ramsey\Uuid\Uuid;
 
 class ObservationRepository
@@ -14,19 +13,24 @@ class ObservationRepository
     {
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+        Observation::where('log_satusehat_id', $logSatuSehat->id)
+            ->where('type', $type)
+            ->delete();
 
-        try {
-            DB::beginTransaction();
-            Observation::create([
+        $observationCreated = Observation::create(
+            [
                 'log_satusehat_id' => $logSatuSehat->id,
                 'uuid' => Uuid::uuid4()->toString(),
                 'type' => $type,
                 'value' => $value,
                 'status' => $status
-            ]);
-            DB::commit();
-        } catch (\Exception $err) {
-            DB::rollBack();
+            ]
+        );
+
+        if ($observationCreated) {
+            return true;
         }
+
+        return false;
     }
 }
