@@ -42,31 +42,31 @@ class VerificationController extends Controller
 
         $user = Auth::user();
 
-        if (Hash::check($request->input('verivication_pass'), $user->password)) {
+        if (Hash::check($request->input('verification_pass'), $user->password)) {
+            switch ($request->verification_type) {
+                case 'CPPT':
+                    LogRekamMedisCppt::where('id', $request->verification_id)
+                        ->update([
+                            'is_verified' => true,
+                            'verified_by' => $user->id,
+                            'verified_at' => now(),
+                        ]);
+                    break;
+
+                default:
+                    # code...
+                    break;
+            }
+
             return response()->json([
-                'status' => false,
-                'message' => 'Password yang Anda masukkan salah.',
-            ], 401);
-        }
-
-        switch ($request->verification_type) {
-            case 'CPPT':
-                LogRekamMedisCppt::where('id', $request->verification_id)
-                    ->update([
-                        'is_verified' => true,
-                        'verified_by' => $user->id,
-                        'verified_at' => now(),
-                    ]);
-                break;
-
-            default:
-                # code...
-                break;
+                'status' => true,
+                'message' => 'Password verified successfully.',
+            ], 200);
         }
 
         return response()->json([
-            'status' => true,
-            'message' => 'Password verified successfully.',
+            'status' => false,
+            'message' => 'Password yang Anda masukkan salah.',
         ], 200);
     }
 

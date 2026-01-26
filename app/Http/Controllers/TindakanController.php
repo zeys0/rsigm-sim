@@ -818,4 +818,26 @@ class TindakanController extends Controller
         ];
         return response()->json($response);
     }
+
+    public function select2(Request $request)
+    {
+        $data = [];
+        $dataTindakan = MasterTindakan::select('id', 'kode_tindakan', 'tindakan', 'simbol_odontogram')
+            ->where('kode_tindakan', 'like', "%$request->q%")
+            ->orWhere('tindakan', 'like', "%$request->q%")
+            ->offset(0)
+            ->limit($request->page)
+            ->orderBy('kode_tindakan', 'asc')
+            ->get()->toArray();
+        foreach ($dataTindakan as $item) {
+            $data[] = [
+                'id' => $item['id'],
+                'text' => $item['kode_tindakan'] . ' - ' . $item['tindakan'],
+                'tindakan' => $item['tindakan'],
+                'kode_tindakan' => $item['kode_tindakan'],
+                'simbol_odontogram' => $item['simbol_odontogram'],
+            ];
+        }
+        return response()->json($data);
+    }
 }

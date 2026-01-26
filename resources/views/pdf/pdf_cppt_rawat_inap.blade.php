@@ -263,13 +263,12 @@
       <table cellpadding="1" cellspacing="2" style="margin-top: 5mm;">
         <tr>
           <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-            Mengetahui :<br>
-            <b>Perawat</b><br><br><br><br><br>
-            <b>{{ $data->user->name }}</b>
           </td>
           <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-            <b>Dokter</b><br><br><br><br><br>
-            <b>{{ $data->user->name }}</b>
+            Semarang, {{ \Carbon\Carbon::parse($data->created_at)->format('d F Y') }} <br>
+            <b>DPJP</b><br><br><br><br><br>
+            <u><b>{{ $data->dokter->name }}</b></u><br>
+            <b>SIP. {{ $data->dokter->sip_nomor }}</b>
           </td>
         </tr>
       </table>

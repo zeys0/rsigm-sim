@@ -52,6 +52,8 @@ Route::group(
         Route::prefix('select2')->group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
+                Route::get('diagnosa', 'DiagnosaController@select2');
+                Route::get('tindakan', 'TindakanController@select2');
             }
         );
 
@@ -84,7 +86,9 @@ Route::group(
         Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
         Route::prefix('logRekamMedisCppt')->group(
             function () {
+                Route::post('/setDefaultCppt', 'LogRekamMedisCpptController@setDefaultCppt');
                 Route::get('/print/{id}', 'LogRekamMedisCpptController@print');
+
             }
         );
 
@@ -758,6 +762,18 @@ Route::group(
             }
         );
 
+        Route::prefix('ibs')->group(
+            function () {
+                Route::get('', 'RawatInapController@index');
+                Route::post('update', 'RawatInapController@updateRawatInap');
+                Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
+                Route::post('detailTindakan', 'RawatInapController@getDetailTarif');
+                Route::post('store', 'RawatInapController@dataRawatInap');
+                Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
+                Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+            }
+        );
+
         Route::prefix('farmasi')->group(
             function () {
                 Route::get('', 'FarmasiController@index');
@@ -1092,6 +1108,8 @@ Route::group(
                 Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
                 Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
                 Route::get('/suratPengantarRawatInap/{idPendaftaran}/{namaFile}', 'PdfController@pengantarRawatInap');
+                Route::get('/ibs/{reportType}/{idPendaftaran}/{namaFile}', 'PdfController@ibs');
+                Route::get('/rawatInap/{reportType}/{idPendaftaran}/{namaFile}', 'PdfController@rawatInap');
             }
         );
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');

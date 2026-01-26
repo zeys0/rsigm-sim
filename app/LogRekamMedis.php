@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use App\Models\LogRekamMedisCpptType;
 
 class LogRekamMedis extends Model
 {
@@ -130,5 +130,10 @@ class LogRekamMedis extends Model
     {
         return $this->hasMany('App\LogRekamMedisCppt', 'log_rekam_medis_id', 'id')
             ->orderBy('id', 'DESC');
+    }
+
+    public function getInfoAttribute()
+    {
+        return json_decode($this->attributes['information'], true);
     }
 }

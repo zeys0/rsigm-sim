@@ -1714,6 +1714,5 @@
       }
     });
   };
-
 </script>
 @endpush

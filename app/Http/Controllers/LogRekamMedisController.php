@@ -176,6 +176,7 @@ class LogRekamMedisController extends Controller
         LogLabDentalRepository $logLabDentalRepository
     )
     {
+        // dd($request->odontogram);
         // Note : UnitID (6) adalah Lab. Dental dimana tidak ada DokterID
         if ((!isset($request->dokter_id) || $request->dokter_id == null) && $request->unit_id != 6) {
             $response = [
@@ -316,8 +317,10 @@ class LogRekamMedisController extends Controller
                     }
                 }
 
-                $resultOdontogram = $odontogramService->save($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                // $resultOdontogram = $odontogramService->save($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                $resultOdontogram = $odontogramService->saveV2($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
 
+                // dd($resultOdontogram);
                 // Simpan data Resep Obat, unit_id=6 adalah LabDental tidak ada resep
                 if ($request->unit_id != 6) {
                     // Simpan data Resep Obat

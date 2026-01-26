@@ -10,10 +10,15 @@
 <!-- Button trigger modal -->
 <div class="col-12 mb-4">
   <div class="col-12">
-        @if($detail->logRekamMedisCppt->count() > 0)
+        @if(
+          $detail->logRekamMedisCppt
+            ->where('tipe', 'Intra Anestesi')
+            ->count() > 0
+        )
           <div class="chart-container">
             <canvas id="multipleLineChart"></canvas>
           </div>
+          <input type="hidden" id="{{ $name }}_base64" name="{{ $name }}_base64" value=""/>
         @else
           <div class="alert alert-info text-center" role="alert">
             Belum ada data intra anestesi yang dapat ditampilkan.
@@ -51,7 +56,7 @@
               $airData = [];
             @endphp
 
-            @foreach($detail->logRekamMedisCppt as $cppt)
+            @foreach($detail->logRekamMedisCppt->where('tipe', 'Intra Anestesi') as $cppt)
               @php
                 $information = json_decode($cppt->information, true);
                 if (is_array($information) && !empty($information['jam_intra_anestesi'])) {
@@ -149,7 +154,7 @@
                 <div class="form-group form-inline">
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Tanggal</label>
                   <div class="col-md-8 col-12">
-                    <input type="text" name="tanggal_intra_anestesi" class="form-control tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
+                    <input type="text" name="tanggal_intra_anestesi" class="form-control input-full tanggal" placeholder="Tanggal" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled>
                   </div>
                 </div>
               </div>
@@ -158,7 +163,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Jam</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                        <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled>
+                      <input type="time" name="jam_intra_anestesi" class="form-control" placeholder="Jam" value="{{ date('H:i') }}" step="60" required data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">WIB</span>
                       </div>
@@ -170,22 +175,17 @@
                 <hr>
               </div>
               <div class="col-md-6 col-12">
-                <div class="form-group form-inline">
-                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Sistole</label>
-                  <div class="col-md-8 col-12">
+                <div class="form-group form-inline {{ $formClass ?? 'col-12' }}">
+                  <label class="col-md-4 col-form-label" style="text-align: left;">
+                    Tekanan Darah
+                  </label>
+                  <div class="col-md-8">
                     <div class="input-group">
-                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
-                      <div class="input-group-append">
-                        <span class="input-group-text">mmHG</span>
+                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
+                      <div class="input-group-append input-group-prepend">
+                        <span class="input-group-text" style="padding: 4px;">/</span>
                       </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group form-inline">
-                  <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Diastole</label>
-                  <div class="col-md-8 col-12">
-                    <div class="input-group">
-                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>
@@ -319,7 +319,7 @@
                                 </select>
                               </div>
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                <button class="btn btn-success btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -363,7 +363,7 @@
 
     const elementInhalasi = `<div class="input-group mb-2" style="display: flex;">
                               <div class="input-group-prepend">
-                                <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addInhalasi();">
+                                <button class="btn btn-success" type="button" style="height: 42px;" onclick="addInhalasi();">
                                   <i class="fas fa-plus"></i>
                                 </button>
                               </div>
@@ -387,7 +387,7 @@
                                       </select>
                                     </div>
                                     <div class="input-group-prepend">
-                                      <button class="btn btn-default btn-border" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
+                                      <button class="btn btn-success" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
                                         <i class="fas fa-plus"></i>
                                       </button>
                                     </div>
@@ -398,118 +398,126 @@
     if (chartCanvas && chartLabels.length) {
       const multipleLineChart = chartCanvas.getContext('2d');
 
-      new Chart(multipleLineChart, {
-  			type: 'line',
-  			data: {
+      var chart = new Chart(multipleLineChart, {
+        type: 'line',
+        data: {
           labels: chartLabels,
-  				datasets:
+        datasets:
           [
-          {
-            label: "Sistole",
-            borderColor: "#ff1f1f", // merah terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#ff1f1f",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartSistoleData
+            {
+              label: "Sistole",
+              borderColor: "#ff1f1f", // merah terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#ff1f1f",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartSistoleData
+            },
+            {
+              label: "Diastole",
+              borderColor: "#00ff7f", // hijau neon
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#00ff7f",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartDiastoleData
+            },
+            {
+              label: "Nadi",
+              borderColor: "#ff8c00", // oranye terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#ff8c00",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartNadiData
+            },
+            {
+              label: "Nafas",
+              borderColor: "#00bfff", // biru muda terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#00bfff",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartNafasData
+            },
+            {
+              label: "SpO₂",
+              borderColor: "#9400d3", // ungu terang
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#9400d3",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartSpo2Data
+            },
+            {
+              label: "Suhu",
+              borderColor: "#ffd700", // kuning keemasan
+              pointBorderColor: "#fff",
+              pointBackgroundColor: "#ffd700",
+              pointBorderWidth: 2,
+              pointHoverRadius: 5,
+              pointHoverBorderWidth: 2,
+              pointRadius: 4,
+              backgroundColor: "transparent",
+              fill: false,
+              borderWidth: 3,
+              data: chartSuhuData
+            }
+          ]
+        },
+        options : {
+          responsive: true,
+          // responsive: false,        // 🔥 PENTING
+          devicePixelRatio: 2,      // 🔥 BIAR TAJAM
+          maintainAspectRatio: false,
+          legend: {
+            position: 'top',
           },
-          {
-            label: "Diastole",
-            borderColor: "#00ff7f", // hijau neon
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#00ff7f",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartDiastoleData
+          tooltips: {
+            bodySpacing: 4,
+            mode:"nearest",
+            intersect: 0,
+            position:"nearest",
+            xPadding:10,
+            yPadding:10,
+            caretPadding:10
           },
-          {
-            label: "Nadi",
-            borderColor: "#ff8c00", // oranye terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#ff8c00",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartNadiData
+          layout:{
+            padding:{left:15,right:15,top:15,bottom:15}
           },
-          {
-            label: "Nafas",
-            borderColor: "#00bfff", // biru muda terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#00bfff",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartNafasData
-          },
-          {
-            label: "SpO₂",
-            borderColor: "#9400d3", // ungu terang
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#9400d3",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartSpo2Data
-          },
-          {
-            label: "Suhu",
-            borderColor: "#ffd700", // kuning keemasan
-            pointBorderColor: "#fff",
-            pointBackgroundColor: "#ffd700",
-            pointBorderWidth: 2,
-            pointHoverRadius: 5,
-            pointHoverBorderWidth: 2,
-            pointRadius: 4,
-            backgroundColor: "transparent",
-            fill: true,
-            borderWidth: 3,
-            data: chartSuhuData
+          animation: {
+            onComplete: function () {
+              const base64Image = chart.toBase64Image('image/png', 1);
+              $('#{{ $name }}_base64').val(base64Image);
+            }
           }
-        ]
-  			},
-  			options : {
-  				responsive: true,
-  				maintainAspectRatio: false,
-  				legend: {
-  					position: 'top',
-  				},
-  				tooltips: {
-  					bodySpacing: 4,
-  					mode:"nearest",
-  					intersect: 0,
-  					position:"nearest",
-  					xPadding:10,
-  					yPadding:10,
-  					caretPadding:10
-				},
-				layout:{
-					padding:{left:15,right:15,top:15,bottom:15}
-				}
-			}
-		});
+        }
+      });
     }
 
     $('#btn-simpan-intra-anestesi').on('click', function () {

@@ -8,11 +8,11 @@
         <div class="modal-body" id="modal-body">
           <form id="form-tindakan-operasi" method="POST" data-parsley-validate>
             {{ csrf_field() }} {{ method_field('POST') }}
-            <input type="text" name="log_pendaftaran_id" value="{{ $data->id }}"/>
-            <input type="text" name="pasien_id" value="{{ $data->pasien_id }}"/>
-            <input type="text" name="instalasi_id" value="{{ $data->instalasi_id }}"/>
-            <input type="text" class="log_rekam_medis_id" name="log_rekam_medis_id" value=""/>
-            <input type="text" name="rujukan_unit_id" value="22"/>
+            <input type="hidden" name="log_pendaftaran_id" value="{{ $data->id }}"/>
+            <input type="hidden" name="pasien_id" value="{{ $data->pasien_id }}"/>
+            <input type="hidden" name="instalasi_id" value="{{ $data->instalasi_id }}"/>
+            <input type="hidden" class="log_rekam_medis_id" name="log_rekam_medis_id" value=""/>
+            <input type="hidden" name="rujukan_unit_id" value="22"/>
             <div class="row">
               <div class="col-12">
                 <div class="form-group form-inline">

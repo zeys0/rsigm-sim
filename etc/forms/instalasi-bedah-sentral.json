@@ -10,22 +10,22 @@
         {
           "type": "inputs.date",
           "label": "Tanggal Asesmen",
-          "name": "tanggal_asesmen"
+          "name": "apb_tanggal_asesmen"
         },
         {
           "type": "time",
           "label": "Jam asesmen",
-          "name": "jam_asesmen"
+          "name": "apb_jam_asesmen"
         },
         {
           "type": "textarea",
           "label": "Data Subjektif",
-          "name": "data_subjektif"
+          "name": "apb_data_subjektif"
         },
         {
           "type": "textarea",
           "label": "Data Objektif",
-          "name": "data_objektif"
+          "name": "apb_data_objektif"
         },
         {
           "type": "column_title",
@@ -34,22 +34,65 @@
         {
           "label": "",
           "type": "checkbox",
+          "formClass": "col-12",
           "options": [
             {
-              "name": "apb_odontogram",
+              "name": "apb_odontogram_check",
               "label": "Odontogram",
               "value": "Odontogram"
-            },
+            }
+          ]
+        },
+        {
+          "name": "apb_odontogram",
+          "type": "odontogram_v2"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "apb_peta_mukosa",
               "label": "Peta Mukosa",
               "value": "Peta Mukosa"
-            },
+            }
+          ]
+        },
+        {
+          "name": "apb_peta_mukosa",
+          "type": "mukosa_v2"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "apb_maxillofacial",
               "label": "Maxillofacial",
               "value": "Maxillofacial"
-            },
+            }
+          ]
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "",
+          "name": "apb_maxillofacial_image",
+          "image": "maxillofacial.png",
+          "width": 720,
+          "height": 300
+        },
+        {
+          "type": "column_sub_title",
+          "label": "",
+          "name": ""
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
               "name": "apb_head_and_neck",
               "label": "Head and Neck",
@@ -60,15 +103,7 @@
         {
           "type": "canvas_drawer",
           "label": "",
-          "name": "maxillofacial-image",
-          "image": "maxillofacial.png",
-          "width": 720,
-          "height": 300
-        },
-        {
-          "type": "canvas_drawer",
-          "label": "",
-          "name": "head-and-neck-image",
+          "name": "apb_head_and_neck_image",
           "image": "head-and-neck.png",
           "width": 750,
           "height": 150
@@ -76,68 +111,101 @@
         {
           "type": "textarea",
           "label": "Catatan",
-          "name": "catatan"
+          "name": "apb_catatan"
         },
         {
           "type": "input",
           "label": "Diagnosa Pre Operasi",
-          "name": "diagnosa_pre_operasi"
+          "name": "apb_diagnosa_pre_operasi"
         },
         {
           "type": "input",
           "label": "Rencana Tindakan Operasi",
-          "name": "rencana_tindakan_operasi"
+          "name": "apb_rencana_tindakan_operasi"
         },
         {
           "type": "inputs.date",
           "label": "Tanggal Rencana Operasi",
-          "name": "tanggal_rencana_operasi"
+          "name": "apb_tanggal_rencana_operasi"
         },
         {
-          "type": "column_sub_title",
-          "label": "Estimasi Lama Operasi",
-          "name": "estimasi_lama_operasi"
+          "type": "column_title",
+          "label": "Estimasi Lama Operasi"
         },
         {
-          "type": "time",
-          "label": "Mulai",
-          "name": "mulai"
-        },
-        {
-          "type": "time",
-          "label": "Selesai",
-          "name": "selesai"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lama",
-          "name": "lama",
-          "unit": "Menit"
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "time",
+                "label": "Mulai",
+                "name": "apb_jam_mulai"
+              }
+            ],
+            [
+              {
+                "type": "time",
+                "label": "Selesai",
+                "name": "apb_jam_selesai"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Lama",
+                "name": "apb_lama",
+                "unit": "Menit"
+              }
+            ]
+          ]
         },
         {
           "type": "radio",
           "label": "Ruang Operasi",
-          "name": "ruang_operasi",
+          "name": "apb_ruang_operasi",
           "options": [
             {
               "value": "Ok Mayor",
-              "label": "Ok Mayor"
+              "label": "Ok Mayor",
+              "show_note": false,
+              "noted_id": "apb_ruang_operasi_lainnya"
+
             },
             {
               "value": "Ok Minor",
-              "label": "Ok Minor"
+              "label": "Ok Minor",
+              "show_note": false,
+              "noted_id": "apb_ruang_operasi_lainnya"
             },
             {
               "value": "Lainnya",
               "label": "Lainnya",
-              "other": true
+              "show_note": true,
+              "noted_id": "apb_ruang_operasi_lainnya"
             }
           ]
         },
         {
           "type": "input",
+          "label": "",
+          "name": "apb_ruang_operasi_lainnya",
+          "show": false
+        },
+        {
+          "type": "input",
           "label": "Ditulis Oleh",
-          "name": "Ditulis oleh"
+          "name": "apb_ditulis_oleh"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Asesmen Pra Bedah",
+          "name": "pdf_assesmen_pra_pedah",
+          "url": "/pdf/ibs/praBedah/"
         }
       ]
     ]
@@ -151,39 +219,51 @@
           "type": "column_title"
         },
         {
-          "type": "selects.dokter",
-          "label": "Dokter Operator",
-          "name": "dokter_operator"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Asisten Operator",
-          "name": "asisten_operator_1"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Asisten Operator",
-          "name": "asisten_operator_2"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Dokter Anesetesi",
-          "name": "dokter_anestesi"
-        },
-        {
-          "type": "selects.dokter",
-          "label": "Penata Anestesi",
-          "name": "penata_anestesi"
-        },
-        {
-          "type": "selects.perawat",
-          "label": "Perawat Scrub",
-          "name": "perawat_scrub"
-        },
-        {
-          "type": "selects.perawat",
-          "label": "Sirculer",
-          "name": "sirculer"
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "selects.dokter",
+                "label": "Dokter Operator",
+                "name": "dokter_id"
+              },
+              {
+                "type": "selects.dokter",
+                "label": "Asisten Operator",
+                "name": "lp_asisten_operator_1"
+              },
+              {
+                "type": "selects.dokter",
+                "label": "Asisten Operator",
+                "name": "lp_asisten_operator_2"
+              },
+              {
+                "type": "selects.perawat",
+                "label": "Perawat Scrub",
+                "name": "lp_perawat_scrub"
+              }
+            ],
+            [
+              {
+                "type": "selects.dokter",
+                "label": "Dokter Anestesi",
+                "name": "lp_dokter_anestesi"
+              },
+              {
+                "type": "selects.dokter",
+                "label": "Penata Anestesi",
+                "name": "lp_penata_anestesi"
+              },
+
+              {
+                "type": "selects.perawat",
+                "label": "Sirculer",
+                "name": "lp_sirculer"
+              }
+            ]
+          ]
         },
         {
           "label": "",
@@ -202,78 +282,122 @@
         {
           "type": "input",
           "label": "Tindakan Operasi",
-          "name": "tindakan_operasi"
+          "name": "lp_tindakan_operasi"
         },
         {
           "type": "input",
           "label": "Diagnosa Post Operasi",
-          "name": "diagnosa_post_operasi"
+          "name": "lp_diagnosa_post_operasi"
         },
         {
           "label": "",
           "type": "column_title"
         },
         {
-          "label": "Jenis Operasi",
-          "type": "radio",
-          "name": "Jenis Operasi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Cito",
-              "label": "Cito"
-            },
-            {
-              "value": "Efektif",
-              "label": "Efeketif"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "other": true
-            }
-          ]
-        },
-        {
-          "label": "Ruang Tindakan",
-          "type": "radio",
-          "name": "Ruang Tindakan",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "OK Mayor",
-              "label": "OK Mayor"
-            },
-            {
-              "value": "OK Minor",
-              "label": "OK Minor"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "other": true
-            }
-          ]
-        },
-        {
-          "label": "Jenis Anestesi",
-          "type": "radio",
-          "name": "Jenis Anestesi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "General Anestesi",
-              "label": "General Anestesi"
-            },
-            {
-              "value": "Lokal Anestesi",
-              "label": "Lokal Anestesi"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "other": true
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Jenis Operasi",
+                "type": "radio",
+                "name": "lp_jenis_operasi",
+                "options": [
+                  {
+                    "value": "Cito",
+                    "label": "Cito",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_operasi_lainnya"
+                  },
+                  {
+                    "value": "Elektif",
+                    "label": "Elektif",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_operasi_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "lp_jenis_operasi_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Sebutkan Jenis Operasi Lainnya",
+                "name": "lp_jenis_operasi_lainnya",
+                "show": false
+              },
+              {
+                "label": "Jenis Anestesi",
+                "type": "radio",
+                "name": "lp_jenis_anestesi",
+                "options": [
+                  {
+                    "value": "General Anestesi",
+                    "label": "General Anestesi",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_anestesi_lainnya"
+                  },
+                  {
+                    "value": "Lokal Anestesi",
+                    "label": "Lokal Anestesi",
+                    "show_note": false,
+                    "noted_id": "lp_jenis_anestesi_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "lp_jenis_anestesi_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Sebutkan Jenis Anestesi Lainnya",
+                "name": "lp_jenis_anestesi_lainnya",
+                "show": false
+              }
+            ],
+            [
+              {
+                "label": "Ruang Tindakan",
+                "type": "radio",
+                "name": "lp_ruang_tindakan",
+                "options": [
+                  {
+                    "value": "OK Mayor",
+                    "label": "OK Mayor",
+                    "show_note": false,
+                    "noted_id": "lp_ruang_tindakan_lainnya"
+                  },
+                  {
+                    "value": "OK Minor",
+                    "label": "OK Minor",
+                    "show_note": false,
+                    "noted_id": "lp_ruang_tindakan_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "lp_ruang_tindakan_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Sebutkan Ruang Tindakan Lainnya",
+                "name": "lp_ruang_tindakan_lainnya",
+                "show": false
+              }
+            ]
           ]
         },
         {
@@ -283,17 +407,17 @@
         {
           "type": "inputs.date",
           "label": "Tanggal Operasi",
-          "name": "tanggal_operasi"
+          "name": "lp_tanggal_operasi"
         },
         {
           "type": "time",
           "label": "Jam Operasi dimulai",
-          "name": "jam_mulai_operasi"
+          "name": "lp_jam_mulai"
         },
         {
           "type": "time",
           "label": "Jam Operasi Selesai",
-          "name": "jam_selesai_oeprasi"
+          "name": "lp_jam_selesai"
         },
         {
           "type": "inputs.measurement",
@@ -308,17 +432,17 @@
         {
           "type": "input",
           "label": "Spesimen yang diambil",
-          "name": "spesimen_yang_diambil"
+          "name": "lp_spesimen_yang_diambil"
         },
         {
           "type": "input",
           "label": "Spesimen dikirim ke",
-          "name": "spesimen_dikirim_ke"
+          "name": "lp_spesimen_dikirim_ke"
         },
         {
           "type": "file",
           "label": "No. Reg / Stiker Implan",
-          "name": "no_reg"
+          "name": "lp_no_reg"
         },
         {
           "label": "",
@@ -327,24 +451,68 @@
         {
           "label": "",
           "type": "checkbox",
+          "formClass": "col-12",
           "options": [
             {
-              "name": "Odontogram",
+              "name": "lp_odontogram_check",
               "label": "Odontogram",
               "value": "Odontogram"
-            },
+            }
+          ]
+        },
+        {
+          "name": "lp_odontogram",
+          "type": "odontogram_v2"
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
-              "name": "Peta Mukosa",
+              "name": "lp_peta_mukosa",
               "label": "Peta Mukosa",
               "value": "Peta Mukosa"
-            },
+            }
+          ]
+        },
+        {
+          "name": "lp_peta_mukosa",
+          "type": "mukosa_v2"
+        },
+
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
-              "name": "Maxillofacial",
+              "name": "lp_maxillofacial",
               "label": "Maxillofacial",
               "value": "Maxillofacial"
-            },
+            }
+          ]
+        },
+        {
+          "type": "canvas_drawer",
+          "label": "",
+          "name": "lp_maxillofacial_image",
+          "image": "maxillofacial.png",
+          "width": 720,
+          "height": 300
+        },
+        {
+          "type": "column_sub_title",
+          "label": "",
+          "name": ""
+        },
+        {
+          "label": "",
+          "type": "checkbox",
+          "formClass": "col-12",
+          "options": [
             {
-              "name": "Head and Neck",
+              "name": "lp_head_and_neck",
               "label": "Head and Neck",
               "value": "Head and Neck"
             }
@@ -352,15 +520,7 @@
         },
         {
           "type": "canvas_drawer",
-          "label": "Maxillofacial",
-          "name": "lp_maxillofacial_image",
-          "image": "maxillofacial.png",
-          "width": 720,
-          "height": 300
-        },
-        {
-          "type": "canvas_drawer",
-          "label": "Head and Neck",
+          "label": "",
           "name": "lp_head_and_neck_image",
           "image": "head-and-neck.png",
           "width": 750,
@@ -373,39 +533,55 @@
         {
           "type": "textarea",
           "label": "Prosedur Operasi",
-          "name": "prosedur_operasi"
+          "name": "lp_prosedur_operasi"
         },
         {
           "label": "Komplikasi selama operasi",
           "type": "radio",
-          "name": "Komplikasi selama operasi",
+          "name": "lp_komplikasi_selama_operasi",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "lp_komplikasi_selama_operasi_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "lp_komplikasi_selama_operasi_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Komplikasi",
+          "name": "lp_komplikasi_selama_operasi_lainnya",
+          "show": false
+        },
+        {
           "type": "inputs.measurement",
           "label": "Jumlah Pendarahan",
-          "name": "jumlah_pendarahan",
+          "name": "lp_jumlah_pendarahan",
           "unit": "ml"
         },
         {
           "type": "file",
           "label": "Foto Klinis",
-          "name": "foto_klinis"
+          "name": "lp_foto_klinis"
         },
         {
-          "type": "selects.dokter",
+          "type": "input",
           "label": "Ditulis oleh",
-          "name": "ditulis_oleh"
+          "name": "lp_ditulis_oleh"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Laporan Operasi",
+          "name": "pdf_laporan_operasi",
+          "url": "/pdf/ibs/laporanOperasi/"
         }
       ]
     ]
@@ -417,19 +593,18 @@
         {
           "type": "input",
           "label": "Tanggal",
-          "name": "tanggal",
+          "name": "ibs3_tanggal",
           "class": "tanggal"
         },
         {
-          "type": "input",
+          "type": "time",
           "label": "Jam",
-          "name": "jam",
-          "class": "jam"
+          "name": "ibs3_jam"
         },
         {
           "label": "Kelompok Usia",
           "type": "radio",
-          "name": "kelompok_usia",
+          "name": "ibs3_kelompok_usia",
           "options": [
             {
               "value": "Neonatus",
@@ -455,137 +630,187 @@
         {
           "label": "Riwayat Alergi",
           "type": "radio",
-          "name": "riwayat_alergi",
+          "name": "ibs3_riwayat_alergi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_riwayat_alergi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_riwayat_alergi_lainnya"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_riwayat_alergi",
-          "placeholder": "Catatan Riwayat Alergi"
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Alergi",
+          "name": "ibs3_riwayat_alergi_lainnya",
+          "show": false
         },
         {
           "label": "Riwayat Penyakit Penyerta",
           "type": "checkbox",
           "options": [
             {
-              "name": "riwayat_penyakit_penyerta_asma",
+              "name": "ibs3_riwayat_penyakit_penyerta_asma",
               "label": "Asma",
               "value": "Asma"
             },
             {
-              "name": "riwayat_penyakit_penyerta_hipertensi",
+              "name": "ibs3_riwayat_penyakit_penyerta_hipertensi",
               "label": "Hipertensi",
               "value": "Hipertensi"
             },
             {
-              "name": "riwayat_penyakit_penyerta_dm",
+              "name": "ibs3_riwayat_penyakit_penyerta_dm",
               "label": "DM",
               "value": "DM"
             },
             {
-              "name": "riwayat_penyakit_penyerta_ginjal",
+              "name": "ibs3_riwayat_penyakit_penyerta_ginjal",
               "label": "Ginjal",
               "value": "Ginjal"
             },
             {
-              "name": "riwayat_penyakit_penyerta_jantung",
+              "name": "ibs3_riwayat_penyakit_penyerta_jantung",
               "label": "Jantung",
               "value": "Jantung"
             },
             {
-              "name": "riwayat_penyakit_penyerta_paru",
+              "name": "ibs3_riwayat_penyakit_penyerta_paru",
               "label": "Paru",
               "value": "Paru"
-            }
-            ,
+            },
             {
-              "name": "riwayat_penyakit_penyerta_strock",
+              "name": "ibs3_riwayat_penyakit_penyerta_strock",
               "label": "Strock",
               "value": "Strock"
+            },
+            {
+              "name": "ibs3_riwayat_penyakit_penyerta_lainnya",
+              "label": "Lainnya",
+              "value": "Lainnya",
+              "show_note": true,
+              "noted_id": "ibs3_riwayat_penyakit_penyerta_lainnya_text"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "penyakit_penyerta_lainnya",
-          "placeholder": "Penyakti Penyerta Lainnya"
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Penyakit Penyerta Lainnya",
+          "name": "ibs3_riwayat_penyakit_penyerta_lainnya_text",
+          "show": false
         },
         {
           "label": "Obat Kontra Inidkasi Anestesi",
           "type": "radio",
-          "name": "obat_kontra_indikasi_anestasi",
+          "name": "ibs3_obat_kontra_indikasi_anestasi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_obat_kontra_indikasi_anestasi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_obat_kontra_indikasi_anestasi_lainnya"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_obat_kontra_indikasi_anestasi",
-          "placeholder": "Catatan"
+          "label": "",
+          "placeholder": "Sebutkan Obat Kontra Indikasi Anestesi",
+          "name": "ibs3_obat_kontra_indikasi_anestasi_lainnya",
+          "show": false
         },
         {
           "label": "Riwayat Penyalahgunaan Obat",
           "type": "radio",
-          "name": "riwayat_penyalahgunaan_obat",
+          "name": "ibs3_riwayat_penyalahgunaan_obat",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_riwayat_penyalahgunaan_obat_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_riwayat_penyalahgunaan_obat_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Penyalahgunaan Obat",
+          "name": "ibs3_riwayat_penyalahgunaan_obat_lainnya",
+          "show": false
         },
         {
           "label": "Riwayat Anestasi/Sedasi",
           "type": "radio",
-          "name": "riwayat_anestasi/sedasi",
+          "name": "ibs3_riwayat_anestasi_sedasi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_riwayat_anestasi_sedasi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_riwayat_anestasi_sedasi_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Riwayat Anestasi/Sedasi",
+          "name": "ibs3_riwayat_anestasi_sedasi_lainnya",
+          "show": false
+        },
+        {
           "label": "Komplikasi",
           "type": "radio",
-          "name": "komplikasi",
+          "name": "ibs3_komplikasi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_komplikasi_lainnya"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_komplikasi_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "placeholder": "Sebutkan Komplikasi",
+          "name": "ibs3_komplikasi_lainnya",
+          "show": false
         },
         {
           "label": "Pemeriksaan Tanda Vital",
@@ -594,7 +819,7 @@
         {
           "label": "Kesadaran",
           "type": "radio",
-          "name": "kesadaran",
+          "name": "ibs3_kesadaran",
           "options": [
             {
               "value": "CM",
@@ -620,276 +845,361 @@
         {
           "type": "input",
           "label": "GCS",
-          "name": "gcs_e",
+          "name": "ibs3_gcs_e",
           "placeholder": "E"
         },
         {
           "type": "input",
           "label": "GCS",
-          "name": "gcs_m",
+          "name": "ibs3_gcs_m",
           "placeholder": "M"
         },
         {
           "type": "input",
           "label": "GCS",
-          "name": "gcs_v",
+          "name": "ibs3_gcs_v",
           "placeholder": "V"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
-          "name": "td",
-          "formClass": "col-md-6",
-          "unit": "mmHG"
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "ibs3_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "ibs3_sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "ibs3_diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Nadi",
+                "name": "ibs3_nadi",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Berat Badan",
+                "name": "ibs3_berat_badan",
+                "unit": "Kg"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Pernapasan",
+                "name": "ibs3_pernapasan",
+                "unit": "/mnt"
+              },
+
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "ibs3_suhu",
+                "unit": "C"
+              }
+            ]
+          ]
         },
         {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "formClass": "col-md-6",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "formClass": "col-md-6",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Berat Badan",
-          "name": "berat_badan",
-          "formClass": "col-md-6",
-          "unit": "Kg"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Spo2",
-          "name": "spo2",
-          "formClass": "col-md-6",
-          "unit": "%"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Tinggi Badan",
-          "name": "tinggi_badan",
-          "formClass": "col-md-6",
-          "unit": "Cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "pernapasan",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "name": "assessment_nyeri",
-          "type": "assessment_nyeri"
+          "name": "ibs3_assessment_nyeri",
+          "label": "Sekala Nyeri",
+          "type": "assessment_nyeri_5"
         },
         {
           "label": "Pemeriksaan Fisik",
           "type": "column_title"
         },
         {
-          "label": "Bising",
-          "type": "radio",
-          "name": "bising",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Jantung",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Bising",
+                "type": "radio",
+                "name": "ibs3_jantung_bising",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs3_jantung_bising_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs3_jantung_bising_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Bising",
+                "name": "ibs3_jantung_bising_lainnya",
+                "show": false
+              },
+              {
+                "label": "Gallop",
+                "type": "radio",
+                "name": "ibs3_jantung_gallop",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs3_jantung_gallop_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs3_jantung_gallop_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Gallop",
+                "name": "ibs3_jantung_gallop_lainnya",
+                "show": false
+              }
+            ],
+            [
+              {
+                "label": "Paru",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Vesikuler",
+                "type": "radio",
+                "name": "ibs3_paru_vesikuler",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Ronki",
+                "type": "radio",
+                "name": "ibs3_paru_ronki",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Wheezing",
+                "type": "radio",
+                "name": "ibs3_paru_wheezing",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
-          "type": "input",
-          "label": " ",
-          "name": "catatan_bising",
-          "placeholder": "Catatan"
-        },
-        {
-          "label": "Vesikuler",
-          "type": "radio",
-          "name": "vesikuler",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Gallop",
-          "type": "radio",
-          "name": "gallop",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Ronki",
-          "type": "radio",
-          "name": "ronki",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Wheezing",
-          "type": "radio",
-          "name": "wheezing",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
+          "label": "Jalan Nafas",
+          "type": "column_title"
         },
         {
           "type": "input",
           "label": "Jalan Napas",
-          "name": "jalan_napas"
+          "name": "ibs3_jalan_napas"
         },
         {
           "label": "Mallampati",
-          "type": "checkbox_image",
+          "type": "radio_image",
+          "name": "ibs3_mallampati",
           "options": [
-              {
-                  "src": "/images/mallampati_design_class_1.png",
-                  "name": "mallampati_design_class_1",
-                  "value": "mallampati_design_class_1"
-              },
-              {
-                  "src": "/images/mallampati_design_class_2.png",
-                  "name": "mallampati_design_class_2",
-                  "value": "mallampati_design_class_2"
-              },
-              {
-                  "src": "/images/mallampati_design_class_3.png",
-                  "name": "mallampati_design_class_3",
-                  "value": "mallampati_design_class_3"
-              },
-              {
-                  "src": "/images/mallampati_design_class_4.png",
-                  "name": "mallampati_design_class_4",
-                  "value": "mallampati_design_class_4"
-              }
+            {
+              "src": "/images/mallampati_1.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_1",
+              "label": "1"
+            },
+            {
+              "src": "/images/mallampati_2.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_2",
+              "label": "2"
+            },
+            {
+              "src": "/images/mallampati_3.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_3",
+              "label": "3"
+            },
+            {
+              "src": "/images/mallampati_4.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_4",
+              "label": "4"
+            },
+            {
+              "src": "/images/mallampati_5.png",
+              "name": "ibs3_mallampati",
+              "value": "mallampati_5",
+              "label": "Tidak dapat dinilai"
+            }
           ]
         },
         {
           "label": "Udem",
           "type": "radio",
-          "name": "udem",
+          "name": "ibs3_udem",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_udem"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_udem"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_udem",
-          "placeholder": "Catatan"
+          "label": "",
+          "name": "ibs3_catatan_udem",
+          "placeholder": "Catatan",
+          "show": false
         },
         {
           "label": "Akral Dingin",
           "type": "radio",
-          "name": "akral_dingin",
+          "name": "ibs3_akral_dingin",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_akral_dingin"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_akral_dingin"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs3_catatan_akral_dingin",
+          "placeholder": "Catatan Akral Dingin",
+          "show": false
+        },
+        {
+          "label": "Gigi",
+          "type": "column_title"
         },
         {
           "label": "Gigi Palsu",
           "type": "radio",
-          "name": "gigi_palsu",
+          "name": "ibs3_gigi_palsu",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_gigi_palsu"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_gigi_palsu"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs3_catatan_gigi_palsu",
+          "placeholder": "Catatan Gigi Palsu",
+          "show": false
         },
         {
           "label": "Ompong",
           "type": "radio",
-          "name": "ompong",
+          "name": "ibs3_ompong",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs3_catatan_ompong"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs3_catatan_ompong"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs3_catatan_ompong",
+          "placeholder": "Catatan Ompong",
+          "show": false
+        },
+        {
           "type": "textarea",
           "label": "Lain - Lain",
-          "name": "lain_lain"
+          "name": "ibs3_lain_lain"
         },
         {
           "label": "ASA",
           "type": "radio",
-          "name": "asa",
+          "name": "ibs3_asa",
           "options": [
             {
               "value": "I",
@@ -922,149 +1232,165 @@
           "type": "column_title"
         },
         {
-          "label": "Umum",
-          "type": "checkbox",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "name": "umum_intubasi",
-              "label": "Intubasi",
-              "value": "Intubasi"
-            },
-            {
-              "name": "umum_lma",
-              "label": "LMA",
-              "value": "LMA"
-            },
-            {
-              "name": "umum_tiva",
-              "label": "TIVA",
-              "value": "TIVA"
-            }
-          ]
-        },
-        {
-          "label": "Kebutuhan Darah",
-          "type": "radio",
-          "name": "kebutuhan_darah",
-          "formClass":"col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "type": "input",
-          "label": " ",
-          "name": "catatan_umum",
-          "formClass":"col-md-6",
-          "placeholder": "Lainnya"
-        },
-        {
-          "type": "input",
-          "label": " ",
-          "name": "catatan_kebutuhan_darah",
-          "formClass":"col-md-6",
-          "placeholder": "Catatan"
-        },
-        {
-          "type": "input",
-          "label": "Mulai Puasa",
-          "name": "mulai_puasa",
-          "class": "jam"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lama Puasa",
-          "name": "lama_puasa",
-          "unit": "Jam"
-        },
-        {
-          "label": "Rencana Perawatan Pasca Tindakan",
-          "type": "radio",
-          "name": "rencana_perawatan_pasca_tindakan",
-          "options": [
-            {
-              "value": "Rawat Inap",
-              "label": "Rawat Inap"
-            },
-            {
-              "value": "Rawat Jalan",
-              "label": "Rawat Jalan"
-            },
-            {
-              "value": "ICU",
-              "label": "ICU"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Umum",
+                "type": "checkbox",
+                "options": [
+                  {
+                    "name": "ibs3_umum_intubasi",
+                    "label": "Intubasi",
+                    "value": "Intubasi"
+                  },
+                  {
+                    "name": "ibs3_umum_lma",
+                    "label": "LMA",
+                    "value": "LMA"
+                  },
+                  {
+                    "name": "ibs3_umum_tiva",
+                    "label": "TIVA",
+                    "value": "TIVA"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": " ",
+                "name": "ibs3_catatan_umum",
+                "placeholder": "Lainnya"
+              },
+              {
+                "type": "time",
+                "label": "Mulai Puasa",
+                "name": "ibs3_mulai_puasa"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Lama Puasa",
+                "name": "ibs3_lama_puasa",
+                "unit": "Jam"
+              }
+            ],
+            [
+              {
+                "label": "Kebutuhan Darah",
+                "type": "radio",
+                "name": "ibs3_kebutuhan_darah",
+                "options": [
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  },
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": " ",
+                "name": "ibs3_catatan_kebutuhan_darah",
+                "placeholder": "Catatan"
+              },
+              {
+                "label": "Rencana Perawatan Pasca Tindakan",
+                "type": "radio",
+                "name": "ibs3_rencana_perawatan_pasca_tindakan",
+                "options": [
+                  {
+                    "value": "Rawat Inap",
+                    "label": "Rawat Inap"
+                  },
+                  {
+                    "value": "Rawat Jalan",
+                    "label": "Rawat Jalan"
+                  },
+                  {
+                    "value": "ICU",
+                    "label": "ICU"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
           "type": "input",
           "label": "Ditulis Oleh",
-          "name": "ditulis_oleh",
+          "name": "ibs3_ditulis_oleh",
           "readonly": true,
           "placeholder": "Auto"
-      }
+        },
+        {
+          "type": "button",
+          "label": "Cetak Assesmen Pra Anestesi",
+          "name": "ibs3_pdf_assesmen_pra_anestesi",
+          "url": "/pdf/ibs/assesmenPraAnestesi/"
+        }
       ]
     ]
   },
-  "4. Asesmen Pra Induksi": {
+  "4. Asesmen Pra Induksi - Anestesi": {
     "type": "normal",
     "content": [
       [
         {
           "type": "input",
           "label": "Tanggal",
-          "name": "tanggal",
+          "name": "ibs4_tanggal",
           "class": "tanggal"
         },
         {
-          "type": "input",
+          "type": "time",
           "label": "Jam",
-          "name": "jam",
-          "class": "jam"
+          "name": "ibs4_jam"
         },
         {
           "type": "input",
           "label": "Diagnosa",
-          "name": "diagnosa"
+          "name": "ibs4_diagnosa"
         },
         {
           "type": "input",
           "label": "Tindakan",
-          "name": "tindakan"
+          "name": "ibs4_tindakan"
         },
         {
           "label": "Alergi",
           "type": "radio",
-          "name": "alergi",
+          "name": "ibs4_alergi",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs4_catatan_alergi"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs4_catatan_alergi"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_alergi",
-          "placeholder": "Catatan"
+          "label": "",
+          "name": "ibs4_catatan_alergi",
+          "placeholder": "Catatan Alergi",
+          "show": false
         },
         {
           "type": "input",
           "label": "Mulai Puasa Makan dan Minum",
-          "name": "jam_puasa",
+          "name": "ibs4_jam_puasa",
           "class": "jam"
         },
         {
@@ -1074,7 +1400,7 @@
         {
           "label": "Kesadaran",
           "type": "radio",
-          "name": "kesadaran",
+          "name": "ibs4_kesadaran",
           "options": [
             {
               "value": "CM",
@@ -1098,267 +1424,343 @@
           ]
         },
         {
-          "label": "Penyakit Jantung",
-          "type": "radio",
-          "name": "penyakit_jantung",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
           "type": "input",
           "label": "GCS",
-          "name": "gcs_e",
+          "name": "ibs4_gcs_e",
           "placeholder": "E"
         },
         {
           "type": "input",
           "label": "GCS",
-          "name": "gcs_m",
+          "name": "ibs4_gcs_m",
           "placeholder": "M"
         },
         {
           "type": "input",
           "label": "GCS",
-          "name": "gcs_v",
+          "name": "ibs4_gcs_v",
           "placeholder": "V"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
-          "name": "td",
-          "formClass": "col-md-6",
-          "unit": "mmHG"
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "ibs4_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "ibs4_sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "ibs4_diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Nadi",
+                "name": "ibs4_nadi",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Spo2",
+                "name": "ibs4_spo2",
+                "unit": "%"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Pernapasan",
+                "name": "ibs4_pernapasan",
+                "unit": "/mnt"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "ibs4_suhu",
+                "unit": "C"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Berat Badan",
+                "name": "ibs4_berat_badan",
+                "unit": "Kg"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Tinggi Badan",
+                "name": "ibs4_tinggi_badan",
+                "unit": "Cm"
+              }
+            ]
+          ]
         },
         {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "formClass": "col-md-6",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "formClass": "col-md-6",
-          "unit": "C"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Berat Badan",
-          "name": "berat_badan",
-          "formClass": "col-md-6",
-          "unit": "Kg"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Spo2",
-          "name": "spo2",
-          "formClass": "col-md-6",
-          "unit": "%"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Tinggi Badan",
-          "name": "tinggi_badan",
-          "formClass": "col-md-6",
-          "unit": "Cm"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pernapasan",
-          "name": "pernapasan",
-          "formClass": "col-md-6",
-          "unit": "/mnt"
-        },
-        {
-          "name": "assessment_nyeri",
-          "type": "assessment_nyeri"
+          "name": "ibs4_assessment_nyeri",
+          "label": "Sekala Nyeri",
+          "type": "assessment_nyeri_5"
         },
         {
           "label": "Pemeriksaan Fisik",
           "type": "column_title"
         },
         {
-          "label": "Bising",
-          "type": "radio",
-          "name": "bising",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Jantung",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Bising",
+                "type": "radio",
+                "name": "ibs4_jantung_bising",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs4_jantung_bising_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs4_jantung_bising_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Bising",
+                "name": "ibs4_jantung_bising_lainnya",
+                "show": false
+              },
+              {
+                "label": "Gallop",
+                "type": "radio",
+                "name": "ibs4_jantung_gallop",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada",
+                    "show_note": false,
+                    "noted_id": "ibs4_jantung_gallop_lainnya"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada",
+                    "show_note": true,
+                    "noted_id": "ibs4_jantung_gallop_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "placeholder": "Catatan Gallop",
+                "name": "ibs4_jantung_gallop_lainnya",
+                "show": false
+              }
+            ],
+            [
+              {
+                "label": "Paru",
+                "type": "column_sub_title"
+              },
+              {
+                "label": "Vesikuler",
+                "type": "radio",
+                "name": "ibs4_paru_vesikuler",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              },
+              {
+                "label": "Wheezing",
+                "type": "radio",
+                "name": "ibs4_paru_wheezing",
+                "options": [
+                  {
+                    "value": "Tidak Ada",
+                    "label": "Tidak Ada"
+                  },
+                  {
+                    "value": "Ada",
+                    "label": "Ada"
+                  }
+                ]
+              }
+            ]
           ]
         },
         {
-          "type": "input",
-          "label": " ",
-          "name": "catatan_bising",
-          "placeholder": "Catatan"
-        },
-        {
-          "label": "Vesikuler",
-          "type": "radio",
-          "name": "vesikuler",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Gallop",
-          "type": "radio",
-          "name": "gallop",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
-        },
-        {
-          "label": "Wheezing",
-          "type": "radio",
-          "name": "wheezing",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
-            },
-            {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
-            }
-          ]
+          "label": "Jalan Nafas",
+          "type": "column_title"
         },
         {
           "type": "input",
           "label": "Jalan Napas",
-          "name": "jalan_napas"
+          "name": "ibs4_jalan_napas"
         },
         {
           "label": "Mallampati",
-          "type": "checkbox_image",
+          "type": "radio_image",
+          "name": "ibs4_mallampati",
           "options": [
-              {
-                  "src": "/images/mallampati_design_class_1.png",
-                  "name": "mallampati_design_class_1",
-                  "value": "mallampati_design_class_1"
-              },
-              {
-                  "src": "/images/mallampati_design_class_2.png",
-                  "name": "mallampati_design_class_2",
-                  "value": "mallampati_design_class_2"
-              },
-              {
-                  "src": "/images/mallampati_design_class_3.png",
-                  "name": "mallampati_design_class_3",
-                  "value": "mallampati_design_class_3"
-              },
-              {
-                  "src": "/images/mallampati_design_class_4.png",
-                  "name": "mallampati_design_class_4",
-                  "value": "mallampati_design_class_4"
-              }
+            {
+              "src": "/images/mallampati_1.png",
+              "value": "mallampati_1",
+              "label": "1"
+            },
+            {
+              "src": "/images/mallampati_2.png",
+              "value": "mallampati_2",
+              "label": "2"
+            },
+            {
+              "src": "/images/mallampati_3.png",
+              "value": "mallampati_3",
+              "label": "3"
+            },
+            {
+              "src": "/images/mallampati_4.png",
+              "value": "mallampati_4",
+              "label": "4"
+            },
+            {
+              "src": "/images/mallampati_5.png",
+              "value": "mallampati_5",
+              "label": "Tidak dapat dinilai"
+            }
           ]
         },
         {
           "label": "Udem",
           "type": "radio",
-          "name": "udem",
+          "name": "ibs4_udem",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs4_udem_catatan"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs4_udem_catatan"
             }
           ]
         },
         {
           "type": "input",
-          "label": " ",
-          "name": "catatan_udem",
-          "placeholder": "Catatan"
+          "label": "",
+          "name": "ibs4_udem_catatan",
+          "placeholder": "Catatan Udem",
+          "show": false
         },
         {
           "label": "Akral",
           "type": "radio",
-          "name": "akral",
+          "name": "ibs4_akral",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs4_akral_catatan"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs4_akral_catatan"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs4_akral_catatan",
+          "placeholder": "Catatan Akral",
+          "show": false
+        },
+        {
+          "label": "Gigi",
+          "type": "column_title"
         },
         {
           "label": "Gigi Palsu",
           "type": "radio",
-          "name": "gigi_palsu",
-          "options": [
-            {
-              "value": "Ada",
-              "label": "Ada"
+          "name": "ibs4_gigi_palsu",
+          "options": [            {
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs4_gigi_palsu_catatan"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs4_gigi_palsu_catatan"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs4_gigi_palsu_catatan",
+          "placeholder": "Catatan Gigi Palsu",
+          "show": false
+        },
+        {
           "label": "Ompong",
           "type": "radio",
-          "name": "ompong",
+          "name": "ibs4_ompong",
           "options": [
             {
-              "value": "Ada",
-              "label": "Ada"
+              "value": "Tidak Ada",
+              "label": "Tidak Ada",
+              "show_note": false,
+              "noted_id": "ibs4_ompong_catatan"
             },
             {
-              "value": "Tidak Ada",
-              "label": "Tidak Ada"
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs4_ompong_catatan"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs4_ompong_catatan",
+          "placeholder": "Catatan Ompong",
+          "show": false
         },
         {
           "label": "Hasil Pemeriksaan Penunjang",
@@ -1367,55 +1769,61 @@
         {
           "type": "inputs.measurement",
           "label": "Laboratorium Hb",
-          "name": "laboratorium_hb",
+          "name": "ibs4_laboratorium_hb",
           "unit": "g/dL"
         },
         {
 
           "type": "inputs.measurement",
           "label": "Laboratorium Ht",
-          "name": "laboratorium_ht",
+          "name": "ibs4_laboratorium_ht",
           "unit": "%"
         },
         {
 
           "type": "inputs.measurement",
           "label": "Laboratorium Ur/Cr",
-          "name": "laboratorium_ur/cr",
+          "name": "ibs4_laboratorium_ur/cr",
           "unit": "mg/dL"
         },
         {
           "type": "input",
           "label": "EKG",
-          "name": "ekg",
+          "name": "ibs4_ekg",
           "placeholder": "Keterangan"
         },
         {
           "type": "input",
           "label": "Foto Rontgen",
-          "name": "foto_rontgen",
+          "name": "ibs4_foto_rontgen",
           "placeholder": "Keterangan"
         },
         {
           "type": "input",
           "label": "CT Scan",
-          "name": "ct scan",
+          "name": "ibs4_ct_scan",
+          "placeholder": "Keterangan"
+        },
+        {
+          "type": "input",
+          "label": "Panoramic",
+          "name": "ibs4_panoramic",
           "placeholder": "Keterangan"
         },
         {
           "type": "textarea",
           "label": "Lain - Lain",
-          "name": "lain_lain"
+          "name": "ibs4_lain_lain"
         },
         {
           "type": "textarea",
           "label": "Keterangan Tambahan",
-          "name": "keterengan_tambahan"
+          "name": "ibs4_keterengan_tambahan"
         },
         {
           "label": "Status Fisik ASA",
           "type": "radio",
-          "name": "status_fisik_asa",
+          "name": "ibs4_status_fisik_asa",
           "options": [
             {
               "value": "I",
@@ -1446,31 +1854,1005 @@
         {
           "type": "input",
           "label": "Ditulis Oleh",
-          "name": "ditulis_oleh",
+          "name": "ibs4_ditulis_oleh",
           "readonly": true,
           "placeholder": "Auto"
-      }
+        },
+        {
+          "type": "button",
+          "label": "Cetak Asesmen Pra Induksi",
+          "name": "pdf_assesmen_pra_induksi",
+          "url": "/pdf/ibs/asesmenPraInduksi/"
+        }
       ]
     ]
   },
-  "5. Surgical Safety Checklist": {
+  "5. Monitor Intra Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Grafik Monitoring Anestesi"
+        },
+        {
+          "type": "form_intra_anestesi",
+          "name": "ibs5_form_intra_anestesi"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Monitoring Anestesi",
+          "name": "pdf_assesmen_pra_induksi",
+          "url": "/pdf/ibs/monitorIntraAnestesi/"
+        }
+      ]
+    ]
+  },
+  "6. Asesmen Pasca Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Ruang Tindakan",
+          "name": "ibs6_ruang_tindakan"
+        },
+        {
+          "type": "column_title",
+          "label": "Ruang Pemulihan"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "ibs6_tanggal_masuk"
+        },
+        {
+          "type": "time",
+          "label": "Jam Masuk",
+          "name": "ibs6_jam_masuk"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Keluar",
+          "name": "ibs6_tanggal_keluar"
+        },
+        {
+          "type": "time",
+          "label": "Jam Keluar",
+          "name": "ibs6_jam_keluar"
+        },
+        {
+          "label": "Tindak Lanjut Perawatan",
+          "type": "radio",
+          "name": "ibs6_tindak_lanjut_perawatan",
+          "options": [
+            {
+              "value": "Rawat Jalan",
+              "label": "Rawat Jalan",
+              "show_note": false,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            },
+            {
+              "value": "Rawat Inap",
+              "label": "Rawat Inap",
+              "show_note": false,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            },
+            {
+              "value": "Rawat Intensif (ICU)",
+              "label": "Rawat Intensif (ICU)",
+              "show_note": false,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            },
+            {
+              "value": "Lainnya",
+              "label": "Lainnya",
+              "show_note": true,
+              "noted_id": "ibs6_tindak_lanjut_perawatan_lainnya"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs6_tindak_lanjut_perawatan_lainnya",
+          "placeholder": "Tindak Lanjut Perawatan Lainnya",
+          "show": false
+        },
+        {
+          "type": "textarea",
+          "label": "Komplikasi dan penanganan yang terjadi di ruang pemulihan",
+          "name": "ibs6_komplikasi_dan_penanganan"
+        },
+        {
+          "type": "column_title",
+          "label": "Pemantauan Status Fisiologi dan Skoring Pemulihan (Tiap 15 Menit)"
+        },
+        {
+          "type": "form_fisiologi_skoring_pemulihan"
+        },
+        {
+          "type": "column_title",
+          "label": "Ruang Perawatan"
+        },
+        {
+          "label": "Perintah",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "ibs6_perintah_makan_minum",
+              "label": "Jika sadar penuh, Mual(-), Muntah(-), Boleh makan minum sedikit - sedikit.",
+              "value": "Jika sadar penuh, Mual(-), Muntah(-), Boleh makan minum sedikit - sedikit."
+            },
+            {
+              "name": "ibs6_tirah_baring",
+              "label": "Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi.",
+              "value": "Tirah baring dengan posisi kepala Head up 30-45 atau bantal tinggi selama 24 jam pasca anestesi."
+            },
+            {
+              "name": "ibs6_oksigenasi",
+              "label": "",
+              "value": "ibs6_oksigenasi",
+              "content": [
+                {
+                  "type": "text",
+                  "label": "Oksigenasi"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_oksigenasi_value",
+                  "placeholder": "Oksigenasi",
+                  "unit": "L/Menit",
+                  "style": "width: 150px;"
+                },
+                {
+                  "type": "text",
+                  "label": "dengan nasal kanul / Face mask selama"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_oksigenasi_jam",
+                  "placeholder": "Jam",
+                  "unit": "Jam",
+                  "style": "width: 120px;"
+                },
+                {
+                  "type": "text",
+                  "label": "pasca operasi."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Jika terdapat Mual / Muntah",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "ibs6_mual_muntah_odansetron",
+              "label": "",
+              "value": "ibs6_mual_muntah_odansetron",
+              "content": [
+                {
+                  "type": "text",
+                  "label": "Odansetron"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_odansetron_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
+            },
+            {
+              "name": "ibs6_mual_muntah_1",
+              "label": "",
+              "value": "ibs6_mual_muntah_1",
+              "content": [
+                {
+                  "type": "text",
+                  "label": ""
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_1_lainnya_1",
+                  "placeholder": "Lainnya"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_1_lainnya_1_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
+            },
+            {
+              "name": "ibs6_mual_muntah_2",
+              "label": "",
+              "value": "ibs6_mual_muntah_2",
+              "content": [
+                {
+                  "type": "text",
+                  "label": ""
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_2_lainnya_1",
+                  "placeholder": "Lainnya"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_2_lainnya_1_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
+            },
+            {
+              "name": "ibs6_mual_muntah_3",
+              "label": "",
+              "value": "ibs6_mual_muntah_3",
+              "content": [
+                {
+                  "type": "text",
+                  "label": ""
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_3_lainnya_1",
+                  "placeholder": "Lainnya"
+                },
+                {
+                  "type": "input",
+                  "label": "",
+                  "name": "ibs6_mual_muntah_3_lainnya_1_value",
+                  "placeholder": "Mg",
+                  "unit": "Mg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Cara Pemberian",
+          "type": "radio",
+          "name": "ibs6_cara_pemberian",
+          "options": [
+            {
+              "value": "Intravena",
+              "label": "Intravena"
+            },
+            {
+              "value": "Peroral",
+              "label": "Peroral"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Perintah Lainnya",
+          "name": "ibs6_perintah_lainnya"
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "input",
+          "label": "Program Cairan",
+          "name": "ibs6_program_cairan"
+        },
+        {
+          "type": "textarea",
+          "label": "Program Analgetik",
+          "name": "ibs6_program_analgetik_select"
+        },
+        {
+          "type": "textarea",
+          "label": "",
+          "name": "ibs6_program_analgetik_text",
+          "placeholder": "Program Analgetik"
+        },
+        {
+          "type": "textarea",
+          "label": "Ditulis Oleh",
+          "name": "ibs6_ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Asesmen Pasca Anestesi",
+          "name": "pdf_assesmen_pasca_anestesi",
+          "url": "/pdf/ibs/assesmenPascaAnestesi/"
+        }
+      ]
+    ]
+  },
+  "7. Laporan Tindakan Anestesi": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "ibs7_tanggal"
+        },
+        {
+          "type": "radio",
+          "label": "Jenis Operasi",
+          "name": "ibs7_jenis_operasi",
+          "options": [
+            {
+              "value": "Cito",
+              "label": "Cito"
+            },
+            {
+              "value": "Efektif",
+              "label": "Efektif"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Alergi",
+          "name": "ibs7_alergi",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada",
+              "show_note": false,
+              "noted_id": "ibs7_alergi_lainnya"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "ibs7_alergi_lainnya"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs7_alergi_lainnya",
+          "placeholder": "Alergi Lainnya",
+          "show": false
+        },
+        {
+          "label": "Tindakan Anestesi",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam Mulai",
+          "name": "ibs7_jam_mulai"
+        },
+        {
+          "type": "time",
+          "label": "Jam Selesai",
+          "name": "ibs7_jam_selesai"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Lama",
+          "name": "ibs7_lama",
+          "unit": "menit"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "ibs7_diagnosa"
+        },
+        {
+          "type": "input",
+          "label": "Tindakan Operasi",
+          "name": "ibs7_tindakan_operasi"
+        },
+        {
+          "label": "Premedikasi",
+          "type": "column_title"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "ibs7_tanggal_premedikasi"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs7_jam_premedikasi"
+        },
+        {
+          "type": "input",
+          "label": "Obat Premedikasi",
+          "name": "ibs7_obat_premedikasi"
+        },
+        {
+          "type": "inputs.measurement",
+          "label": "Oksigenasi",
+          "name": "ibs7_oksigenasi",
+          "unit": "L/menit"
+        },
+        {
+          "label": "Data Dasar",
+          "type": "column_title"
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "input",
+                "label": "Kondisi Umum",
+                "name": "ibs7_kondisi_umum"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Hb",
+                "name": "ibs7_hb",
+                "unit": "mg/DL"
+              },
+              {
+                "type": "input",
+                "label": "Ht",
+                "name": "ibs7_ht"
+              },
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "ibs7_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "ibs7_sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "ibs7_diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "Nadi",
+                "name": "ibs7_nadi",
+                "unit": "X/menit"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "ibs7_suhu",
+                "unit": "C"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "RR",
+                "name": "ibs7_rr",
+                "unit": "X/menit"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "Golongan Darah",
+          "type": "radio",
+          "name": "ibs7_golongan_darah",
+          "options": [
+            {
+              "value": "A",
+              "label": "A"
+            },
+            {
+              "value": "B",
+              "label": "B"
+            },
+            {
+              "value": "AB",
+              "label": "AB"
+            },
+            {
+              "value": "O",
+              "label": "O"
+            }
+          ]
+        },
+        {
+          "label": "Rhesus",
+          "type": "radio",
+          "name": "ibs7_rhesus",
+          "options": [
+            {
+              "value": "Rh+",
+              "label": "Rh+"
+            },
+            {
+              "value": "Rh-",
+              "label": "Rh-"
+            }
+          ]
+        },
+        {
+          "label": "Mallampati",
+          "type": "radio_image",
+          "name": "ibs7_mallampati",
+          "options": [
+            {
+              "src": "/images/mallampati_1.png",
+              "name": "ibs7_mallampati",
+              "value": "mallampati_1",
+              "label": "1"
+            },
+            {
+              "src": "/images/mallampati_2.png",
+              "name": "ibs7_mallampati",
+              "value": "mallampati_2",
+              "label": "2"
+            },
+            {
+              "src": "/images/mallampati_3.png",
+              "name": "ibs7_mallampati",
+              "value": "mallampati_3",
+              "label": "3"
+            },
+            {
+              "src": "/images/mallampati_4.png",
+              "name": "ibs7_mallampati",
+              "value": "mallampati_4",
+              "label": "4"
+            },
+            {
+              "src": "/images/mallampati_5.png",
+              "name": "ibs7_mallampati",
+              "value": "mallampati_5",
+              "label": "Tidak dapat dinilai"
+            }
+          ]
+        },
+        {
+          "label": "ASA",
+          "type": "radio",
+          "name": "ibs7_asa",
+          "options": [
+            {
+              "value": "I",
+              "label": "I"
+            },
+            {
+              "value": "II",
+              "label": "II"
+            },
+            {
+              "value": "III",
+              "label": "III"
+            },
+            {
+              "value": "IV",
+              "label": "IV"
+            },
+            {
+              "value": "V",
+              "label": "V"
+            },
+            {
+              "value": "VI",
+              "label": "VI"
+            },
+            {
+              "value": "E",
+              "label": "E"
+            }
+          ]
+        },
+        {
+          "label": "Teknik Anestesi",
+          "type": "column_title"
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Intravena",
+                "type": "radio",
+                "name": "ibs7_intravena",
+                "options": [
+                  {
+                    "value": "Drip",
+                    "label": "Drip",
+                    "show_note": false,
+                    "noted_id": "ibs7_intravena_lainnya"
+                  },
+                  {
+                    "value": "Intermiten",
+                    "label": "Intermiten",
+                    "show_note": false,
+                    "noted_id": "ibs7_intravena_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "ibs7_intravena_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "name": "ibs7_intravena_lainnya",
+                "placeholder": "Lainnya",
+                "show": false
+              },
+              {
+                "label": "Umum Inhalasi",
+                "type": "radio",
+                "name": "ibs7_umum_inhalasi",
+                "options": [
+                  {
+                    "value": "Semi Closed",
+                    "label": "Semi Closed"
+                  },
+                  {
+                    "value": "Semi Open",
+                    "label": "Semi Open"
+                  },
+                  {
+                    "value": "Closed",
+                    "label": "Closed"
+                  },
+                  {
+                    "value": "Spontan",
+                    "label": "Spontan"
+                  },
+                  {
+                    "value": "Bantu",
+                    "label": "Bantu"
+                  },
+                  {
+                    "value": "Kendali dengan ETT no.",
+                    "label": "Kendali dengan ETT no."
+                  },
+                  {
+                    "value": "LMA no.",
+                    "label": "LMA no.",
+                    "input": {
+                      "name": "ibs7_umum_inhalasi_lma_no",
+                      "placeholder": "no."
+                    }
+                  },
+                  {
+                    "value": "NPA no.",
+                    "label": "NPA no.",
+                    "input": {
+                      "name": "ibs7_umum_inhalasi_npa_no",
+                      "placeholder": "no."
+                    }
+                  },
+                  {
+                    "value": "Masker dengan mesin",
+                    "label": "Masker dengan mesin"
+                  },
+                  {
+                    "value": "Manual",
+                    "label": "Manual"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "label": "Posisi Pasien",
+                "type": "radio",
+                "name": "ibs7_posisi_pasien",
+                "options": [
+                  {
+                    "value": "Terlentang",
+                    "label": "Terlentang",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Tengkurap",
+                    "label": "Tengkurap",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Miring",
+                    "label": "Miring",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Duduk",
+                    "label": "Duduk",
+                    "show_note": false,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  },
+                  {
+                    "value": "Lainnya",
+                    "label": "Lainnya",
+                    "show_note": true,
+                    "noted_id": "ibs7_posisi_pasien_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "name": "ibs7_posisi_pasien_lainnya",
+                "placeholder": "Lainnya",
+                "show": false
+              },
+              {
+                "label": "Obat Inhalasi Maintenance",
+                "type": "radio",
+                "name": "ibs7_obat_inhalasi_maintenance",
+                "options": [
+                  {
+                    "value": "Sevoflurane",
+                    "label": "Sevoflurane",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_sevoflurane",
+                      "placeholder": "Sevoflurane",
+                      "unit": "% V/V"
+                    }
+                  },
+                  {
+                    "value": "O2",
+                    "label": "O2",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_o2",
+                      "placeholder": "O2",
+                      "unit": "L"
+                    }
+                  },
+                  {
+                    "value": "N2O",
+                    "label": "N2O",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_n2o",
+                      "placeholder": "N2O",
+                      "unit": "L"
+                    }
+                  },
+                  {
+                    "value": "Air",
+                    "label": "Air",
+                    "input": {
+                      "name": "ibs7_obat_inhalasi_maintenance_air",
+                      "placeholder": "Air",
+                      "unit": "L"
+                    }
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "Komplikasi Akut Anestesi & Penanganan",
+          "name": "ibs7_komplikasi_akut_anestesi_dan_penanganan"
+        },
+        {
+          "label": "Infus",
+          "type": "column_title"
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Tangan",
+                "type": "radio",
+                "name": "ibs7_tangan",
+                "options": [
+                  {
+                    "value": "Kanan",
+                    "label": "Kanan"
+                  },
+                  {
+                    "value": "Kiri",
+                    "label": "Kiri"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "Lokasi",
+                "name": "ibs7_lokasi_tangan"
+              },
+              {
+                "label": "Kaki",
+                "type": "radio",
+                "name": "ibs7_kaki",
+                "options": [
+                  {
+                    "value": "Kanan",
+                    "label": "Kanan"
+                  },
+                  {
+                    "value": "Kiri",
+                    "label": "Kiri"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "Lokasi",
+                "name": "ibs7_lokasi_kaki"
+              }
+            ],
+            [
+              {
+                "label": "CVC",
+                "type": "radio",
+                "name": "ibs7_cvc",
+                "options": [
+                  {
+                    "value": "Tidak",
+                    "label": "Tidak",
+                    "show_note": false,
+                    "noted_id": "ibs7_cvc_lainnya"
+                  },
+                  {
+                    "value": "Ya",
+                    "label": "Ya",
+                    "show_note": true,
+                    "noted_id": "ibs7_cvc_lainnya"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "label": "",
+                "name": "ibs7_cvc_lainnya",
+                "placeholder": "Terpasang di",
+                "show": false
+              }
+            ]
+          ]
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "label": "Cairan Masuk",
+                "type": "column_title"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "RL",
+                "name": "ibs7_rl",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "NaCl",
+                "name": "ibs7_nacl",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Koloid",
+                "name": "ibs7_koloid",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Komponen Darah",
+                "name": "ibs7_komponen_darah",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.label_custom",
+                "label": {
+                  "type" : "text",
+                  "placeholder" : "Lainnya",
+                  "name" : "ibs7_lainnya_masuk_text"
+                },
+                "name": "ibs7_lainnya_masuk",
+                "unit": "ml"
+              }
+            ],
+            [
+              {
+                "label": "Cairan Keluar",
+                "type": "column_title"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Urine",
+                "name": "ibs7_urine",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Pendarahan",
+                "name": "ibs7_pendarahan",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.label_custom",
+                "label": {
+                  "type" : "text",
+                  "placeholder" : "Lainnya",
+                  "name" : "ibs7_lainnya_keluar_text"
+                },
+                "name": "ibs7_lainnya_keluar",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Total",
+                "name": "ibs7_total",
+                "unit": "ml"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Balance Cairan +/-",
+                "name": "ibs7_balance_cairan",
+                "unit": "ml"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Ditulis Oleh",
+          "name": "ibs7_ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Laporan Tindakan Anestesi",
+          "name": "pdf_laporan_tindakan_anestesi",
+          "url": "/pdf/ibs/laporanTindakanAnestesi/"
+        }
+      ]
+    ]
+  },
+  "8. Surgical Safety Checklist": {
     "type": "normal",
     "content": [
       [
         {
           "type": "input",
           "label": "Diagnosa",
-          "name": "diagnosa"
+          "name": "ibs8_diagnosa"
         },
         {
           "type": "input",
           "label": "Pembedahan",
-          "name": "pembedahan"
+          "name": "ibs8_pembedahan"
         },
         {
           "type": "inputs.date",
           "label": "Tanggal",
-          "name": "tanggal"
+          "name": "ibs8_tanggal"
         },
         {
           "label": "SIGN IN (Sebelum Induksi Anestesi)",
@@ -1479,34 +2861,34 @@
         {
           "type": "time",
           "label": "Jam",
-          "name": "jam_sign_in"
+          "name": "ibs8_jam_sign_in"
         },
         {
           "label": "Apakah pasien sudah di konfirmasi / Verifikasi dengan lengkap",
           "type": "checkbox",
           "options": [
             {
-              "name": "identitas",
+              "name": "ibs8_identitas",
               "label": "Identitas (Nama, No RM, Tanggal Lahir)",
               "value": "Identitas (Nama, No RM, Tanggal Lahir)"
             },
             {
-              "name": "nama_tindakan",
+              "name": "ibs8_nama_tindakan",
               "label": "Nama Tindakan",
               "value": "Nama Tindakan"
             },
             {
-              "name": "lokasi_tindakan",
+              "name": "ibs8_lokasi_tindakan",
               "label": "Lokasi Tindakan / Operasi",
               "value": "Lokasi Tindakan / Operasi"
             },
             {
-              "name": "tim_anestesi",
+              "name": "ibs8_tim_anestesi",
               "label": "Tim Anestesi / Bedah",
               "value": "Tim Anestesi / Bedah"
             },
             {
-              "name": "informed_consent",
+              "name": "ibs8_informed_consent",
               "label": "Informed Consent",
               "value": "Informed Consent"
             }
@@ -1515,71 +2897,111 @@
         {
           "type": "radio",
           "label": "Apakah Lokasi gigi sudah ditandai (Site Marking)?",
-          "name": "site_marking_in",
+          "name": "ibs8_site_marking_in",
           "options": [
             {
               "value": "Tidak diperlukan",
-              "label": "Tidak diperlukan"
+              "label": "Tidak diperlukan",
+              "show_note": false,
+              "noted_id": "ibs8_site_marking_in_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_site_marking_in_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_site_marking_in_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
         },
         {
           "type": "radio",
           "label": "Apakah alat dan obat-obatan sudah lengkap",
-          "name": "obat_lengkap_in",
+          "name": "ibs8_obat_lengkap_in",
           "options": [
             {
               "value": "Ya",
-              "label": "Ya"
+              "label": "Ya",
+              "show_note": false,
+              "noted_id": "ibs8_obat_lengkap_in_lainnya"
             },
             {
               "value": "Tidak",
               "label": "Tidak",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_obat_lengkap_in_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_obat_lengkap_in_lainnya",
+          "placeholder": "Jika Tidak, sebutkan",
+          "show": false
         },
         {
           "type": "radio",
           "label": "Apakah pasien memiliki riwayat alergi?",
-          "name": "riwayat_alergi_in",
+          "name": "ibs8_riwayat_alergi_in",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_riwayat_alergi_in_lainnya"
             },
             {
-              "value": "Tidak, jenis",
+              "value": "Ya, jenis",
               "label": "Ya, jenis",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_riwayat_alergi_in_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_riwayat_alergi_in_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
         },
         {
           "type": "radio",
           "label": "Apakah pasien memiliki riwayat asma?",
-          "name": "riwayat_asma_in",
+          "name": "ibs8_riwayat_asma_in",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_riwayat_asma_in_lainnya"
             },
             {
               "value": "Ya, terakhir kambuh",
               "label": "Ya, terakhir kambuh",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_riwayat_asma_in_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_riwayat_asma_in_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
+        },
+        {
           "type": "radio",
           "label": "Apakah pasien memiliki resiko kesulitan jalan nafas?",
-          "name": "kesulitan_jalan_nafas_in",
+          "name": "ibs8_kesulitan_jalan_nafas_in",
           "options": [
             {
               "value": "Tidak",
@@ -1594,23 +3016,33 @@
         {
           "type": "radio",
           "label": "Dokumen pemerikasaan penunjang yang diperlukan (Hasil radiologi, dll.)",
-          "name": "dokumen_pemeriksaan_in",
+          "name": "ibs8_dokumen_pemeriksaan_in",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_dokumen_pemeriksaan_in_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_dokumen_pemeriksaan_in_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_dokumen_pemeriksaan_in_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
+        },
+        {
           "type": "radio",
           "label": "Resiko kehilangan darah > 500ml (7ml/kg pada anak-anak) Apakah ada rencana pemasangan implant?",
-          "name": "hilang_darah_in",
+          "name": "ibs8_hilang_darah_in",
           "options": [
             {
               "value": "Tidak",
@@ -1625,18 +3057,28 @@
         {
           "type": "radio",
           "label": "Apakah ada rencana pemasangan implant?",
-          "name": "rencana_pemasangan_implant_in",
+          "name": "ibs8_rencana_pemasangan_implant_in",
           "options": [
             {
               "value": "Tidak ada",
-              "label": "Tidak ada"
+              "label": "Tidak ada",
+              "show_note": false,
+              "noted_id": "ibs8_rencana_pemasangan_implant_in_lainnya"
             },
             {
               "value": "Ada",
               "label": "Ada",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_rencana_pemasangan_implant_in_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_rencana_pemasangan_implant_in_lainnya",
+          "placeholder": "Jika Ada, sebutkan",
+          "show": false
         },
         {
           "label": "TIME OUT (Sebelum Insisi)",
@@ -1645,12 +3087,12 @@
         {
           "type": "time",
           "label": "Jam",
-          "name": "jam_time_out"
+          "name": "ibs8_jam_time_out"
         },
         {
           "type": "radio",
           "label": "Apakah tim sudah lengkap?",
-          "name": "tim_lengkap_time_out",
+          "name": "ibs8_tim_lengkap_time_out",
           "options": [
             {
               "value": "Lengkap",
@@ -1665,11 +3107,11 @@
         {
           "type": "checkbox",
           "label": "Sebutkan nama dan peran tim pembedahan",
-          "name": "sebut_nama_peran_time_out",
           "options": [
             {
-              "name": "baca_verbal_time_out",
-              "label": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan"
+              "name": "ibs8_baca_verbal_time_out",
+              "label": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan",
+              "value": "Membacakan secara verbal Tanggal Pembedahan, Nama, TTL Pasien, Prosedur Tindakan, Posisi Pasien, Lokasi Insisi Dilakukan"
             }
           ]
         },
@@ -1684,88 +3126,138 @@
         {
           "type": "radio",
           "label": "Apakah tindakan berisiko tinggi",
-          "name": "tindakan_risiko_tinggi_time_out",
+          "name": "ibs8_tindakan_risiko_tinggi_time_out",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_tindakan_risiko_tinggi_time_out_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_tindakan_risiko_tinggi_time_out_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_tindakan_risiko_tinggi_time_out_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
         },
         {
           "type": "radio",
           "label": "Prolifaksi antibiotik sudah diberikan 1 jam sebelumnya",
-          "name": "prolifaksi_antibiotik_time_out",
+          "name": "ibs8_prolifaksi_antibiotik_time_out",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_prolifaksi_antibiotik_time_out_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_prolifaksi_antibiotik_time_out_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_prolifaksi_antibiotik_time_out_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
+        },
+        {
           "type": "inputs.measurement",
           "label": "Berapa lama tindakan ini akan dikerjakan?",
-          "name": "lama_tindakan",
+          "name": "ibs8_lama_tindakan",
           "unit": "Jam"
         },
         {
           "type": "radio",
           "label": "Sudah diantisipasi perdarahan",
-          "name": "antisipasi_perdarahan_time_out",
+          "name": "ibs8_antisipasi_perdarahan_time_out",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_antisipasi_perdarahan_time_out_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_antisipasi_perdarahan_time_out_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_antisipasi_perdarahan_time_out_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
         },
         {
           "type": "radio",
           "label": "Ada perhatian atau kekhawatiran untuk pasien ini",
-          "name": "perhatian_terhadap_pasien_time_out",
+          "name": "ibs8_perhatian_terhadap_pasien_time_out",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_perhatian_terhadap_pasien_time_out_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_perhatian_terhadap_pasien_time_out_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_perhatian_terhadap_pasien_time_out_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
+        },
+        {
           "type": "radio",
           "label": "Transfusi Darah",
-          "name": "transfusi_darah",
+          "name": "ibs8_transfusi_darah",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_transfusi_darah_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_transfusi_darah_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_transfusi_darah_lainnya",
+          "placeholder": "Produk Darah",
+          "show": false
         },
         {
           "type": "column_sub_title",
@@ -1774,7 +3266,7 @@
         {
           "type": "radio",
           "label": "Ada hal khusus untuk diperhatikan pada pasien",
-          "name": "hal_khusus_anestesi_time_out",
+          "name": "ibs8_hal_khusus_anestesi_time_out",
           "options": [
             {
               "value": "Tidak",
@@ -1782,15 +3274,14 @@
             },
             {
               "value": "Ya",
-              "label": "Ya",
-              "other": true
+              "label": "Ya"
             }
           ]
         },
         {
           "type": "radio",
           "label": "Asa berapa",
-          "name": "asa",
+          "name": "ibs8_asa",
           "options": [
             {
               "value": "I",
@@ -1829,7 +3320,7 @@
         {
           "type": "radio",
           "label": "Sterilisasi alat? Indikator",
-          "name": "sterilisasi_alat_perawat_time_out",
+          "name": "ibs8_sterilisasi_alat_perawat_time_out",
           "options": [
             {
               "value": "Internal",
@@ -1848,38 +3339,48 @@
         {
           "type": "input",
           "label": "Instrumen",
-          "name": "instrumen_perawat_time_out"
+          "name": "ibs8_instrumen_perawat_time_out"
         },
         {
           "type": "input",
           "label": "Kasa",
-          "name": "kasa_perawat_time_out"
+          "name": "ibs8_kasa_perawat_time_out"
         },
         {
           "type": "input",
           "label": "Jarum",
-          "name": "jarum_perawat_time_out"
+          "name": "ibs8_jarum_perawat_time_out"
         },
         {
           "type": "radio",
           "label": "Ada kesiapan / kondisi peralatan yang harus diperhatikan",
-          "name": "kondisi_yang_diperhatikan_perawat_time_out",
+          "name": "ibs8_kondisi_yang_diperhatikan_perawat_time_out",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya"
             }
           ]
         },
         {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_kondisi_yang_diperhatikan_perawat_time_out_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
+        },
+        {
           "type": "radio",
           "label": "Foto radiologi yang diperlukan sudah dipasang",
-          "name": "foto_radiologi_perlu_perawat_time_out",
+          "name": "ibs8_foto_radiologi_perlu_perawat_time_out",
           "options": [
             {
               "value": "Ya",
@@ -1898,16 +3399,16 @@
         {
           "type": "time",
           "label": "Jam",
-          "name": "jam_sign_out"
+          "name": "ibs8_jam_sign_out"
         },
         {
           "type": "checkbox",
           "label": "Sircular melakukan konfirmasi secara verbal, bersama dengan tim",
-          "name": "sebut_nama_peran_sign_out",
           "options": [
             {
-              "name": "baca_verbal_sign_out",
-              "label": "Nama prosedur tindakan sudah dicatat"
+              "name": "ibs8_baca_verbal_sign_out",
+              "label": "Nama prosedur tindakan sudah dicatat",
+              "value" : "Nama prosedur tindakan sudah dicatat"
             }
           ]
         },
@@ -1918,22 +3419,22 @@
         {
           "type": "input",
           "label": "Instrumen",
-          "name": "instrumen_sign_out"
+          "name": "ibs8_instrumen_sign_out"
         },
         {
           "type": "input",
           "label": "Kasa",
-          "name": "kasa_sign_out"
+          "name": "ibs8_kasa_sign_out"
         },
         {
           "type": "input",
           "label": "Jarum",
-          "name": "jarum_sign_out"
+          "name": "ibs8_jarum_sign_out"
         },
         {
           "type": "radio",
           "label": "Spesimen telah diberi label dengan PID tepat",
-          "name": "label_pid_sign_out",
+          "name": "ibs8_label_pid_sign_out",
           "options": [
             {
               "value": "Ya",
@@ -1948,18 +3449,28 @@
         {
           "type": "radio",
           "label": "Apakah ada masalah peralatan yang harus ditangani",
-          "name": "masalah_peralatan_sign_out",
+          "name": "ibs8_masalah_peralatan_sign_out",
           "options": [
             {
               "value": "Tidak",
-              "label": "Tidak"
+              "label": "Tidak",
+              "show_note": false,
+              "noted_id": "ibs8_masalah_peralatan_sign_out_lainnya"
             },
             {
               "value": "Ya",
               "label": "Ya",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_masalah_peralatan_sign_out_lainnya"
             }
           ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "ibs8_masalah_peralatan_sign_out_lainnya",
+          "placeholder": "Jika Ya, sebutkan",
+          "show": false
         },
         {
           "type": "column_sub_title",
@@ -1968,7 +3479,7 @@
         {
           "type": "radio",
           "label": "Apakah ada catatan khusus untuk proses recovery dan penanganan perawatan pasien ini?",
-          "name": "kondisi_yang_diperhatikan_perawat_time_out",
+          "name": "ibs8_kondisi_yang_diperhatikan_dokter_perawat_time_out",
           "options": [
             {
               "value": "Ya",
@@ -1983,666 +3494,111 @@
         {
           "type": "radio",
           "label": "Throat Pack",
-          "name": "throat_pack_sign_out",
+          "name": "ibs8_throat_pack_sign_out",
           "options": [
             {
               "value": "Tidak ada",
-              "label": "Tidak ada"
+              "label": "Tidak ada",
+              "show_note": false,
+              "noted_id": "ibs8_throat_pack_sign_out_lainnya"
             },
             {
               "value": "Ada",
               "label": "Ada",
-              "other": true
+              "show_note": true,
+              "noted_id": "ibs8_throat_pack_sign_out_lainnya"
             }
           ]
         },
         {
-          "type": "selects.dokter",
-          "label": "Ditulis Oleh",
-          "name": "ditulis_oleh"
-        }
-      ]
-    ]
-  },
-  "6. Monitoring Intra Anestesi": {
-    "type": "normal",
-    "content": [
-      [
-        {
-          "label": "Monitoring Intra Anestesi",
-          "type": "column_title"
-        },
-        {
-          "type": "inputs.date",
-          "label": "Tanggal",
-          "name": "tanggal"
-        },
-        {
-          "type": "time",
-          "label": "Jam",
-          "name": "jam"
-        },
-        {
+          "type": "input",
           "label": "",
-          "type": "column_title"
+          "name": "ibs8_throat_pack_sign_out_lainnya",
+          "placeholder": "Jika Ada, sebutkan",
+          "show": false
         },
         {
-          "type": "inputs.measurement",
-          "label": "Sistole",
-          "name": "td",
-          "unit": "mmHG",
-          "formClass": "col-md-6"
+          "type": "input",
+          "label": "Ditulis Oleh",
+          "name": "ibs8_ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
         },
         {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "unit": "mmHG",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "unit": "/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "O2",
-          "name": "o2",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "N2O",
-          "name": "n2o",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "SpO2",
-          "name": "SpO2",
-          "unit": "%",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Napas",
-          "name": "Napas",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Air",
-          "name": "air",
-          "unit": "L/menit",
-          "formClass": "col-md-6"
+          "type": "button",
+          "label": "Cetak Surgical Safety Checklist",
+          "name": "pdf_surgical_safety_checklist",
+          "url": "/pdf/ibs/surgicalSafetyChecklist/"
         }
       ]
     ]
   },
-  "Monitor Intra Anestesi": {
+  "9. Asuhan Keperawatan Perioperatif": {
     "type": "normal",
     "content": [
       [
         {
-          "type": "column_title",
-          "label": "Grafik Monitoring Anestesi"
-        },
-        {
-          "type": "form_intra_anestesi"
-        }
-      ]
-    ]
-  },
-  "7. Laporan Tindakan Anestesi": {
-    "type": "normal",
-    "content": [
-      [
-        {
-          "type": "inputs.date",
-          "label": "Tanggal",
-          "name": "tanggal"
-        },
-        {
-          "type": "radio",
-          "label": "Jenis Operasi",
-          "name": "jenis_operasi",
-          "options": [
-            {
-              "value": "Cito",
-              "label": "Cito"
-            },
-            {
-              "value": "Efektif",
-              "label": "Efektif"
-            }
-          ]
-        },
-        {
-          "type": "radio",
-          "label": "Alergi",
-          "name": "alergi",
-          "options": [
-            {
-              "value": "Tidak ada",
-              "label": "Tidak ada"
-            },
-            {
-              "value": "Ada",
-              "label": "Ada"
-            }
-          ]
-        },
-        {
-          "label": "Tindakan Anestesi",
-          "type": "column_title"
-        },
-        {
-          "type": "time",
-          "label": "Jam Mulai",
-          "name": "jam_mulai"
-        },
-        {
-          "type": "time",
-          "label": "Jam Selesai",
-          "name": "jam_selesai"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lama",
-          "name": "lama",
-          "unit": "menit"
-        },
-        {
-          "type": "input",
-          "label": "Diagnosa",
-          "name": "diagnosa"
-        },
-        {
-          "type": "input",
-          "label": "Tindakan Operasi",
-          "name": "tindakan_operasi"
-        },
-        {
-          "label": "Premedikasi",
-          "type": "column_title"
-        },
-        {
-          "type": "inputs.date",
-          "label": "Tanggal",
-          "name": "tanggal_premedikasi"
-        },
-        {
-          "type": "time",
-          "label": "Jam",
-          "name": "jam_premedikasi"
-        },
-        {
-          "type": "input",
-          "label": "Obat Premedikasi",
-          "name": "obat_premedikasi"
-        },
-        {
-          "type": "input",
-          "label": "Oksigenasi",
-          "name": "Oksigenasi"
-        },
-        {
-          "label": "Data Dasar",
-          "type": "column_title"
-        },
-        {
-          "type": "input",
-          "label": "Kondisi Umum",
-          "name": "kondisi_umum",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Nadi",
-          "name": "nadi",
-          "unit": "X/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Hb",
-          "name": "hb",
-          "unit": "mg/DL",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Suhu",
-          "name": "suhu",
-          "unit": "C",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "input",
-          "label": "Ht",
-          "name": "ht",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "RR",
-          "name": "rr",
-          "unit": "X/menit",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Sistole",
-          "name": "td",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "unit": "mmHG"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Diastole",
-          "name": "diastole",
-          "unit": "mmHG"
-        },
-        {
-          "label": "Golongan Darah",
-          "type": "radio",
-          "name": "golongan_darah",
-          "options": [
-            {
-              "value": "A",
-              "label": "A"
-            },
-            {
-              "value": "B",
-              "label": "B"
-            },
-            {
-              "value": "AB",
-              "label": "AB"
-            },
-            {
-              "value": "O",
-              "label": "O"
-            }
-          ]
-        },
-        {
-          "label": "Rhesus",
-          "type": "radio",
-          "name": "rhesus",
-          "options": [
-            {
-              "value": "Rh+",
-              "label": "Rh+"
-            },
-            {
-              "value": "Rh-",
-              "label": "Rh-"
-            }
-          ]
-        },
-        {
-          "label": "Mallampati",
-          "type": "radio_with_image",
-          "name": "mallampati",
-          "options": [
-            {
-              "value": "1",
-              "label": "1",
-              "image": "mallampati-1"
-            },
-            {
-              "value": "2",
-              "label": "2",
-              "image": "mallampati-2"
-            },
-            {
-              "value": "3",
-              "label": "3",
-              "image": "mallampati-3"
-            },
-            {
-              "value": "4",
-              "label": "4",
-              "image": "mallampati-4"
-            },
-            {
-              "value": "Tidak dapat dinilai",
-              "label": "Tidak dapat dinilai"
-            }
-          ]
-        },
-        {
-          "label": "ASA",
-          "type": "radio",
-          "name": "asa",
-          "options": [
-            {
-              "value": "I",
-              "label": "I"
-            },
-            {
-              "value": "II",
-              "label": "II"
-            },
-            {
-              "value": "III",
-              "label": "III"
-            },
-            {
-              "value": "IV",
-              "label": "IV"
-            },
-            {
-              "value": "V",
-              "label": "V"
-            },
-            {
-              "value": "VI",
-              "label": "VI"
-            },
-            {
-              "value": "E",
-              "label": "E"
-            }
-          ]
-        },
-        {
-          "label": "Teknik Anestesi",
-          "type": "column_title"
-        },
-        {
-          "label": "Intravena",
-          "type": "radio",
-          "name": "intravena",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Drip",
-              "label": "Drip"
-            },
-            {
-              "value": "Intermiten",
-              "label": "Intermiten"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya",
-              "other": true
-            }
-          ]
-        },
-        {
-          "label": "Posisi Pasien",
-          "type": "radio",
-          "name": "posisi_pasien",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Terlentang",
-              "label": "Terlentang"
-            },
-            {
-              "value": "Tengkurap",
-              "label": "Tengkurap"
-            },
-            {
-              "value": "Miring",
-              "label": "Miring"
-            },
-            {
-              "value": "Duduk",
-              "label": "Duduk"
-            },
-            {
-              "value": "Lainnya",
-              "label": "Lainnya"
-            }
-          ]
-        },
-        {
-          "label": "Umum Inhalasi",
-          "type": "radio",
-          "name": "umum_inhalasi",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Semi Closed",
-              "label": "Semi Closed"
-            },
-            {
-              "value": "Semi Open",
-              "label": "Semi Open"
-            },
-            {
-              "value": "Closed",
-              "label": "Closed"
-            },
-            {
-              "value": "Spontan",
-              "label": "Spontan"
-            },
-            {
-              "value": "Bantu",
-              "label": "Bantu"
-            },
-            {
-              "value": "Kendali dengan ETT no.",
-              "label": "Kendali dengan ETT no."
-            },
-            {
-              "value": "LMA no.",
-              "label": "LMA no."
-            },
-            {
-              "value": "NPA no.",
-              "label": "NPA no."
-            },
-            {
-              "value": "Masker dengan mesin",
-              "label": "Masker dengan mesin"
-            },
-            {
-              "value": "Manual",
-              "label": "Manual"
-            }
-          ]
-        },
-        {
-          "label": "Obat Inhalasi Maintenance",
-          "type": "radio",
-          "name": "obat_inhalasi_maintenance",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Sevoflurane",
-              "label": "Sevoflurane"
-            },
-            {
-              "value": "O2",
-              "label": "O2"
-            },
-            {
-              "value": "N2O",
-              "label": "N2O"
-            },
-            {
-              "value": "Air",
-              "label": "Air"
-            }
-          ]
+          "type": "textarea",
+          "label": "Data Subjectif",
+          "name": "ibs9_data_subjectif"
         },
         {
           "type": "textarea",
-          "label": "Komplikasi Akut Anestesi & Penanganan",
-          "name": "komplikasi_akut_anestesi_dan_penanganan"
+          "label": "Data Objectif",
+          "name": "ibs9_data_objectif"
         },
         {
-          "label": "Infus",
+          "type": "inputs.date",
+          "label": "Tanggal",
+          "name": "tanggal"
+        },
+        {
+          "label": "PRE OPERASI",
           "type": "column_title"
         },
         {
-          "label": "Tangan",
-          "type": "radio",
-          "name": "tangan",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Kanan",
-              "label": "Kanan"
-            },
-            {
-              "value": "Kiri",
-              "label": "Kiri"
-            }
-          ]
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs9_jam_pre_operasi"
         },
         {
-          "label": "Kaki",
-          "type": "radio",
-          "name": "kaki",
-          "formClass": "col-md-6",
-          "options": [
-            {
-              "value": "Kanan",
-              "label": "Kanan"
-            },
-            {
-              "value": "Kiri",
-              "label": "Kiri"
-            }
-          ]
+          "type": "ibs.pre_operasi"
+        },
+        {
+          "label": "INTRA OPERASI",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs9_jam_intra_operasi"
+        },
+        {
+          "type": "ibs.intra_operasi"
+        },
+        {
+          "label": "POST OPERASI",
+          "type": "column_title"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "ibs9_jam_post_operasi"
+        },
+        {
+          "type": "ibs.post_operasi"
+        },
+        {
+          "type": "textarea",
+          "label": "Keterangan",
+          "name": "ibs9_keterangan"
         },
         {
           "type": "input",
-          "label": "Lokasi",
-          "name": "lokasi_tangan",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "input",
-          "label": "Lokasi",
-          "name": "lokasi_kaki",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "CVC",
-          "type": "radio",
-          "name": "cvc",
-          "options": [
-            {
-              "value": "Tidak",
-              "label": "Tidak"
-            },
-            {
-              "value": "Ya",
-              "label": "Ya",
-              "other": true
-            }
-          ]
-        },
-        {
-          "label": "Cairan Masuk",
-          "type": "column_title",
-          "formClass": "col-md-6"
-        },
-        {
-          "label": "Cairan Keluar",
-          "type": "column_title",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "RL",
-          "name": "rl",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Urine",
-          "name": "urine",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "NaCl",
-          "name": "nacl",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Pendarahan",
-          "name": "pendarahan",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Koloid",
-          "name": "koloid",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lainnya",
-          "name": "lainnya_keluar",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Komponen Darah",
-          "name": "komponen_darah",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Total",
-          "name": "total",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Lainnya",
-          "name": "lainnya_masuk",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "inputs.measurement",
-          "label": "Balance Cairan +/-",
-          "name": "balance_cairan",
-          "unit": "ml",
-          "formClass": "col-md-6"
-        },
-        {
-          "type": "selects.dokter",
           "label": "Ditulis Oleh",
-          "name": "ditulis_oleh"
+          "name": "ditulis_oleh",
+          "readonly": true,
+          "placeholder": "Auto"
         }
       ]
     ]

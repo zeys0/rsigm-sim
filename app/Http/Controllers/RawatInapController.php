@@ -21,8 +21,29 @@ class RawatInapController extends Controller
 {
     public function index()
     {
-        $data['app'] = $this->app;
-        return view('pages.rawat_inap.transaction_rawat_inap', $data);
+        $request_path = request()->path();
+        switch ($request_path) {
+            case 'ibs':
+                # code...
+                $data['title'] = 'Instalasi Bedah Sentral (IBS)';
+                $data['tipe'] = 'IBS';
+                $data['unit_id'] = 22;
+                $page = 'transaction_ibs';
+                break;
+
+            case 'rawatInap';
+                # code...
+                $data['title'] = 'Rawat Inap';
+                $data['tipe'] = 'Rawat Inap';
+                $data['unit_id'] = 19;
+                $page = 'transaction_rawat_inap';
+                break;
+
+            default:
+                # code...
+                break;
+        }
+        return view('pages.rawat_inap.' . $page, $data);
     }
 
     public function report()

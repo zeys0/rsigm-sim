@@ -149,4 +149,25 @@ class DiagnosaController extends Controller
         $dataDetail = MasterDiagnosa::find($id);
         return response()->json($dataDetail);
     }
+
+    public function select2(Request $request)
+    {
+        $data = [];
+        $dataDiagnosa = MasterDiagnosa::select('id', 'kode_diagnosa', 'diagnosa')
+            ->where('kode_diagnosa', 'like', "%$request->q%")
+            ->orWhere('diagnosa', 'like', "%$request->q%")
+            ->offset(0)
+            ->limit($request->page)
+            ->orderBy('kode_diagnosa', 'asc')
+            ->get()->toArray();
+        foreach ($dataDiagnosa as $item) {
+            $data[] = [
+                'id' => $item['id'],
+                'text' => $item['kode_diagnosa'] . ' - ' . $item['diagnosa'],
+                'kode_diagnosa' => $item['kode_diagnosa'],
+                'diagnosa' => $item['diagnosa']
+            ];
+        }
+        return response()->json($data);
+    }
 }
