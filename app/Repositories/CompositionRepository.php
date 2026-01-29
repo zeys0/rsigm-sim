@@ -5,7 +5,6 @@ namespace App\Repositories;
 use App\Composition;
 use App\LogPendaftaran;
 use App\SatuSehat;
-use Illuminate\Support\Facades\DB;
 use Ramsey\Uuid\Uuid;
 
 class CompositionRepository
@@ -14,18 +13,21 @@ class CompositionRepository
     {
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
-        Composition::where('log_satusehat_id', $logSatuSehat->id)
-            ->delete();
+        if ($logSatuSehat != null) {
+            Composition::where('log_satusehat_id', $logSatuSehat->id)
+                ->delete();
 
-        $conmpositionCreated = Composition::create([
+            $conmpositionCreated = Composition::create([
                 'log_satusehat_id' => $logSatuSehat->id,
                 'uuid' => Uuid::uuid4()->toString(),
                 'status' => $status,
                 'status_text_diet' => $status_text_diet,
                 'text_diet' => $text_diet,
             ]);
-        if ($conmpositionCreated) {
-            return true;
+
+            if ($conmpositionCreated) {
+                return true;
+            }
         }
 
         return false;
