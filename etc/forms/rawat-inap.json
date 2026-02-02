@@ -1,0 +1,719 @@
+{
+  "1. Ringkasan Pasien Pulang": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Ringkasan Pasien Pulang"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Nama Dokter",
+          "name": "dokter_id"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "rw1_tanggal_masuk"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Keluar",
+          "name": "rw1_tanggal_keluar"
+        },
+        {
+          "type": "selects.kamar",
+          "label": "Ruang",
+          "name": "kamar_id"
+        },
+        {
+          "type": "input",
+          "label": "Riwayat Kesehatan",
+          "name": "rw1_riwayat_kesehatan"
+        },
+        {
+          "label": "Kondisi Umum Pasien saat Pulang",
+          "type": "column_title"
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.tekanan_darah",
+                "label": "Tekanan Darah",
+                "name": "rw1_td",
+                "unit": "mmHG",
+                "items": [
+                  {
+                    "name": "sistole",
+                    "label": "Sistole"
+                  },
+                  {
+                    "name": "diastole",
+                    "label": "Diastole"
+                  }
+                ]
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Denyut Jantung",
+                "name": "rw1_nadi",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Pernapasan",
+                "name": "rw1_pernapasan",
+                "unit": "/mnt"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Suhu",
+                "name": "rw1_suhu",
+                "unit": "C"
+              }
+            ],
+            [
+              {
+                "type": "inputs.measurement",
+                "label": "TB",
+                "name": "rw1_tb",
+                "unit": "cm"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "BB",
+                "name": "rw1_bb",
+                "unit": "kg"
+              },
+              {
+                "type": "inputs.measurement",
+                "label": "Kesadaran",
+                "name": "rw1_kesadaran",
+                "unit": "GCS"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "type": "column_title"
+        },
+        {
+          "type": "input",
+          "label": "Pemeriksaan Diagnostik",
+          "name": "rw1_pemeriksaan_diagnostik"
+        },
+        {
+          "type": "input",
+          "label": "Indikasi Dirawat",
+          "name": "rw1_indikasi_dirawat"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa Masuk",
+          "name": "rw1_diagnosa_masuk"
+        },
+        {
+          "type": "input",
+          "label": "Komorbiditas Lain",
+          "name": "rw1_komorbiditas_lain"
+        },
+        {
+          "type": "input",
+          "label": "Prosedur terapi dan Tindakan",
+          "name": "rw1_prosedur_terapi_dan_tindakan"
+        },
+        {
+          "type": "textarea",
+          "label": "Obat yang Diberikan Selama Perawatan",
+          "name": "rw1_obat_yang_diberikan"
+        },
+        {
+          "label": "Obat yang dibawa pulang",
+          "type": "column_title"
+        },
+        {
+          "type": "form_resep_json",
+          "name": "rw1_resep_"
+        },
+        {
+          "label": "Keadaan Keluar",
+          "type": "radio",
+          "name": "rw1_keadaan_keluar",
+          "options": [
+            {
+              "value": "Sembuh",
+              "label": "Sembuh"
+            },
+            {
+              "value": "APS",
+              "label": "APS"
+            },
+            {
+              "value": "Perbaikan",
+              "label": "Perbaikan"
+            },
+            {
+              "value": "Meninggal",
+              "label": "Meninggal"
+            }
+          ]
+        },
+        {
+          "label": "Cara Keluar Rumah Sakit",
+          "type": "radio",
+          "name": "rw1_cara_pulang",
+          "options": [
+            {
+              "value": "Lari/Kabur",
+              "label": "Lari/Kabur"
+            },
+            {
+              "value": "Pulang Paksa",
+              "label": "Pulang Paksa"
+            },
+            {
+              "value": "Diizinkan Pulang",
+              "label": "Diizinkan Pulang"
+            },
+            {
+              "value": "Dirujuk",
+              "label": "Dirujuk"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Dirujuk Ke",
+          "name": "rw1_dirujuk_ke"
+        },
+        {
+          "label": "Instruksi Tindak Lanjut",
+          "type": "column_title"
+        },
+        {
+          "label": "Jadwal Kontrol",
+          "type": "column_title"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Nama Dokter",
+          "name": "rw1_jk_dokter_id"
+        },
+        {
+          "type": "inputs.date",
+          "label": "Tanggal Masuk",
+          "name": "rw1_jk_tanggal_masuk"
+        },
+        {
+          "type": "time",
+          "label": "Jam",
+          "name": "rw1_jk_jam"
+        },
+        {
+          "type": "selects.unit",
+          "label": "Poli Tujuan",
+          "name": "rw1_jk_poli_tujuan"
+        },
+        {
+          "type": "column_title",
+          "label": ""
+        },
+        {
+          "label": "Edukasi",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "rw1_edukasi_diet",
+              "label": "Diet",
+              "value": "Diet"
+            },
+            {
+              "name": "rw1_edukasi_ibadah",
+              "label": "Ibadah",
+              "value": "Ibadah"
+            },
+            {
+              "name": "rw1_edukasi_perawatan_luka",
+              "label": "Perawatan Luka",
+              "value": "Perawatan Luka"
+            },
+            {
+              "name": "rw1_edukasi_penggunaan_alat",
+              "label": "Penggunaan Alat",
+              "value": "Penggunaan Alat"
+            }
+          ]
+        },
+        {
+          "label": "Rehabilitasi Medik Lainnya",
+          "type": "input",
+          "name": "rw1_rehabilitasi_medik_lainnya"
+        },
+        {
+          "label": "Disertakan Waktu Pulang",
+          "type": "checkbox",
+          "options": [
+            {
+              "name": "rw1_lab",
+              "label": "Lab",
+              "value": "Lab",
+              "show_note": false,
+              "noted_id": "rw1_waktu_pulang_lainnya"
+            },
+            {
+              "name": "rw1_rontgen",
+              "label": "Rontgen",
+              "value": "Rontgen",
+              "show_note": false,
+              "noted_id": "rw1_waktu_pulang_lainnya"
+            },
+            {
+              "name": "rw1_disertakan_lainnya",
+              "label": "Lainnya",
+              "value": "Lainnya",
+              "show_note": true,
+              "noted_id": "rw1_waktu_pulang_lainnya"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "rw1_waktu_pulang_lainnya",
+          "placeholder": "Disertakan waktu pulang lainnya",
+          "show": true
+        },
+        {
+          "type": "button",
+          "label": "Cetak Ringkasan Pasien Pulang",
+          "name": "pdf_ringkasan_pasien_pulang",
+          "url": "/pdf/rawatInap/ringkasanPasienPulang/"
+        }
+      ]
+    ]
+  },
+  "2. Ringkasan Riwayat Masuk dan Keluar RS": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "Ringkasan Pasien Pulang"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Dokter yang menerima",
+          "name": "rw2_dokter_penerima_id"
+        },
+        {
+          "type": "selects.perawat",
+          "label": "Petugas IGD / Poli",
+          "name": "rw2_petugas_igd_id"
+        },
+        {
+          "type": "selects.perawat",
+          "label": "Perawat ruangan yang menerima",
+          "name": "rw2_perawat_id"
+        },
+        {
+          "type": "selects.dokter",
+          "label": "Dokter yang merawat",
+          "name": "rw2_dokter_perawat"
+        },
+        {
+          "type": "input",
+          "label": "Nama Keluarga Terdekat / Penanggung Biaya",
+          "name": "rw2_nama_keluarga_penanggung"
+        },
+        {
+          "type": "radio",
+          "label": "Hubungan dengan pasien",
+          "name": "rw2_hubungan_dengan_pasien",
+          "options": [
+            {
+              "value": "Orang tua",
+              "label": "Orang tua"
+            },
+            {
+              "value": "Suami",
+              "label": "Suami"
+            },
+            {
+              "value": "Istri",
+              "label": "Istri"
+            },
+            {
+              "value": "Keluarga",
+              "label": "Keluarga"
+            },
+            {
+              "value": "Anak",
+              "label": "Anak"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "KTP",
+          "name": "rw2_nomor_ktp"
+        },
+        {
+          "type": "input",
+          "label": "No. Telp/Hp/Email",
+          "name": "rw2_no_telp_atau_email"
+        },
+        {
+          "label": "Informasi Masuk dan Keluar Pasien Rawat Inap",
+          "type": "column_title"
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "inputs.date",
+                "name": "rw2_tanggal_masuk",
+                "label": "Tanggal Masuk"
+              },
+              {
+                "type": "time",
+                "name": "rw2_jam_masuk",
+                "label": "Jam Masuk"
+              }
+            ],
+            [
+              {
+                "type": "inputs.date",
+                "name": "rw2_tanggal_keluar",
+                "label": "Tanggal Keluar"
+              },
+              {
+                "type": "time",
+                "name": "rw2_jam_keluar",
+                "label": "Jam Keluar"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Cara Masuk RS / Dikirm Oleh",
+          "name": "rw2_cara_masuk_rs"
+        },
+        {
+          "type": "radio",
+          "label": "Ditanggung Oleh",
+          "name": "rw2_ditanggung_oleh",
+          "options": [
+            {
+              "value": "Pribadi",
+              "label": "Pribadi",
+              "show_note": false,
+              "noted_id": "rw2_ditanggung_oleh_asuransi"
+            },
+            {
+              "value": "Asuransi",
+              "label": "Asuransi",
+              "show_note": true,
+              "noted_id": "rw2_ditanggung_oleh_asuransi"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "rw2_ditanggung_oleh_asuransi",
+          "placeholder": "Asuransi",
+          "show": false
+        },
+        {
+          "type": "input",
+          "name": "rw2_lama_dirawat",
+          "label": "Lama Dirawat (Hari)"
+        },
+        {
+          "type": "input",
+          "name": "rw2_riwayat_diagnosa_masuk",
+          "label": "Diagnosa Masuk"
+        },
+        {
+          "type": "radio",
+          "label": "Cara Penerimaan Melalui",
+          "name": "rw2_cara_penerimaan",
+          "options": [
+            {
+              "value": "IGD",
+              "label": "IGD"
+            },
+            {
+              "value": "Poli Rawat Jalan",
+              "label": "Poli Rawat Jalan"
+            }
+          ]
+        },
+        {
+          "type": "selects.kamar",
+          "name": "rw2_ruang_dirawat",
+          "label": "Ruang Dirawat"
+        },
+        {
+          "type": "selects.kamar-type",
+          "name": "rw2_kelas",
+          "label": "Kelas"
+        },
+        {
+          "type": "radio",
+          "name": "rw2_riwayat_keadaan_keluar",
+          "label": "Keadaan Keluar Rumah Sakit",
+          "options": [
+            {
+              "value": "Sembuh",
+              "label": "Sembuh"
+            },
+            {
+              "value": "Perbaikan",
+              "label": "Perbaikan"
+            },
+            {
+              "value": "Mati < 48 Jam",
+              "label": "Mati < 48 Jam"
+            },
+            {
+              "value": "Mati > 48 Jam",
+              "label": "Mati > 48 Jam"
+            }
+          ]
+        },
+        {
+          "label": "Cara Keluar Rumah Sakit",
+          "type": "radio",
+          "name": "rw2_cara_pulang",
+          "options": [
+            {
+              "value": "Lari/Kabur",
+              "label": "Lari/Kabur",
+              "show_note": false,
+              "noted_id": "rw2_cara_pulang_rujukan"
+            },
+            {
+              "value": "Pulang Paksa",
+              "label": "Pulang Paksa",
+              "show_note": false,
+              "noted_id": "rw2_cara_pulang_rujukan"
+            },
+            {
+              "value": "Diizinkan Pulang",
+              "label": "Diizinkan Pulang",
+              "show_note": false,
+              "noted_id": "rw2_cara_pulang_rujukan"
+            },
+            {
+              "value": "Lain-lain",
+              "label": "Lain-lain",
+              "show_note": false,
+              "noted_id": "rw2_cara_pulang_rujukan"
+            },
+            {
+              "value": "Pindah RS / Rujukan",
+              "label": "Pindah RS / Rujukan",
+              "show_note": true,
+              "noted_id": "rw2_cara_pulang_rujukan"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "rw2_cara_pulang_rujukan",
+          "placeholder": "Pindah RS / Rujukan",
+          "show": false
+        },
+        {
+          "type": "input",
+          "name": "rw2_diagnosa_utama",
+          "label": "Diagnosa Utama"
+        },
+        {
+          "type": "input",
+          "name": "rw2_diagnosa_komplikasi",
+          "label": "Diagnosa Komplikasi"
+        },
+        {
+          "type": "input",
+          "name": "rw2_diagnosa_sekunder",
+          "label": "Diagnosa Sekunder"
+        },
+        {
+          "type": "input",
+          "name": "rw2_penyebab_luar_cedera",
+          "label": "Penyebab Luar Cedera"
+        },
+        {
+          "type": "input",
+          "name": "rw2_sebab_kematian",
+          "label": "Sebab Kematian"
+        },
+        {
+          "label": "Operasi",
+          "type": "column_title"
+        },
+        {
+          "label": "Type Column",
+          "type": "column",
+          "style": "padding: 0px",
+          "content": [
+            [
+              {
+                "type": "input",
+                "name": "rw2_operasi_1",
+                "label": "Operasi / Tindakan I"
+              },
+              {
+                "type": "inputs.date",
+                "name": "rw2_tanggal_operasi_1",
+                "label": "Tanggal Operasi / Tindakan I"
+              }
+            ],
+            [
+              {
+                "type": "input",
+                "name": "rw2_operasi_2",
+                "label": "Operasi / Tindakan II"
+              },
+              {
+                "type": "inputs.date",
+                "name": "rw2_tanggal_operasi_2",
+                "label": "Tanggal Operasi / Tindakan II"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Infeksi Nosokomial",
+          "name": "rw2_infeksi_nosokomial",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Schizophrenia",
+          "name": "rw2_schizophrenia",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada"
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "label": "Penyakit Menular",
+          "name": "rw2_penyakit_menular",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada",
+              "show_note": false,
+              "noted_id": "rw2_penyakit_menular_ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "rw2_penyakit_menular_ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "rw2_penyakit_menular_ada",
+          "placeholder": "Penyakit Menular",
+          "show": false
+        },
+        {
+          "type": "radio",
+          "label": "Alergi",
+          "name": "rw2_alergi",
+          "options": [
+            {
+              "value": "Tidak ada",
+              "label": "Tidak ada",
+              "show_note": false,
+              "noted_id": "rw2_alergi_ada"
+            },
+            {
+              "value": "Ada",
+              "label": "Ada",
+              "show_note": true,
+              "noted_id": "rw2_alergi_ada"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "",
+          "name": "rw2_alergi_ada",
+          "placeholder": "Alergi",
+          "show": false
+        },
+        {
+          "type": "button",
+          "label": "Cetak Riwayat Masuk dan Keluar RS",
+          "name": "pdf_riwayat_masuk_keluar_rs",
+          "url": "/pdf/rawatInap/riwayatMasukKeluarRS/"
+        }
+      ]
+    ]
+  },
+  "3. CPPT": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "column_title",
+          "label": "CATATAN PERKEMBANGAN PASIEN TERINTEGRASI"
+        },
+        {
+          "type": "selects.nakes",
+          "label": "Profesional Pemberi Asuhan",
+          "name": "cppt_dokter_id",
+          "formClass": "rawat_inap_cppt_pemberi_asuhan",
+          "required": true
+        },
+        {
+          "type": "line"
+        },
+        {
+          "type": "form_cppt"
+        }
+      ]
+    ]
+  },
+  "4. Tindakan": {
+    "type": "table",
+    "content": [
+    ]
+  }
+}

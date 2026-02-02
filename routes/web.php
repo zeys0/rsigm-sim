@@ -52,6 +52,8 @@ Route::group(
         Route::prefix('select2')->group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
+                Route::get('diagnosa', 'DiagnosaController@select2');
+                Route::get('tindakan', 'TindakanController@select2');
             }
         );
 
@@ -67,6 +69,7 @@ Route::group(
                 Route::post('/kunjunganData', 'LogRekamMedisController@kunjunganData');
                 Route::post('/update', 'LogRekamMedisController@update');
                 Route::post('/create', 'LogRekamMedisController@store');
+                Route::post('/createRujukan', 'LogRekamMedisController@storeRujukan');
                 Route::get('detail/{id}', 'LogRekamMedisController@show');
                 Route::get('/{id}', 'LogRekamMedisController@index');
                 Route::get('/unit/{id_unit}', 'LogRekamMedisController@kunjunganPerUnit');
@@ -77,6 +80,15 @@ Route::group(
                 Route::get('print/pdf/logrekamMedis', 'MasterPrintLaporanController@lapDentalToPdf');
                 Route::get('/unit/{id_unit}/report/toExcel', 'LogRekamMedisController@exportToExcel');
                 Route::post('/updateCheckIndikatorMutu', 'LogRekamMedisController@updateCheckIndikatorMutu');
+            }
+        );
+
+        Route::resource('logRekamMedisCppt', 'LogRekamMedisCpptController');
+        Route::prefix('logRekamMedisCppt')->group(
+            function () {
+                Route::post('/setDefaultCppt', 'LogRekamMedisCpptController@setDefaultCppt');
+                Route::get('/print/{id}', 'LogRekamMedisCpptController@print');
+
             }
         );
 
@@ -213,13 +225,15 @@ Route::group(
                 Route::get('laporan', 'PendaftaranController@halamanLaporanKunjungan');
                 Route::get('laporan/pdf', 'MasterPrintLaporanController@pdfLaporanKunjungan');
                 Route::get('laporan/excel', 'MasterPrintLaporanController@excelLaporanKunjungan');
-                Route::get('{id}/{tipe?}', 'PendaftaranController@detailKunjunganPasien');
+                Route::get('{id}/{tipe?}/{idRekamMedis?}', 'PendaftaranController@detailKunjunganPasien');
                 Route::post('billing/update', 'BillingController@saveBillingData');
                 Route::post('getDataPendaftaranOnline', 'PendaftaranTmpController@getDataPendaftaranOnline');
                 Route::post('importData', 'PendaftaranTmpController@importDataToPendaftaran');
                 Route::post('laporanData', 'PendaftaranController@dataLaporanKunjungan');
             }
         );
+
+        Route::post('verification', 'VerificationController@verifyPassword');
 
         Route::group(
             ['middleware' => 'aksesmenu'],
@@ -612,6 +626,7 @@ Route::group(
                         Route::post('update', 'RawatInapController@updateRawatInap');
                         Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
                         Route::post('store', 'RawatInapController@dataRawatInap');
+                        Route::post('datatables', 'RawatInapController@datatables');
                         Route::get('report', 'RawatInapController@report');
                         Route::get('list', 'RawatInapController@list');
                         Route::get('getKamarType', 'RawatInapController@getKamarType');
@@ -736,6 +751,18 @@ Route::group(
         );
 
         Route::prefix('rawatInap')->group(
+            function () {
+                Route::get('', 'RawatInapController@index');
+                Route::post('update', 'RawatInapController@updateRawatInap');
+                Route::post('insertTindakan', 'RawatInapController@insertTindakanRawatInap');
+                Route::post('detailTindakan', 'RawatInapController@getDetailTarif');
+                Route::post('store', 'RawatInapController@dataRawatInap');
+                Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
+                Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+            }
+        );
+
+        Route::prefix('ibs')->group(
             function () {
                 Route::get('', 'RawatInapController@index');
                 Route::post('update', 'RawatInapController@updateRawatInap');
@@ -1080,9 +1107,11 @@ Route::group(
             function () {
                 Route::get('/cpptKlinikIntegrasi/{idPendaftaran}/{namaFile}', 'PdfController@cpptKlinikIntegrasi');
                 Route::get('/cpptDsc/{idPendaftaran}/{namaFile}', 'PdfController@cpptDsc');
+                Route::get('/suratPengantarRawatInap/{idPendaftaran}/{namaFile}', 'PdfController@pengantarRawatInap');
+                Route::get('/ibs/{reportType}/{idPendaftaran}/{namaFile}', 'PdfController@ibs');
+                Route::get('/rawatInap/{reportType}/{idPendaftaran}/{namaFile}', 'PdfController@rawatInap');
             }
         );
-
         Route::get('getTindakanTambahanLabDental', 'TindakanController@getTindakanLabDental');
         Route::get('getMasterTarif', 'TindakanController@getTarifByID');
         Route::post('insertTindakanLabDental', 'TindakanController@insertTindakanLabDental');

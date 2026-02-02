@@ -64,6 +64,13 @@ class AppServiceProvider extends ServiceProvider
         );
 
         View::composer(
+            'components.forms.selects.nakes',
+            function ($view) use ($karyawanRepository) {
+                $view->with('nakesList', $karyawanRepository->getAllNakesAsOptions());
+            }
+        );
+
+        View::composer(
             'components.forms.selects.unit',
             function ($view) use ($masterUnitRepository) {
                 $view->with('unitList', $masterUnitRepository->getAllUnitAsOptions());
@@ -113,22 +120,14 @@ class AppServiceProvider extends ServiceProvider
         );
         View::composer(
             'pages.tindakan.form_tindakan',
-            function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan($view->getData()['log_type'], $view->getData()['master_tarif_id']));
-            }
-        );
+            function ($view) use ($masterDataService, $karyawanRepository) {
+                $data = $view->getData();
+                $logType = $data['log_type'] ?? null;
+                $masterTarifId = $data['master_tarif_id'] ?? null;
 
-        View::composer(
-            'pages.tindakan.form_tindakan',
-            function ($view) use ($karyawanRepository) {
-                $view->with('dokterList', $karyawanRepository->getAllDokter());
-            }
-        );
-
-        View::composer(
-            'pages.tindakan.form_tindakan',
-            function ($view) use ($karyawanRepository) {
-                $view->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
+                $view->with('tindakanList', $masterDataService->getTindakan($logType, $masterTarifId))
+                    ->with('dokterList', $karyawanRepository->getAllDokter())
+                    ->with('tenagaMedisList', $karyawanRepository->getTenagaMedis());
             }
         );
 
@@ -156,37 +155,25 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.odontogram.form_odontogram',
             function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'))
+                    ->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
 
-        View::composer(
-            'pages.odontogram.form_odontogram_v2',
-            function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
-            }
-        );
+        // View::composer(
+        //     'pages.odontogram.form_odontogram_v2',
+        //     function ($view) use ($masterDataService) {
+        //         $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'))
+        //             ->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
+        //     }
+        // );
 
-        View::composer(
-            'pages.tindakan.form_tindakan_v2',
-            function ($view) use ($masterDataService) {
-                $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
-            }
-        );
-
-        View::composer(
-            'pages.odontogram.form_odontogram',
-            function ($view) use ($masterDataService) {
-                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
-            }
-        );
-
-        View::composer(
-            'pages.odontogram.form_odontogram_v2',
-            function ($view) use ($masterDataService) {
-                $view->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
-            }
-        );
+        // View::composer(
+        //     'pages.tindakan.form_tindakan_v2',
+        //     function ($view) use ($masterDataService) {
+        //         $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
+        //     }
+        // );
 
         View::composer(
             'components.forms.selects.diagnosa',
@@ -201,17 +188,6 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('userMenuList', Session::get('sidebarMenu'));
             }
         );
-
-        // View::composer(
-        //     'components.admin.sidebar',
-        //     function ($view) use ($sidebarAuthRepository) {
-        //         foreach ($view->getData()['userMenuList'] as $users_menu_id) {
-        //             Log::channel('logDB')->info('Before Rendering Sidebar Sub Menu');
-        //             $dataUserMenuId[$users_menu_id->users_menu->menu_name] = $sidebarAuthRepository->getSubUserMenu(Auth::id(), $users_menu_id->users_menu->id);
-        //         }
-        //         $view->with('userSubMenuList', $dataUserMenuId);
-        //     }
-        // );
 
         View::composer(
             'components.forms.selects.obat',
@@ -251,14 +227,19 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'pages.pasien.form_pendaftaran',
             function ($view) {
-                $view->with('dataPasienJenis', PasienJenis::orderBy('nama_pasien_jenis')->get());
+                $listPasien = cache()->remember('all_pasien', now()->addHours(24), function() {
+                    return PasienJenis::orderBy('nama_pasien_jenis')->get();
+                });
+                $view->with('dataPasienJenis', $listPasien);
             }
         );
 
         View::composer(
             'pages.tindakan.form_tindakan_lab_dental_rujukan',
             function ($view) {
-                $listTindakan = MasterTarif::where('lab_cost', '>', 0)->get();
+                $listTindakan = cache()->remember('master_tarif_lab_cost', now()->addHours(24), function() {
+                    return MasterTarif::where('lab_cost', '>', 0)->get();
+                });
                 $view->with('listTindakan', $listTindakan);
             }
         );

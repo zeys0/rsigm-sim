@@ -82,7 +82,6 @@ class LogDepositRepository
                         left join log_billing on log_billing.id = log_deposit.log_id
                         where log_deposit.mahasiswa_id = $mahasiswa_id and log_deposit.deleted_at is null
                         order by log_deposit.tanggal desc $queryLimit";
-        // dd($queryString);
         return DB::select($queryString);
     }
 }

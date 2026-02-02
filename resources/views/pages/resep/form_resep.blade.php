@@ -24,50 +24,52 @@
             </th>
           </thead>
           <tbody>
-            @foreach($dataResep as $dataResep1)
-              <tr>
-                <td style="padding: 2px 2px !important;">
-                  <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
-                  {{ $dataResep1->nama_obat }}
-                  <br>
-                  @if($dataResep1->master_obat != null)
-                    <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
-                  @else
-                    <span style="font-size: 12px; color: blue; font-style: italic;">Data belum tersedia</span>
-                  @endif
-                </td>
-                <td style="padding: 2px 2px !important;">
-                  <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
-                  {{ $dataResep1->dosis }}
-                </td>
-                <td style="padding: 2px 2px !important;">
-                  <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
-                  {{ $dataResep1->jumlah }}
-                </td>
-                <td style="padding: 2px 2px !important;">
-                  {{ $dataResep1->nama_satuan }}
-                  <input type="hidden" name="nama_satuan[]" value="{{ $dataResep1->nama_satuan }}">
-                  <input type="hidden" name="satuan_id[]" value="{{ $dataResep1->satuan_id }}">
-                </td>
-                <td style="padding: 2px 2px !important;">
-                  {{ $dataResep1->etiket }}
-                  <input type="hidden" name="etiket[]" value="{{ $dataResep1->etiket }}">
-                </td>
-                <td style="padding: 2px 2px !important;">
-                  {{ $dataResep1->keterangan }}
-                  <input type="hidden" name="keterangan_resep[]" value="{{ $dataResep1->keterangan }}">
-                  <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
-                  <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
-                  <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
-                  <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
-                </td>
-                <td style="text-align: center;">
-                  <button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapusResep(this);">
-                    <i class="icon-trash"></i>
-                  </button>
-                </td>
-              </tr>
-            @endforeach
+            @if(isset($dataResep))
+              @foreach($dataResep as $dataResep1)
+                <tr>
+                  <td style="padding: 2px 2px !important;">
+                    <input type="hidden" name="id_obat[]" value="{{ $dataResep1->obat_id }}">
+                    {{ $dataResep1->nama_obat }}
+                    <br>
+                    @if($dataResep1->master_obat != null)
+                      <span style="font-size: 12px; color: blue; font-style: italic;">{{ number_format($dataResep1->master_obat->harga_jual) }} / {{ $dataResep1->master_obat->master_obat_satuan->nama_satuan }}</span>
+                    @else
+                      <span style="font-size: 12px; color: blue; font-style: italic;">Data belum tersedia</span>
+                    @endif
+                  </td>
+                  <td style="padding: 2px 2px !important;">
+                    <input type="hidden" name="dosis_obat[]" value="{{ $dataResep1->dosis }}">
+                    {{ $dataResep1->dosis }}
+                  </td>
+                  <td style="padding: 2px 2px !important;">
+                    <input type="hidden" name="jumlah_obat[]" value="{{ $dataResep1->jumlah }}">
+                    {{ $dataResep1->jumlah }}
+                  </td>
+                  <td style="padding: 2px 2px !important;">
+                    {{ $dataResep1->nama_satuan }}
+                    <input type="hidden" name="nama_satuan[]" value="{{ $dataResep1->nama_satuan }}">
+                    <input type="hidden" name="satuan_id[]" value="{{ $dataResep1->satuan_id }}">
+                  </td>
+                  <td style="padding: 2px 2px !important;">
+                    {{ $dataResep1->etiket }}
+                    <input type="hidden" name="etiket[]" value="{{ $dataResep1->etiket }}">
+                  </td>
+                  <td style="padding: 2px 2px !important;">
+                    {{ $dataResep1->keterangan }}
+                    <input type="hidden" name="keterangan_resep[]" value="{{ $dataResep1->keterangan }}">
+                    <input type="hidden" name="cara_pemberian_obat[]" value="{{ $dataResep1->cara_pemberian }}">
+                    <input type="hidden" name="waktu_pemberian_obat[]" value="{{ $dataResep1->waktu_pemberian }}">
+                    <input type="hidden" class="harga-asli{{ $riwayatPasien->id }}" name="harga_obat[]" value="{{ $dataResep1->harga_jual ?? 'Data belum tersedia'}}">
+                    <input type="hidden" name="nama_obat[]" value="{{ $dataResep1->nama_obat }}">
+                  </td>
+                  <td style="text-align: center;">
+                    <button type="button" class="btn btn-danger btn-delete-obat btn-xs btn-round" onclick="hapusResep(this);">
+                      <i class="icon-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              @endforeach
+            @endif
               <tr style="display: none;">
                 <th colspan="5" style="text-align: right; padding-right: 23px !important; font-size: 18px;">
                   Total :

@@ -46,7 +46,7 @@
         {
           "type": "icd10",
           "label": "Assesment/Diagnosa",
-          "name": "assesment"
+          "name": "assesment_spesialis"
         },
         {
           "type": "textarea",
@@ -63,7 +63,7 @@
         {
           "type": "icd9",
           "label": "Planning",
-          "name": "planning"
+          "name": "planning_spesialis"
         },
         {
           "type": "textarea",
@@ -97,7 +97,7 @@
           "type": "button",
           "label": "Cetak CPPT",
           "name": "cppt_dsc",
-          "url":"/pdf/cpptDsc/"
+          "url": "/pdf/cpptDsc/"
         }
       ]
     ]
@@ -273,6 +273,80 @@
           }
         ]
       }
+    ]
+  },
+  "7. Surat Pengantar Rawat Inap": {
+    "type": "normal",
+    "content": [
+      [
+        {
+          "type": "input",
+          "label": "Ke Bagian",
+          "name": "ke_bagian"
+        },
+        {
+          "label": "Akan Mengurus",
+          "type": "radio",
+          "name": "akan_mengurus",
+          "options": [
+            {
+              "name": "akan_mengurus_rawat_inap_ke",
+              "label": "Ruang Untuk Rawat Inap Ke",
+              "value": "Ruang Untuk Rawat Inap Ke"
+            },
+            {
+              "name": "akan_mengurus_kelas/ruangan ke",
+              "label": "Perpindahan Kelas/Ruangan Ke",
+              "value": "Perpindahan Kelas/Ruangan Ke"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Ruang Untuk Rawat Inap Ke",
+          "name": "ruang_rawat_inap_keterangan"
+        },
+        {
+          "type": "input",
+          "label": "Perpindahan Kelas/Ruangan Ke",
+          "name": "perpindahan_kelas_keterangan"
+        },
+        {
+          "type": "radio",
+          "label": "Ruangan",
+          "name": "ruangan_pengantar_rawat_inap",
+          "options": [
+            {
+              "label": "Infeksi"
+            },
+            {
+              "label": "Non Infeksi"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "label": "Indikasi Medis",
+          "name": "indikasi_medis"
+        },
+        {
+          "type": "input",
+          "label": "Diagnosa",
+          "name": "diagnosa"
+        },
+        {
+          "type": "textarea",
+          "label": "Tindakan",
+          "placeholder": "Tindakan",
+          "name": "tindakan_pengantar_rawat_inap"
+        },
+        {
+          "type": "button",
+          "label": "Cetak Surat Pengantar Rawat Inap",
+          "name": "surat_pengantar_rawat_inap",
+          "url": "/pdf/suratPengantarRawatInap/"
+        }
+      ]
     ]
   }
 }

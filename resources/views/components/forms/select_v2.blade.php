@@ -1,4 +1,13 @@
-
+@if (isset($label))
+  @component(
+    'components.forms.base',
+    [
+      'label'   => $label,
+      'style'   => $style ?? '',
+      'required'=> isset($required) && $required ? 'required' : ''
+    ]
+  )
+@endif
 <select
   id="{{ $name }}"
   name="{{ $name }}"
@@ -14,4 +23,6 @@
       >{{ $option['label'] ?? $option['value'] }}</option>
     @endforeach
 </select>
-
+@if (isset($label))
+  @endcomponent
+@endif

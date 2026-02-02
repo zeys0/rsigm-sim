@@ -50,7 +50,7 @@ use App\LogRekamMedis;
 use App\Models\LogType;
 use App\Repositories\RawatInapRepository;
 use App\SatuSehat;
-use Datatables;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
@@ -319,7 +319,6 @@ class PendaftaranController extends Controller
         try {
             //code...
             $this->exportExcel($dataPendaftaranPasien, $filename, $template);
-            dd("success");
         } catch (\Throwable $th) {
             dd($th);
         }
@@ -329,7 +328,7 @@ class PendaftaranController extends Controller
     {
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="' . $filename . '"');
-        // dd("test");
+
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
 
         $sheet = $spreadsheet->setActiveSheetIndex(0);
@@ -436,6 +435,7 @@ class PendaftaranController extends Controller
                 $pendaftaranId = $pendaftaranService->createPendaftaran($request);
             }
             DB::commit();
+
             $data = LogPendaftaran::with('pasien')->where('id', $pendaftaranId)->first();
             $response = array(
                 'status'        => true,
@@ -630,14 +630,7 @@ class PendaftaranController extends Controller
         RawatInapRepository $rawatInapRepository,
         $tipe = null
     ) {
-        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        $logFarmasi         = LogFarmasi::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
-        $logResep           = LogResep::where('log_pendaftaran_id', '=', $id)->where('deleted_at', '=', null)->first();
-        $dataSpesialis      = array();
-        $dataLog            = array();
-        $dataLogId          = array();
-        $dataLog[$id]       = 'Pendaftaran';
-        $dataLogId[]        = $id;
+        $logPendaftaran     = LogPendaftaran::where('id', '=', $id)->first();
         $tipe               = !empty($tipe) ? $tipe : null;
 
         $checkUnitTerpakai  = RiwayatPasien::where('log_pendaftaran_id', '=', $id)->get('unit_id')->pluck('unit_id');
@@ -653,12 +646,14 @@ class PendaftaranController extends Controller
             ->whereIn('log_type', ['Spesialis', 'Poli Umum'])
             ->get();
 
-        $teknikRadiologiList = MasterTindakan::where('type', '=', 'Radiologi')->get();
+        $teknikRadiologiList = cache()->remember('teknik_radiologi_list', now()->addHours(24), function() {
+            return MasterTindakan::where('type', '=', 'Radiologi')->get();
+        });
+
         $form               = array();
         $riwayatPasienList  = array();
         $idDokterInterpretasi = null;
         $isMhsBaru = $this->checkIsMhsBaru();
-
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
         foreach ($logPendaftaran->riwayat_pasien as $riwayatPasien) {
@@ -666,34 +661,37 @@ class PendaftaranController extends Controller
             switch ($riwayatPasien->log_type) {
 
                 case LogType::IGD:
-                    $dataSpesialis['nama']  = null;
                     $response               = new IgdFormResponse(
                         $logIgdRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
 
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[]            = $riwayatPasien->log_id;
                     $form[]                 = $response->toView();
                     $riwayatPasienList[]    = $riwayatPasien;
 
                     break;
 
                 case LogType::ORAL_SCREENING:
-                    $dataSpesialis['nama']  = null;
                     $response               = new OralScreeningFormResponse(
                         $logOralScreeningRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[]            = $riwayatPasien->log_id;
+                    $form[]                 = $response->toView();
+                    $riwayatPasienList[]    = $riwayatPasien;
+
+                    break;
+
+                case LogType::ASSESSMENT_AWAL:
+                    $response               = new OralScreeningFormResponse(
+                        $logOralScreeningRepository->get($riwayatPasien->log_id),
+                        $riwayatPasien
+                    );
                     $form[]                 = $response->toView();
                     $riwayatPasienList[]    = $riwayatPasien;
 
                     break;
 
                 case LogType::RADIOLOGI:
-                    $dataSpesialis['nama']  = null;
                     $radiologiImage         = $logRadiologiRepository->getImage($riwayatPasien->log_id);
                     $log                    = $logRadiologiRepository->get($riwayatPasien->log_id);
                     $information  = json_decode($log->information);
@@ -709,48 +707,66 @@ class PendaftaranController extends Controller
                         $riwayatPasien,
                         $radiologiImage
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[]            = $riwayatPasien->log_id;
+
                     $form[]                 = $response->toView();
                     $riwayatPasienList[]    = $riwayatPasien;
 
                     break;
 
                 case LogType::RAWAT_INAP:
-                    $dataSpesialis['nama'] = null;
-                    $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
-                    $riwayatPasien = $riwayatPasien;
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
-                    $dataLogId[] = $riwayatPasien->log_id;
-                    $kamarList = Kamar::get();
-                    $dokterList = Karyawan::where('tipe', '=', 'Dokter')->orWhere('tipe', '=', 'Perawat')->get();
-                    $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
-                    $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
-                    $bookedRoom = $rawatInapRepository->getActiveKamarWithPasien();
-                    $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList', 'bookedRoom'));
-                    $riwayatPasienList[] = $riwayatPasien;
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                    $data['formRekamMedis'] = json_decode($masterForm, true);
+                    $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                    $data['riwayatPasien']  = $data['logRekamMedis'];
+                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
+                    $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                    $riwayatPasienList[]    = $riwayatPasien;
+                    break;
+
+                    // $dataSpesialis['nama'] = null;
+                    // $dataDetail = LogRawatInap::where('id', '=', $riwayatPasien->log_id)->with('dokter:id,name')->first();
+                    // $riwayatPasien = $riwayatPasien;
+                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type;
+                    // $dataLogId[] = $riwayatPasien->log_id;
+                    // $kamarList = Kamar::get();
+                    // $dokterList = Karyawan::where('tipe', '=', 'Dokter')->orWhere('tipe', '=', 'Perawat')->get();
+                    // $karyawanList = Karyawan::where('tipe', '<>', 'Dokter')->get();
+                    // $tindakanList = MasterTindakan::where('type', '=', 'Rawat Inap')->get();
+                    // $bookedRoom = $rawatInapRepository->getActiveKamarWithPasien();
+                    // $form[] = View::make('pages.rawat_inap.form_rawat_inap', compact('riwayatPasien', 'dataDetail', 'kamarList', 'dokterList', 'karyawanList', 'tindakanList', 'bookedRoom'));
+                    // $riwayatPasienList[] = $riwayatPasien;
+                    break;
+
+                case LogType::IBS:
+                    $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                    $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                    $data['formRekamMedis'] = json_decode($masterForm, true);
+                    $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                    $data['riwayatPasien']  = $data['logRekamMedis'];
+                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
+                    $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                    $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
                 case LogType::SPESIALIS:
-                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new SpesialisFormResponse(
                         $logSpesialisRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-                    $dataLogId[] = $riwayatPasien->log_id;
+
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::KLINIK_INTEGRASI:
-                    $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     $response = new KlinikIntegrasiFormResponse(
                         $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                         $riwayatPasien
                     );
-                    $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-                    $dataLogId[] = $riwayatPasien->log_id;
+
                     $form[] = $response->toView();
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
@@ -761,7 +777,7 @@ class PendaftaranController extends Controller
                     $data['formRekamMedis'] = json_decode($masterForm, true);
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
                     $data['riwayatPasien']  = $data['logRekamMedis'];
-                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
                     $form[]                 = View::make('pages.formRekamMedisOld', $data);
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
@@ -772,26 +788,23 @@ class PendaftaranController extends Controller
                     $data['formRekamMedis'] = json_decode($masterForm, true);
                     $data['information']    = json_decode($data['logRekamMedis']->information, true);
                     $data['riwayatPasien']  = $data['logRekamMedis'];
-                    $data['finalisasi']     = $data['logRekamMedis'];
+                    $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
                     $form[]                 = View::make('pages.formRekamMedisOld', $data);
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
                 case LogType::LAB_DENTAL:
-                    // $dataSpesialis['nama'] = $riwayatPasien->master_unit->unit;
                     // $response = new KlinikIntegrasiFormResponse(
                     //     $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
                     //     $riwayatPasien
                     // );
-                    // $dataLog[$riwayatPasien->log_id] = $riwayatPasien->log_type . ' - ' . MasterUnit::where('id', '=', $riwayatPasien->unit_id)->first()->unit;
-                    // $dataLogId[] = $riwayatPasien->log_id;
+
                     // $form[] = $response->toView();
                     // $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::FARMASI:
-                    $dataObat               = $logFarmasiRepository->getDataObat($logFarmasi->id);
-                    $form[]                 = View::make('pages.farmasi.form_farmasi', compact('riwayatPasien', 'logFarmasi', 'dataSpesialis', 'dataObat'));
+                    $form[]                 = View::make('pages.farmasi.form_farmasi', compact('logPendaftaran', 'riwayatPasien'));
                     $riwayatPasienList[]    = $riwayatPasien;
                     break;
 
@@ -805,8 +818,26 @@ class PendaftaranController extends Controller
             }
         }
 
-        $dokterList = Karyawan::where('tipe', '=', 'Dokter')->get();
-        return view('pages.pasien.form_kunjungan_pasien', compact('form', 'riwayatPasienList', 'unitList', 'pemeriksaanPenunjangUnitList', 'rujukanInternal', 'logPendaftaran', 'teknikRadiologiList', 'logFarmasi', 'tipe', 'isMhsBaru', 'logSatuSehat', 'dokterList'));
+        $dokterList = cache()->remember('all_dokter', now()->addHours(24), function() {
+            return Karyawan::where('tipe', '=', 'Dokter')->get();
+        });
+
+        return view(
+            'pages.pasien.form_kunjungan_pasien',
+            compact(
+                'form',
+                'riwayatPasienList',
+                'unitList',
+                'pemeriksaanPenunjangUnitList',
+                'rujukanInternal',
+                'logPendaftaran',
+                'teknikRadiologiList',
+                'tipe',
+                'isMhsBaru',
+                'logSatuSehat',
+                'dokterList'
+            )
+        );
     }
 
     public function pdfFormulir(Request $request, $id, $temp = null)

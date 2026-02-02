@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use App\Models\LogRekamMedisCpptType;
 
 class LogRekamMedis extends Model
 {
@@ -46,6 +46,11 @@ class LogRekamMedis extends Model
     public function dokter()
     {
         return $this->belongsTo('App\Karyawan', 'dokter_id', 'id');
+    }
+
+    public function kamar()
+    {
+        return $this->belongsTo('App\Kamar', 'kamar_id', 'id');
     }
 
     public function mahasiswa()
@@ -119,5 +124,16 @@ class LogRekamMedis extends Model
     {
         return $this->belongsTo('App\Rujukan', 'id', 'riwayat_pasien_rujukan_id')
             ->where('riwayat_pasien_rujukan_type', 'log_rekam_medis');
+    }
+
+    public function logRekamMedisCppt()
+    {
+        return $this->hasMany('App\LogRekamMedisCppt', 'log_rekam_medis_id', 'id')
+            ->orderBy('id', 'DESC');
+    }
+
+    public function getInfoAttribute()
+    {
+        return json_decode($this->attributes['information'], true);
     }
 }

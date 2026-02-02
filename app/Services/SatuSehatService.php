@@ -167,7 +167,6 @@ class SatuSehatService
         // Data diet composition dari LogOralScreening
         $dataCompotion = LogOralScreening::where('id', $getIdOralScreening->log_id)
             ->first();
-
         if ($dataCompotion != null) {
             $information = json_decode($dataCompotion->information, true);
             $compositionCreated = $this->compositionRepository->create(

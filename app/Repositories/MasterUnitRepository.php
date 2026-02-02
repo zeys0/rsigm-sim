@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use App\MasterUnit; 
+use App\MasterUnit;
 use Illuminate\Http\Request;
 
 class MasterUnitRepository
@@ -21,5 +21,11 @@ class MasterUnitRepository
             ];
         };
         return array_map($optionsMapper, $this->getAllUnit()->toArray());
+    }
+
+    public function getNameByID(int $id): string
+    {
+        $data = MasterUnit::where('id', '=', $id)->first();
+        return $data ? $data->unit : '';
     }
 }

@@ -20,7 +20,6 @@ class SatuSehatLocationService
     public function create($postData)
     {
         DB::beginTransaction();
-        // dd($postData);
         try {
             $this->satuSehatLocationRepository->createLocation(
                 $postData['id'],
@@ -54,7 +53,6 @@ class SatuSehatLocationService
     {
         DB::beginTransaction();
         try {
-            // dd($request->all());
             $this->satuSehatLocationRepository->updateLocation(
                 $request['id'],
                 $request['nama'],

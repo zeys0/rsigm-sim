@@ -8,6 +8,7 @@ use Auth;
 use App\LogRawatInap;
 use App\Pasien;
 use App\Karyawan;
+use App\LogRekamMedis;
 use App\MasterUnit;
 use App\MasterTarif;
 use App\Repositories\RawatInapRepository;
@@ -20,8 +21,29 @@ class RawatInapController extends Controller
 {
     public function index()
     {
-        $data['app'] = $this->app;
-        return view('pages.rawat_inap.transaction_rawat_inap', $data);
+        $request_path = request()->path();
+        switch ($request_path) {
+            case 'ibs':
+                # code...
+                $data['title'] = 'Instalasi Bedah Sentral (IBS)';
+                $data['tipe'] = 'IBS';
+                $data['unit_id'] = 22;
+                $page = 'transaction_ibs';
+                break;
+
+            case 'rawatInap';
+                # code...
+                $data['title'] = 'Rawat Inap';
+                $data['tipe'] = 'Rawat Inap';
+                $data['unit_id'] = 19;
+                $page = 'transaction_rawat_inap';
+                break;
+
+            default:
+                # code...
+                break;
+        }
+        return view('pages.rawat_inap.' . $page, $data);
     }
 
     public function report()
@@ -42,13 +64,33 @@ class RawatInapController extends Controller
         );
     }
 
-
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
         $data = LogRawatInap::with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type')
             ->orderby('log_rawat_inap.id', 'desc');
+
+        return $datatableService->logTransaction(
+            $data, function ($datum) {
+                return url('/pendaftaran/' . $datum->log_pendaftaran_id);
+            }
+        );
+    }
+
+    public function datatables(Request $request, DatatableService $datatableService)
+    {
+        $start = date('Y-m-d', strtotime($request->tanggal_awal));
+        $end = date('Y-m-d', strtotime($request->tanggal_akhir));
+        $data = LogRekamMedis::where('log_rekam_medis.tipe', 'Rawat Inap')
+            ->where('log_rekam_medis.deleted_at', null)
+            ->where('log_rekam_medis.status', StatusTransaksi::READY)
+            ->where(DB::raw('DATE(log_rekam_medis.created_at)'), '>=', $start)
+            ->where(DB::raw('DATE(log_rekam_medis.created_at)'), '<=', $end)
+            ->with('pasien')
+            ->with('pendaftaran:id,nomor_pendaftaran')
+            ->with('kamar.kamar_type')
+            ->orderby('log_rekam_medis.id', 'desc');
 
         return $datatableService->logTransaction(
             $data, function ($datum) {

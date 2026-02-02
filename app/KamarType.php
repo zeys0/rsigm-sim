@@ -28,4 +28,19 @@ class KamarType extends Model
     {
         return $this->hasMany('App\Kamar', 'id', 'kamar_type_id');
     }
+
+    /**
+     * Get formatted options for select dropdown
+     *
+     * @return array
+     */
+    public static function getSelectOptions()
+    {
+        return static::get()->map(function ($kamarType) {
+            return [
+                'value' => $kamarType->id,
+                'label' => $kamarType->type
+            ];
+        })->toArray();
+    }
 }

@@ -13,6 +13,11 @@
           <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-rujukan_dari_unit_id="#" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal(this);">
             <i class="fas fa-share"> Pemeriksaan Penunjang</i>
           </button>
+          @if($logRekamMedis->tipe == 'Rawat Inap')
+            <button type="button" data-riwayat_pasien_id="{{$logRekamMedis->id}}" data-log_type="{{$logRekamMedis->log_type}}" data-log-pendaftaran-id="{{$logRekamMedis->log_pendaftaran_id}}" class="btn btn-white btn-border btn-round btn-sm float-right mr-1" onclick="open_modal_odontogram(this);">
+              <i class="fas fa-tooth"> Tambah Tindakan Operasi</i>
+            </button>
+          @endif
         @endif
       </div>
       <div class="card-body">
@@ -95,6 +100,21 @@
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'table')
+                      <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
+                        <div class="row">
+                          @include(
+                            'components.forms.tabs.tab_content_table',
+                            [
+                              'tab' => $tab['content'],
+                              'tabIndex' => $loop->index,
+                              'data' => $data,
+                              'dataTindakan' => $dataTindakan,
+                              'status' => $riwayatPasien['status']
+                            ]
+                          )
+                        </div>
+                      </div>
+                    @elseif ($tab['type'] == 'table2')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
                           @include('pages.tindakan.form_tindakan_v2',

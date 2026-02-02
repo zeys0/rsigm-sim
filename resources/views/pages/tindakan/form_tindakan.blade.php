@@ -38,7 +38,7 @@
             <div class="input-group layanan" style="display: flex;">
                 <div class="input-group-prepend">
                     <button class="btn btn-default btn-border"
-                        type="button"
+                        type="button" style="height: 41px;"
                         onclick="addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}');">
                         <i class="fas fa-plus"></i>
                     </button>
@@ -151,11 +151,18 @@
   </div>
 @endif
 <div class="col-12">
-    <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $riwayatId }}');"
-        style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>Simpan Tindakan</button>
+  @if(isset($formID))
+    <button type="button" class="btn btn-success float-right" onclick="submit_form(`{{ $formID }}`);" style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>
+      Simpan Tindakan
+    </button>
+  @else
+    <button type="button" class="btn btn-success float-right" onclick="submit_form('form-{{ $riwayatId }}');" style="margin-right: 20px;" @if($status == 'Done') disabled="disabled" @endif>
+      Simpan Tindakan
+    </button>
+  @endif
 </div>
 <div class="col-12">
-    <div class="dropdown-divider"></div>
+  <div class="dropdown-divider"></div>
 </div>
 
 @push('javascript')
@@ -168,7 +175,7 @@
         var action = "addKaryawanList('tenaga_medis-{{$riwayatPasien->id}}')";
         var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                                 '<div class="input-group-prepend">' +
-                                    '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                    '<button class="btn btn-default btn-border" type="button" style="height: 41px;" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                                       '<i class="fas fa-minus"></i>' +
                                     '</button>' +
                                 '</div>' +
@@ -233,7 +240,7 @@
                         if (response.listTarifTindakan.master_tindakan.anastesi == 1) {
                           var karyawanList =  '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                                                   '<div class="input-group-prepend">' +
-                                                      '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                                      '<button class="btn btn-default btn-border" type="button" style="height: 41px;" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                                                           '<i class="fas fa-minus"></i>' +
                                                       '</button>' +
                                                   '</div>' +
@@ -253,7 +260,7 @@
                                               '</div>' +
                                               '<div class="input-group layanan" style="display:flex; margin-top: 10px;">' +
                                                   '<div class="input-group-prepend">' +
-                                                      '<button class="btn btn-default btn-border" type="button" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
+                                                      '<button class="btn btn-default btn-border" type="button" style="height: 41px;" onclick="$(this).parent(\'div\').parent(\'div\').remove();">' +
                                                           '<i class="fas fa-minus"></i>' +
                                                       '</button>' +
                                                   '</div>' +

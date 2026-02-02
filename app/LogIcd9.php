@@ -15,6 +15,7 @@ class LogIcd9 extends Model
         'icd9_id',
         'kode_icd9',
         'nama_icd9',
-        'is_operasi'
+        'is_operasi',
+        'log_rekam_medis_cppt_id'
     ];
 }

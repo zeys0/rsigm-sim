@@ -1,5 +1,5 @@
 @include('components.forms.select_v2', [
-  'label' => null,
+  'label' => $label,
   'name' => $name,
   'value' => ($value == null) ? null : $value,
   'readonly' => isset($readonly) ? $readonly : false,

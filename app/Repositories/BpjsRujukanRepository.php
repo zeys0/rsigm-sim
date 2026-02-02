@@ -47,7 +47,6 @@ class BpjsRujukanRepository
      */
     public function create($idPendaftaran, $noSep, array $data)
     {
-        // dd($data);
         $created = BpjsRujukan::create(
             [
                 'log_pendaftaran_id'    => $idPendaftaran,

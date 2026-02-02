@@ -15,7 +15,9 @@ class RekamMedisRepository
         unset($information['_token']);
         unset($information['_method']);
         $dokterDefault = null;
-        if ($unit->id==21) { // Pemeriksaan Fisik
+
+        // Pemeriksaan Fisik
+        if ($unit->id==21) {
             $dokterDefault = Auth::user()->id;
         }
         $created = LogRekamMedis::create(

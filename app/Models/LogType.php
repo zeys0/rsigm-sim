@@ -6,6 +6,7 @@ class LogType
 {
     const IGD               = 'IGD';
     const ORAL_SCREENING    = 'Oral Screening';
+    const ASSESSMENT_AWAL   = 'Asesmen Awal Gigi dan Mulut';
     const RADIOLOGI         = 'Radiologi';
     const FARMASI           = 'Farmasi';
     const SPESIALIS         = 'Spesialis';
@@ -15,4 +16,5 @@ class LogType
     const LAB_DENTAL        = 'Lab Dental';
     const PEMERIKSAAN_FISIK = 'Pemeriksaan Fisik';
     const ASSESSMENT_ULANG  = 'Assessment Ulang';
+    const IBS               = 'Instalasi Bedah Sentral';
 }

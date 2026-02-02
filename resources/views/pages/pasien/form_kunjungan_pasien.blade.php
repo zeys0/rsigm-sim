@@ -322,7 +322,7 @@
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                       href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                       aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
+                      {{ $riwayatPasien->log_type }}
                     </a>
                   </li>
                   @php
@@ -335,7 +335,7 @@
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                       href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                       aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
+                      {{ $riwayatPasien->log_type }}
                     </a>
                   </li>
                   @php
@@ -348,7 +348,12 @@
                     id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                     href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                     aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                    {{ $loop->iteration }}.
+                    @if ($riwayatPasien->log_type == 'Spesialis')
+                      {{ $riwayatPasien->master_unit->unit }}
+                    @else
+                      {{ $riwayatPasien->log_type }}
+                    @endif
                   </a>
                 </li>
               @endif
@@ -704,7 +709,6 @@
   </div>
 </div>
 
-
 <!-- Kunjungan Reset Modal -->
 <div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
@@ -778,6 +782,14 @@
     </div>
   </div>
 <!-- History Modal -->
+
+@include('pages.pasien.modal_verification')
+@include(
+  'pages.pasien.modal_tindakan_operasi',
+  [
+    'data' => $logPendaftaran
+  ]
+)
 
 @endsection
 
@@ -949,7 +961,6 @@
       $('#teknik_radiologi_id').removeAttr('required');
     }
   });
-
 
   function open_modal(a) {
     $('#form-rujukan')[0].reset();
@@ -1405,6 +1416,7 @@
   };
 
   function submit_form(formNameId, data) {
+    console.log(formNameId);
     if ($('#' + formNameId).parsley().validate() == false) {
       $('#overlay').hide();
       swal({
@@ -1531,9 +1543,10 @@
 
   $(document).ready(function () {
     setFormAndButtonActive();
-  });
 
-  $(document).ready(function () {
+    $("select[name='dokter_id']").select2();
+    $("select[name='perawat_id']").select2();
+
     var grandTotal = $('#billingGrandTotalAsli').val();
     var hargaSetelahDiskon = $('#billingSetelahDiskon').val();
     var bayar = numeral($('#billingBayar').val()).value();
@@ -1551,11 +1564,6 @@
       $('#billingKembalian').val(numeral(kembalian).format('0,0'));
       $('#btn-simpan-billing').prop('disabled', false);
     }
-  });
-
-  $(document).ready(function () {
-    $("select[name='dokter_id']").select2();
-    $("select[name='perawat_id']").select2();
   });
 
   function cetak_oral_screening(id) {
@@ -1711,6 +1719,5 @@
       }
     });
   };
-
 </script>
 @endpush

@@ -16,6 +16,7 @@ class LogIcd10 extends Model
         'kode_icd10',
         'nama_icd10',
         'tipe_icd10',
-        'is_operasi'
+        'is_operasi',
+        'log_rekam_medis_cppt_id'
     ];
 }

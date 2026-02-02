@@ -17,6 +17,9 @@ use App\Services\ResepService;
 
 use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
+use App\Repositories\RiwayatPasienRepository;
+use App\Repositories\RujukanRepository;
+use App\RiwayatPasien;
 use App\Services\SatuSehatService;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
@@ -34,26 +37,25 @@ class LogRekamMedisController extends Controller
     protected $logKontrolService;
     protected $resepService;
     protected $satuSehatService;
+    protected $riwayatPasienRepository;
+    protected $rujukanRepository;
 
     public function __construct(
         ResepService $resepService,
-        SatuSehatService $satuSehatService
+        SatuSehatService $satuSehatService,
+        RiwayatPasienRepository $riwayatPasienRepository,
+        RujukanRepository $rujukanRepository
     )
     {
         $this->resepService = $resepService;
         $this->satuSehatService = $satuSehatService;
+        $this->riwayatPasienRepository = $riwayatPasienRepository;
+        $this->rujukanRepository = $rujukanRepository;
     }
 
-    /**
-     * Menampilkan detail data kunjungan pasien dalam setiap sekali pendaftaran
-     *
-     * @param  int $id nilai ini didapat dari tabel log_pendaftaran
-     * @return \Illuminate\View\View
-     */
     public function index(string $id)
     {
         $logPendaftaran = LogPendaftaran::where('id', '=', $id)->firstOrFail();
-        // dd($logPendaftaran);
         return view('pages.rekamMedisDetail', compact('logPendaftaran'));
     }
 
@@ -182,6 +184,8 @@ class LogRekamMedisController extends Controller
                 'note'      => ''
             ];
         } else {
+            $finalResult = array();
+
             $information = array_filter($request->all());
             $log_pendaftaran_id = $request->log_pendaftaran_id;
             unset($information['_token']);
@@ -205,11 +209,24 @@ class LogRekamMedisController extends Controller
                     ->update(
                         [
                             'dokter_id'     => $request->dokter_id,
+                            'kamar_id'     => isset($request->kamar_id) ? $request->kamar_id : null,
                             'keluhan_utama' => $request->keluhan_utama,
                             'information'   => json_encode($information),
                             'updated_by'    => Auth::user()->name
                         ]
                     );
+
+                if ($updateResult) {
+                    $finalResult['updateData'] = array(
+                        'rekamMedisId' => $request->rekam_medis_id,
+                        'updateData'   => $updateResult
+                    );
+                } else {
+                    $finalResult['updateData'] = array(
+                        'rekamMedisId' => $request->rekam_medis_id,
+                        'updateData'   => 'Tidak ada data yang diubah'
+                    );
+                }
 
                 if (isset($request->finalize)) {
                     if ($request->finalize==1) {
@@ -224,11 +241,12 @@ class LogRekamMedisController extends Controller
                             'updated_by'=> Auth::user()->name
                         ]
                     );
+
                     if($request->unit_id == 6) {
                         $isIndikatorChecked = $logLabDentalRepository->getIndikatorMutuChecklist((object) ['information' => json_encode($information)]);
                         $information['custom_check_indikator_mutu'] = false;
                         $information['custom_check_indikator_mutu_value'] = $isIndikatorChecked ? "on" : "off";
-                        LogRekamMedis::where('id', $request->rekam_medis_id)
+                        $updateIndikatorMutu = LogRekamMedis::where('id', $request->rekam_medis_id)
                             ->update(
                                 [
                                     'tanggal_selesai'   => date('Y-m-d H:i:s'),
@@ -236,6 +254,18 @@ class LogRekamMedisController extends Controller
                                     'updated_by'        => Auth::user()->name
                             ]
                         );
+
+                        if ($updateIndikatorMutu) {
+                            $finalResult['inikatorMutu'] = array(
+                                'rekamMedisId' => $request->rekam_medis_id,
+                                'updateIndikatorMutu'   => $updateIndikatorMutu
+                            );
+                        } else {
+                            $finalResult['inikatorMutu'] = array(
+                                'rekamMedisId' => $request->rekam_medis_id,
+                                'updateIndikatorMutu'   => 'Tidak ada data yang diubah'
+                            );
+                        }
                     }
                 }
 
@@ -311,9 +341,16 @@ class LogRekamMedisController extends Controller
                             );
                         }
                     }
+                } else {
+                    $finalResult['tindakan'] = array(
+                        'status' => false,
+                        'message' => 'Tidak ada tindakan yang disimpan'
+                    );
                 }
 
-                $resultOdontogram = $odontogramService->save($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                // $resultOdontogram = $odontogramService->save($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                $resultOdontogram = $odontogramService->saveV2($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                $finalResult['odontogram'] = $resultOdontogram;
 
                 // Simpan data Resep Obat, unit_id=6 adalah LabDental tidak ada resep
                 if ($request->unit_id != 6) {
@@ -322,17 +359,21 @@ class LogRekamMedisController extends Controller
                 }
 
                 // create composition
-                $this->satuSehatService->createComposition($log_pendaftaran_id);
+                $compositionResult = $this->satuSehatService->createComposition($log_pendaftaran_id);
+                $finalResult['composition'] = $compositionResult;
                 // create observation
-                $this->satuSehatService->createObservation($log_pendaftaran_id);
+                $observationResult = $this->satuSehatService->createObservation($log_pendaftaran_id);
+                $finalResult['observation'] = $observationResult;
                 // create procedure
-                $this->satuSehatService->createProcedure($request);
+                $procedureResult = $this->satuSehatService->createProcedure($request);
+                $finalResult['procedure'] = $procedureResult;
 
                 DB::commit();
                 $response = array(
                     'status' => true,
                     'message' => 'Update data sukses.',
                     'note' => '',
+                    'data' => $finalResult
                 );
             } catch (\Exception $e) {
                 DB::rollback();
@@ -340,6 +381,7 @@ class LogRekamMedisController extends Controller
                     'status' => false,
                     'message' => 'Update data gagal.',
                     'note' => $e->getMessage(),
+                    'data' => $finalResult
                 );
             }
         }
@@ -349,6 +391,98 @@ class LogRekamMedisController extends Controller
     public function destroy($id)
     {
         // Hapus data rekam medis
+    }
+
+    public function storeRujukan(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $fulldate       = date('Y-m-d H:i:s');
+            $idPasien       = !empty($request->pasien_id) ? $request->pasien_id : config('app.pasien_blank_id');
+            $information    = array_filter($request->all());
+            $result         = array();
+            unset($information['_token']);
+            unset($information['_method']);
+
+            // Cari MasterUnit Tujuan
+            $unit           = MasterUnit::where('id', $request->rujukan_unit_id)->first();
+
+            // Create data rekam medis baru
+            // Create LogRekamMedis (IBS)
+            $logRekamMedisCreated = LogRekamMedis::create(
+                [
+                    'log_pendaftaran_id'=> $request->log_pendaftaran_id,
+                    'tipe'              => $unit->unit,
+                    'master_form'       => $unit->master_form,
+                    'tanggal_mulai'     => $fulldate,
+                    'tanggal_selesai'   => null,
+                    'instalasi_id'      => $request->instalasi_id,
+                    'unit_id'           => $unit->id,
+                    'kamar_id'          => null,
+                    'dokter_id'         => null,
+                    'pasien_id'         => $idPasien,
+                    'keluhan_utama'     => '',
+                    'information'       => json_encode($information),
+                    'total'             => 0,
+                    'status'            => 'Ready',
+                    'user_id'           => Auth::user()->id,
+                    'sort'              => 0,
+                    'referensi_id'      => null,
+                    'pasien'            => isset($request->nama) ? $request->nama : null,
+                    'telepon'           => isset($request->telp) ? $request->telp : null,
+                    'handphone'         => isset($request->handphone) ? $request->handphone : '',
+                    'estimasi'          => isset($request->estimasi) ? $request->estimasi : 0,
+                    'tanggal_estimasi'  => date('Y-m-d H:i:s', strtotime($request->tanggal_selesai)),
+                    'created_by'        => Auth::user()->name,
+                    'updated_by'        => Auth::user()->name
+                ]
+            );
+
+            // Create RiwayatPasien
+            $riwayatPasienCreated = $this->riwayatPasienRepository->create(
+                $request->log_pendaftaran_id,
+                $unit->id,
+                $idPasien,
+                '',
+                $unit->log_type,
+                $unit->log_table,
+                $logRekamMedisCreated->id,
+                ''
+            );
+
+            // Create Rujukan
+            if (isset($riwayatPasienCreated)) {
+                $rujukanCrated = $this->rujukanRepository->create(
+                    $request->log_rekam_medis_id,
+                    $riwayatPasienCreated->id,
+                    Auth::user()->id,
+                    isset($request->description) ? $request->description : '',
+                );
+            }
+            $result[]   = array(
+                'rekamMedis' => $logRekamMedisCreated,
+                'riwayatPasien' => $riwayatPasienCreated,
+                'rujukan' => isset($rujukanCrated) ? $rujukanCrated : null,
+            );
+
+
+            DB::commit();
+            $response = array(
+                'status'        => true,
+                'pendaftaranId' => $request->log_pendaftaran_id,
+                'message'       => 'Simpan data sukses.',
+                'data'          => $result,
+            );
+        } catch (\Exception $exception) {
+            DB::rollback();
+            $response = array(
+                'status' => false,
+                'message' => 'Simpan data gagal.',
+                'error' => $exception->getMessage()
+            );
+        }
+
+        return response()->json($response);
     }
 
     public function detailRekamMedis(string $id)

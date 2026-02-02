@@ -5,7 +5,7 @@ namespace App\Http\Responses;
 use App\RiwayatPasien;
 use Illuminate\Contracts\Support\Responsable;
 use App\LogOralScreening;
-use App\MasterForm;
+use Illuminate\Support\Facades\View;
 
 class OralScreeningFormResponse implements Responsable
 {
@@ -39,13 +39,12 @@ class OralScreeningFormResponse implements Responsable
 
     public function toView()
     {
-        return \View::make('pages.oral_screening.form_oral_screening', $this->getData());
+        return View::make('pages.oral_screening.form_oral_screening', $this->getData());
     }
 
     protected function getData()
     {
         $data = $this->getMergedData();
-        // $form = json_decode(MasterForm::find($this->oralScreeningFormType($this->oralScreening->tipe_pasien))->fields, true);
         $string = file_get_contents(base_path("etc/forms/" . $this->oralScreeningFormType($this->oralScreening->tipe_pasien) . ".json"));
         $form = json_decode( $string, true);
         $riwayatPasien = $this->riwayatPasien;
@@ -62,7 +61,9 @@ class OralScreeningFormResponse implements Responsable
             $dataMukosa     = [];
         }
 
-        $finalisasi  = LogOralScreening::with('dokter:id,name')->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])->first();
+        $finalisasi  = LogOralScreening::with('dokter:id,name')
+            ->where('log_pendaftaran_id', '=', $data['log_pendaftaran_id'])
+            ->first();
 
         return compact('data', 'form', 'riwayatPasien', 'dataOdontogram', 'dataMukosa','finalisasi', 'dataTindakan');
     }

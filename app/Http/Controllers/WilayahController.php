@@ -8,8 +8,8 @@ use App\WilayahKota;
 use App\WilayahKecamatan;
 use App\WilayahKelurahan;
 use App\Http\Responses\SelectOptionResponse;
-use DB;
-use Validator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class WilayahController extends Controller
 {
@@ -185,7 +185,7 @@ class WilayahController extends Controller
                 'kecamatan' => 'required',
             ]
         );
-        
+
         if ($resultValidation->fails()) {
             $response   = array(
                 'status'    => false,
@@ -255,7 +255,7 @@ class WilayahController extends Controller
                 );
             }
         }
-        
+
         return response()->json($response);
     }
 }

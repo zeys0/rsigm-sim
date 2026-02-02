@@ -148,7 +148,6 @@ class BpjsRujukanController extends Controller
     public function print($param)
     {
         $getData = $this->requestGetBpjs('/Rujukan/Keluar/' . $param);
-        // dd($getData);
         if ($getData['code'] == '200') {
             $data       = $getData['data']['rujukan'];
             $filename   = "rujukan_" . $data['noRujukan'] . ".pdf";

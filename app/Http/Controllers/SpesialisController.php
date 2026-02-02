@@ -49,7 +49,9 @@ class SpesialisController extends Controller
 
     public function indexHalaman()
     {
-        $tindakanList = MasterTindakan::get(['id', 'type', 'tindakan']);
+        $tindakanList = cache()->remember('all_tindakan_id_type_tindakan', now()->addHours(24), function() {
+            return MasterTindakan::select('id', 'type', 'tindakan')->get();
+        });
         return view('pages.spesialis.halaman_spesialis', compact('tindakanList'));
     }
 
