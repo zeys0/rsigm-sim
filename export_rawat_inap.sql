@@ -1,3 +1,6 @@
+-- 1. set master_unit untuk rawat-inap
+UPDATE `master_unit` SET `log_table`='log_rekam_medis', `master_form`='rawat-inap' WHERE  `id`=19;
+
 INSERT INTO log_rekam_medis (
     log_pendaftaran_id,
     tipe,
@@ -73,6 +76,11 @@ WHERE lri.deleted_at IS NULL;       -- opsional: hanya ambil yang belum dihapus
 UPDATE riwayat_pasien r INNER JOIN log_rekam_medis m ON r.log_id = m.referensi_id AND r.log_pendaftaran_id = m.log_pendaftaran_id
 SET r.log_table = 'log_rekam_medis', r.log_id = m.id
 WHERE r.log_type = 'Rawat Inap' AND  r.log_table = 'log_rawat_inap';
+
+-- UPDATE log_tindakan
+UPDATE log_tindakan lt INNER JOIN log_rekam_medis m ON lt.log_id = m.referensi_id AND lt.log_pendaftaran_id = m.log_pendaftaran_id
+SET lt.log_table = 'log_rekam_medis', lt.log_id = m.id
+WHERE lt.log_type = 'Rawat Inap' AND  lt.log_table = 'log_rawat_inap';
 
 -- ID : 22
 INSERT INTO master_unit

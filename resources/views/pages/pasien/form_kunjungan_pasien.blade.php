@@ -348,7 +348,12 @@
                     id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                     href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                     aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->log_type }}
+                    {{ $loop->iteration }}.
+                    @if ($riwayatPasien->log_type == 'Spesialis')
+                      {{ $riwayatPasien->master_unit->unit }}
+                    @else
+                      {{ $riwayatPasien->log_type }}
+                    @endif
                   </a>
                 </li>
               @endif
