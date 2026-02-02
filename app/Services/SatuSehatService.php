@@ -7,6 +7,9 @@ use App\LogRekamMedis;
 use App\Repositories\CompositionRepository;
 use App\Repositories\ObservationRepository;
 use App\Repositories\ProcedureRepository;
+use App\Repositories\ConditionRepository;
+use App\Repositories\LogPendaftaranRepository;
+
 use App\RiwayatPasien;
 use Exception;
 use Illuminate\Http\Request;
@@ -24,6 +27,113 @@ class SatuSehatService
         $this->observationRepository = new ObservationRepository();
         $this->compositionRepository = new CompositionRepository();
         $this->procedureRepository = new ProcedureRepository();
+    }
+
+    public function createSatuSehat(Request $request)
+    {
+        //simpan condition satu sehat
+        if(isset($request->clinical_status) && isset($request->category)){
+            if(empty($request->clinical_status) || empty($request->category)){
+                $response   = array(
+                    'status'        => false,
+                    'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+                );
+                return response()->json($response);
+            }
+            $conditionRepository = new ConditionRepository;
+            $logPendaftaranRepository = new LogPendaftaranRepository;
+            $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+
+            if($logPendaftaran->uuid_satusehat == null){
+                $location = Location::where('name', 'Instalasi Rawat Jalan')->first();
+                $idLokasi = $location->reference_id;
+                $namaLokasi = $location->name;
+                $uuid = Uuid::uuid4()->toString();
+                $waktuDatang = Carbon::now()->toIso8601String();
+                $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+                $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
+                $nakes = Karyawan::where('id', $nakes_id)->first();
+                $namaNakes = $nakes->name;
+                $ktpNakes = $nakes->nik;
+                $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
+                if($updateLogPendaftaran){
+                    $this->satuSehatRepository->createLogSatuSehat(
+                        $uuid,
+                        $namaNakes,
+                        $ktpNakes,
+                        $logPendaftaran->pasien->nama,
+                        $logPendaftaran->pasien->ktp,
+                        $waktuDatang,
+                        $idLokasi,
+                        $namaLokasi,
+                        $tanggalKunjungan
+                    );
+                }
+            }
+            $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+            $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+
+            // create composition
+            $this->satuSehatService->createComposition($request->log_pendaftaran_id);
+            // create observation
+            $this->satuSehatService->createObservation($request->log_pendaftaran_id);
+            // create procedure
+            $this->satuSehatService->createProcedure($request);
+
+            Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
+                if(isset($request->icd10id)){
+                    $conditionRepository->createCondition($request);
+                }
+
+
+        }
+        // // Klinik Integrasi
+        // if(isset($request->clinical_status) && isset($request->category)){
+        //     if(empty($request->clinical_status) || empty($request->category)){
+        //         $response   = array(
+        //             'status'        => false,
+        //             'message'       => 'Mohon, Isikan Data Satu Sehat terlebih dahulu',
+        //         );
+        //         return response()->json($response);
+        //     }
+        //     $conditionRepository = new ConditionRepository;
+        //     $logPendaftaranRepository = new LogPendaftaranRepository;
+        //     $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+
+        //     if($logPendaftaran->uuid_satusehat == null){
+        //         $location = Location::where('name', 'Instalasi Klinik Integrasi')->first();
+        //         if ($location==null) {
+        //             throw new Exception("Data Location tidak ditemukan");
+        //         }
+        //         $idLokasi = $location->reference_id;
+        //         $namaLokasi = $location->name;
+        //         $uuid = Uuid::uuid4()->toString();
+        //         $waktuDatang = Carbon::now()->toIso8601String();
+        //         $tanggalKunjungan = Carbon::now()->isoFormat('dddd, D MMMM Y');
+        //         $nakes_id = ($logPendaftaran->instalasi_id == "4") ? $request->supervisor_id : $request->dokter_id;
+        //         $nakes = Karyawan::where('id', $nakes_id)->first();
+        //         if ($nakes==null) {
+        //             throw new Exception("Data Nakes tidak ditemukan");
+        //         }
+        //         if ($nakes->nik==null) {
+        //             throw new Exception("Data NIK Nakes masih kosong");
+        //         }
+        //         $namaNakes = $nakes->name;
+        //         $ktpNakes = $nakes->nik;
+        //         $updateLogPendaftaran = $logPendaftaranRepository->updateUuid($logPendaftaran->id, $uuid);
+        //         if($updateLogPendaftaran){
+        //             $this->satuSehatRepository->createLogSatuSehat($uuid,$namaNakes,$ktpNakes,$logPendaftaran->pasien->nama,$logPendaftaran->pasien->ktp,$waktuDatang,$idLokasi,$namaLokasi,$tanggalKunjungan);
+        //         }
+        //     }
+        //     $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
+        //     $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
+
+        //     Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
+
+        //     if(isset($request->icd10id)){
+        //         $conditionRepository->createCondition($request);
+        //     }
+        // }
     }
 
     public function createObservation(int $log_pendaftaran_id)

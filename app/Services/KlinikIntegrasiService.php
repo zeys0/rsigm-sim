@@ -175,10 +175,10 @@ class KlinikIntegrasiService
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
                 Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
-                    if(isset($request->icd10id)){
 
-                        $conditionRepository->createCondition($request);
-                    }
+                if(isset($request->icd10id)){
+                    $conditionRepository->createCondition($request);
+                }
             }
 
             $this->logKlinikIntegrasiRepository->update(
