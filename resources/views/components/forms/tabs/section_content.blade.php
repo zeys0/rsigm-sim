@@ -1,17 +1,30 @@
-<div class="col-md-{{ 12 / sizeof($tab) }}" data="test">
+<div class="col-md-12" style="{{ $style ?? '' }}">
   <div class="row" style="margin-left: 0px; margin-right: 0px;">
     @foreach ($column as $formItem)
       @switch($formItem['type'])
+        @case('column')
+          @include(
+            'components.forms.tabs.section_column',
+            [
+              'tab'       => $tab,
+              'tabIndex'  => $tabIndex,
+              'column'    => $formItem,
+              'data'      => $data
+            ]
+          )
+          @break
+
         @case('line')
           <hr>
           @break
+
         @case('mukosa')
           @include(
             'pages.odontogram.form_mukosa',
             [
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $dataMukosa
+              'dataMukosa'  => isset($dataMukosa) ? $dataMukosa : []
             ]
           )
           @break
@@ -22,7 +35,18 @@
             [
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $dataOdontogram
+              'dataMukosa'  => isset($dataOdontogram) ? $dataOdontogram : []
+            ]
+          )
+          @break
+
+        @case('odontogram_v2')
+          @include(
+            'pages.odontogram.form_odontogram_v2',
+            [
+              'log_type'    => $riwayatPasien->tipe,
+              'riwayatId'   => $riwayatPasien->id,
+              'dataOdontogram'  => isset($dataOdontogram) ? $dataOdontogram : []
             ]
           )
           @break
@@ -79,7 +103,7 @@
           )
           @break
 
-          @case('info_clinical_status')
+        @case('info_clinical_status')
           @include('pages.satusehat.info_clinical_status')
           @break
 

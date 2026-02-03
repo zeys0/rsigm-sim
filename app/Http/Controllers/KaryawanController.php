@@ -64,7 +64,10 @@ class KaryawanController extends Controller
                     'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
                     'users_groups_id'   => $request->hak_akses,
                     'kode_dokter_bpjs'  => $request->kode_dokter_bpjs,
-                    'nama_dokter_bpjs'  => $request->nama_dokter_bpjs
+                    'nama_dokter_bpjs'  => $request->nama_dokter_bpjs,
+                    'sip_nomor'         => $request->sip_nomor,
+                    'sip_terbit'        => $request->sip_terbit ? date('Y-m-d', strtotime($request->sip_terbit)) : null,
+                    'sip_expired'       => $request->sip_expired ? date('Y-m-d', strtotime($request->sip_expired)) : null
                 ]
             );
 
@@ -121,7 +124,10 @@ class KaryawanController extends Controller
                         'spesialis_id'      => $request->spesialis ? $request->spesialis : null,
                         'users_groups_id'   => $request->hak_akses,
                         'kode_dokter_bpjs'  => $request->kode_dokter_bpjs,
-                        'nama_dokter_bpjs'  => $request->nama_dokter_bpjs
+                        'nama_dokter_bpjs'  => $request->nama_dokter_bpjs,
+                        'sip_nomor'         => $request->sip_nomor,
+                        'sip_terbit'        => $request->sip_terbit ? date('Y-m-d', strtotime($request->sip_terbit)) : null,
+                        'sip_expired'       => $request->sip_expired ? date('Y-m-d', strtotime($request->sip_expired)) : null
                     ]
                 );
 
@@ -173,7 +179,11 @@ class KaryawanController extends Controller
 
     public function data(Request $request)
     {
-        $data = Karyawan::where('users_groups_id', '<>', 2)->with('hakAkses')->get();
+        $data = Karyawan::where('users_groups_id', '<>', 2)
+            ->with('hakAkses')
+            ->get()
+            ->each
+            ->append('nama_spesialis', 'nama_hak_akses');
         return Datatables::of($data)
             ->addColumn(
                 'action',
@@ -190,6 +200,9 @@ class KaryawanController extends Controller
                                     data-hakakses="'        . $data->users_groups_id    . '"
                                     data-kodebpjs="'        . $data->kode_dokter_bpjs   . '"
                                     data-namabpjs="'        . $data->nama_dokter_bpjs   . '"
+                                    data-sip_nomor="'       . $data->sip_nomor          . '"
+                                    data-sip_terbit="'      . $data->sip_terbit         . '"
+                                    data-sip_expired="'     . $data->sip_expired        . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger"
                                     data-id="'              . $data->id                 . '"
@@ -200,6 +213,9 @@ class KaryawanController extends Controller
                                     data-tipe="'            . $data->tipe               . '"
                                     data-kodebpjs="'        . $data->kode_dokter_bpjs   . '"
                                     data-namabpjs="'        . $data->nama_dokter_bpjs   . '"
+                                    data-sip_nomor="'       . $data->sip_nomor          . '"
+                                    data-sip_terbit="'      . $data->sip_terbit         . '"
+                                    data-sip_expired="'     . $data->sip_expired        . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
                 }

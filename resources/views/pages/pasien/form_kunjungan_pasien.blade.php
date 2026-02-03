@@ -322,7 +322,7 @@
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                       href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                       aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
+                      {{ $riwayatPasien->log_type }}
                     </a>
                   </li>
                   @php
@@ -335,7 +335,7 @@
                     <a class="nav-link active" id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                       href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                       aria-selected="true" onclick="setFormActive(this);">
-                      {{ $riwayatPasien->master_unit->unit }}
+                      {{ $riwayatPasien->log_type }}
                     </a>
                   </li>
                   @php
@@ -348,7 +348,12 @@
                     id="pills-tab-kunjungan-{{ $riwayatPasien->id }}" data-toggle="pill"
                     href="#pills-kunjungan-{{ $riwayatPasien->id }}" role="tab" aria-controls="pills-home-nobd"
                     aria-selected="true" onclick="setFormActive(this);">
-                    {{ $loop->iteration }}. {{ $riwayatPasien->master_unit->unit }}
+                    {{ $loop->iteration }}.
+                    @if ($riwayatPasien->log_type == 'Spesialis')
+                      {{ $riwayatPasien->master_unit->unit }}
+                    @else
+                      {{ $riwayatPasien->log_type }}
+                    @endif
                   </a>
                 </li>
               @endif
@@ -704,7 +709,6 @@
   </div>
 </div>
 
-
 <!-- Kunjungan Reset Modal -->
 <div class="modal fade" id="kunjungan-reset-modal">
   <div class="modal-dialog modal-dialog-centered">
@@ -780,6 +784,12 @@
 <!-- History Modal -->
 
 @include('pages.pasien.modal_verification')
+@include(
+  'pages.pasien.modal_tindakan_operasi',
+  [
+    'data' => $logPendaftaran
+  ]
+)
 
 @endsection
 
@@ -1709,6 +1719,5 @@
       }
     });
   };
-
 </script>
 @endpush

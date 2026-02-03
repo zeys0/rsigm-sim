@@ -15,7 +15,12 @@
     <div class="card" style="box-shadow: 1px 1px 3px 0px rgba(69, 65, 78, .5); border: solid 1px #eaebef;">
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <h3 style="color: #28a745;">{{ $cppt->tipe }}</h3>
+          <h3 style="color: #28a745;">
+            @if($cppt->is_default)
+              <span class="badge badge-success" style="font-size: 14px; margin-right: 5px;"><i class="fa fa-certificate" aria-hidden="true"></i> Default</span>
+            @endif
+            {{ $cppt->tipe }}
+          </h3>
           <div>
             <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
               <i class="fas fa-edit"></i>
@@ -69,8 +74,8 @@
                   <td style="width: 250px; font-weight: bold; vertical-align: top;">Assessment/Diagnosa</td>
                   <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
                   <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
-                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
+                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
+                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
                     @endfor
                   </td>
                 </tr>
@@ -88,8 +93,8 @@
                   <td style="width: 250px; font-weight: bold; vertical-align: top;">Planning</td>
                   <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
                   <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
-                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
+                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
+                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
                     @endfor
                   </td>
                 </tr>
@@ -106,12 +111,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -162,12 +173,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -218,12 +235,18 @@
               </table>
               <hr>
               <div class="col-12 d-flex justify-content-between mb-4 p-0">
-                <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-default btn-border"
-                  onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
-                  Cetak CPPT
-                </button>
+                <div>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
+                    Cetak CPPT
+                  </button>
+                  <button type="button" class="btn btn-default btn-border"
+                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                    Set Default CPPT
+                  </button>
+                </div>
                 @if(!$cppt->is_verified)
-                  <button type="button" id="cppt_dsc" data-name="cppt_dsc" data-id="18366" data-pendaftaran="70089" class="btn btn-info"
+                  <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
                   </button>
@@ -358,8 +381,9 @@
                     title: response.message,
                     type: 'success',
                     icon: 'success'
-                  });
-                  $('#' + formName)[0].reset();
+                  }).then((Confirm) => {
+                    location.reload();
+                  })
                 } else {
                   swal({
                     title: response.message,
@@ -409,10 +433,10 @@
                 $('#form_cppt_dpjp textarea[name="cppt_anjuran"]').val(response.data.info.cppt_anjuran);
                 $('#form_cppt_dpjp textarea[name="cppt_intruksi_ppa"]').val(response.data.info.cppt_intruksi_ppa);
 
-                // looping ICD9
+                // looping ICD10
                 $('#cppt_table_planning').html('');
                 for (let index = 0; index < response.data.log_icd9.length; index++) {
-                  let background = $('#cppt_table_planning').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+                  let background = $('#cppt_table_assessment').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
                   let element = `<tr id="${response.data.log_icd9[index].id}" style='background: ${background}'>
                       <td>
                         <input type='hidden' name='icd9id[]' value='${response.data.log_icd9[index].icd9_id}'>
@@ -429,31 +453,32 @@
                         </button>
                       </td>
                     </tr>`
-                  $('#cppt_table_planning').append(element);
+                  $('#cppt_table_assessment').append(element);
                 }
 
-                // looping ICD10
+                // looping ICD9
                 $('#cppt_table_assessment').html('');
                 for (let index = 0; index < response.data.log_icd10.length; index++) {
-                  let background = $('#cppt_table_assessment').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
+                  let background = $('#cppt_table_planning').children().length % 2 == 0 ? '#F2F2F2' : '#fff';
                   let element = `<tr id="${response.data.log_icd10[index].id}" style='background: ${background}'>
                       <td>
-                        <input type='hidden' name='icd10id[]' value='${response.data.log_icd10[index].icd10_id}'>
-                        <input type='hidden' name='icd10kode[]' value='${response.data.log_icd10[index].kode_icd10}'>
+                        <input type='hidden' name='icd9id[]' value='${response.data.log_icd10[index].icd9_id}'>
+                        <input type='hidden' name='icd9kode[]' value='${response.data.log_icd10[index].kode_icd10}'>
                         ${response.data.log_icd10[index].kode_icd10}
                       </td>
                       <td>
-                        <input type='hidden' name='icd10nama[]' value='${response.data.log_icd10[index].nama_icd10}'>
+                        <input type='hidden' name='icd9nama[]' value='${response.data.log_icd10[index].nama_icd10}'>
                         ${response.data.log_icd10[index].nama_icd10}
                       </td>
                       <td width="20px" style="vertical-align: middle !important; text-align: center;">
-                        <button class="btn btn-danger btn-xs" onclick="removeIcd10(this)">
+                        <button class="btn btn-danger btn-xs" onclick="removeIcd9(this)">
                           <i class="fas fa-trash"></i>
                         </button>
                       </td>
                     </tr>`
-                  $('#cppt_table_assessment').append(element);
+                  $('#cppt_table_planning').append(element);
                 }
+
                 $('#cppt-dpjp-tab').trigger('click');
                 $('#cpptModal').modal('show');
                 break;
@@ -582,15 +607,13 @@
     };
 
     function setVerification(cpptId, tipe) {
-      console.log(cpptId);
-      console.log(tipe);
       $('#verification_id').val(cpptId);
       $('#verification_type').val(tipe);
       $('#modal-verification').modal('show');
     };
 
     function setDokter() {
-      const dokterId = $('#dokter_id').val();
+      const dokterId = $('.rawat_inap_cppt_pemberi_asuhan').val();
       if (!dokterId) {
         swal({
           title: 'Pilih Dokter Terlebih Dahulu',
@@ -607,5 +630,71 @@
       $('#form_cppt_nutrisionis input[name="dokter_id"]').val(dokterId);
       $('#cpptModal').modal('show');
     }
+
+    function setDefaultCppt(rekamMedisId, cpptId) {
+      swal({
+        title: 'Set Default CPPT',
+        text: "Apakah anda menjadikan CPPT ini sebagai Default ?",
+        type: 'info',
+        icon: "info",
+        showLoaderOnConfirm: true,
+        buttons: {
+          cancel: {
+            visible: true,
+            text: 'Batal',
+            className: 'btn btn-warning'
+          },
+          confirm: {
+            text: 'Set Default CPPT',
+            className: 'btn btn-info'
+          }
+        }
+      }).then((Delete) => {
+        if (Delete) {
+          $('#overlay').show();
+          $.ajax({
+            type: 'POST',
+            url: '{{ url("logRekamMedisCppt/setDefaultCppt") }}',
+            data: {
+              "_token": "{{ csrf_token() }}",
+              "cppt_id": cpptId,
+              "rekam_medis_id": rekamMedisId
+            },
+            async: true,
+            dataType: 'json',
+            success: function (response) {
+              $('#overlay').hide();
+              if (response.status == true) {
+                swal({
+                  title: response.message,
+                  type: 'success',
+                  icon: 'success'
+                }).then(function () {
+                  location.reload();
+                });
+              } else {
+                swal({
+                  title: response.message,
+                  text: response.error,
+                  type: 'error',
+                  icon: 'error'
+                });
+              }
+            },
+            error: function () {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+              $('#overlay').hide();
+            }
+          });
+        } else {
+          swal.close();
+        }
+      });
+    };
+
   </script>
 @endpush

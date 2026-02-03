@@ -6,6 +6,7 @@ class LogType
 {
     const IGD               = 'IGD';
     const ORAL_SCREENING    = 'Oral Screening';
+    const ASSESSMENT_AWAL   = 'Asesmen Awal Gigi dan Mulut';
     const RADIOLOGI         = 'Radiologi';
     const FARMASI           = 'Farmasi';
     const SPESIALIS         = 'Spesialis';

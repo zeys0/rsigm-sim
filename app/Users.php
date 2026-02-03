@@ -38,7 +38,10 @@ class Users extends Model
         'deposit',
         'spesialis_id',
         'kode_dokter_bpjs',
-        'nama_dokter_bpjs'
+        'nama_dokter_bpjs',
+        'sip_nomor',
+        'sip_terbit',
+        'sip_expired'
     ];
 
     protected $hidden = [

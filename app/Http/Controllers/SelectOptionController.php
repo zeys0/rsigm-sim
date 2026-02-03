@@ -33,7 +33,7 @@ class SelectOptionController extends Controller
 
     public function dataDetailMahasiswa(Request $request)
     {
-        $dataDetailMahasiswa = Karyawan::findOrFail($request->id);
+        $dataDetailMahasiswa = Karyawan::findOrFail($request->id)->append('tunggakan_kunjungan');
         return response()->json($dataDetailMahasiswa);
     }
 

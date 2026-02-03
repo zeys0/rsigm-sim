@@ -121,6 +121,10 @@
         input[type="radio"] {
           filter: hue-rotate(270deg);
         }
+
+        .select2-container .select2-selection--single .select2-selection__rendered {
+          white-space: nowrap !important;
+        }
     </style>
     @yield("css")
 </head>
@@ -257,6 +261,43 @@
         $('.tanggal').datepicker({
             format: "dd-mm-yyyy",
             autoclose: true
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelectorAll('.time-mask').forEach((el) => {
+            IMask(el, {
+              mask: 'HH{:}MM',
+              overwrite: true,
+              autofix: true,
+              blocks: {
+                HH: { mask: IMask.MaskedRange, from: 0, to: 23, maxLength: 2 },
+                MM: { mask: IMask.MaskedRange, from: 0, to: 59, maxLength: 2 }
+              },
+              lazy: false,
+              placeholderChar: '0'
+            });
+          });
+        });
+
+        console.log('time-mask count:', document.querySelectorAll('.time-mask').length);
+
+        window.Parsley.addValidator('time', {
+          validateString: function (value) {
+            return /^([01]\d|2[0-3]):([0-5]\d)$/.test(value);
+          },
+          messages: {
+            en: 'Format jam harus HH:MM (00:00 – 23:59)'
+          }
+        });
+
+        document.querySelectorAll('.time-mask').forEach(function (el) {
+          el.addEventListener('input', function () {
+            const parsley = $(el).parsley();
+            parsley.validate();
+            if (parsley.isValid()) {
+              parsley.reset();
+            }
+          });
         });
 
         var options = {

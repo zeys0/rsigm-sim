@@ -4,14 +4,16 @@ namespace App\Repositories;
 
 use App\MasterDepartemen;
 use App\MasterDiagnosa;
-use App\MasterTindakan; 
+use App\MasterTindakan;
 use Illuminate\Http\Request;
 
 class MasterDataRepository
 {
     public function getAllDiagnosa()
     {
-        return MasterDiagnosa::all(); 
+        return cache()->remember('all_diagnosa', now()->addHours(24), function() {
+            return MasterDiagnosa::all();
+        });
     }
 
     public function getAllDiagAsOptions()
@@ -27,7 +29,9 @@ class MasterDataRepository
 
     public function getAllTindakan()
     {
-        return MasterTindakan::all(); 
+        return cache()->remember('all_tindakan', now()->addHours(24), function() {
+            return MasterTindakan::all();
+        });
     }
 
     public function getAllTindakanAsOptions()

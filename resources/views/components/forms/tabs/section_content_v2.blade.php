@@ -2,16 +2,42 @@
   <div class="row">
     @foreach ($column as $formItem)
       @switch($formItem['type'])
+        @case('column')
+          @include(
+            'components.forms.tabs.section_column',
+            [
+              'count'     => $formItem['count'] ?? 1,
+              'content'   => $formItem['content'] ?? [],
+              'data'      => $data,
+              'style'     => $formItem['style'] ?? ''
+            ]
+          )
+          @break
+
         @case('line')
           <hr>
           @break
+
         @case('mukosa')
           @include(
             'pages.odontogram.form_mukosa',
             [
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $dataMukosa
+              'dataMukosa'  => isset($dataMukosa) ? $dataMukosa : []
+            ]
+          )
+          @break
+
+        @case('mukosa_v2')
+          @include(
+            'pages.odontogram.form_mukosa_v2',
+            [
+              'name'        => $formItem['name'] ?? null,
+              'log_type'    => $riwayatPasien->tipe,
+              'riwayatId'   => $riwayatPasien->id,
+              'dataMukosa'  => ($detail->odontogram != null ? $detail->odontogram->where('form_id', $formItem['name'])->first() : null),
+              'data'        => $data
             ]
           )
           @break
@@ -22,7 +48,20 @@
             [
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $dataOdontogram
+              'dataOdontogram'  => isset($dataOdontogram) ? $dataOdontogram : []
+            ]
+          )
+          @break
+
+        @case('odontogram_v2')
+          @include(
+            'pages.odontogram.form_odontogram_v2',
+            [
+              'name'          => $formItem['name'] ?? null,
+              'log_type'      => $riwayatPasien->tipe,
+              'riwayatId'     => $riwayatPasien->id,
+              'dataOdontogram'=> ($detail->odontogram != null ? $detail->odontogram->where('form_id', $formItem['name'])->first() : null),
+              'data'          => $data
             ]
           )
           @break
@@ -138,6 +177,7 @@
               'data'            => $data,
               'info'            => $formItem['information'] ?? null,
               'formClass'       => $formItem['formClass'] ?? 'col-12',
+              'show'            => $formItem['show'] ?? null,
               'detail'          => $detail ?? null,
             ]
           )

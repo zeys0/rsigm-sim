@@ -45,7 +45,7 @@
   <div class="page-inner py-5">
     <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
       <div>
-        <h2 class="text-white pb-2 fw-bold">Rawat Inap</h2>
+        <h2 class="text-white pb-2 fw-bold">{{ $title }}</h2>
       </div>
     </div>
   </div>
@@ -79,7 +79,7 @@
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <input type="hidden" id="unit_id" name="unit_id" value="@if(!empty($unit->id)){{$unit->id}}@endif">
+                <input type="hidden" id="unit_id" name="unit_id" value="@if(!empty($unit_id)){{$unit_id}}@endif">
                 <button type="button" id="filter_button" class="btn btn-success" onclick="refresh_data()">
                   Filter
                 </button>
@@ -139,6 +139,7 @@
         data: {
           tanggal_awal: $('#tanggal_awal').val(),
           tanggal_akhir: $('#tanggal_akhir').val(),
+          unit_id: $('#unit_id').val()
         }
       },
       columns: [
