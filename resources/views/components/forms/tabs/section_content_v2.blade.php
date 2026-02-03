@@ -36,7 +36,7 @@
               'name'        => $formItem['name'] ?? null,
               'log_type'    => $riwayatPasien->tipe,
               'riwayatId'   => $riwayatPasien->id,
-              'dataMukosa'  => $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
+              'dataMukosa'  => ($detail->odontogram != null ? $detail->odontogram->where('form_id', $formItem['name'])->first() : null),
               'data'        => $data
             ]
           )
@@ -60,7 +60,7 @@
               'name'          => $formItem['name'] ?? null,
               'log_type'      => $riwayatPasien->tipe,
               'riwayatId'     => $riwayatPasien->id,
-              'dataOdontogram'=> $detail->odontogram->where('form_id', $formItem['name'])->first() ?? null,
+              'dataOdontogram'=> ($detail->odontogram != null ? $detail->odontogram->where('form_id', $formItem['name'])->first() : null),
               'data'          => $data
             ]
           )
