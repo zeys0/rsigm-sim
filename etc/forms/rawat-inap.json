@@ -625,7 +625,7 @@
         },
         {
           "type": "inputs.date",
-          "label": "Tanggal Masuk",
+          "label": "Tanggal Kontrol",
           "name": "rw1_jk_tanggal_masuk"
         },
         {
