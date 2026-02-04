@@ -17,7 +17,7 @@ class KaryawanRepository
      * @param int $offset
      * @return mixed
      */
-    public function getDokterByName(string $query = null, int $limit, int $offset = 0)
+    public function getDokterByName(string $query, int $limit, int $offset = 0)
     {
         if ( $query ) {
             return Karyawan::select('id', 'username', 'tipe', 'name')
@@ -114,5 +114,12 @@ class KaryawanRepository
     {
         $data = Users::where('id', '=', $id)->first();
         return $data;
+    }
+
+    public function forgetCache()
+    {
+        cache()->forget('all_dokter');
+        cache()->forget('all_perawat');
+        cache()->forget('all_tenaga_medis');
     }
 }
