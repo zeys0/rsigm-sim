@@ -246,7 +246,7 @@
         </td>
       </tr>
       <tr>
-        <td style="vertical-align: top; width: 70mm;">Tanggal Masuk</td>
+        <td style="vertical-align: top; width: 70mm;">Tanggal Kontrol</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 100mm;">
           {{ isset($data->info['rw1_jk_tanggal_masuk']) ? \Carbon\Carbon::parse($data->info['rw1_jk_tanggal_masuk'])->locale('id')->translatedFormat('d F Y') : '-'}}
