@@ -7,6 +7,7 @@ use Datatables;
 use Validator;
 use Illuminate\Http\Request;
 use App\Http\Responses\SelectOptionResponse;
+use App\Repositories\KaryawanRepository;
 
 use App\Karyawan;
 use App\MasterSpesialis;
@@ -14,6 +15,12 @@ use App\UsersGroups;
 
 class KaryawanController extends Controller
 {
+    protected $karyawanRepository;
+
+    public function __construct()
+    {
+        $this->karyawanRepository = new KaryawanRepository();
+    }
 
     public function index()
     {
@@ -70,6 +77,8 @@ class KaryawanController extends Controller
                     'sip_expired'       => $request->sip_expired ? date('Y-m-d', strtotime($request->sip_expired)) : null
                 ]
             );
+
+            $this->karyawanRepository->forgetCache();
 
             if ($resultCreate) {
                 $response   = array(
@@ -131,6 +140,8 @@ class KaryawanController extends Controller
                     ]
                 );
 
+            $this->karyawanRepository->forgetCache();
+
             if ($resultUpdate) {
                 $response   = array(
                     'status'    => true,
@@ -163,6 +174,7 @@ class KaryawanController extends Controller
 
         $resultDelete = Karyawan::where('id', '=', $request->id)->delete();
 
+        $this->karyawanRepository->forgetCache();
         if ($resultDelete) {
             $response   = array(
                 'status'    => true,
