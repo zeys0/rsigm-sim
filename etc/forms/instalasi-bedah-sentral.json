@@ -230,12 +230,12 @@
                 "name": "dokter_id"
               },
               {
-                "type": "selects.dokter",
+                "type": "selects.nakes",
                 "label": "Asisten Operator",
                 "name": "lp_asisten_operator_1"
               },
               {
-                "type": "selects.dokter",
+                "type": "selects.nakes",
                 "label": "Asisten Operator",
                 "name": "lp_asisten_operator_2"
               },
@@ -258,7 +258,7 @@
               },
 
               {
-                "type": "selects.perawat",
+                "type": "selects.nakes",
                 "label": "Sirculer",
                 "name": "lp_sirculer"
               }
