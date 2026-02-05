@@ -229,7 +229,6 @@
     </div>
     <!--   Core JS Files   -->
     <script src="{{ asset('atlantis/js/core/jquery.3.2.1.min.js') }}"></script>
-    <!-- <script src="{{ asset('atlantis/js/core/popper.min.js') }}"></script> -->
     <script src="{{ asset('atlantis/js/core/bootstrap.min.js') }}"></script>
     <script src="{{ asset('js/jquery.form.js') }}"></script>
 

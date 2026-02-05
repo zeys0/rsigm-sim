@@ -39,8 +39,7 @@ class AppServiceProvider extends ServiceProvider
         MasterDataService $masterDataService,
         MasterDataRepository $masterDataRepository,
         MasterObatRepository $masterObatRepository,
-        MasterJenisTarifRepository $masterJenisTarifRepository,
-        SidebarAuthRepository $sidebarAuthRepository
+        MasterJenisTarifRepository $masterJenisTarifRepository
     ) {
         if(env('FORCE_HTTPS', true)==true) {
             // URL::forceScheme('https');
@@ -59,14 +58,39 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'components.forms.selects.dokter',
             function ($view) use ($karyawanRepository) {
-                $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
+                $selectedID = $view->getData()['data'][$view->getData()['formItem']['name']] ?? null;
+                $selectedText = null;
+                if ($selectedID) {
+                    $dokter = $karyawanRepository->getNakesByID($selectedID);
+                    $selectedText = $dokter ? $dokter->name : null;
+                }
+                $view->with('selected', compact('selectedID', 'selectedText'));
+            }
+        );
+
+        View::composer(
+            'components.forms.selects.perawat',
+            function ($view) use ($karyawanRepository) {
+                $selectedID = $view->getData()['data'][$view->getData()['formItem']['name']] ?? null;
+                $selectedText = null;
+                if ($selectedID) {
+                    $dokter = $karyawanRepository->getNakesByID($selectedID);
+                    $selectedText = $dokter ? $dokter->name : null;
+                }
+                $view->with('selected', compact('selectedID', 'selectedText'));
             }
         );
 
         View::composer(
             'components.forms.selects.nakes',
             function ($view) use ($karyawanRepository) {
-                $view->with('nakesList', $karyawanRepository->getAllNakesAsOptions());
+                $selectedID = $view->getData()['data'][$view->getData()['formItem']['name']] ?? null;
+                $selectedText = null;
+                if ($selectedID) {
+                    $dokter = $karyawanRepository->getNakesByID($selectedID);
+                    $selectedText = $dokter ? $dokter->name : null;
+                }
+                $view->with('selected', compact('selectedID', 'selectedText'));
             }
         );
 
@@ -84,19 +108,12 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        View::composer(
-            'components.forms.selects.perawat',
-            function ($view) use ($karyawanRepository) {
-                $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
-            }
-        );
-
-        View::composer(
-            'components.forms.selects.mahasiswa',
-            function ($view) use ($mahasiswaRepository) {
-                $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
-            }
-        );
+        // View::composer(
+        //     'components.forms.selects.mahasiswa',
+        //     function ($view) use ($mahasiswaRepository) {
+        //         $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
+        //     }
+        // );
 
         View::composer(
             'components.forms.lists.riwayat_dosis_radiologi',
@@ -159,21 +176,6 @@ class AppServiceProvider extends ServiceProvider
                     ->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
             }
         );
-
-        // View::composer(
-        //     'pages.odontogram.form_odontogram_v2',
-        //     function ($view) use ($masterDataService) {
-        //         $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'))
-        //             ->with('diagnosaList', $masterDataService->getDiagnosa('odontogram'));
-        //     }
-        // );
-
-        // View::composer(
-        //     'pages.tindakan.form_tindakan_v2',
-        //     function ($view) use ($masterDataService) {
-        //         $view->with('tindakanList', $masterDataService->getTindakan('IGD', '0'));
-        //     }
-        // );
 
         View::composer(
             'components.forms.selects.diagnosa',

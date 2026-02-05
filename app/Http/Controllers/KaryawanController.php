@@ -231,12 +231,51 @@ class KaryawanController extends Controller
             ->where('name', 'like', '%' . $request->q . '%')
             ->get()
             ->toArray();
+        $data = [];
         foreach ($dokter as $dataDokter) {
             $data[] = [
                 'id' => $dataDokter['id'],
                 'text' => $dataDokter['name'],
             ];
         }
+
+        return response()->json($data);
+    }
+
+    public function getPerawat(Request $request)
+    {
+        $perawat = Karyawan::select('id', 'name')
+            ->where('tipe', '=', 'Perawat')
+            ->where('name', 'like', '%' . $request->q . '%')
+            ->get()
+            ->toArray();
+        $data = [];
+        foreach ($perawat as $dataPerawat) {
+            $data[] = [
+                'id' => $dataPerawat['id'],
+                'text' => $dataPerawat['name'],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
+    public function getNakes(Request $request)
+    {
+        $nakes = Karyawan::select('id', 'name')
+            ->where('tipe', '=', 'Perawat')
+            ->orWhere('tipe', '=', 'Dokter')
+            ->where('name', 'like', '%' . $request->q . '%')
+            ->get()
+            ->toArray();
+        $data = [];
+        foreach ($nakes as $dataNakes) {
+            $data[] = [
+                'id' => $dataNakes['id'],
+                'text' => $dataNakes['name'],
+            ];
+        }
+
         return response()->json($data);
     }
 
