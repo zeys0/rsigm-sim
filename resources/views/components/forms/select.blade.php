@@ -6,62 +6,53 @@
     'required'=> isset($required) && $required ? 'required' : ''
   ]
 )
+  @php
+    $randomName = rand(10000, 99999);
+  @endphp
   <select
-    id="{{ $name }}"
+    id="{{ $name . '_' . $randomName }}"
     name="{{ $name }}"
     class="form-control {{ $class ?? '' }}"
     {{ isset($multiple) && $multiple ? 'multiple="multiple"' : '' }}
     style="width: 100%;"
     {{ isset($readonly) && $readonly ? 'disabled' : '' }}
     {{ isset($required) && $required ? 'required' : '' }} data-parsley-errors-messages-disabled>
-    @if($value ?? false)
-      <option value="{{ $value }}" selected>{{ $value }}</option>
+
+    @if(isset($selected['selectedID']) AND isset($selected['selectedText']))
+      <option value="{{ $selected['selectedID'] }}" selected>{{ $selected['selectedText'] }}</option>
     @endif
   </select>
 
   @push('javascript')
     <script type="text/javascript">
-      $(document).ready(function() {
-        const selectId = '#{{ $name }}';
-        const selectedValue = `{{ $value ?? '' }}`;
-        const ajaxUrl = `{{ $ajaxUrl ?? url("dataIcd/getIcd9") }}`;
-        const placeholder = `{{ $placeholder ?? "Pilih Data" }}`;
-        const minimumInputLength = `{{ $minimumInputLength ?? 2 }}`;
-
-        // Cek jika select2 sudah diinisialisasi sebelumnya
-        if ($(selectId).hasClass('select2-hidden-accessible')) {
-          $(selectId).select2('destroy');
-        }
-
-        $(selectId).select2({
+      $(document).ready(function () {
+        $(`#{{ $name . '_' . $randomName }}`).select2({
           ajax: {
-            url: ajaxUrl,
+            url: `{{ $ajaxUrl ?? url("dataIcd/getIcd9") }}`,
             dataType: 'json',
-            type: 'GET',
             delay: 500,
             data: function (params) {
               return {
                 q: params.term,
-                page: params.page || 30
+                page: params.page || 1
               };
             },
-            processResults: function (data, params) {
+            processResults: function (data) {
               return {
-                results: data
-              }
+                results: data.map(item => ({
+                  id: item.id,
+                  text: item.text
+                }))
+              };
             },
             cache: true
           },
-          placeholder: placeholder,
-          minimumInputLength: minimumInputLength,
+          placeholder: '{{ $placeholder ?? "Pilih Data" }}',
+          minimumInputLength: 2,
           allowClear: true
         });
 
-        // Set value jika ada
-        if (selectedValue) {
-          console.log('Setting selected value:', selectedValue);
-          $(selectId).val(selectedValue).trigger('change');
-        }
+        $(`#{{ $name . '_' . $randomName }}`).val(`{{ $selected['selectedID'] ?? '' }}`).trigger('change');
       });
     </script>
   @endpush

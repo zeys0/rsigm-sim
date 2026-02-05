@@ -3,11 +3,11 @@
     'label' => $label,
     'name' => $name,
     'value' => $value ?? 0,
-    'valueLabel' => $valueLabel ?? '',
     'ajaxUrl' => $ajaxUrl ?? url('select2/dokter'),
-    'placeholder' => $placeholder ?? 'Cari dokter...',
+    'placeholder' => 'Cari dokter...',
     'readonly' => isset($readonly) ? $readonly : false,
     'required' => isset($required) ? $required : false,
-    'class' => 'select2-dokter ' . (isset($formClass) ? $formClass : ''),
+    'class' => '' . (isset($formClass) ? $formClass : ''),
+    'selected' => $selected ?? []
   ]
 )

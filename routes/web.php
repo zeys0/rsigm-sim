@@ -54,9 +54,9 @@ Route::group(
                 Route::get('pencarianObat', 'MasterObatController@select2');
                 Route::get('diagnosa', 'DiagnosaController@select2');
                 Route::get('tindakan', 'TindakanController@select2');
-                // Route::get('nakes', 'KaryawanController@select2Nakes');
-                // Route::get('perawat', 'KaryawanController@select2Perawat');
                 Route::get('dokter', 'KaryawanController@getDokter');
+                Route::get('nakes', 'KaryawanController@getNakes');
+                Route::get('perawat', 'KaryawanController@getPerawat');
                 // Route::get('dokterEksternal', 'DokterEksternalController@select2');
                 // Route::get('users', 'KaryawanController@select2allUsers');
             }

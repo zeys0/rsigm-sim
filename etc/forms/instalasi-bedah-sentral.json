@@ -227,7 +227,7 @@
               {
                 "type": "selects.dokter",
                 "label": "Dokter Operator",
-                "name": "lp_dokter_id"
+                "name": "dokter_id"
               },
               {
                 "type": "selects.dokter",
@@ -252,7 +252,7 @@
                 "name": "lp_dokter_anestesi"
               },
               {
-                "type": "selects.dokter",
+                "type": "selects.perawat",
                 "label": "Penata Anestesi",
                 "name": "lp_penata_anestesi"
               },
