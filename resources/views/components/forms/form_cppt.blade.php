@@ -74,9 +74,11 @@
                   <td style="width: 250px; font-weight: bold; vertical-align: top;">Assessment/Diagnosa</td>
                   <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
                   <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
-                      {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
-                    @endfor
+                    @if(isset($cppt->info['icd10id']))
+                      @for ($i = 0; $i < count($cppt->info['icd10id']); $i++)
+                        {{ $cppt->info['icd10kode'][$i] }} - {{ $cppt->info['icd10nama'][$i] }}<br>
+                      @endfor
+                    @endif
                   </td>
                 </tr>
                 <tr>
@@ -93,9 +95,11 @@
                   <td style="width: 250px; font-weight: bold; vertical-align: top;">Planning</td>
                   <td style="width: 020px; text-align: center; font-weight: bold; vertical-align: top;">:</td>
                   <td style="vertical-align: top;">
-                    @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
-                      {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
-                    @endfor
+                    @if(isset($cppt->info['icd9id']))
+                      @for ($i = 0; $i < count($cppt->info['icd9id']); $i++)
+                        {{ $cppt->info['icd9kode'][$i] }} - {{ $cppt->info['icd9nama'][$i] }}<br>
+                      @endfor
+                    @endif
                   </td>
                 </tr>
                 <tr>
