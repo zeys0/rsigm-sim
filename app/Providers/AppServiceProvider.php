@@ -56,19 +56,19 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        View::composer(
-            'components.forms.selects.dokter',
-            function ($view) use ($karyawanRepository) {
-                $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
-            }
-        );
+        // View::composer(
+        //     'components.forms.selects.dokter',
+        //     function ($view) use ($karyawanRepository) {
+        //         $view->with('dokterList', $karyawanRepository->getAllDokterAsOptions());
+        //     }
+        // );
 
-        View::composer(
-            'components.forms.selects.nakes',
-            function ($view) use ($karyawanRepository) {
-                $view->with('nakesList', $karyawanRepository->getAllNakesAsOptions());
-            }
-        );
+        // View::composer(
+        //     'components.forms.selects.nakes',
+        //     function ($view) use ($karyawanRepository) {
+        //         $view->with('nakesList', $karyawanRepository->getAllNakesAsOptions());
+        //     }
+        // );
 
         View::composer(
             'components.forms.selects.unit',
@@ -84,19 +84,19 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        View::composer(
-            'components.forms.selects.perawat',
-            function ($view) use ($karyawanRepository) {
-                $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
-            }
-        );
+        // View::composer(
+        //     'components.forms.selects.perawat',
+        //     function ($view) use ($karyawanRepository) {
+        //         $view->with('perawatList', $karyawanRepository->getAllPerawatAsOptions());
+        //     }
+        // );
 
-        View::composer(
-            'components.forms.selects.mahasiswa',
-            function ($view) use ($mahasiswaRepository) {
-                $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
-            }
-        );
+        // View::composer(
+        //     'components.forms.selects.mahasiswa',
+        //     function ($view) use ($mahasiswaRepository) {
+        //         $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
+        //     }
+        // );
 
         View::composer(
             'components.forms.lists.riwayat_dosis_radiologi',

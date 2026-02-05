@@ -227,7 +227,7 @@
               {
                 "type": "selects.dokter",
                 "label": "Dokter Operator",
-                "name": "dokter_id"
+                "name": "lp_dokter_id"
               },
               {
                 "type": "selects.dokter",
