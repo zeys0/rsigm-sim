@@ -171,7 +171,7 @@
                     <button type="button" class="btn btn-lg btn-secondary" onclick="submit_form('{{ $formID }}');">Simpan</button>
                   </div>
                   @if(Auth::user()->tipe!="Mahasiswa")
-                    <button type="button" class="btn btn-lg btn-success" onclick="open_finalize_modal('rekam-medis');">
+                    <button type="button" class="btn btn-lg btn-success" onclick="open_finalize_modal('{{ $formID }}');">
                       Finalisasi
                     </button>
                   @endif
@@ -196,7 +196,7 @@
           @endif
 
           <!-- Kunjungan Finalize Modal -->
-            <div class="modal fade" id="kunjungan-finalize-modal-rekam-medis">
+            <div class="modal fade" id="kunjungan-finalize-modal-{{ $formID }}">
               <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                   <div class="modal-header card-success text-center" style="font-size: 20px;">
@@ -214,7 +214,7 @@
                     </div>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" onclick="$('#kunjungan-finalize-modal-{{ $formID }}').modal('hide')">Batal</button>
                     <button type="button" class="btn btn-success" data-dismiss="modal"
                       onclick="finalize('form-rekam-medis')">Finalisasi</button>
                   </div>
@@ -242,7 +242,7 @@
                     </div>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" onclick="$('#kunjungan-finalize-modal-{{ $formID }}').modal('hide')">Batal</button>
                     <button type="button" class="btn btn-success" data-dismiss="modal" onclick="reactive('form-rekam-medis')">
                       Aktifkan
                     </button>
