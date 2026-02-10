@@ -364,7 +364,7 @@ class LogRekamMedisController extends Controller
                 // create observation
                 $observationResult = $this->satuSehatService->createObservation($log_pendaftaran_id);
                 $finalResult['observation'] = $observationResult;
-                // create procedure
+                // // create procedure
                 $procedureResult = $this->satuSehatService->createProcedure($request);
                 $finalResult['procedure'] = $procedureResult;
 

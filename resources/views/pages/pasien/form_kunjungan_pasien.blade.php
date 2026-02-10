@@ -1474,6 +1474,7 @@
   };
 
   function open_finalize_modal(riwayatId) {
+    console.log('#kunjungan-finalize-modal-' + riwayatId);
     $('#kunjungan-finalize-modal-' + riwayatId).modal('show');
   };
 

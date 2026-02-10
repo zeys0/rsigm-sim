@@ -17,43 +17,51 @@
     style="width: 100%;"
     {{ isset($readonly) && $readonly ? 'disabled' : '' }}
     {{ isset($required) && $required ? 'required' : '' }} data-parsley-errors-messages-disabled>
-
+    @if(isset($options))
+      @foreach($options as $option)
+        <option value="{{ $option['value'] }}" {{ (isset($value) AND $value == $option['value']) ? 'selected' : '' }}>
+          {{ $option['label'] ?? $option['value'] }}
+        </option>
+      @endforeach
+    @endif
     @if(isset($selected['selectedID']) AND isset($selected['selectedText']))
       <option value="{{ $selected['selectedID'] }}" selected>{{ $selected['selectedText'] }}</option>
     @endif
   </select>
 
   @push('javascript')
-    <script type="text/javascript">
-      $(document).ready(function () {
-        $(`#{{ $name . '_' . $randomName }}`).select2({
-          ajax: {
-            url: `{{ $ajaxUrl ?? url("dataIcd/getIcd9") }}`,
-            dataType: 'json',
-            delay: 500,
-            data: function (params) {
-              return {
-                q: params.term,
-                page: params.page || 1
-              };
+    @if(isset($ajaxUrl))
+      <script type="text/javascript">
+        $(document).ready(function () {
+          $(`#{{ $name . '_' . $randomName }}`).select2({
+            ajax: {
+              url: `{{ $ajaxUrl ?? url("dataIcd/getIcd9") }}`,
+              dataType: 'json',
+              delay: 500,
+              data: function (params) {
+                return {
+                  q: params.term,
+                  page: params.page || 1
+                };
+              },
+              processResults: function (data) {
+                return {
+                  results: data.map(item => ({
+                    id: item.id,
+                    text: item.text
+                  }))
+                };
+              },
+              cache: true
             },
-            processResults: function (data) {
-              return {
-                results: data.map(item => ({
-                  id: item.id,
-                  text: item.text
-                }))
-              };
-            },
-            cache: true
-          },
-          placeholder: '{{ $placeholder ?? "Pilih Data" }}',
-          minimumInputLength: 2,
-          allowClear: true
-        });
+            placeholder: '{{ $placeholder ?? "Pilih Data" }}',
+            minimumInputLength: 2,
+            allowClear: true
+          });
 
-        $(`#{{ $name . '_' . $randomName }}`).val(`{{ $selected['selectedID'] ?? '' }}`).trigger('change');
-      });
-    </script>
+          $(`#{{ $name . '_' . $randomName }}`).val(`{{ $selected['selectedID'] ?? '' }}`).trigger('change');
+        });
+      </script>
+    @endif
   @endpush
 @endcomponent
