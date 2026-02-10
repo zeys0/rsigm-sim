@@ -186,7 +186,7 @@
 
                   </div>
                   @if(Auth::user()->tipe!="Mahasiswa")
-                    <button type="button" class="btn btn-lg btn-success" onclick="open_reactive_modal('rekam-medis');">
+                    <button type="button" class="btn btn-lg btn-success" onclick="open_reactive_modal('{{ $formID }}');">
                       Aktifkan
                     </button>
                   @endif
@@ -201,7 +201,7 @@
                 <div class="modal-content">
                   <div class="modal-header card-success text-center" style="font-size: 20px;">
                     <div class="modal-title" style="font-size: 20px;">
-                      Finalisasi Data {{ $logRekamMedis->unit->unit }} - {{ $logRekamMedis->pasien }}
+                      Finalisasi Data {{ $logRekamMedis->unit->unit }}
                     </div>
                   </div>
                   <div class="modal-body">
@@ -216,7 +216,7 @@
                   <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" onclick="$('#kunjungan-finalize-modal-{{ $formID }}').modal('hide')">Batal</button>
                     <button type="button" class="btn btn-success" data-dismiss="modal"
-                      onclick="finalize('form-rekam-medis')">Finalisasi</button>
+                      onclick="finalize('{{ $formID }}')">Finalisasi</button>
                   </div>
                 </div>
               </div>
@@ -224,12 +224,12 @@
           <!-- Kunjungan Finalize Modal -->
 
           <!-- Kunjungan Finalize Modal -->
-            <div class="modal fade" id="kunjungan-reactive-modal-rekam-medis">
+            <div class="modal fade" id="kunjungan-reactive-modal-{{ $formID }}">
               <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                   <div class="modal-header card-success text-center" style="font-size: 20px;">
                     <div class="modal-title" style="font-size: 20px;">
-                      Aktifkan kembali Data {{ $logRekamMedis->unit->unit }} - {{ $logRekamMedis->pasien }}
+                      Aktifkan kembali Data {{ $logRekamMedis->unit->unit }}
                     </div>
                   </div>
                   <div class="modal-body">
@@ -242,8 +242,8 @@
                     </div>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" onclick="$('#kunjungan-finalize-modal-{{ $formID }}').modal('hide')">Batal</button>
-                    <button type="button" class="btn btn-success" data-dismiss="modal" onclick="reactive('form-rekam-medis')">
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal" onclick="$('#kunjungan-reactive-modal-{{ $formID }}').modal('hide')">Batal</button>
+                    <button type="button" class="btn btn-success" data-dismiss="modal" onclick="reactive('{{ $formID }}')">
                       Aktifkan
                     </button>
                   </div>

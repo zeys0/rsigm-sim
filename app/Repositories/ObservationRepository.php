@@ -13,24 +13,25 @@ class ObservationRepository
     {
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
-        Observation::where('log_satusehat_id', $logSatuSehat->id)
-            ->where('type', $type)
-            ->delete();
+        if ($logSatuSehat != null) {
+            Observation::where('log_satusehat_id', $logSatuSehat->id)
+                ->where('type', $type)
+                ->delete();
 
-        $observationCreated = Observation::create(
-            [
-                'log_satusehat_id' => $logSatuSehat->id,
-                'uuid' => Uuid::uuid4()->toString(),
-                'type' => $type,
-                'value' => $value,
-                'status' => $status
-            ]
-        );
+            $observationCreated = Observation::create(
+                [
+                    'log_satusehat_id' => $logSatuSehat->id,
+                    'uuid' => Uuid::uuid4()->toString(),
+                    'type' => $type,
+                    'value' => $value,
+                    'status' => $status
+                ]
+            );
 
-        if ($observationCreated) {
-            return true;
+            if ($observationCreated) {
+                return true;
+            }
         }
-
         return false;
     }
 }
