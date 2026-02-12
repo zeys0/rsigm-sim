@@ -6,7 +6,7 @@
     <meta name="description" content="Sistem Informasi Manajemen Rumah Sakit Gigi dan Mulut">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RSIGM Sultan Agung</title>
+    <title>SIM RS</title>
     <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon" />
 
     <script src="{{ asset('atlantis/js/plugin/webfont/webfont.min.js')}}"></script>
@@ -218,7 +218,7 @@
                 <div class="container-fluid navbar navbar-expand-lg">
                         <a class="navbar" href="#"
                             style="color: #28a745; font-weight: bold; padding-left: 0px;">
-                            RSIGM Sultan Agung Web Apps © 2018 - 2019
+                            SIM RS Web Apps © 2018 - 2019
                         </a>
                         <div class="collapse navbar-collapse">
                             <a href="#" class="navbar ml-auto" style="color: #28a745; font-weight: bold; padding-left: 0px;">Versi Aplikasi 0.4.4</a>

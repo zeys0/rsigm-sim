@@ -3,7 +3,7 @@
 
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>RSIGM Sultan Agung</title>
+    <title>SIM RS</title>
     <meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
     <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/x-icon" />
 
@@ -73,7 +73,7 @@
                       <center>
                         <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
                         <br>
-                        <span style="font-size: 20px;">RSIGM Sultan Agung</span>
+                        <span style="font-size: 20px;">SIM RS</span>
                         <br>
                         <span>Silahkan login untuk mengakses aplikasi</span>
                         <br>
@@ -126,7 +126,7 @@
                         <button type="submit" class="btn form-control btn-success btn-round">Masuk</button>
                     </div>
                     <div>
-                        <div>SIM RSIGM Sultan Agung - © 2019</div>
+                        <div>SIM RS - © 2026</div>
                         <div>Version 0.4.4</div>
                         <div>Tampilan Terbaik Gunakan
                             <a style="color:#536c79;text-decoration: underline;" href="https://www.google.com/chrome/browser/desktop/" target="blank">Google Chrome</a>
