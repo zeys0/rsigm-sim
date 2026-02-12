@@ -71,9 +71,7 @@
                     {{ csrf_field() }}
                     <div>
                       <center>
-                        <img src="{{ asset('assets\img\logo.png') }}" style="height: 100px; width: 100px;">
-                        <br>
-                        <span style="font-size: 20px;">SIM RS</span>
+                        <img src="{{ asset('assets\img\logo.png') }}" style="height: 200px; width: auto;">
                         <br>
                         <span>Silahkan login untuk mengakses aplikasi</span>
                         <br>
