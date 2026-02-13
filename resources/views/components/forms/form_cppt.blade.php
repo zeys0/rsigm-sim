@@ -317,13 +317,13 @@
           <!-- Tabs -->
           <ul class="nav nav-tabs" id="cpptTab" role="tablist" style="border-bottom: none;">
             <li class="nav-item">
-              <a class="nav-link active" id="cppt-dpjp-tab" data-toggle="tab" href="#cppt-dpjp" role="tab" onclick="setForm('form_cppt_dpjp');">SOAP DPJP</a>
+              <a class="nav-link active" id="cppt-dpjp-tab" data-toggle="tab" href="#cppt-dpjp" role="tab" onclick="setForm('form_cppt_dpjp');">Dokter</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" id="cppt-perawat-tab" data-toggle="tab" href="#cppt-perawat" role="tab" onclick="setForm('form_cppt_perawat');">SOAP Perawat</a>
+              <a class="nav-link" id="cppt-perawat-tab" data-toggle="tab" href="#cppt-perawat" role="tab" onclick="setForm('form_cppt_perawat');">Nakes</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" id="cppt-nutrisionis-tab" data-toggle="tab" href="#cppt-nutrisionis" role="tab" onclick="setForm('form_cppt_nutrisionis');">ADIME Nutrisionis</a>
+              <a class="nav-link" id="cppt-nutrisionis-tab" data-toggle="tab" href="#cppt-nutrisionis" role="tab" onclick="setForm('form_cppt_nutrisionis');">Ahli Gizi</a>
             </li>
           </ul>
 
