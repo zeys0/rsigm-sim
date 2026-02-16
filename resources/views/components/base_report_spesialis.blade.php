@@ -219,7 +219,8 @@
           class: 'text-center', width: '100px',
           render: function (data, type, row) {
             return data && data.pembayaran_jenis ? data.pembayaran_jenis : '';
-          }
+          },
+          searchable: false
         },
         { data: 'pendaftaran.status_pasien' },
         {
