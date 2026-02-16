@@ -171,7 +171,7 @@
                 { data: 'pasien.kelamin' },
                 @if(@isset($datas))
                   @foreach($datas as $data)
-                    { data: '{{ $data }}' },
+                    { data: '{{ $data }}', searchable: false, orderable: false },
                   @endforeach
                 @endif
                 { data: 'action',class: 'text-center',  width: '20px', orderable: false, searchable: false }
