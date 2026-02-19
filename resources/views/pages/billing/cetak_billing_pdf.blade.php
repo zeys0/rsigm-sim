@@ -118,8 +118,8 @@
         @endphp
         @foreach($logPendaftaran->logTindakan as $dataTindakan)
           @php
-            $diskonLaba       = floor($dataTindakan->diskon_laba_rp / 1000) * 1000;
-            $diskonJasaMedis  = floor($dataTindakan->diskon_jasa_medis_rp / 1000) * 1000;
+            $diskonLaba       = ceil($dataTindakan->diskon_laba_rp / 1000) * 1000;
+            $diskonJasaMedis  = ceil($dataTindakan->diskon_jasa_medis_rp / 1000) * 1000;
             $hargaBruto       = $dataTindakan->tarif_pembulatan + $diskonLaba + $diskonJasaMedis;
           @endphp
           <tr>
@@ -224,7 +224,10 @@
           <td style="width: 150px; text-align: right; padding: 4px;">Total Tagihan</td>
           <td style="width: 6px; text-align: right; padding: 4px;">:</td>
           <td style="width: 90px; text-align: right; font-weight: bold; padding: 4px;">
-            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->pembayaran_bersih) }}</td>
+            {{ $isMhsNew ? 0 : number_format($logPendaftaran->logBilling->pembayaran_bersih) }}
+            <br>
+            {{ number_format($totalHargaBruto - $totalDiskonLaba - $totalDiskonJasaMedis) }}
+          </td>
       </tr>
       <tr>
           <td style="width: 150px; text-align: right; padding: 4px;">Total Pembayaran</td>

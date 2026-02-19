@@ -47,11 +47,11 @@
                                             {!! $tindakan->diskon_laba_rp>0 ? 'Diskon RSIGM ' . $tindakan->diskon_laba_pr . '%<br>' : '' !!}
                                             {{ $tindakan->diskon_jasa_medis_rp>0 ? 'Diskon Jasa Medis ' . $tindakan->diskon_jasa_medis_pr . '%' : '' }}
                                           </td>
-                                          <td class="text-right">{{ number_format($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp) }}</td>
+                                          <td class="text-right">{{ number_format(($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp)* $tindakan->jumlah) }}</td>
                                           <td class="text-right">{{ $isMhsNew ? 0 : number_format($tindakan->total_tarif) }}</td>
                                         </tr>
                                         @php
-                                          $totDiskon  = $totDiskon + $tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp;
+                                          $totDiskon  = $totDiskon + (($tindakan->diskon_laba_rp + $tindakan->diskon_jasa_medis_rp) * $tindakan->jumlah);
                                           $totTarif   = $totTarif + $tindakan->total_tarif;
                                         @endphp
                                       @endforeach
