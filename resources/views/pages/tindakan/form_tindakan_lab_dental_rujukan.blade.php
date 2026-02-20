@@ -4,7 +4,9 @@
       <select id="select_tindakan_lab_dental" name="select_tindakan_lab_dental" class="select2 form-control" style="width: calc(100% - 290px); margin-right: 10px;">
         <option value="" selected>-- Pilih Tindakan Lab Dental --</option>
         @foreach($listTindakan as $tindakanLab)
-        <option value="{{ $tindakanLab->id }}">{{ $tindakanLab->jenisTarif->nama_tarif_jenis }} - {{ $tindakanLab->masterTindakan->tindakan }} - Rp. {{ number_format($tindakanLab->lab_cost) }}</option>
+          @if($tindakanLab->masterTindakan != null)
+            <option value="{{ $tindakanLab->id }}">{{ $tindakanLab->jenisTarif->nama_tarif_jenis }} - {{ $tindakanLab->masterTindakan->tindakan }} - Rp. {{ number_format($tindakanLab->lab_cost) }}</option>
+          @endif
         @endforeach
       </select>
       <input type="text" id="preview_lab_cost" name="preview_lab_cost" class="form-control rupiah" placeholder="biaya" style="width: 150px; margin-right: 10px;"/>
