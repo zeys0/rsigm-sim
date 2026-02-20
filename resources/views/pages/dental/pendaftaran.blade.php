@@ -268,7 +268,6 @@
 @push('javascript')
 <script type="text/javascript">
   $( document ).ready(function() {
-    // select2 faskes perujuk dan dokter perujuk
     $('#faskes_eksternal_id').select2({
       ajax: {
         url: "{{ url('faskesEksternal/get_list') }}",
@@ -313,7 +312,7 @@
             pagination: {
               more: (params.page * 30) < data.total_count
             }
-            };
+          };
         },
         cache: false
       },
@@ -378,7 +377,6 @@
       }
     });
 
-    //button tambah faskes dan dokter perujuk, menampilkan modal
     $('#btn-tambah-faskes-perujuk').on('click', function () {
       $('#header-modal').css('background-color', '#31CE36');
       $('#header-modal').css('color', '#fff');
@@ -399,6 +397,79 @@
       $('#form-detail-dokter-perujuk')[0].reset();
       $('#form-detail-dokter-perujuk').parsley().validate();
       $('#modal-dokter-perujuk').modal('show');
+    });
+
+    $('#btn-simpan-faskes-perujuk').on('click', function () {
+      if ($('#form-detail-faskes-perujuk').parsley().validate() == true) {
+        $('#overlay').show();
+        $('#form-detail-faskes-perujuk').ajaxForm({
+          success: function (response) {
+            if (response.status == true) {
+              swal({
+                title: response.message,
+                type: 'success',
+                icon: 'success'
+              });
+              $('#form-detail-faskes-perujuk')[0].reset();
+              $('#modal-faskes-perujuk').modal('hide');
+            } else {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+            $('#overlay').hide();
+          },
+          error: function (jqXHR, textStatus, errorThrown) {
+            if (jqXHR.status == 422) {
+              swal({
+                title: jqXHR.responseJSON.message,
+                text: Object.values(jqXHR.responseJSON.errors).map(
+                  error => error[0]).join('\n'),
+                type: 'error',
+                icon: 'error'
+              });
+            }
+            $('#overlay').hide();
+          }
+        }).submit();
+      }
+    });
+
+    $('#btn-simpan-dokter-perujuk').on('click', function () {
+      if ($('#form-detail-dokter-perujuk').parsley().validate() == true) {
+        $('#overlay').show();
+        $('#form-detail-dokter-perujuk').ajaxForm({
+          success: function (response) {
+            if (response.status == true) {
+              swal({
+                title: response.message,
+                type: 'success',
+                icon: 'success'
+              });
+              $('#form-detail-dokter-perujuk')[0].reset();
+              $('#modal-dokter-perujuk').modal('hide');
+            } else {
+              swal({
+                title: response.message,
+                type: 'error',
+                icon: 'error'
+              });
+            }
+            $('#overlay').hide();
+          },
+          error: function () {
+            swal({
+              title: $('.modal-title').html(),
+              type: 'error',
+              icon: 'error',
+              text: 'Harap isi nomor telepon dengan angka.'
+            });
+            $('#overlay').hide();
+          }
+        }).submit();
+      }
     });
   });
 
