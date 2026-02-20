@@ -350,9 +350,9 @@
                     title: response.message,
                     type: 'success',
                     icon: 'success'
+                  }).then(function () {
+                    location.reload();
                   });
-                  $('#form_pendaftaran')[0].reset();
-                  $('.readonly').attr('disabled', 'disabled');
                 } else {
                   swal({
                     title: response.message,
