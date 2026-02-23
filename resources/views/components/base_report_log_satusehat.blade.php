@@ -273,7 +273,9 @@
         { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
         { data: 'status', class: 'text-center', width: '80px'},
         { data: 'retried', class: 'text-center', width: '80px'},
-        { data: 'log_pendaftaran.log_respon_bundle_satu_sehat.response_bundle' },
+        { data: 'log_pendaftaran.log_respon_bundle_satu_sehat.response_bundle', orderable: false, searchable: false, render: function(data) {
+            return data ?? '-';
+        }},
         { data: 'action', class: 'text-center', width: '50px', orderable: false, searchable: false }
         ]
     });
