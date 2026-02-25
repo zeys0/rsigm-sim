@@ -15,7 +15,7 @@
 
     .form-inline label {
         display: -ms-flexbox;
-        display: flex; 
+        display: flex;
         -ms-flex-align: center;
         align-items: flex-start;
         -ms-flex-pack: center;
@@ -95,7 +95,7 @@
                                 <button type="button" id="btn-refresh"
                                     class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
                                     <i class="fas fa-search"></i> Cari
-                                </button> 
+                                </button>
                             </div>
                             <div class="form-group">
                                 <button type="button" id="btn-refresh"
@@ -143,20 +143,20 @@
                     minimalInputLength: 3,
                     ajax: {
                         url: '{{ url("rawatInap/pasien") }}',
-                        dataType: 'json', 
-                        type: 'GET', 
-                        delay: 500, 
+                        dataType: 'json',
+                        type: 'GET',
+                        delay: 500,
                         data: function (params) {
                             return {
                             q: params.term, // search term
-                            page: params.page || 1
+                            page: params.page || 30
                             };
                         },
                         processResults: function (data, params) {
                             return {
                             results: data
                             }
-                        }, 
+                        },
                         cache: true
                     },
                     minimumInputLength: 0,
@@ -169,8 +169,8 @@
                     ajax: {
                         url: '{{ url("rawatInap/dokter") }}',
                         dataType: 'json',
-                        type: 'GET', 
-                        delay: 500, 
+                        type: 'GET',
+                        delay: 500,
                         data: function (params) {
                             return {
                             q: params.term, // search term
@@ -182,7 +182,7 @@
                             return {
                             results: data
                             }
-                        }, 
+                        },
                         cache: true
                     },
                     placeholder: "Pilih Semua",
@@ -197,7 +197,7 @@
                     destroy: true,
                     paginate: true,
                     info: true,
-                    sort: true, 
+                    sort: true,
                     processing: true,
                     serverSide: true,
                     order: [
@@ -207,13 +207,13 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url: "{{ url('/rawatInap/list') }}",
-                        method: 'GET', 
+                        url: "{{ url('/rawatInap/datatables') }}",
+                        method: 'POST',
                         data: {
                             'tanggal_awal' : $('#tanggal_awal').val(),
-                            'tanggal_akhir': $('#tanggal_akhir').val(), 
+                            'tanggal_akhir': $('#tanggal_akhir').val(),
                             'filter_pasien': $('#filter_pasien').val(),
-                            'status_finalisasi': 'All'
+                            'status': 'All'
                         }
                     },
                     columns: [
@@ -229,9 +229,9 @@
             }
 
             function exportExcel() {
-                var tanggal_awal  = $('#tanggal_awal').val(); 
+                var tanggal_awal  = $('#tanggal_awal').val();
                 var tanggal_akhir = $('#tanggal_akhir').val();
-                var filter_pasien = $('#filter_pasien').val(); 
+                var filter_pasien = $('#filter_pasien').val();
                 var filter_dokter = $('#filter_dokter').val();
                 if (filter_dokter == null){
                     filter_dokter = '';
@@ -243,7 +243,7 @@
                 var nama_laporan = 'oralScreening';
 
                 window.location = '{{ url("rawatInap/print/excel/lapRawatInap?") }}' +
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi=' 
+                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi='
                 + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan;
             }
 
@@ -258,12 +258,12 @@
                 if (filter_pasien == null ) {
                     filter_pasien = '';
                 }
-                
-                var status_finalisasi = 'All';
-                var nama_laporan = 'rawatInap';  
 
-                window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' + 
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + 
+                var status_finalisasi = 'All';
+                var nama_laporan = 'rawatInap';
+
+                window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' +
+                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
                 '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan, '_blank');
             }
 
