@@ -84,7 +84,12 @@ class RawatInapController extends Controller
         $end = date('Y-m-d', strtotime($request->tanggal_akhir));
         $data = LogRekamMedis::where('log_rekam_medis.tipe', 'Rawat Inap')
             ->where('log_rekam_medis.deleted_at', null)
-            ->where('log_rekam_medis.status', StatusTransaksi::READY)
+            ->when($request->status != 'All', function ($query) use ($request) {
+                return $query->where('log_rekam_medis.status', $request->status);
+            })
+            ->when(isset($request->filter_pasien) && $request->filter_pasien != 'All', function ($query) use ($request) {
+                return $query->where('log_rekam_medis.pasien_id', $request->filter_pasien);
+            })
             ->where(DB::raw('DATE(log_rekam_medis.created_at)'), '>=', $start)
             ->where(DB::raw('DATE(log_rekam_medis.created_at)'), '<=', $end)
             ->with('pasien')
@@ -197,6 +202,7 @@ class RawatInapController extends Controller
             ->where('deleted_at', '=', null)
             ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
             ->limit($request->page)
+            ->orderBy('nama', 'asc')
             ->get()
             ->toArray();
 
