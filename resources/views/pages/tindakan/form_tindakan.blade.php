@@ -10,7 +10,7 @@
                 class="form-control input-full required select2" style="width: 100%;"
                 onchange="spesialis{{$riwayatId}}()">
                 @foreach($tindakanList as $tindakanList1)
-                  <option value="{{ $tindakanList1->id }}">{{ $tindakanList1->tindakan }}</option>
+                  <option value="{{ $tindakanList1->id }}">({{ $tindakanList1->kode_tindakan }}) {{ $tindakanList1->tindakan }}</option>
                 @endforeach
             </select>
         </div>
