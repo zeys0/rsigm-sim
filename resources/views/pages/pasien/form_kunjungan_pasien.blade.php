@@ -238,7 +238,7 @@
                       <label class="col-md-5 col-12 col-form-label p-0" style="text-align: left;">Dokter yang
                         Dirujuk</label>
                       <div class="col-md-7 col-12 p-0">
-                        <select id="dokter_id" name="dokter_tujuan_id" class="form-group input-full select2"
+                        <select id="dokter_tujuan_id" name="dokter_tujuan_id" class="form-group input-full select2"
                           style="width: 100%;">
                           @foreach($dokterList as $dokter)
                           <option value="{{$dokter->id}}">{{$dokter->nama}}</option>
@@ -1474,6 +1474,7 @@
   };
 
   function open_finalize_modal(riwayatId) {
+    console.log('#kunjungan-finalize-modal-' + riwayatId);
     $('#kunjungan-finalize-modal-' + riwayatId).modal('show');
   };
 
@@ -1543,9 +1544,6 @@
 
   $(document).ready(function () {
     setFormAndButtonActive();
-
-    $("select[name='dokter_id']").select2();
-    $("select[name='perawat_id']").select2();
 
     var grandTotal = $('#billingGrandTotalAsli').val();
     var hargaSetelahDiskon = $('#billingSetelahDiskon').val();

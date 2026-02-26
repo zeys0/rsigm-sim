@@ -14,17 +14,18 @@ class ProcedureRepository
     {
         $logPendaftaran = LogPendaftaran::where('id', $log_pendaftaran_id)->first();
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
-
-        try {
-            DB::beginTransaction();
-            Procedure::create([
+        if ($logSatuSehat != null) {
+            $observationCreated = Procedure::create([
                 'log_satusehat_id' => $logSatuSehat->id,
                 'uuid' => Uuid::uuid4()->toString(),
                 'status' => $status
             ]);
-            DB::commit();
-        } catch (\Exception $err) {
-            DB::rollBack();
+
+
+            if ($observationCreated) {
+                return true;
+            }
         }
+        return false;
     }
 }
