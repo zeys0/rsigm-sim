@@ -337,6 +337,7 @@ class TindakanController extends Controller
                 }
 
                 DB::commit();
+                $this->forgetCache();
                 $response   = array(
                     'status'        => true,
                     'message'       => 'Tambah data sukses',
@@ -435,6 +436,7 @@ class TindakanController extends Controller
                 }
 
                 DB::commit();
+                $this->forgetCache();
                 $response   = array(
                     'status'        => true,
                     'message'       => 'Update data sukses',
@@ -475,7 +477,7 @@ class TindakanController extends Controller
                 'message' => 'Hapus data gagal'
             ];
         }
-
+        $this->forgetCache();
         return response()->json($response);
     }
 
@@ -495,7 +497,7 @@ class TindakanController extends Controller
                 'message' => 'Hapus data gagal'
             ];
         }
-
+        $this->forgetCache();
         return response()->json($response);
     }
 
@@ -664,7 +666,6 @@ class TindakanController extends Controller
                 'keterangan'        => '',
                 'tindakan_id'       => $infoTindakan->tindakan_id,
                 'tarif_jenis_id'    => $infoTindakan->tarif_jenis_id,
-                'keterangan'        => '',
                 'kode_tindakan'     => $infoTindakan->masterTindakan->kode_tindakan,
                 'nama_tindakan'     => $infoTindakan->masterTindakan->tindakan,
                 'nama_tarif_jenis'  => $infoTindakan->jenisTarif->nama_tarif_jenis,
@@ -687,7 +688,7 @@ class TindakanController extends Controller
                 'tindakan_lab'      => $infoTindakan->masterTindakan->tindakan_lab
             ]
         )->id;
-
+        $this->forgetCache();
         $response = [
             'status'    => true,
             'message'   => 'Request data sukses.',
@@ -762,6 +763,7 @@ class TindakanController extends Controller
         //         'message' => $e->getMessage()
         //     );
         // }
+        $this->forgetCache();
         return response()->json($response);
     }
 
@@ -839,5 +841,12 @@ class TindakanController extends Controller
             ];
         }
         return response()->json($data);
+    }
+
+    public function forgetCache()
+    {
+        cache()->forget('master_tindakan_1');
+        cache()->forget('master_tindakan_2');
+        cache()->forget('master_tindakan_other');
     }
 }
