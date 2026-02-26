@@ -363,9 +363,14 @@
 
     const elementInhalasi = `<div class="input-group mb-2" style="display: flex;">
                               <div class="input-group-prepend">
-                                <button class="btn btn-success" type="button" style="height: 42px;" onclick="addInhalasi();">
-                                  <i class="fas fa-plus"></i>
-                                </button>
+                                <div class="btn-group">
+                                  <button class="btn btn-success btn-sm" type="button" style="height: 40px;" onclick="addInhalasi();">
+                                    <i class="fas fa-plus"></i>
+                                  </button>
+                                  <button class="btn btn-danger btn-sm" type="button" style="height: 40px;" onclick="removeInhalasi(this);">
+                                    <i class="fas fa-minus"></i>
+                                  </button>
+                                </div>
                               </div>
                               <div style="flex-grow: 2; flex-basis: 5em; padding-left: 5px;">
                                 <input type="text" name="inhalasi[]" class="form-control input-full" style="width: 100%;" placeholder="Inhalasi" onchange=""/>
@@ -387,9 +392,14 @@
                                       </select>
                                     </div>
                                     <div class="input-group-prepend">
-                                      <button class="btn btn-success" type="button" style="height: 42px;" onclick="addRowTeknikInjeksi();">
-                                        <i class="fas fa-plus"></i>
-                                      </button>
+                                      <div class="btn-group">
+                                        <button class="btn btn-sm btn-success" type="button" style="height: 40px;" onclick="addRowTeknikInjeksi();">
+                                          <i class="fas fa-plus"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" type="button" style="height: 40px;" onclick="removeRowTeknikInjeksi(this);">
+                                          <i class="fas fa-minus"></i>
+                                        </button>
+                                      </div>
                                     </div>
                                   </div>
                                 </td>
@@ -583,8 +593,16 @@
       $('#form_intra_anestesi').find('div[name="inhalasi_container"]').append(elementInhalasi);
     }
 
+    function removeInhalasi(thisButton) {
+      $(thisButton).closest('div.input-group').remove();
+    }
+
     function addRowTeknikInjeksi() {
       $('#table_teknik_injeksi tbody').append(rowTableObatCairan);
+    }
+
+    function removeRowTeknikInjeksi(thisButton) {
+      $(thisButton).closest('tr').remove();
     }
 
     function resetFormIntraAnestesi() {
