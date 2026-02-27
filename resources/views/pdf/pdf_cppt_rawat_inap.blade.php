@@ -266,7 +266,24 @@
           </td>
           <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
             Semarang, {{ \Carbon\Carbon::parse($data->created_at)->format('d F Y') }} <br>
-            <b>DPJP</b><br><br><br><br><br>
+            <b>
+              @switch($data->tipe)
+                @case('CPPT DPJP')
+                  Dokter
+                  @break
+
+                @case('CPPT Perawat')
+                  Nakes
+                  @break
+
+                @case('CPPT ADIME Nutrisionis')
+                  Ahli Gizi
+                  @break
+
+                @default
+                  Dokter
+              @endswitch
+            </b><br><br><br><br><br>
             <u><b>{{ $data->dokter->name }}</b></u><br>
             <b>SIP. {{ $data->dokter->sip_nomor }}</b>
           </td>
