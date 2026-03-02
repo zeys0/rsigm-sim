@@ -108,12 +108,12 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        // View::composer(
-        //     'components.forms.selects.mahasiswa',
-        //     function ($view) use ($mahasiswaRepository) {
-        //         $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
-        //     }
-        // );
+        View::composer(
+            'components.forms.selects.mahasiswa',
+            function ($view) use ($mahasiswaRepository) {
+                $view->with('mahasiswaList', $mahasiswaRepository->getAllMahasiswaAsOptions());
+            }
+        );
 
         View::composer(
             'components.forms.lists.riwayat_dosis_radiologi',
