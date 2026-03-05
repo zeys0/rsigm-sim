@@ -288,6 +288,16 @@
           $('#id').val(response.id);
           $('#kode_tindakan').val(response.kode_tindakan);
           $('#tindakan').val(response.tindakan);
+          if (response.tindakan_lab == 1) {
+            $('#lab_true').prop('checked', true);
+          } else {
+            $('#lab_false').prop('checked', true);
+          }
+          if (response.anastesi == 1) {
+            $('#anastesi_true').prop('checked', true);
+          } else {
+            $('#anastesi_false').prop('checked', true);
+          }
           $('#form-data').attr('action', '{{ url("admin/tindakan/update") }}');
           $('.modal-title-tindakan').html('Edit Data');
           reset_table_tarif();
