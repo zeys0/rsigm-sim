@@ -270,8 +270,10 @@ class LogRekamMedisController extends Controller
                 }
 
                 // Simpan Tindakan
+                $getInfoUnit = MasterUnit::where('id', $request->unit_id)->first();
                 if (isset($request->tindakan_id) || isset($request->nama_tindakan) ) {
-                    if (!isset($request->nama_tindakan)) { //Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
+                    if (!isset($request->nama_tindakan)) {
+                        // Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
                         if ((empty($request->tenaga_medis_id) || empty($request->sebagai)) && $request->unit_id != 6) {
                             $response   = array(
                                 'status'        => false,
@@ -280,12 +282,13 @@ class LogRekamMedisController extends Controller
                             return response()->json($response);
                         }
 
-                        $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                        $createTindakan = $logTindakanRepository->simpanTindakan($request, $getInfoUnit->log_type, $getInfoUnit->log_table, $request->rekam_medis_id);
 
                     } else {
                         if (isset($request->tindakan_id)) {
-                            $createTindakan = $logTindakanRepository->simpanTindakanDental($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                            $createTindakan = $logTindakanRepository->simpanTindakanDental($request, $getInfoUnit->log_type, $getInfoUnit->log_table, $request->rekam_medis_id);
                         } else {
+                            // Jika tindakan custom di Lab Dental, maka simpan di LogTindakan dengan tarif jenis dental, dan simpan detail tindakan di LogTindakanDental
                             $biaya_tindakan = 0;
                             $jumlah_tindakan = 0;
 
