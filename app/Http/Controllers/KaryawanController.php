@@ -275,9 +275,12 @@ class KaryawanController extends Controller
     public function getNakes(Request $request)
     {
         $nakes = Karyawan::select('id', 'name')
-            ->where('tipe', '=', 'Perawat')
-            ->orWhere('tipe', '=', 'Dokter')
+            ->where(function ($query) {
+                $query->where('tipe', '=', 'Perawat')
+                    ->orWhere('tipe', '=', 'Dokter');
+            })
             ->where('name', 'like', '%' . $request->q . '%')
+            ->orderBy('name', 'asc')
             ->get()
             ->toArray();
         $data = [];
