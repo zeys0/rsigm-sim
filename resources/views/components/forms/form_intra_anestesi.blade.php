@@ -33,6 +33,7 @@
             <th>Nadi</th>
             <th>Nafas</th>
             <th>SpO2</th>
+            <th>Suhu</th>
             <th>O2</th>
             <th>N2O</th>
             <th>Air</th>
@@ -84,6 +85,7 @@
                 <td class="text-center">{{ isset($information['nadi']) ? (float)$information['nadi'] : '' }}</td>
                 <td class="text-center">{{ isset($information['nafas']) ? (float)$information['nafas'] : '' }}</td>
                 <td class="text-center">{{ isset($information['spo2']) ? (float)$information['spo2'] : '' }}</td>
+                <td class="text-center">{{ isset($information['suhu']) ? (float)$information['suhu'] : '' }}</td>
                 <td class="text-center">{{ isset($information['o2']) ? (float)$information['o2'] : '' }}</td>
                 <td class="text-center">{{ isset($information['no2']) ? (float)$information['no2'] : '' }}</td>
                 <td class="text-center">{{ isset($information['air']) ? (float)$information['air'] : '' }}</td>
@@ -209,7 +211,7 @@
                     <div class="input-group">
                       <input type="text" name="nafas" class="form-control" placeholder="Nafas" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
-                        <span class="input-group-text">%</span>
+                        <span class="input-group-text">/menit</span>
                       </div>
                     </div>
                   </div>
@@ -220,7 +222,7 @@
                     <div class="input-group">
                       <input type="text" name="spo2" class="form-control" placeholder="SpO2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
-                        <span class="input-group-text">/menit</span>
+                        <span class="input-group-text">%</span>
                       </div>
                     </div>
                   </div>
@@ -233,7 +235,7 @@
                     <div class="input-group">
                       <input type="text" name="suhu" class="form-control" placeholder="Suhu" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
-                        <span class="input-group-text">C</span>
+                        <span class="input-group-text">°C</span>
                       </div>
                     </div>
                   </div>
