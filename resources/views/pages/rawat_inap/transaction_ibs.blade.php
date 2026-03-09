@@ -94,12 +94,12 @@
                   <th style="text-align: center; vertical-align: middle;">No</th>
                   <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
                   <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
+                  <th style="text-align: center; vertical-align: middle;">Jam (Rencana Operasi)</th>
+                  <th style="text-align: center; vertical-align: middle;">Ruang Operasi</th>
                   <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                  <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
-                  <th style="text-align: center; vertical-align: middle;">Tanggal<br>Rencana Tindakan</th>
-                  <th style="text-align: center; vertical-align: middle;">Diagnosa</th>
-                  <th style="text-align: center; vertical-align: middle;">Rencana Tindakan</th>
+                  <th style="text-align: center; vertical-align: middle;">Dokter Bedah</th>
+                  <th style="text-align: center; vertical-align: middle;">Dokter Anestesi</th>
                   <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                   </th>
                 </tr>
@@ -141,19 +141,20 @@
         data: {
           tanggal_awal: $('#tanggal_awal').val(),
           tanggal_akhir: $('#tanggal_akhir').val(),
-          unit_id: $('#unit_id').val()
+          unit_id: $('#unit_id').val(),
+          status: 'Ready'
         }
       },
       columns: [
         { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
         { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
         { data: 'created_at', class: 'text-center', width: '100px' },
+        { data: 'jam_mulai', class: 'text-center' },
+        { data: 'ruang_operasi', class: 'text-center' },
         { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
         { data: 'pasien.nama' },
-        { data: 'pasien.nama' },
-        { data: 'tanggal_tindakan' },
-        { data: 'diagnosa' },
-        { data: 'rencana_tindakan' },
+        { data: 'dokter_bedah' },
+        { data: 'dokter_anestesi' },
         { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
       ]
     });
