@@ -82,7 +82,7 @@ class RawatInapController extends Controller
     {
         $start = date('Y-m-d', strtotime($request->tanggal_awal));
         $end = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $data = LogRekamMedis::where('log_rekam_medis.tipe', 'Rawat Inap')
+        $data = LogRekamMedis::where('log_rekam_medis.unit_id', $request->unit_id)
             ->where('log_rekam_medis.deleted_at', null)
             ->when($request->status != 'All', function ($query) use ($request) {
                 return $query->where('log_rekam_medis.status', $request->status);
@@ -95,7 +95,8 @@ class RawatInapController extends Controller
             ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type')
-            ->orderby('log_rekam_medis.id', 'desc');
+            ->orderby('log_rekam_medis.id', 'desc')
+            ->get();
 
         return $datatableService->logTransaction(
             $data, function ($datum) {
