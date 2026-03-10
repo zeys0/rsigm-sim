@@ -132,3 +132,8 @@ INSERT INTO `users_menu`
     (`id`, `menu_number`, `menu_name`, `menu_description`, `menu_icon`, `menu_link`, `menu_sort`, `created_at`, `updated_at`)
 VALUES
     (126, 126, 'IBS', 'Instalasi Bedah Sentral (antrian)', 'fas fa-procedures', '/ibs', 12, '2026-03-09 13:58:26', '2026-03-09 13:58:28');
+
+INSERT INTO `users_menu`
+    (`id`, `menu_number`, `menu_name`, `menu_description`, `menu_icon`, `menu_link`, `menu_sort`, `created_at`, `updated_at`)
+VALUES
+    (127, 127, 'Lap. IBS', 'Laporan Instalasi Bedah Sentral', 'fas fa-file-medical-alt', 'ibs/report/22', 0, '2026-03-09 13:58:26', '2026-03-09 13:58:28');
