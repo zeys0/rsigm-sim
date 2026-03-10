@@ -33,6 +33,7 @@
             <th>Nadi</th>
             <th>Nafas</th>
             <th>SpO2</th>
+            <th>Suhu</th>
             <th>O2</th>
             <th>N2O</th>
             <th>Air</th>
@@ -84,6 +85,7 @@
                 <td class="text-center">{{ isset($information['nadi']) ? (float)$information['nadi'] : '' }}</td>
                 <td class="text-center">{{ isset($information['nafas']) ? (float)$information['nafas'] : '' }}</td>
                 <td class="text-center">{{ isset($information['spo2']) ? (float)$information['spo2'] : '' }}</td>
+                <td class="text-center">{{ isset($information['suhu']) ? (float)$information['suhu'] : '' }}</td>
                 <td class="text-center">{{ isset($information['o2']) ? (float)$information['o2'] : '' }}</td>
                 <td class="text-center">{{ isset($information['no2']) ? (float)$information['no2'] : '' }}</td>
                 <td class="text-center">{{ isset($information['air']) ? (float)$information['air'] : '' }}</td>
@@ -181,11 +183,11 @@
                   </label>
                   <div class="col-md-8">
                     <div class="input-group">
-                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
+                      <input type="text" name="sistole" class="form-control" placeholder="Sistole" value="" data-parsley-type="number" data-parsley-errors-messages-disabled />
                       <div class="input-group-append input-group-prepend">
                         <span class="input-group-text" style="padding: 4px;">/</span>
                       </div>
-                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
+                      <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" data-parsley-type="number" data-parsley-errors-messages-disabled />
                       <div class="input-group-append">
                         <span class="input-group-text">mmHG</span>
                       </div>
@@ -196,7 +198,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nadi</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="nadi" class="form-control" placeholder="Nadi" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="nadi" class="form-control" placeholder="Nadi" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">/menit</span>
                       </div>
@@ -207,9 +209,9 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Nafas</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="nafas" class="form-control" placeholder="Nafas" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="nafas" class="form-control" placeholder="Nafas" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
-                        <span class="input-group-text">%</span>
+                        <span class="input-group-text">/menit</span>
                       </div>
                     </div>
                   </div>
@@ -218,9 +220,9 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">SpO2</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="spo2" class="form-control" placeholder="SpO2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="spo2" class="form-control" placeholder="SpO2" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
-                        <span class="input-group-text">/menit</span>
+                        <span class="input-group-text">%</span>
                       </div>
                     </div>
                   </div>
@@ -231,9 +233,9 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Suhu</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="suhu" class="form-control" placeholder="Suhu" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="suhu" class="form-control" placeholder="Suhu" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
-                        <span class="input-group-text">C</span>
+                        <span class="input-group-text">°C</span>
                       </div>
                     </div>
                   </div>
@@ -242,7 +244,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">O2</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="o2" class="form-control" placeholder="O2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="o2" class="form-control" placeholder="O2" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -253,7 +255,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">N2O</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="no2" class="form-control" placeholder="NO2" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="no2" class="form-control" placeholder="NO2" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>
@@ -264,7 +266,7 @@
                   <label class="col-md-4 col-12 col-form-label" style="text-align: left;">Air</label>
                   <div class="col-md-8 col-12">
                     <div class="input-group">
-                      <input type="text" name="air" class="form-control" placeholder="Air" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled>
+                      <input type="text" name="air" class="form-control" placeholder="Air" value="" data-parsley-type="number" data-parsley-errors-messages-disabled>
                       <div class="input-group-append">
                         <span class="input-group-text">L/menit</span>
                       </div>

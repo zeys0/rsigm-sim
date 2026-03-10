@@ -19,7 +19,6 @@ use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\RujukanRepository;
-use App\RiwayatPasien;
 use App\Services\SatuSehatService;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
@@ -907,5 +906,11 @@ class LogRekamMedisController extends Controller
             'status' => $update ? true : false,
             'message' => $update ? 'Berhasil mengubah data indikator mutu' : 'Gagal mengubah data indikator mutu'
         ]);
+    }
+
+    public function report(int $idUnit, Request $request)
+    {
+        $data['unit'] = MasterUnit::where('id', $idUnit)->first();
+        return view('pages.reportRekamMedis', $data);
     }
 }
