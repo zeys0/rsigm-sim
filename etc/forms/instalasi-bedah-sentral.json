@@ -3603,6 +3603,10 @@
           "name": "ditulis_oleh",
           "readonly": true,
           "placeholder": "Auto"
+        },
+        {
+          "type": "script",
+          "script" : "/js/pages/ibs.js"
         }
       ]
     ]
