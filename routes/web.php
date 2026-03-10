@@ -776,6 +776,7 @@ Route::group(
                 Route::post('store', 'RawatInapController@dataRawatInap');
                 Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+                Route::get('report/{idUnit}', 'LogRekamMedisController@report');
             }
         );
 
