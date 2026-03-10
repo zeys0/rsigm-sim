@@ -45,7 +45,7 @@ class OralScreeningService
      * @param int $pasienId
      * @param $referensi
      */
-    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId, $information = '[]')
+    public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId, $information = '[]', String $logType = LogType::ORAL_SCREENING)
     {
         try {
             // FIX UnitId untuk OralScreening = 2
@@ -62,14 +62,14 @@ class OralScreeningService
             );
             $logId = (isset($logId->id)) ? $logId->id : null;
 
-            $resultOdontogram = $this->odontogramService->createFromLastData('Oral Screening', 'log_oral_screening', $logId, $pasienId);
+            $resultOdontogram = $this->odontogramService->createFromLastData($logType, 'log_oral_screening', $logId, $pasienId);
 
             return  $this->riwayatPasienRepository->create(
                 $pendaftaranId,
                 2,
                 $pasienId,
                 '',
-                LogType::ORAL_SCREENING,
+                $logType,
                 'log_oral_screening',
                 $logId,
                 ''
