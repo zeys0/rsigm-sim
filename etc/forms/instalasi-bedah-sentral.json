@@ -870,7 +870,7 @@
                 "type": "inputs.tekanan_darah",
                 "label": "Tekanan Darah",
                 "name": "ibs3_td",
-                "unit": "mmHG",
+                "unit": "mmHg",
                 "items": [
                   {
                     "name": "ibs3_sistole",
@@ -907,7 +907,7 @@
                 "type": "inputs.measurement",
                 "label": "Suhu",
                 "name": "ibs3_suhu",
-                "unit": "C"
+                "unit": "°C"
               }
             ]
           ]
@@ -1451,7 +1451,7 @@
                 "type": "inputs.tekanan_darah",
                 "label": "Tekanan Darah",
                 "name": "ibs4_td",
-                "unit": "mmHG",
+                "unit": "mmHg",
                 "items": [
                   {
                     "name": "ibs4_sistole",
@@ -1487,7 +1487,7 @@
                 "type": "inputs.measurement",
                 "label": "Suhu",
                 "name": "ibs4_suhu",
-                "unit": "C"
+                "unit": "°C"
               },
               {
                 "type": "inputs.measurement",
@@ -2312,7 +2312,7 @@
                 "type": "inputs.tekanan_darah",
                 "label": "Tekanan Darah",
                 "name": "ibs7_td",
-                "unit": "mmHG",
+                "unit": "mmHg",
                 "items": [
                   {
                     "name": "ibs7_sistole",
@@ -2336,7 +2336,7 @@
                 "type": "inputs.measurement",
                 "label": "Suhu",
                 "name": "ibs7_suhu",
-                "unit": "C"
+                "unit": "°C"
               },
               {
                 "type": "inputs.measurement",
@@ -2526,7 +2526,11 @@
                   },
                   {
                     "value": "Kendali dengan ETT no.",
-                    "label": "Kendali dengan ETT no."
+                    "label": "Kendali dengan ETT no.",
+                    "input": {
+                      "name": "ibs7_umum_inhalasi_ett_no",
+                      "placeholder": "no."
+                    }
                   },
                   {
                     "value": "LMA no.",
