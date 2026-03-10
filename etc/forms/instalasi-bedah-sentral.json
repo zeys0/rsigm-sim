@@ -2526,7 +2526,11 @@
                   },
                   {
                     "value": "Kendali dengan ETT no.",
-                    "label": "Kendali dengan ETT no."
+                    "label": "Kendali dengan ETT no.",
+                    "input": {
+                      "name": "ibs7_umum_inhalasi_ett_no",
+                      "placeholder": "no."
+                    }
                   },
                   {
                     "value": "LMA no.",
