@@ -66,49 +66,52 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-3 col-12">
+                          <form id="form-report">
+                            <input type="text" id="status_finalisasi" name="status_finalisasi" value="All"/>
+                            <input type="text" id="unit_id" name="unit_id" value="{{ $unit->id }}"/>
                             <div class="form-group">
-                                <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
-                                <div class="input-icon">
-                                    <input id="tanggal_awal" name="tanggal_awal" type="text"
-                                        class="form-control tanggal" autocomplete="off" value="01{{ date('-m-Y') }}">
-                                    <span class="input-icon-addon">
-                                        <i class="icon-calendar"></i>
-                                    </span>
-                                </div>
+                              <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
+                              <div class="input-icon">
+                                <input id="tanggal_awal" name="tanggal_awal" type="text" class="form-control tanggal" autocomplete="off" value="01{{ date('-m-Y') }}">
+                                <span class="input-icon-addon">
+                                  <i class="icon-calendar"></i>
+                                </span>
+                              </div>
                             </div>
                             <div class="form-group">
-                                <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
-                                <div class="input-icon">
-                                    <input id="tanggal_akhir" name="tanggal_akhir" type="text"
-                                        class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
-                                    <span class="input-icon-addon">
-                                        <i class="icon-calendar"></i>
-                                    </span>
-                                </div>
+                              <label for="nama" class="form-label" style="text-align: left;">Tanggal Akhir</label>
+                              <div class="input-icon">
+                                <input id="tanggal_akhir" name="tanggal_akhir" type="text" class="form-control tanggal" autocomplete="off" value="{{ date('d-m-Y') }}">
+                                <span class="input-icon-addon">
+                                  <i class="icon-calendar"></i>
+                                </span>
+                              </div>
                             </div>
                             <div class="form-group mb-4">
-                                <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
-                                <select id="filter_pasien" name="filter_pasien" class="form-control select2" style="width: 100%;">
-                                </select>
+                              <label for="filter" class="form-label" style="text-align: left;">Filter Pasien</label>
+                              <select id="filter_pasien" name="filter_pasien" class="form-control select2" style="width: 100%;">
+                              </select>
                             </div>
-                            <div class="form-group">
-                                <button type="button" id="btn-refresh"
-                                    class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
-                                    <i class="fas fa-search"></i> Cari
-                                </button>
-                            </div>
-                            <div class="form-group">
-                                <button type="button" id="btn-refresh"
-                                    class="btn form-control btn-success btn-border btn-round" onclick="exportExcel();">
-                                    <i class="fas fa-file-excel"></i> Export to Excel
-                                </button>
-                            </div>
-                            <div class="form-group">
-                                <button type="button" id="btn-refresh"
-                                    class="btn form-control btn-danger btn-border btn-round" onclick="exportPdf();">
-                                    <i class="fas fa-file-pdf"></i> Export to Pdf
-                                </button>
-                            </div>
+                          </form>
+
+                          <div class="form-group">
+                              <button type="button" id="btn-refresh"
+                                  class="btn form-control btn-default btn-border btn-round" onclick="refresh_data();">
+                                  <i class="fas fa-search"></i> Cari
+                              </button>
+                          </div>
+                          <div class="form-group">
+                              <button type="button" id="btn-refresh"
+                                  class="btn form-control btn-success btn-border btn-round" onclick="exportExcel();">
+                                  <i class="fas fa-file-excel"></i> Export to Excel
+                              </button>
+                          </div>
+                          <div class="form-group">
+                              <button type="button" id="btn-refresh"
+                                  class="btn form-control btn-danger btn-border btn-round" onclick="exportPdf();">
+                                  <i class="fas fa-file-pdf"></i> Export to Pdf
+                              </button>
+                          </div>
                         </div>
                         <div class="col-md-9 col-12">
                           <div class="table-responsive">
@@ -236,22 +239,22 @@
             }
 
             function exportExcel() {
-                var tanggal_awal  = $('#tanggal_awal').val();
-                var tanggal_akhir = $('#tanggal_akhir').val();
-                var filter_pasien = $('#filter_pasien').val();
-                var filter_dokter = $('#filter_dokter').val();
-                if (filter_dokter == null){
-                    filter_dokter = '';
-                }
-                if (filter_pasien == null ) {
-                    filter_pasien = '';
-                }
-                var status_finalisasi = 'All';
-                var nama_laporan = 'oralScreening';
+                // var tanggal_awal  = $('#tanggal_awal').val();
+                // var tanggal_akhir = $('#tanggal_akhir').val();
+                // var filter_pasien = $('#filter_pasien').val();
+                // var filter_dokter = $('#filter_dokter').val();
+                // if (filter_dokter == null){
+                //     filter_dokter = '';
+                // }
+                // if (filter_pasien == null ) {
+                //     filter_pasien = '';
+                // }
+                // var status_finalisasi = 'All';
+                // var nama_laporan = 'oralScreening';
 
-                window.location = '{{ url("rawatInap/print/excel/lapRawatInap?") }}' +
-                'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir + '&status_finalisasi='
-                + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan;
+                const form = document.getElementById('form-report');
+                const params = new URLSearchParams(new FormData(form));
+                window.location = `{{ url($reportPdf) }}?${params}`;
             }
 
             function exportPdf() {
@@ -269,7 +272,7 @@
                 var status_finalisasi = 'All';
                 var nama_laporan = 'rawatInap';
 
-                window.open ('{{ url("rawatInap/print/pdf/lapRawatInap?") }}' +
+                window.open ('{{ url($reportPdf) }}?' +
                 'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
                 '&status_finalisasi=' + status_finalisasi + '&filter_pasien='+ filter_pasien + '&nama_laporan=' + nama_laporan, '_blank');
             }
