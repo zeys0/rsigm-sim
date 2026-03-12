@@ -147,7 +147,7 @@
           {{ isset($data->info['ibs4_kesadaran']) ? $data->info['ibs4_kesadaran'] : '' }}
         </td>
 
-        <td style="vertical-align: top; width: 45mm;">Spo2</td>
+        <td style="vertical-align: top; width: 45mm;">SpO2</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 39mm;">
           {{ isset($data->info['ibs4_spo2']) ? $data->info['ibs4_spo2'] : '' }} %

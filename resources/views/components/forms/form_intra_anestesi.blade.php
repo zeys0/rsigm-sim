@@ -189,7 +189,7 @@
                       </div>
                       <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" data-parsley-type="number" data-parsley-errors-messages-disabled />
                       <div class="input-group-append">
-                        <span class="input-group-text">mmHG</span>
+                        <span class="input-group-text">mmHg</span>
                       </div>
                     </div>
                   </div>
@@ -360,7 +360,7 @@
     const chartDiastoleData = @json($diastoleData);
     const chartNadiData = @json($nadiData);
     const chartNafasData = @json($nafasData);
-    const chartSpo2Data = @json($spo2Data);
+    const chartSpO2Data = @json($spo2Data);
     const chartSuhuData = @json($suhuData);
 
     const elementInhalasi = `<div class="input-group mb-2" style="display: flex;">
@@ -484,7 +484,7 @@
               backgroundColor: "transparent",
               fill: false,
               borderWidth: 3,
-              data: chartSpo2Data
+              data: chartSpO2Data
             },
             {
               label: "Suhu",

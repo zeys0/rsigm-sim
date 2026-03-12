@@ -1471,7 +1471,7 @@
               },
               {
                 "type": "inputs.measurement",
-                "label": "Spo2",
+                "label": "SpO2",
                 "name": "ibs4_spo2",
                 "unit": "%"
               },

@@ -122,13 +122,13 @@
               <div class="input-group">
                 <input type="text" id="ibs9_intra_input_3" name="ibs9_intra_input_3" class="form-control" placeholder="Sistole" value="{{ $data['ibs9_intra_input_3'] ?? '' }}"/>
                 <div class="input-group-append">
-                  <span class="input-group-text">mmHG</span>
+                  <span class="input-group-text">mmHg</span>
                 </div>
               </div>
               <div class="input-group">
                 <input type="text" id="ibs9_intra_input_4" name="ibs9_intra_input_4" class="form-control" placeholder="Diastole" value="{{ $data['ibs9_intra_input_4'] ?? '' }}"/>
                 <div class="input-group-append">
-                  <span class="input-group-text">mmHG</span>
+                  <span class="input-group-text">mmHg</span>
                 </div>
               </div>
               Denyut Jantung
