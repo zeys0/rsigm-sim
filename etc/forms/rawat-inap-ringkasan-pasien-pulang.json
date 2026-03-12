@@ -36,14 +36,14 @@
           "type": "inputs.measurement",
           "label": "Sistole",
           "name": "td",
-          "unit": "mmHG",
+          "unit": "mmHg",
           "formClass": "col-md-6"
         },
         {
           "type": "inputs.measurement",
           "label": "Diastole",
           "name": "diastole",
-          "unit": "mmHG",
+          "unit": "mmHg",
           "formClass": "col-md-6"
         },
         {

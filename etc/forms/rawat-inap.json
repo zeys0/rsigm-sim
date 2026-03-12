@@ -464,7 +464,7 @@
                 "type": "inputs.tekanan_darah",
                 "label": "Tekanan Darah",
                 "name": "rw1_td",
-                "unit": "mmHG",
+                "unit": "mmHg",
                 "items": [
                   {
                     "name": "sistole",
