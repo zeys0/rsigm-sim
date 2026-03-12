@@ -187,7 +187,7 @@
                       </div>
                       <input type="text" name="diastole" class="form-control" placeholder="Diastole" value="" required data-parsley-type="number" data-parsley-errors-messages-disabled />
                       <div class="input-group-append">
-                        <span class="input-group-text">mmHG</span>
+                        <span class="input-group-text">mmHg</span>
                       </div>
                     </div>
                   </div>

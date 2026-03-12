@@ -113,13 +113,13 @@
               <div class="input-group">
                 <input type="text" id="ibs9_pre_input_1" name="ibs9_pre_input_1" class="form-control" placeholder="Sistole" value="{{ $data['ibs9_pre_input_1'] ?? '' }}"/>
                 <div class="input-group-append">
-                  <span class="input-group-text">mmHG</span>
+                  <span class="input-group-text">mmHg</span>
                 </div>
               </div>
               <div class="input-group">
                 <input type="text" id="ibs9_pre_input_2" name="ibs9_pre_input_2" class="form-control" placeholder="Diastole" value="{{ $data['ibs9_pre_input_2'] ?? '' }}"/>
                 <div class="input-group-append">
-                  <span class="input-group-text">mmHG</span>
+                  <span class="input-group-text">mmHg</span>
                 </div>
               </div>
               Denyut Jantung
@@ -224,13 +224,13 @@
               <div class="input-group">
                 <input type="text" id="ibs9_pre_input_5" name="ibs9_pre_input_5" class="form-control" placeholder="Sistole" value="{{ $data['ibs9_pre_input_5'] ?? '' }}"/>
                 <div class="input-group-append">
-                  <span class="input-group-text">mmHG</span>
+                  <span class="input-group-text">mmHg</span>
                 </div>
               </div>
               <div class="input-group">
                 <input type="text" id="ibs9_pre_input_6" name="ibs9_pre_input_6" class="form-control" placeholder="Diastole" value="{{ $data['ibs9_pre_input_6'] ?? '' }}"/>
                 <div class="input-group-append">
-                  <span class="input-group-text">mmHG</span>
+                  <span class="input-group-text">mmHg</span>
                 </div>
               </div>
             </span>
