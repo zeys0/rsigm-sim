@@ -67,8 +67,8 @@
                     <div class="row">
                         <div class="col-md-3 col-12">
                           <form id="form-report">
-                            <input type="text" id="status_finalisasi" name="status_finalisasi" value="All"/>
-                            <input type="text" id="unit_id" name="unit_id" value="{{ $unit->id }}"/>
+                            <input type="hidden" id="status_finalisasi" name="status_finalisasi" value="All"/>
+                            <input type="hidden" id="unit_id" name="unit_id" value="{{ $unit->id }}"/>
                             <div class="form-group">
                               <label for="nama" class="form-label" style="text-align: left;">Tanggal Awal</label>
                               <div class="input-icon">
@@ -106,12 +106,12 @@
                                   <i class="fas fa-file-excel"></i> Export to Excel
                               </button>
                           </div>
-                          <div class="form-group">
+                          <!-- <div class="form-group">
                               <button type="button" id="btn-refresh"
                                   class="btn form-control btn-danger btn-border btn-round" onclick="exportPdf();">
                                   <i class="fas fa-file-pdf"></i> Export to Pdf
                               </button>
-                          </div>
+                          </div> -->
                         </div>
                         <div class="col-md-9 col-12">
                           <div class="table-responsive">

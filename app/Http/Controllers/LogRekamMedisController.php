@@ -761,8 +761,9 @@ class LogRekamMedisController extends Controller
                 $queryString = "SELECT
                                     lp.id, lp.nomor_pendaftaran, lp.`datetime`, JSON_UNQUOTE(lrm.information->'$.lp_jam_mulai') AS jam_rencana_operasi,
                                     JSON_UNQUOTE(lrm.information->'$.lp_ruang_tindakan') AS ruang_operasi,
-                                    p.nomor_rm, p.nama, TIMESTAMPDIFF(YEAR, p.tanggal_lahir, lrm.created_at) AS umur, p.kelamin,
-                                    lp.tipe, li10.kode_icd10, li10.nama_icd10, li9.kode_icd9, li9.nama_icd9,
+                                    p.nomor_rm, p.nama, TIMESTAMPDIFF(YEAR, p.tanggal_lahir, lrm.created_at) AS umur, p.kelamin, lp.tipe,
+                                    JSON_UNQUOTE(lrm.information->'$.apb_diagnosa_pre_operasi') AS diagnosa_icd10,
+                                    JSON_UNQUOTE(lrm.information->'$.apb_rencana_tindakan_operasi') AS tindakan_icd9,
                                     u1.`name` AS dokter_bedah, u2.`name` AS dokter_anestesi, u3.`name` AS asisten_1, u4.`name` AS asisten_2,
                                     u5.`name` AS perawat_scrub, u6.`name` AS penata_anestesi, u7.`name` AS circular
                                 FROM log_rekam_medis lrm
@@ -775,10 +776,8 @@ class LogRekamMedisController extends Controller
                                     LEFT JOIN users u5 ON CAST(lrm.information->'$.lp_perawat_scrub' AS UNSIGNED) = u5.id
                                     LEFT JOIN users u6 ON CAST(lrm.information->'$.lp_penata_anestesi' AS UNSIGNED) = u6.id
                                     LEFT JOIN users u7 ON CAST(lrm.information->'$.lp_sirculer' AS UNSIGNED) = u7.id
-                                    LEFT JOIN log_icd10 li10 ON li10.log_pendaftaran_id = lrm.log_pendaftaran_id
-                                    LEFT JOIN log_icd9 li9 ON li9.log_pendaftaran_id= lrm.log_pendaftaran_id
                                 WHERE
-                                    lrm.unit_id=22 AND DATE(lp.`datetime`)>='$tanggal_awal' AND DATE(lp.`datetime`)<='$tanggal_akhir';";
+                                    lrm.unit_id=$unit_id AND DATE(lp.`datetime`)>='$tanggal_awal' AND DATE(lp.`datetime`)<='$tanggal_akhir';";
                 $data = DB::select($queryString);
 
                 $template   = 'template_laporan_ibs.xlsx';
@@ -791,24 +790,28 @@ class LogRekamMedisController extends Controller
                 $sheet = $spreadsheet->setActiveSheetIndex(0);
                 $sheet->setCellValue('A10', 'Laporan Instalasi Bedah Sentral');
                 $sheet->setCellValue('C12', Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
-
                 $number = 1;
                 foreach ($data as $content) {
-                    $row = 15 + $number;
+                    $row = 14 + $number;
                     $sheet->setCellValue('A' . $row, $number);
-                    $sheet->setCellValue('B' . $row, $content->dokter_perujuk);
-                    $sheet->setCellValue('C' . $row, $content->nama_pasien);
-                    $sheet->setCellValue('D' . $row, $dentalRepo->getProsesing($content));
-                    $sheet->setCellValue('E' . $row, $dentalRepo->getKeterangan($content));
-                    $sheet->setCellValue('F' . $row, $dentalRepo->getVita($content));
-                    $sheet->setCellValue('G' . $row, $dentalRepo->getElemenGigi($content));
-                    $sheet->setCellValue('H' . $row, $content->no_rm);
-                    $sheet->setCellValue('I' . $row, $dentalRepo->getMasuk($content));
-                    $sheet->setCellValue('J' . $row, $dentalRepo->getJadi($content));
-                    $sheet->setCellValue('K' . $row, ($dentalRepo->getIndikatorMutuChecklist($content) ? '✓' : ''));
-                    $sheet->setCellValue('L' . $row, $content->total_lab_cost);
-                    $sheet->setCellValue('M' . $row, $content->total_biaya_tambahan);
-                    $sheet->setCellValue('N' . $row, $content->total_biaya_lab_dental);
+                    $sheet->setCellValue('B' . $row, $content->nomor_pendaftaran);
+                    $sheet->setCellValue('C' . $row, $content->datetime);
+                    $sheet->setCellValue('D' . $row, $content->jam_rencana_operasi);
+                    $sheet->setCellValue('E' . $row, $content->ruang_operasi);
+                    $sheet->setCellValue('F' . $row, $content->nomor_rm);
+                    $sheet->setCellValue('G' . $row, $content->nama);
+                    $sheet->setCellValue('H' . $row, $content->umur);
+                    $sheet->setCellValue('I' . $row, $content->kelamin);
+                    $sheet->setCellValue('J' . $row, $content->tipe);
+                    $sheet->setCellValue('K' . $row, $content->diagnosa_icd10);
+                    $sheet->setCellValue('L' . $row, $content->tindakan_icd9);
+                    $sheet->setCellValue('M' . $row, $content->dokter_bedah);
+                    $sheet->setCellValue('N' . $row, $content->dokter_anestesi);
+                    $sheet->setCellValue('O' . $row, $content->asisten_1);
+                    $sheet->setCellValue('P' . $row, $content->asisten_2);
+                    $sheet->setCellValue('Q' . $row, $content->perawat_scrub);
+                    $sheet->setCellValue('R' . $row, $content->penata_anestesi);
+                    $sheet->setCellValue('S' . $row, $content->circular);
                     $number++;
                 }
 
@@ -819,13 +822,12 @@ class LogRekamMedisController extends Controller
                         ],
                     ],
                 ];
-                $sheet->getStyle('A15:N' . (($number - 1) + 15))->applyFromArray($styleArray);
+                $sheet->getStyle('A15:S' . (($number - 1) + 14))->applyFromArray($styleArray);
 
                 if (ob_get_contents()) ob_end_clean();
                 $writer = new Xlsx($spreadsheet);
                 $writer->save('php://output');
                 exit;
-                dd($data);
                 break;
 
             default:
@@ -833,50 +835,7 @@ class LogRekamMedisController extends Controller
                 break;
         }
 
-        $template   = 'template_laporan_lab_dental.xlsx';
-        $filename   = 'Laporan_Lab_Dental_' . date('YmdHis') . '.xlsx';
-
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="' . $filename . '"');
-        $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
-
-        $sheet = $spreadsheet->setActiveSheetIndex(0);
-        $sheet->setCellValue('A10', 'Laporan Lab Dental');
-        $sheet->setCellValue('C12', Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
-
-        $number = 1;
-        foreach ($data as $content) {
-            $row = 15 + $number;
-            $sheet->setCellValue('A' . $row, $number);
-            $sheet->setCellValue('B' . $row, $content->dokter_perujuk);
-            $sheet->setCellValue('C' . $row, $content->nama_pasien);
-            $sheet->setCellValue('D' . $row, $dentalRepo->getProsesing($content));
-            $sheet->setCellValue('E' . $row, $dentalRepo->getKeterangan($content));
-            $sheet->setCellValue('F' . $row, $dentalRepo->getVita($content));
-            $sheet->setCellValue('G' . $row, $dentalRepo->getElemenGigi($content));
-            $sheet->setCellValue('H' . $row, $content->no_rm);
-            $sheet->setCellValue('I' . $row, $dentalRepo->getMasuk($content));
-            $sheet->setCellValue('J' . $row, $dentalRepo->getJadi($content));
-            $sheet->setCellValue('K' . $row, ($dentalRepo->getIndikatorMutuChecklist($content) ? '✓' : ''));
-            $sheet->setCellValue('L' . $row, $content->total_lab_cost);
-            $sheet->setCellValue('M' . $row, $content->total_biaya_tambahan);
-            $sheet->setCellValue('N' . $row, $content->total_biaya_lab_dental);
-            $number++;
-        }
-
-        $styleArray = [
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
-                ],
-            ],
-        ];
-        $sheet->getStyle('A15:N' . (($number - 1) + 15))->applyFromArray($styleArray);
-
-        if (ob_get_contents()) ob_end_clean();
-        $writer = new Xlsx($spreadsheet);
-        $writer->save('php://output');
-        exit;
+        // Done
     }
 
     public function showUnit(int $id)

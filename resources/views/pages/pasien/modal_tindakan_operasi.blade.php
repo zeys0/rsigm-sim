@@ -18,19 +18,19 @@
                 <div class="form-group form-inline">
                   <label class="col-4" style="text-align: left;">Tanggal Rencana Tindakan</label>
                   <div class="col-8 p-0">
-                    <input id="tindakan_operasi_tanggal_rencana_tindakan" name="tindakan_operasi_tanggal_rencana_tindakan" class="form-control input-full tanggal" placeholder="Tanggal Rencana Tindakan" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled/>
+                    <input id="apb_tanggal_rencana_operasi" name="apb_tanggal_rencana_operasi" class="form-control input-full tanggal" placeholder="Tanggal Rencana Tindakan" value="{{ date('d-m-Y') }}" required data-parsley-errors-messages-disabled/>
                   </div>
                 </div>
                 <div class="form-group form-inline">
                   <label class="col-4" style="text-align: left;">Diagnosa</label>
                   <div class="col-8 p-0">
-                    <input id="tindakan_operasi_diagnosa" name="tindakan_operasi_diagnosa" class="form-control input-full" placeholder="Diagnosa" required data-parsley-errors-messages-disabled/>
+                    <input id="apb_diagnosa_pre_operasi" name="apb_diagnosa_pre_operasi" class="form-control input-full" placeholder="Diagnosa" required data-parsley-errors-messages-disabled/>
                   </div>
                 </div>
                 <div class="form-group form-inline">
                   <label class="col-4" style="text-align: left;">Rencana Tindakan</label>
                   <div class="col-8 p-0">
-                    <textarea id="tindakan_operasi_rencana_tindakan" name="tindakan_operasi_rencana_tindakan" class="form-control input-full" placeholder="Rencana Tindakan" rows="3" required data-parsley-errors-messages-disabled></textarea>
+                    <textarea id="apb_rencana_tindakan_operasi" name="apb_rencana_tindakan_operasi" class="form-control input-full" placeholder="Rencana Tindakan" rows="3" required data-parsley-errors-messages-disabled></textarea>
                   </div>
                 </div>
               </div>
