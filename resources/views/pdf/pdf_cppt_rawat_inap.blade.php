@@ -269,7 +269,7 @@
             <b>
               @switch($data->tipe)
                 @case('CPPT DPJP')
-                  Dokter
+                  DPJP
                   @break
 
                 @case('CPPT Perawat')
