@@ -34,6 +34,7 @@ use App\LogPendaftaran;
 use App\Repositories\ConditionRepository;
 use App\Repositories\LogPendaftaranRepository;
 use App\Repositories\SatuSehatRepository;
+use App\Services\SatuSehatService;
 use App\SatuSehat;
 use Carbon\Carbon;
 use Ramsey\Uuid\Uuid;
@@ -52,6 +53,7 @@ class KlinikIntegrasiService
     protected $conditionRepository;
     protected $logPendaftaranRepository;
     protected $satuSehatRepository;
+    protected $satuSehatService;
 
     public function __construct(
         RiwayatPasienRepository $riwayatPasienRepository,
@@ -64,7 +66,8 @@ class KlinikIntegrasiService
         ResepService $resepService,
         ConditionRepository $conditionRepository,
         LogPendaftaranRepository $logPendaftaranRepository,
-        SatuSehatRepository $satuSehatRepository
+        SatuSehatRepository $satuSehatRepository,
+        SatuSehatService $satuSehatService
     )
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
@@ -78,6 +81,7 @@ class KlinikIntegrasiService
         $this->conditionRepository = $conditionRepository;
         $this->logPendaftaranRepository = $logPendaftaranRepository;
         $this->satuSehatRepository = $satuSehatRepository;
+        $this->satuSehatService = $satuSehatService;
     }
 
     /**
@@ -174,11 +178,17 @@ class KlinikIntegrasiService
                 $logPendaftaran = LogPendaftaran::where('id', $request->log_pendaftaran_id)->first();
                 $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
 
-                Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
-                    if(isset($request->icd10id)){
+                // create composition
+                $this->satuSehatService->createComposition($request->log_pendaftaran_id);
+                // create observation
+                $this->satuSehatService->createObservation($request->log_pendaftaran_id);
+                // create procedure
+                $this->satuSehatService->createProcedure($request);
 
-                        $conditionRepository->createCondition($request);
-                    }
+                Condition::where('log_satusehat_id', $logSatuSehat->id)->delete();
+                if(isset($request->icd10id)){
+                    $conditionRepository->createCondition($request);
+                }
             }
 
             $this->logKlinikIntegrasiRepository->update(
