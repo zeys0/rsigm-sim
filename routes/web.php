@@ -85,6 +85,7 @@ Route::group(
                 Route::get('print/pdf/logrekamMedis', 'MasterPrintLaporanController@lapDentalToPdf');
                 Route::get('/unit/{id_unit}/report/toExcel', 'LogRekamMedisController@exportToExcel');
                 Route::post('/updateCheckIndikatorMutu', 'LogRekamMedisController@updateCheckIndikatorMutu');
+                Route::get('/print/excel', 'LogRekamMedisController@printExcel');
             }
         );
 
@@ -776,6 +777,7 @@ Route::group(
                 Route::post('store', 'RawatInapController@dataRawatInap');
                 Route::get('getKamarType', 'RawatInapController@getKamarType')->name('rawatInap.getKamarType');
                 Route::get('dataDetailRawatInap', 'RawatInapController@formRawatInap');
+                Route::get('report/{idUnit}', 'LogRekamMedisController@report');
             }
         );
 

@@ -318,8 +318,8 @@ class PdfController extends Controller
         if($getData != null) {
             $getInformation = json_decode($getData->information);
 
-            $result .= 'Sistole : ' . ($getInformation->td ?? '-'). ' mmHG, ';
-            $result .= 'Diastole : ' . ($getInformation->diastole ?? '-'). ' mmHG, ';
+            $result .= 'Sistole : ' . ($getInformation->td ?? '-'). ' mmHg, ';
+            $result .= 'Diastole : ' . ($getInformation->diastole ?? '-'). ' mmHg, ';
             $result .= 'Denyut Jantung : ' . ($getInformation->nadi ?? '-') . '/mnt, ';
             $result .= 'Pernapasan : ' . ($getInformation->pernapasan ?? '-') . '/mnt, ';
             $result .= 'Suhu : ' . ($getInformation->suhu ?? '-') . ' C, ';

@@ -199,14 +199,14 @@
         "type": "input",
         "label": "Sistole",
         "name": "td",
-        "unit": "mmHG",
+        "unit": "mmHg",
         "required": true
       },
       {
         "type": "input",
         "label": "Diastole",
         "name": "diastole",
-        "unit": "mmHG",
+        "unit": "mmHg",
         "required": true
       },
       {

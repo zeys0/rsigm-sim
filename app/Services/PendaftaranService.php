@@ -233,34 +233,9 @@ class PendaftaranService
                 break;
 
             case PendaftaranService::INSTALASI_RAWAT_INAP:
-                //oralScreeaningGetLastId
-                if ($request->oral_screening == 'on') {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
-                        ->orderBy('id', 'desc')->first();
-                    if ($oralScreeaningGetLastId != null) {
-                        $information = $oralScreeaningGetLastId->information;
-                        $informationDecode = json_decode($information, true);
-                        $informationDecode['oral_screening_id'] = (isset( $informationDecode['oral_screening_id']) ? intval($informationDecode['oral_screening_id'], 10) : 0) + 1;
-                        $information = json_encode($informationDecode);
-                    } else {
-                        $information = '[]';
-                    }
-                    $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
-                } else {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)->orderBy('id', 'desc')->first();
-                    $newRiwayatPasien = $this->riwayatPasienRepository->create(
-                        $pendaftaranId,
-                        PendaftaranService::UNIT_ID_ORALSCREENING,
-                        $pasienId,
-                        '',
-                        'Asesmen Awal Gigi dan Mulut',
-                        'log_oral_screening',
-                        $oralScreeaningGetLastId->id,
-                        ''
-                    );
-                    $riwayatId = $newRiwayatPasien->id;
-                    DB::update("UPDATE riwayat_pasien SET log_status='Done' WHERE id=$riwayatId;");
-                }
+                // 2026-03-06 Oral Screening di Rawat Inap harus blank/kosong
+                $information = '[]';
+                $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information, LogType::ASSESSMENT_AWAL);
                 $this->createLogPemeriksaanFisik($request, $pendaftaranId, $pasienId);
                 $this->rawatInapService->createRawatInap($pendaftaranId, Auth::user()->id, $pasienId, $unitId, $request);
                 break;

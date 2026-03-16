@@ -9,18 +9,18 @@ use App\LogRekamMedis;
 use App\LogTindakan;
 use App\LogTindakanDental;
 use App\MasterUnit;
-
+use App\Models\LogType;
 use App\Services\BillingService;
 use App\Services\PendaftaranService;
 use App\Services\OdontogramService;
 use App\Services\ResepService;
+use App\Services\SatuSehatService;
 
 use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\RujukanRepository;
-use App\RiwayatPasien;
-use App\Services\SatuSehatService;
+
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
@@ -270,8 +270,10 @@ class LogRekamMedisController extends Controller
                 }
 
                 // Simpan Tindakan
+                $getInfoUnit = MasterUnit::where('id', $request->unit_id)->first();
                 if (isset($request->tindakan_id) || isset($request->nama_tindakan) ) {
-                    if (!isset($request->nama_tindakan)) { //Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
+                    if (!isset($request->nama_tindakan)) {
+                        // Nama tindakan hanya ada di unit Lab Dental dengan custom tindakan
                         if ((empty($request->tenaga_medis_id) || empty($request->sebagai)) && $request->unit_id != 6) {
                             $response   = array(
                                 'status'        => false,
@@ -280,12 +282,13 @@ class LogRekamMedisController extends Controller
                             return response()->json($response);
                         }
 
-                        $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                        $createTindakan = $logTindakanRepository->simpanTindakan($request, $getInfoUnit->log_type, $getInfoUnit->log_table, $request->rekam_medis_id);
 
                     } else {
                         if (isset($request->tindakan_id)) {
-                            $createTindakan = $logTindakanRepository->simpanTindakanDental($request, 'Rekam Medis', 'log_rekam_medis', $request->rekam_medis_id);
+                            $createTindakan = $logTindakanRepository->simpanTindakanDental($request, $getInfoUnit->log_type, $getInfoUnit->log_table, $request->rekam_medis_id);
                         } else {
+                            // Jika tindakan custom di Lab Dental, maka simpan di LogTindakan dengan tarif jenis dental, dan simpan detail tindakan di LogTindakanDental
                             $biaya_tindakan = 0;
                             $jumlah_tindakan = 0;
 
@@ -749,6 +752,95 @@ class LogRekamMedisController extends Controller
         exit;
     }
 
+    public function printExcel(Request $request, $id_unit = null)
+    {
+        // dd($request->all());
+        $unit = MasterUnit::where('id', $request->unit_id)->first();
+        switch ($unit->log_type) {
+            case LogType::IBS :
+                $unit_id = $unit->id;
+                $tanggal_awal = date('Y-m-d', strtotime($request->tanggal_awal));
+                $tanggal_akhir = date('Y-m-d', strtotime($request->tanggal_akhir));
+                $queryString = "SELECT
+                                    lp.id, lp.nomor_pendaftaran, lp.`datetime`, JSON_UNQUOTE(lrm.information->'$.lp_jam_mulai') AS jam_rencana_operasi,
+                                    JSON_UNQUOTE(lrm.information->'$.lp_ruang_tindakan') AS ruang_operasi,
+                                    p.nomor_rm, p.nama, TIMESTAMPDIFF(YEAR, p.tanggal_lahir, lrm.created_at) AS umur, p.kelamin, lp.tipe,
+                                    JSON_UNQUOTE(lrm.information->'$.apb_diagnosa_pre_operasi') AS diagnosa_icd10,
+                                    JSON_UNQUOTE(lrm.information->'$.apb_rencana_tindakan_operasi') AS tindakan_icd9,
+                                    u1.`name` AS dokter_bedah, u2.`name` AS dokter_anestesi, u3.`name` AS asisten_1, u4.`name` AS asisten_2,
+                                    u5.`name` AS perawat_scrub, u6.`name` AS penata_anestesi, u7.`name` AS circular
+                                FROM log_rekam_medis lrm
+                                    INNER JOIN log_pendaftaran lp ON lp.id = lrm.log_pendaftaran_id
+                                    INNER JOIN pasien p ON p.id = lrm.pasien_id
+                                    LEFT JOIN users u1 ON CAST(lrm.information->'$.dokter_id' AS UNSIGNED) = u1.id
+                                    LEFT JOIN users u2 ON CAST(lrm.information->'$.lp_dokter_anestesi' AS UNSIGNED) = u2.id
+                                    LEFT JOIN users u3 ON CAST(lrm.information->'$.lp_asisten_operator_1' AS UNSIGNED) = u3.id
+                                    LEFT JOIN users u4 ON CAST(lrm.information->'$.lp_asisten_operator_2' AS UNSIGNED) = u4.id
+                                    LEFT JOIN users u5 ON CAST(lrm.information->'$.lp_perawat_scrub' AS UNSIGNED) = u5.id
+                                    LEFT JOIN users u6 ON CAST(lrm.information->'$.lp_penata_anestesi' AS UNSIGNED) = u6.id
+                                    LEFT JOIN users u7 ON CAST(lrm.information->'$.lp_sirculer' AS UNSIGNED) = u7.id
+                                WHERE
+                                    lrm.unit_id=$unit_id AND DATE(lp.`datetime`)>='$tanggal_awal' AND DATE(lp.`datetime`)<='$tanggal_akhir';";
+                $data = DB::select($queryString);
+
+                $template   = 'template_laporan_ibs.xlsx';
+                $filename   = 'Laporan_Ibs_' . date('YmdHis') . '.xlsx';
+
+                header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                header('Content-Disposition: attachment; filename="' . $filename . '"');
+                $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/' . $template));
+
+                $sheet = $spreadsheet->setActiveSheetIndex(0);
+                $sheet->setCellValue('A10', 'Laporan Instalasi Bedah Sentral');
+                $sheet->setCellValue('C12', Carbon::parse($request->tanggal_awal)->locale('id')->isoFormat('Do MMMM YYYY') . " s.d " . Carbon::parse($request->tanggal_akhir)->locale('id')->isoFormat('Do MMMM YYYY'));
+                $number = 1;
+                foreach ($data as $content) {
+                    $row = 14 + $number;
+                    $sheet->setCellValue('A' . $row, $number);
+                    $sheet->setCellValue('B' . $row, $content->nomor_pendaftaran);
+                    $sheet->setCellValue('C' . $row, $content->datetime);
+                    $sheet->setCellValue('D' . $row, $content->jam_rencana_operasi);
+                    $sheet->setCellValue('E' . $row, $content->ruang_operasi);
+                    $sheet->setCellValue('F' . $row, $content->nomor_rm);
+                    $sheet->setCellValue('G' . $row, $content->nama);
+                    $sheet->setCellValue('H' . $row, $content->umur);
+                    $sheet->setCellValue('I' . $row, $content->kelamin);
+                    $sheet->setCellValue('J' . $row, $content->tipe);
+                    $sheet->setCellValue('K' . $row, $content->diagnosa_icd10);
+                    $sheet->setCellValue('L' . $row, $content->tindakan_icd9);
+                    $sheet->setCellValue('M' . $row, $content->dokter_bedah);
+                    $sheet->setCellValue('N' . $row, $content->dokter_anestesi);
+                    $sheet->setCellValue('O' . $row, $content->asisten_1);
+                    $sheet->setCellValue('P' . $row, $content->asisten_2);
+                    $sheet->setCellValue('Q' . $row, $content->perawat_scrub);
+                    $sheet->setCellValue('R' . $row, $content->penata_anestesi);
+                    $sheet->setCellValue('S' . $row, $content->circular);
+                    $number++;
+                }
+
+                $styleArray = [
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
+                        ],
+                    ],
+                ];
+                $sheet->getStyle('A15:S' . (($number - 1) + 14))->applyFromArray($styleArray);
+
+                if (ob_get_contents()) ob_end_clean();
+                $writer = new Xlsx($spreadsheet);
+                $writer->save('php://output');
+                exit;
+                break;
+
+            default:
+                # code...
+                break;
+        }
+
+        // Done
+    }
+
     public function showUnit(int $id)
     {
         $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
@@ -904,5 +996,26 @@ class LogRekamMedisController extends Controller
             'status' => $update ? true : false,
             'message' => $update ? 'Berhasil mengubah data indikator mutu' : 'Gagal mengubah data indikator mutu'
         ]);
+    }
+
+    public function report(int $idUnit, Request $request)
+    {
+        $data['unit'] = MasterUnit::where('id', $idUnit)->first();
+        switch ($data['unit']->log_type) {
+            case LogType::IBS :
+                $data['reportExcel'] = 'logRekamMedis/print/excel';
+                $data['reportPdf'] = 'logRekamMedis/print/excel';
+                break;
+
+            case LogType::RAWAT_INAP :
+                $data['reportExcel'] = 'rawatInap/print/excel/lapRawatInap';
+                $data['reportPdf'] = 'rawatInap/print/pdf/lapRawatInap';
+                break;
+
+            default:
+                # code...
+                break;
+        }
+        return view('pages.reportRekamMedis', $data);
     }
 }

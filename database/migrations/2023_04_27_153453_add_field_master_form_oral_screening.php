@@ -1130,7 +1130,7 @@ class AddFieldMasterFormOralScreening extends Migration
                                 "type": "inputs.measurement",
                                 "label": "TD",
                                 "name": "td",
-                                "unit": "mmHG"
+                                "unit": "mmHg"
                             },
                             {
                                 "type": "inputs.measurement",
@@ -2572,7 +2572,7 @@ class AddFieldMasterFormOralScreening extends Migration
                                 "type": "inputs.measurement",
                                 "label": "TD",
                                 "name": "td",
-                                "unit": "mmHG"
+                                "unit": "mmHg"
                             },
                             {
                                 "type": "inputs.measurement",

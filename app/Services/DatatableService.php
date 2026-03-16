@@ -6,10 +6,18 @@ namespace App\Services;
 use Carbon\Carbon;
 
 use Yajra\DataTables\Facades\DataTables;
+use App\Repositories\KaryawanRepository;
 use Closure;
 
 class DatatableService
 {
+    protected $karyawanRepository;
+
+    public function __construct(KaryawanRepository $karyawanRepository)
+    {
+        $this->karyawanRepository = $karyawanRepository;
+    }
+
     /**
      * @param  $data
      * @param  Closure $urlClosure
@@ -45,9 +53,29 @@ class DatatableService
                 }
             )
             ->addColumn(
-                'tanggal_tindakan',
+                'jam_mulai',
                 function ($datum) {
-                    return $datum->info['tanggal_tindakan'] ?? '-';
+                    return $datum->info['lp_jam_mulai'] ?? '-';
+                }
+            )
+            ->addColumn(
+                'ruang_operasi',
+                function ($datum) {
+                    return $datum->info['lp_ruang_tindakan'] ?? '-';
+                }
+            )
+            ->addColumn(
+                'dokter_bedah',
+                function ($datum) {
+                    $dokter_bedah = $this->karyawanRepository->getNakesNameByID($datum->info['dokter_id'] ?? 0);
+                    return $dokter_bedah;
+                }
+            )
+            ->addColumn(
+                'dokter_anestesi',
+                function ($datum) {
+                    $dokter_anestesi = $this->karyawanRepository->getNakesNameByID($datum->info['lp_dokter_anestesi'] ?? 0);
+                    return $dokter_anestesi;
                 }
             )
             ->addColumn(

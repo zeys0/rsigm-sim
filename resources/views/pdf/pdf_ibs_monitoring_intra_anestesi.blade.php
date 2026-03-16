@@ -106,8 +106,8 @@
         <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>Tekanan<br>Darah</b><br>(mmHg)</td>
         <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>Nadi</b><br>(/menit)</td>
         <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>Nafas</b><br>(/menit)</td>
-        <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>SpO2</b><br>(L/menit)</td>
-        <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>Suhu</b><br>(C)</td>
+        <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>SpO2</b><br>(%)</td>
+        <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>Suhu</b><br>(<sup>o</sup>C)</td>
         <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>O2</b><br>(L/menit)</td>
         <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>N2O</b><br>(L/menit)</td>
         <td style="text-align: center; padding: 1mm 1mm; border: solid;"><b>Air</b><br>(L/menit)</td>

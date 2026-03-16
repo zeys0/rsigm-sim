@@ -163,7 +163,8 @@
               'info'            => $formItem['information'] ?? null,
               'formClass'       => $formItem['formClass'] ?? 'col-12',
               'show'            => $formItem['show'] ?? null,
-              'detail'          => $detail ?? null
+              'detail'          => $detail ?? null,
+              'script'          => $formItem['script'] ?? null,
             ]
           )
       @endswitch
