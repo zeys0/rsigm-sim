@@ -22,56 +22,64 @@
           "label": "Sistole",
           "name": "td",
           "unit": "mmHg",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "Diastole",
           "name": "diastole",
           "unit": "mmHg",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "Denyut Jantung",
           "name": "nadi",
           "unit": "x/mnt",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "Pernafasan",
           "name": "pernafasan",
           "unit": "/min",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "Suhu",
           "name": "suhu",
           "unit": "C",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "BB",
           "name": "bb",
           "unit": "kg",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "TB",
           "name": "tb",
           "unit": "cm",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         },
         {
           "type": "inputs.measurement",
           "label": "Kesadaran",
           "name": "kesadaran",
           "unit": "GCS",
-          "required": true
+          "required": true,
+          "properties": "data-parsley-type=number"
         }
       ]
     ]
