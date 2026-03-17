@@ -14,7 +14,6 @@ class LogTindakanRepository
     public function simpanTindakan($request, $log_type, $log_table, $log_id)
     {
         DB::beginTransaction();
-        Log::info('Request simpan tindakan: ' . json_encode($request->all()));
         $infoTindakan = json_decode($request->informasi_biaya_tindakan);
         $pph = ($infoTindakan->jasa_medis) / 2 * 0.05;
         try {
@@ -127,7 +126,6 @@ class LogTindakanRepository
 
     public function simpanTindakanDental($request, $log_type, $log_table, $log_id)
     {
-        Log::info('Request simpan tindakan dental: ' . json_encode($request->all()));
         DB::beginTransaction();
         $biaya_tindakan = 0;
         $jumlah_tindakan = 0;
