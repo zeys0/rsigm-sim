@@ -37,7 +37,7 @@ class LogResponseBundleSatuSehatRepository
         return SatuSehat::where(DB::raw('LEFT(created_at, 10)'), '>=', $awal)
             ->where(DB::raw('LEFT(created_at, 10)'), '<=', $akhir)
             ->with('logPendaftaran.logResponBundleSatuSehat')
-            ->with('logPendaftaran.pasien');
+            ->with('logPendaftaran.pasien:id,nomor_rm,nama');
 
     }
 }
