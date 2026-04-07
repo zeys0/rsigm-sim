@@ -57,6 +57,58 @@ class LogDepositRepository
     }
 
     /**
+     * Membuat log deposit untuk Top Up saldo mahasiswa
+     *
+     * @param integer $mahasiswaId
+     * @param float   $saldo
+     * @param float   $updatedSaldo saldo setelah top up
+     * @param integer $userId
+     *
+     * @return \App\LogDeposit
+     */
+    public function createTopUp($mahasiswaId, $saldo, $updatedSaldo, $userId)
+    {
+        return LogDeposit::create([
+            'mahasiswa_id' => $mahasiswaId,
+            'tanggal'      => date('Y-m-d H:i:s'),
+            'log_type'     => 'Top Up Deposit',
+            'log_tabel'    => '',
+            'log_id'       => 0,
+            'keterangan'   => 'Top Up Deposit',
+            'deposit_in'   => $saldo,
+            'deposit_out'  => 0,
+            'sisa_saldo'   => $updatedSaldo,
+            'user_id'      => $userId,
+        ]);
+    }
+
+    /**
+     * Membuat log deposit untuk pembayaran billing
+     *
+     * @param integer $mahasiswaId
+     * @param integer $logBillingId
+     * @param float   $amount       jumlah yang diambil dari deposit
+     * @param float   $updatedSaldo saldo setelah pembayaran
+     * @param integer $userId
+     *
+     * @return \App\LogDeposit
+     */
+    public function createBillingPayment($mahasiswaId, $logBillingId, $amount, $updatedSaldo, $userId)
+    {
+        return LogDeposit::create([
+            'mahasiswa_id' => $mahasiswaId,
+            'log_type'     => 'Billing',
+            'log_table'    => 'log_billing',
+            'log_id'       => $logBillingId,
+            'deposit_out'  => $amount,
+            'tanggal'      => now(),
+            'keterangan'   => 'Pembayaran Kunjungan',
+            'sisa_saldo'   => $updatedSaldo,
+            'user_id'      => $userId,
+        ]);
+    }
+
+    /**
      * getDepositWithTindakanHistory untuk mendapatkan list history dengan tindakan
      *
      * @param integer|string    $mahasiswa_id   mahasiswa id

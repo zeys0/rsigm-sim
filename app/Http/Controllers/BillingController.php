@@ -343,6 +343,7 @@ class BillingController extends Controller
                     }
 
                     if ($request->finalize == 1) {
+                        $billingRepository = new BillingRepository;
                         $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                         foreach ($logType as $tipe_log) {
                             switch ($tipe_log->log_type) {
@@ -368,12 +369,7 @@ class BillingController extends Controller
                                     );
                                     break;
                                 case "Billing":
-                                    LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                        [
-                                            'status' => 'Done',
-                                            'user_id' => Auth::user()->id
-                                        ]
-                                    );
+                                    $billingRepository->finalizeBilling($request->logPendaftaranId, Auth::user()->id);
                                     break;
                                 default:
                             }
@@ -439,6 +435,7 @@ class BillingController extends Controller
                         }
                     }
 
+                    $billingRepository = new BillingRepository;
                     $logType = RiwayatPasien::select('log_type')->where('log_pendaftaran_id', '=', $request->logPendaftaranId)->get();
                     foreach ($logType as $tipe_log) {
                         switch ($tipe_log->log_type) {
@@ -464,12 +461,7 @@ class BillingController extends Controller
                                 );
                                 break;
                             case "Billing":
-                                LogBilling::where('log_pendaftaran_id', '=', $request->logPendaftaranId)->update(
-                                    [
-                                        'status' => 'Done',
-                                        'user_id' => Auth()->user()->id
-                                    ]
-                                );
+                                $billingRepository->finalizeBilling($request->logPendaftaranId, Auth::user()->id);
                                 break;
                             default:
                         }

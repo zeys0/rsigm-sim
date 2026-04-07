@@ -6,10 +6,10 @@ use App\Helpers\CustomHelpers;
 use Illuminate\Support\Facades\DB;
 use App\LogBilling;
 use App\LogBillingBayar;
-use App\LogDeposit;
 use App\LogTindakan;
 use App\RiwayatPasien;
 use App\Users;
+use App\Repositories\LogDepositRepository;
 use Carbon\Carbon;
 use Symfony\Component\HttpFoundation\Request;
 use Illuminate\Support\Facades\Auth;
@@ -174,6 +174,23 @@ class BillingRepository
         );
     }
 
+    /**
+     * Finalisasi billing: set status Done pada LogBilling
+     *
+     * @param integer $logPendaftaranId
+     * @param integer $userId
+     *
+     * @return void
+     */
+    public function finalizeBilling($logPendaftaranId, $userId)
+    {
+        LogBilling::where('log_pendaftaran_id', '=', $logPendaftaranId)
+            ->update([
+                'status'  => 'Done',
+                'user_id' => $userId,
+            ]);
+    }
+
     public function insertBillingBayar(Request $request)
     {
         $logBillingBayar = LogBillingBayar::create(
@@ -212,18 +229,12 @@ class BillingRepository
 
             $updatedSaldo = Users::where('id', '=', $request->mahasiswa_id)->first()->deposit;
 
-            LogDeposit::create(
-                [
-                    'mahasiswa_id' => $request->mahasiswa_id,
-                    'log_type' => 'Billing',
-                    'log_table' => 'log_billing',
-                    'log_id' => $request->log_billing_id,
-                    'deposit_out' => CustomHelpers::parseNumber($request->pembayaran_non_tunai),
-                    'tanggal' => now(),
-                    'keterangan' => 'Pembayaran Kunjungan',
-                    'sisa_saldo' => $updatedSaldo,
-                    'user_id' => Auth()->user()->id
-                ]
+            (new LogDepositRepository)->createBillingPayment(
+                $request->mahasiswa_id,
+                $request->log_billing_id,
+                CustomHelpers::parseNumber($request->pembayaran_non_tunai),
+                $updatedSaldo,
+                Auth::user()->id
             );
         }
 

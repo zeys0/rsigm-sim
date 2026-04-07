@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\TransaksiTopUpEmail;
 
 use App\Users;
-use App\LogDeposit;
 
 use App\Helpers\CustomHelpers;
 use App\LogKlinikIntegrasi;
@@ -385,19 +384,11 @@ class MahasiswaController extends Controller
 
             Users::where('id', $request->id)->increment('deposit', CustomHelpers::parseNumber($request->saldo));
             $updatedSaldo = Users::where('id', '=', $request->id)->first()->deposit;
-            $LogDeposit = LogDeposit::create(
-                [
-                    'mahasiswa_id' => $request->id,
-                    'tanggal'      => date('Y-m-d H:i:s'),
-                    'log_type'     => "Top Up Deposit",
-                    'log_tabel'    => "",
-                    'log_id'       => 0,
-                    'keterangan'   => "Top Up Deposit",
-                    'deposit_in'   => CustomHelpers::parseNumber($request->saldo),
-                    'deposit_out'  => CustomHelpers::parseNumber(0),
-                    'sisa_saldo' => $updatedSaldo,
-                    'user_id'      => Auth::user()->id
-                ]
+            $LogDeposit = (new LogDepositRepository)->createTopUp(
+                $request->id,
+                CustomHelpers::parseNumber($request->saldo),
+                $updatedSaldo,
+                Auth::user()->id
             );
 
             $user = Users::findOrFail($request->id);
