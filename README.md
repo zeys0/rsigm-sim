@@ -10,7 +10,7 @@
 
 ### Remote Server
 
-- ssh root@103.28.220.98
+- ssh `user`@`ip_server`
 - cd /var/www/rsigm-sim
 
 ### Deploy
