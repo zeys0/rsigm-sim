@@ -1,0 +1,56 @@
+stages:
+  - test
+
+# -------------------------------------------------------
+# Job 1: Unit Test (cepat, tanpa database)
+# Wajib lulus sebelum bisa merge
+# -------------------------------------------------------
+unit-test:
+  stage: test
+  image: php:7.3-cli
+  before_script:
+    - apt-get update -qq && apt-get install -y unzip git libzip-dev libpng-dev
+    - docker-php-ext-install pdo pdo_mysql zip gd
+    - curl -sS https://getcomposer.org/installer | php
+    - php composer.phar install --no-interaction --prefer-dist --optimize-autoloader
+    - cp .env.testing .env
+    - php artisan key:generate
+  script:
+    - ./vendor/bin/phpunit tests/Unit/ --stop-on-failure
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "master"'
+
+# -------------------------------------------------------
+# Job 2: Feature Test (butuh database)
+# Jalankan di branch master saja, tidak memblokir MR
+# Aktifkan bertahap setelah CI stabil
+# -------------------------------------------------------
+feature-test:
+  stage: test
+  image: php:7.3-cli
+  services:
+    - mysql:5.7
+  variables:
+    MYSQL_DATABASE: rsigm_sim_test
+    MYSQL_ROOT_PASSWORD: secret
+    DB_HOST: mysql
+    DB_DATABASE: rsigm_sim_test
+    DB_USERNAME: root
+    DB_PASSWORD: secret
+    TELESCOPE_ENABLED: "false"
+  before_script:
+    - apt-get update -qq && apt-get install -y unzip git libzip-dev libpng-dev
+    - docker-php-ext-install pdo pdo_mysql zip gd
+    - curl -sS https://getcomposer.org/installer | php
+    - php composer.phar install --no-interaction --prefer-dist --optimize-autoloader
+    - cp .env.testing .env
+    - sed -i "s/DB_PASSWORD=.*/DB_PASSWORD=secret/" .env
+    - sed -i "s/DB_HOST=.*/DB_HOST=mysql/" .env
+    - php artisan key:generate
+    - php artisan migrate --env=testing --force
+  script:
+    - ./vendor/bin/phpunit tests/Feature/ --stop-on-failure
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'
+  allow_failure: true  # tidak memblokir merge sampai feature test stabil

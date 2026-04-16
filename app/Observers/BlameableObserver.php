@@ -9,17 +9,18 @@ class BlameableObserver
 {
     public function creating(Model $model)
     {
-        $model->created_by = Auth::user()->id;
-        $model->updated_by = Auth::user()->id;
+        $userId = Auth::id();
+        $model->created_by = $userId;
+        $model->updated_by = $userId;
     }
 
     public function updating(Model $model)
     {
-        $model->updated_by = Auth::user()->id;
+        $model->updated_by = Auth::id();
     }
 
     public function deleting(Model $model)
     {
-        $model->deleted_by = Auth::user()->id;
+        $model->deleted_by = Auth::id();
     }
 }
