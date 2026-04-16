@@ -17,6 +17,7 @@
     {{ isset($readonly) && $readonly ? 'readonly' : '' }}
     {{ isset($required) && $required ? 'required' : '' }}
     @if(isset($show) && !$show && $value == '') style="display: none;" @endif
+    {{ $properties ?? ""  }}
     data-parsley-errors-messages-disabled
   />
   @if($info != null)

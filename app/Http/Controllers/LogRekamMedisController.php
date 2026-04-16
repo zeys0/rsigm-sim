@@ -14,18 +14,18 @@ use App\Services\BillingService;
 use App\Services\PendaftaranService;
 use App\Services\OdontogramService;
 use App\Services\ResepService;
+use App\Services\SatuSehatService;
 
 use App\Repositories\LogLabDentalRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\RujukanRepository;
-use App\Services\SatuSehatService;
+
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use SebastianBergmann\CodeCoverage\Report\Xml\Unit;
 
 class LogRekamMedisController extends Controller
 {

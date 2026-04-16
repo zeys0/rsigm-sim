@@ -165,6 +165,7 @@
               'show'            => $formItem['show'] ?? null,
               'detail'          => $detail ?? null,
               'script'          => $formItem['script'] ?? null,
+              'properties'      => $formItem['properties'] ?? ''
             ]
           )
       @endswitch
