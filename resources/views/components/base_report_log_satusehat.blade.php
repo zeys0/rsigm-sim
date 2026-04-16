@@ -107,6 +107,7 @@
                                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                                   <th style="text-align: center; vertical-align: middle;">No.RM</th>
                                   <th style="text-align: center; vertical-align: middle;">No.Pendaftaran</th>
+                                  <th style="text-align: center; vertical-align: middle;">Lokasi</th>
                                   <th style="text-align: center; vertical-align: middle;">Status</th>
                                   <th style="text-align: center; vertical-align: middle;">Retried</th>
                                   <th style="text-align: center; vertical-align: middle;">Response</th>
@@ -271,6 +272,7 @@
         { data: 'nama_pasien', width: '240px', orderable: false, searchable: false},
         { data: 'log_pendaftaran.pasien.nomor_rm', defaultContent: '', class: 'text-center', width: '130px'},
         { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
+        { data: 'nama_lokasi'},
         { data: 'status', class: 'text-center', width: '80px'},
         { data: 'retried', class: 'text-center', width: '80px'},
         { data: 'log_pendaftaran.log_respon_bundle_satu_sehat.response_bundle', orderable: false, searchable: false, render: function(data) {

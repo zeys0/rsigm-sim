@@ -10,6 +10,7 @@
         placeholder="{{ $placeholder ?? $label }}"
         value="{{ $value }}"
         {{ isset($required) && $required ? 'required' : '' }}
+        {{ $properties ?? ""  }}
         data-parsley-errors-messages-disabled
       />
       <div class="input-group-append">
