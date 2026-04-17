@@ -95,11 +95,11 @@
               @foreach($dataMukosa->odontogram_detail as $dataMukosa1)
                 <tr>
                   <td style="text-align: center;">
-                    <input type="hidden" name="mukosa_nomor[]" value="{{ $dataMukosa1->posisi_gigi }}">
+                    <input type="hidden" name="mukosa[{{ $name }}][posisi_gigi][]" value="{{ $dataMukosa1->posisi_gigi }}">
                     {{ $dataMukosa1->posisi_gigi }}
                   </td>
                   <td>
-                    <input type="hidden" name="keterangan_mukosa[]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
+                    <input type="hidden" name="mukosa[{{ $name }}][keterangan_mukosa][]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
                     {{ $dataMukosa1->keterangan_odontogram_detail }}
                   </td>
                   <td style="text-align: center;">
