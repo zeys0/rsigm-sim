@@ -329,3 +329,23 @@ function hapusRowMukosa(r, prefixName) {
   document.getElementById(tableNameId).deleteRow(i);
   svgToBase64(`svg_mukosa_${prefixName}`, `mukosa_${prefixName}_base64`);
 };
+
+async function captureAllOdontogramBase64() {
+  const promises = [];
+
+  document.querySelectorAll('input[id^="odontogram_"][id$="_base64"]').forEach(input => {
+    const name = input.id.slice('odontogram_'.length, -'_base64'.length);
+    if (document.getElementById(`svg_${name}`)) {
+      promises.push(svgToBase64(`svg_${name}`, input.id));
+    }
+  });
+
+  document.querySelectorAll('input[id^="mukosa_"][id$="_base64"]').forEach(input => {
+    const name = input.id.slice('mukosa_'.length, -'_base64'.length);
+    if (document.getElementById(`svg_mukosa_${name}`)) {
+      promises.push(svgToBase64(`svg_mukosa_${name}`, input.id));
+    }
+  });
+
+  await Promise.all(promises);
+}

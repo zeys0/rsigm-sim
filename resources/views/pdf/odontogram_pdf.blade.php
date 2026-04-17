@@ -13,7 +13,10 @@
 
 <!-- Jika ada data ondontogram -->
 @php
-  $dataOdontogram = $data->odontogram->where('form_id', $odontogramName)->first();
+  $dataOdontogram = null;
+  if ($data->odontogram != null) {
+    $dataOdontogram = $data->odontogram->where('form_id', $odontogramName)->first();
+  }
 @endphp
 @if($dataOdontogram != null)
   <table cellpadding="1" cellspacing="2">

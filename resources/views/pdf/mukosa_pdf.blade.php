@@ -13,7 +13,10 @@
 
 <!-- Jika ada data mukosa -->
  @php
-  $dataMukosa = $data->mukosa->where('form_id', $mukosaName)->first();
+  $dataMukosa = null;
+  if ($data->mukosa != null) {
+    $dataMukosa = $data->mukosa->where('form_id', $odontogramName)->first();
+  }
 @endphp
 @if($dataMukosa != null)
   <table cellpadding="1" cellspacing="2">
