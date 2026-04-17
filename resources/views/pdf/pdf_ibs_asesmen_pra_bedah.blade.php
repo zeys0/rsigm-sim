@@ -112,18 +112,21 @@
       </tr>
     </table>
 
+    <table>
+      <tr>
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
+          ODONTOGRAM
+        </td>
+      </tr>
+    </table>
+    @if (!empty($data->odontogramImage))
+      <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
+    @else
+      <img src="images/odontogram_pdf.png" alt="Odontogram Image" style="display: block; width: 130mm; margin: 5mm 0mm 0mm 20mm;">
+    @endif
+
     <!-- Jika ada data ondontogram -->
     @if($data->odontogram != null)
-      <table>
-        <tr>
-          <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
-            ODONTOGRAM
-          </td>
-        </tr>
-      </table>
-      @if (!empty($data->odontogramImage))
-        <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
-      @endif
       <table cellpadding="1" cellspacing="2">
         <tr>
           <th>Posisi Gigi</th>
@@ -150,19 +153,21 @@
       </table>
     @endif
 
+    <table cellpadding="1" cellspacing="2">
+      <tr>
+        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
+          PETA MUKOSA
+        </td>
+      </tr>
+    </table>
+    @if (!empty($data->mukosaImage))
+      <img src="{{ $data->mukosaImage }}" alt="Mukosa Image" style="display: block; width: 100mm; margin: 5mm 0mm 0mm 30mm;">
+    @else
+      <img src="images/mukosa_pdf.png" alt="Mukosa Image" style="display: block; width: 100mm; margin: 5mm 0mm 0mm 30mm;">
+    @endif
+
     <!-- Jika ada data mukosa -->
     @if($data->mukosa != null)
-      <table cellpadding="1" cellspacing="2">
-        <tr>
-          <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
-            PETA MUKOSA
-          </td>
-        </tr>
-      </table>
-      @if (!empty($data->mukosaImage))
-        <img src="{{ $data->mukosaImage }}" alt="Mukosa Image" style="display: block; width: 100mm; margin: 5mm 0mm 0mm 30mm;">
-      @endif
-
       <table cellpadding="1" cellspacing="2">
         <tr>
           <th>Nomor</th>
@@ -195,6 +200,8 @@
         <td style="vertical-align: top; text-align: center;" colspan="3">
           @if (!empty($data->maxillofacialImage))
             <img src="{{ $data->maxillofacialImage }}" alt="Maxillofacial Image" style="margin-bottom: 5mm; width: 150mm;">
+          @else
+            <img src="images/maxillofacial.png" alt="Maxillofacial Image" style="margin-bottom: 5mm; width: 125mm;">
           @endif
         </td>
       </tr>
@@ -207,6 +214,8 @@
         <td style="vertical-align: top; text-align: center;" colspan="3">
           @if (!empty($data->headNeckImage))
             <img src="{{ $data->headNeckImage }}" alt="Maxillofacial Image" style="margin-bottom: 5mm; width: 150mm;">
+          @else
+            <img src="images/head-and-neck.png" alt="Maxillofacial Image" style="margin-bottom: 5mm; width: 125mm;">
           @endif
         </td>
       </tr>
