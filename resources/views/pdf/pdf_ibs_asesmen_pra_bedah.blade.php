@@ -112,104 +112,12 @@
       </tr>
     </table>
 
-    <!-- Jika ada data ondontogram -->
-    @if($data->odontogram != null)
-      <table>
-        <tr>
-          <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
-            ODONTOGRAM
-          </td>
-        </tr>
-      </table>
-      @if (!empty($data->odontogramImage))
-        <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
-      @endif
-      <table cellpadding="1" cellspacing="2">
-        <tr>
-          <th>Posisi Gigi</th>
-          <th>Diagnosa</th>
-          <th>Terapi</th>
-        </tr>
-          @foreach($data->odontogram->odontogram_detail as $dataOdontogram1)
-            <tr>
-              <td style="width: 45mm; vertical-align: top;">
-                {{ $dataOdontogram1->posisi_gigi }}
-              </td>
-              <td style="width: 64mm; vertical-align: top;">
-                {{ $dataOdontogram1->diagnosa }}
-              </td>
-              <td style="width: 64mm; vertical-align: top;">
-                @if ($dataOdontogram1->tindakan != null)
-                  {{ $dataOdontogram1->tindakan }}
-                @else
-                  ~
-                @endif
-              </td>
-            </tr>
-          @endforeach
-      </table>
-    @endif
-
-    <!-- Jika ada data mukosa -->
-    @if($data->mukosa != null)
-      <table cellpadding="1" cellspacing="2">
-        <tr>
-          <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 180mm;">
-            PETA MUKOSA
-          </td>
-        </tr>
-      </table>
-      @if (!empty($data->mukosaImage))
-        <img src="{{ $data->mukosaImage }}" alt="Mukosa Image" style="display: block; width: 100mm; margin: 5mm 0mm 0mm 30mm;">
-      @endif
-
-      <table cellpadding="1" cellspacing="2">
-        <tr>
-          <th>Nomor</th>
-          <th>Keterangan</th>
-        </tr>
-        @foreach($data->mukosa->odontogram_detail as $dataOdontogram1)
-          <tr>
-            <td style="width: 30mm; vertical-align: top;">
-              {{ $dataOdontogram1->posisi_gigi }}
-            </td>
-            <td style="width: 145mm; vertical-align: top;">
-              @if ($dataOdontogram1->keterangan_odontogram_detail != null)
-                {{ $dataOdontogram1->keterangan_odontogram_detail }}
-              @else
-                ~
-              @endif
-            </td>
-          </tr>
-        @endforeach
-      </table>
-    @endif
+    @include('pdf.odontogram_pdf')
+    @include('pdf.mukosa_pdf')
+    @include('pdf.maxillofacial_pdf')
+    @include('pdf.head_and_neck')
 
     <table cellpadding="1" cellspacing="2">
-      <tr>
-        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
-          MAXILLOFACIAL
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top; text-align: center;" colspan="3">
-          @if (!empty($data->maxillofacialImage))
-            <img src="{{ $data->maxillofacialImage }}" alt="Maxillofacial Image" style="margin-bottom: 5mm; width: 150mm;">
-          @endif
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
-          HEAD AND NECK
-        </td>
-      </tr>
-      <tr>
-        <td style="vertical-align: top; text-align: center;" colspan="3">
-          @if (!empty($data->headNeckImage))
-            <img src="{{ $data->headNeckImage }}" alt="Maxillofacial Image" style="margin-bottom: 5mm; width: 150mm;">
-          @endif
-        </td>
-      </tr>
       <tr>
         <td style="vertical-align: top; width: 75mm;">Catatan</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
