@@ -10,6 +10,7 @@
 /public/pdf
 /public/storage
 /storage/*.key
+/.claude/
 /vendor
 .phpunit.result.cache
 Homestead.json
