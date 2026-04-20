@@ -212,7 +212,7 @@
         <td style="vertical-align: top; text-align: center; font-weight: bold; width: 10mm; border: solid;">
           No
         </td>
-        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 70mm; border: solid;">
+        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 65mm; border: solid;">
           Nama Obat
         </td>
         <td style="vertical-align: top; text-align: center; font-weight: bold; width: 35mm; border: solid;">
