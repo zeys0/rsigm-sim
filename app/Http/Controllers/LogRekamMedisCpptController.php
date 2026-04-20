@@ -168,6 +168,13 @@ class LogRekamMedisCpptController extends Controller
                     'is_default' => true
                 ]
             );
+
+        $response   = array(
+            'status'    => true,
+            'message'   => 'Update default CPPT sukses.'
+        );
+
+        return response()->json($response);
     }
 
     public function destroy(Request $request, $id)
