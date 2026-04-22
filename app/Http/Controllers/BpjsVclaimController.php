@@ -477,30 +477,47 @@ class BpjsVclaimController extends Controller
             }
 
             $dataPendaftaran = LogPendaftaran::where('noSep', $param)->first();
-            $dataRekamMedis = $dataPendaftaran->riwayat_pasien->where('unit_id', $dataPendaftaran->unit_id)->where('log_type', '!=', 'Pendaftaran')->first();
-            if ($dataPendaftaran != null){
+            if ($dataPendaftaran != null) {
                 $data['pendaftaran'] = $dataPendaftaran;
                 $data['pendaftaranDetail'] = json_decode($data['pendaftaran']->information);
                 $data['pendaftaran']->printedBy = Auth::user()->name;
                 $data['pendaftaran']->printDate = date('d/m/Y H:i:s', strtotime(now()));
-                switch ($dataRekamMedis->log_type) {
-                    case 'Spesialis':
-                        $data['pendaftaran']->informationDsc = json_decode($data['pendaftaran']->log_spesialis[0]->information);
-                        break;
 
-                    case 'Rawat Inap':
-                        $dataCpptDefault = $data['pendaftaran']->logRekamMedis->where('tipe', 'Rawat Inap')->first()->logRekamMedisCppt->where('is_default', 1)->first();
-                        if ($dataCpptDefault != null) {
-                            $data['pendaftaran']->informationDsc = json_decode($dataCpptDefault->information);
-                            $data['pendaftaran']->icd10CpptDefault = $dataCpptDefault->logIcd10;
-                            $data['pendaftaran']->icd9CpptDefault = $dataCpptDefault->logIcd9;
-                        }
-                        break;
+                $dataRekamMedis = $dataPendaftaran->riwayat_pasien
+                    ->where('unit_id', $dataPendaftaran->unit_id)
+                    ->where('log_type', '!=', 'Pendaftaran')
+                    ->first();
 
-                    default:
-                        $data['pendaftaran']->informationDsc = json_decode($data['pendaftaran']->log_spesialis[0]->information);
-                        break;
+                if ($dataRekamMedis != null) {
+                    switch ($dataRekamMedis->log_type) {
+                        case 'Spesialis':
+                            $logSpesialis = $data['pendaftaran']->log_spesialis->first();
+                            if ($logSpesialis != null) {
+                                $data['pendaftaran']->informationDsc = json_decode($logSpesialis->information);
+                            }
+                            break;
+
+                        case 'Rawat Inap':
+                            $logRawatInap = $data['pendaftaran']->logRekamMedis->where('tipe', 'Rawat Inap')->first();
+                            if ($logRawatInap != null) {
+                                $dataCpptDefault = $logRawatInap->logRekamMedisCppt->where('is_default', 1)->first();
+                                if ($dataCpptDefault != null) {
+                                    $data['pendaftaran']->informationDsc = json_decode($dataCpptDefault->information);
+                                    $data['pendaftaran']->icd10CpptDefault = $dataCpptDefault->logIcd10;
+                                    $data['pendaftaran']->icd9CpptDefault = $dataCpptDefault->logIcd9;
+                                }
+                            }
+                            break;
+
+                        default:
+                            $logSpesialis = $data['pendaftaran']->log_spesialis->first();
+                            if ($logSpesialis != null) {
+                                $data['pendaftaran']->informationDsc = json_decode($logSpesialis->information);
+                            }
+                            break;
+                    }
                 }
+
                 $data['pendaftaran']->pemeriksaanFisik = $pdfController->getPemeriksaanFisik($data['pendaftaran']);
             }
 
