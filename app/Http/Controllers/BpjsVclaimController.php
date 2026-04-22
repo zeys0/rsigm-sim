@@ -492,6 +492,8 @@ class BpjsVclaimController extends Controller
                         $dataCpptDefault = $data['pendaftaran']->logRekamMedis->where('tipe', 'Rawat Inap')->first()->logRekamMedisCppt->where('is_default', 1)->first();
                         if ($dataCpptDefault != null) {
                             $data['pendaftaran']->informationDsc = json_decode($dataCpptDefault->information);
+                            $data['pendaftaran']->icd10CpptDefault = $dataCpptDefault->logIcd10;
+                            $data['pendaftaran']->icd9CpptDefault = $dataCpptDefault->logIcd9;
                         }
                         break;
 
