@@ -129,7 +129,7 @@ class PdfController extends Controller
                     $data['data']->dokter_anestesi_sip= '';
                 }
 
-                $dataPenataAnestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
+                $dataPenataAnestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_penata_anestesi ?? 0);
                 if ($dataPenataAnestesi != null) {
                     $data['data']->penata_anestesi_name = $dataPenataAnestesi->name;
                     $data['data']->penata_anestesi_sip = $dataPenataAnestesi->sip_nomor;
@@ -167,7 +167,7 @@ class PdfController extends Controller
         $html2pdf = new Html2Pdf('P', 'F4', 'en',  false, 'UTF-8', array(10, 10, 10, 5));
         if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
-        $html2pdf->output();
+        $html2pdf->output($namaFile . '.pdf');
     }
 
     public function rawatInap($reportType, $idPendaftaran, $namaFile)
