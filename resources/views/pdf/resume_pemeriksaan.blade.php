@@ -146,7 +146,7 @@
         </div>
       @endif
     </td>
-    <td style="width: 200px; padding: 4px;">
+    <td style="width: 200px; padding: 4px; padding-left: 10px;">
       @if(isset($data->icd10CpptDefault))
         {{-- Rawat Inap: tidak ada kode ICD10 sekunder terpisah di CPPT --}}
       @elseif(isset($data->informationDsc->icd10kode))
@@ -202,7 +202,7 @@
         </div>
       @endif
     </td>
-    <td style="width: 200px; padding: 4px;">
+    <td style="width: 200px; padding: 4px; padding-left: 10px;">
       @if(isset($data->icd9CpptDefault))
         @foreach($data->icd9CpptDefault as $icd9)
           {{ $icd9->kode_icd9 }}<br>
