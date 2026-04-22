@@ -1882,7 +1882,7 @@
         {
           "type": "button",
           "label": "Cetak Monitoring Anestesi",
-          "name": "pdf_assesmen_pra_induksi",
+          "name": "pdf_monitoring_intra_anestesi",
           "url": "/pdf/ibs/monitorIntraAnestesi/"
         }
       ]
