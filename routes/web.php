@@ -429,6 +429,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('rute')->group(
+                            function () {
+                                Route::get('/', 'MasterRutePemberianController@index');
+                                Route::post('store', 'MasterRutePemberianController@store');
+                                Route::post('data', 'MasterRutePemberianController@data');
+                                Route::put('update', 'MasterRutePemberianController@update');
+                                Route::delete('delete', 'MasterRutePemberianController@destroy');
+                            }
+                        );
+
                         Route::prefix('teknikRadiologi')->group(
                             function () {
                                 Route::get('', 'RadiologiController@teknikRadiologiIndex');
