@@ -419,6 +419,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('golongan')->group(
+                            function () {
+                                Route::get('/', 'MasterGolonganObatController@index');
+                                Route::post('store', 'MasterGolonganObatController@store');
+                                Route::post('data', 'MasterGolonganObatController@data');
+                                Route::put('update', 'MasterGolonganObatController@update');
+                                Route::delete('delete', 'MasterGolonganObatController@destroy');
+                            }
+                        );
+
                         Route::prefix('teknikRadiologi')->group(
                             function () {
                                 Route::get('', 'RadiologiController@teknikRadiologiIndex');

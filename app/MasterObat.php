@@ -13,6 +13,7 @@ class MasterObat extends Model
     protected $fillable     = [
         'id',
         'kategori_id',
+        'golongan_id',
         'satuan_id',
         'supplier_id',
         'nama_obat',
@@ -34,5 +35,10 @@ class MasterObat extends Model
     public function master_obat_satuan()
     {
         return $this->belongsTo('App\MasterObatSatuan', 'satuan_id', 'id');
+    }
+
+    public function master_golongan_obat()
+    {
+        return $this->belongsTo('App\MasterGolonganObat', 'golongan_id', 'id');
     }
 }
