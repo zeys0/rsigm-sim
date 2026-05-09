@@ -14,6 +14,7 @@ class MasterObat extends Model
         'id',
         'kategori_id',
         'golongan_id',
+        'rute_id',
         'satuan_id',
         'supplier_id',
         'nama_obat',
@@ -40,5 +41,10 @@ class MasterObat extends Model
     public function master_golongan_obat()
     {
         return $this->belongsTo('App\MasterGolonganObat', 'golongan_id', 'id');
+    }
+
+    public function master_rute_pemberian()
+    {
+        return $this->belongsTo('App\MasterRutePemberian', 'rute_id', 'id');
     }
 }
