@@ -53,7 +53,7 @@ Route::group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
                 Route::get('batchRacikan', 'MasterObatController@batchRacikan')->name('select2.batchRacikan');
-                Route::get('pencarianObatRacikan', 'MasterObatController@select2Racikan'); 
+                Route::get('pencarianObatRacikan', 'MasterObatController@select2Racikan');
                 Route::get('diagnosa', 'DiagnosaController@select2');
                 Route::get('tindakan', 'TindakanController@select2');
                 Route::get('dokter', 'KaryawanController@getDokter');
@@ -797,7 +797,7 @@ Route::group(
                 );
             }
         );
-    
+
         Route::prefix('satusehat')->group(
             function(){
                 Route::get('/','SatuSehatController@index');
