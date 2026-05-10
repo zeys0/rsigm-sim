@@ -29,12 +29,13 @@ class MasterObatSatuanController extends Controller
                 function ($data) {
                     return '<div class="btn-group">
                                 <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'      . $data->id               . '" 
-                                    data-nama="'    . $data->nama_satuan    . '"
+                                    data-id="'          . $data->id          . '" 
+                                    data-nama="'        . $data->nama_satuan . '"
+                                    data-kode="'        . $data->kode_satuan . '"
                                     ><i class="icon-note"></i></button>
                                 <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'    . $data->id               . '" 
-                                    data-nama="'    . $data->nama_satuan    . '"
+                                    data-id="'          . $data->id          . '" 
+                                    data-nama="'        . $data->nama_satuan . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
                 }
@@ -53,6 +54,7 @@ class MasterObatSatuanController extends Controller
     {
         $validasi = array(
             'nama_satuan'      => 'required|unique:master_obat_satuan',
+            'kode_satuan'      => 'nullable|string|max:50',
         );
 
         $validator = Validator::make($request->all(), $validasi);
@@ -70,6 +72,7 @@ class MasterObatSatuanController extends Controller
         $resultCreate = MasterObatSatuan::create(
             [
                 'nama_satuan'     => $request->nama_satuan,
+                'kode_satuan'     => $request->kode_satuan,
             ]
         );
 
@@ -100,8 +103,9 @@ class MasterObatSatuanController extends Controller
         $this->validate(
             $request,
             [
-                'id'        => 'required',
-                'nama_satuan'      => 'required',
+                'id'           => 'required',
+                'nama_satuan'  => 'required',
+                'kode_satuan'  => 'nullable|string|max:50',
             ]
         );
         
@@ -113,6 +117,7 @@ class MasterObatSatuanController extends Controller
                 ->update(
                     [
                         'nama_satuan'     => $request->nama_satuan,
+                        'kode_satuan'     => $request->kode_satuan,
                     ]
                 );
         } else if ($checkNamaID == 1) {
@@ -120,6 +125,7 @@ class MasterObatSatuanController extends Controller
                 ->update(
                     [
                         'nama_satuan'     => $request->nama_satuan,
+                        'kode_satuan'     => $request->kode_satuan,
                     ]
                 );
         }
