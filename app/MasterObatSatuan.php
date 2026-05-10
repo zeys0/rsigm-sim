@@ -11,6 +11,7 @@ class MasterObatSatuan extends Model
 
     protected $fillable     = [
         'id',
+        'kode_satuan',
         'nama_satuan',
     ];
 
