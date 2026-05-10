@@ -18,6 +18,7 @@ class MasterObat extends Model
         'satuan_id',
         'supplier_id',
         'pabrikan_id',
+        'sediaan_id',
         'nama_obat',
         'harga_jual'
     ];
@@ -52,5 +53,10 @@ class MasterObat extends Model
     public function master_pabrikan()
     {
         return $this->belongsTo('App\MasterPabrikan', 'pabrikan_id', 'id');
+    }
+
+    public function master_sediaan()
+    {
+        return $this->belongsTo('App\MasterObatSediaan', 'sediaan_id', 'id');
     }
 }
