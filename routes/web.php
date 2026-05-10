@@ -449,6 +449,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('sediaan')->group(
+                            function () {
+                                Route::get('/', 'MasterSediaanController@index');
+                                Route::post('store', 'MasterSediaanController@store');
+                                Route::post('data', 'MasterSediaanController@data');
+                                Route::put('update', 'MasterSediaanController@update');
+                                Route::delete('delete', 'MasterSediaanController@destroy');
+                            }
+                        );
+
                         Route::prefix('teknikRadiologi')->group(
                             function () {
                                 Route::get('', 'RadiologiController@teknikRadiologiIndex');
