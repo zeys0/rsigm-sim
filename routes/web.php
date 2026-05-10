@@ -439,6 +439,16 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('pabrikan')->group(
+                            function () {
+                                Route::get('/', 'MasterPabrikanController@index');
+                                Route::post('store', 'MasterPabrikanController@store');
+                                Route::post('data', 'MasterPabrikanController@data');
+                                Route::put('update', 'MasterPabrikanController@update');
+                                Route::delete('delete', 'MasterPabrikanController@destroy');
+                            }
+                        );
+
                         Route::prefix('teknikRadiologi')->group(
                             function () {
                                 Route::get('', 'RadiologiController@teknikRadiologiIndex');
