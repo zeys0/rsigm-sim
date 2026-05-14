@@ -26,7 +26,7 @@ class AddMenuPabrikanToMasterMenusFarmasi extends Migration
                     'menu_description' => 'Menu untuk data pabrikan',
                     'menu_icon'        => 'sub-item',
                     'menu_link'        => '/admin/pabrikan',
-                    'menu_sort'        => 10,
+                    'menu_sort'        => 9,
                     'menu_is_main'     => $parent->menu_number,
                     'created_at'       => now(),
                     'updated_at'       => now(),
