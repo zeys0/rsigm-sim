@@ -61,8 +61,7 @@ class MasterFarmasiMenus extends Migration
                 ['name' => 'Golongan Obat',     'link' => '/admin/golongan',   'sort' => 3],
                 ['name' => 'Rute Pemberian',    'link' => '/admin/rute',       'sort' => 4],
                 ['name' => 'Stock Opname',      'link' => '/admin/stock',      'sort' => 7],
-                ['name' => 'Pemusnahan Barang', 'link' => '/admin/pemusnahan', 'sort' => 8],
-                ['name' => 'Pembelian Barang',  'link' => '/admin/pembelian',  'sort' => 9],
+                ['name' => 'Pembelian Barang',  'link' => '/admin/pembelian',  'sort' => 11],
             ];
 
             foreach ($newSubMenus as $sub) {
