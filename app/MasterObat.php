@@ -19,11 +19,19 @@ class MasterObat extends Model
         'supplier_id',
         'pabrikan_id',
         'sediaan_id',
+        'kode_kfa',
+        'merek',
+        'dosis',
         'nama_obat',
+        'penjamin',
         'harga_jual'
     ];
 
     protected $hidden       = [];
+
+    protected $casts        = [
+        'penjamin' => 'array'
+    ];
 
     public function master_obat_supplier()
     {
