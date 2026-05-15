@@ -32,11 +32,12 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Kode KFA</th> {{-- [TAMBAH] --}}
                                     <th>Nama Obat</th>
+                                    <th>Merek</th> {{-- [TAMBAH] --}}
                                     <th>Kategori</th>
                                     <th>Satuan</th>
                                     <th>Supplier</th>
-                                    <th class="text-center">Harga</th>
                                     <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
@@ -49,7 +50,7 @@
 </div>
 
 <div class="modal" id="modal-detail">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg"> {{-- [TAMBAH] modal-lg karena field bertambah --}}
         <div class="modal-content">
             <div id="header-modal" class="modal-header">
                 <h4 class="modal-title" id="modal-title">Data Detail</h4>
@@ -61,7 +62,7 @@
                 <form id="form-detail" data-parsley-validate method="POST" action="">
                     {{ csrf_field() }} {{ method_field('POST') }}
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Nama Obat</label>
                                 <div class="col-md-8 p-0">
@@ -69,6 +70,31 @@
                                     <input type="text" id="nama_obat" name="nama_obat"
                                         class="form-control input-full required" placeholder="Nama Obat" required
                                         data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Merek</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="merek" name="merek" class="form-control input-full required"
+                                        placeholder="Merek" required data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode KFA</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="kode_kfa" name="kode_kfa"
+                                        class="form-control input-full required" placeholder="Kode KFA" required
+                                        data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Dosis</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="text" id="dosis" name="dosis" class="form-control input-full required"
+                                        placeholder="Dosis (mg/ml)" required data-parsley-errors-messages-disabled>
                                 </div>
                             </div>
                             <div class="form-group form-inline">
@@ -94,6 +120,18 @@
                                 </div>
                             </div>
                             <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Harga Jual</label>
+                                <div class="col-md-8 p-0">
+                                    <input type="hidden" id="harga_jual_asli" name="harga_jual"
+                                        class="form-control input-full required" value="0">
+                                    <input type="text" id="harga_jual" class="form-control input-full required rupiah"
+                                        value="0" onkeyup="number_format();" required
+                                        data-parsley-errors-messages-disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Supplier</label>
                                 <div class="col-md-8 p-0">
                                     <select id="supplier_id" name="supplier_id" class="form-control select2"
@@ -104,14 +142,70 @@
                                     </select>
                                 </div>
                             </div>
+                            {{-- [TAMBAH] --}}
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Harga Jual</label>
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Pabrikan</label>
                                 <div class="col-md-8 p-0">
-                                    <input type="hidden" id="harga_jual_asli" name="harga_jual"
-                                        class="form-control input-full required" value="0">
-                                    <input type="text" id="harga_jual" class="form-control input-full required rupiah"
-                                        value="0" onkeyup="number_format();" required
-                                        data-parsley-errors-messages-disabled>
+                                    <select id="pabrikan_id" name="pabrikan_id" class="form-control select2"
+                                        style="width: 100%;">
+                                        @foreach($pabrikanList as $pabrikan)
+                                        <option value="{{ $pabrikan->id }}">{{ $pabrikan->nama_pabrikan }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Golongan</label>
+                                <div class="col-md-8 p-0">
+                                    <select id="golongan_id" name="golongan_id" class="form-control select2"
+                                        style="width: 100%;">
+                                        @foreach($golonganList as $golongan)
+                                        <option value="{{ $golongan->id }}">{{ $golongan->nama_golongan }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Sediaan</label>
+                                <div class="col-md-8 p-0">
+                                    <select id="sediaan_id" name="sediaan_id" class="form-control select2"
+                                        style="width: 100%;">
+                                        @foreach($sediaanList as $sediaan)
+                                        <option value="{{ $sediaan->id }}">{{ $sediaan->nama_sediaan }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Rute Pemberian</label>
+                                <div class="col-md-8 p-0">
+                                    <select id="rute_id" name="rute_id" class="form-control select2"
+                                        style="width: 100%;">
+                                        @foreach($ruteList as $rute)
+                                        <option value="{{ $rute->id }}">{{ $rute->nama_rute }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            {{-- [TAMBAH] --}}
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Penjamin</label>
+                                <div class="col-md-8 p-0">
+                                    <div class="d-flex flex-column">
+                                        <label class="mb-1">
+                                            <input type="checkbox" name="penjamin[]" value="umum"> Umum
+                                        </label>
+                                        <label class="mb-1">
+                                            <input type="checkbox" name="penjamin[]" value="asuransi_lain"> Asuransi
+                                            Lain
+                                        </label>
+                                        <label class="mb-1">
+                                            <input type="checkbox" name="penjamin[]" value="bpjs"> BPJS
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -144,13 +238,14 @@
                 method: 'POST',
             },
             columns: [
-              { data: 'DT_RowIndex',          width: '40px', class: 'text-center', orderable: false, searchable: false },
-              { data: 'nama_obat' },
-              { data: 'master_obat_kategori.nama_kategori' },
-              { data: 'master_obat_satuan.nama_satuan' },
-              { data: 'master_obat_supplier.nama_supplier' },
-              { data: 'harga_jual',                          class: 'text-right', render: $.fn.dataTable.render.number(',', '.', 0) },
-              { data: 'action',               width: '50px', class: 'text-center', orderable: false, searchable: false }
+                { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+                { data: 'kode_kfa' },                          // [TAMBAH]
+                { data: 'nama_obat' },
+                { data: 'merek' },                             // [TAMBAH]
+                { data: 'master_obat_kategori.nama_kategori' },
+                { data: 'master_obat_satuan.nama_satuan' },
+                { data: 'master_obat_supplier.nama_supplier' },
+                { data: 'action', width: '50px', class: 'text-center', orderable: false, searchable: false }
             ]
         });
 
@@ -162,6 +257,7 @@
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('#form-detail').attr('action', '{{url("admin/masterObat/create")}}')
             $('#form-detail')[0].reset();
+            $('input[name="penjamin[]"]').prop('checked', false); // [TAMBAH] reset checkbox penjamin
             $('#form-detail').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
@@ -180,15 +276,40 @@
             $('#nama_obat').val($(this).data('nama'));
             $('#harga_jual').val(numeral($(this).data('harga')).format('0,0'));
             $('#harga_jual_asli').val($(this).data('harga'));
+            $('#merek').val($(this).data('merek'));           // [TAMBAH]
+            $('#kode_kfa').val($(this).data('kode-kfa'));     // [TAMBAH]
+            $('#dosis').val($(this).data('dosis'));           // [TAMBAH]
             setSelectedIndex($('#satuan_id'), $(this).data('satuan'));
             setSelectedIndex($('#kategori_id'), $(this).data('kategori'));
             setSelectedIndex($('#supplier_id'), $(this).data('supplier'));
+            setSelectedIndex($('#pabrikan_id'), $(this).data('pabrikan')); // [TAMBAH]
+            setSelectedIndex($('#golongan_id'), $(this).data('golongan')); // [TAMBAH]
+            setSelectedIndex($('#sediaan_id'), $(this).data('sediaan'));  // [TAMBAH]
+            setSelectedIndex($('#rute_id'), $(this).data('rute'));     // [TAMBAH]
+            // [TAMBAH] set checkbox penjamin
+            // jadi ini — safe parse dengan try-catch
+            var penjaminRaw = $(this).data('penjamin');
+            var penjamin = [];
+            if (Array.isArray(penjaminRaw)) {
+                penjamin = penjaminRaw;
+            } else if (typeof penjaminRaw === 'string' && penjaminRaw !== '') {
+                try {
+                    penjamin = JSON.parse(penjaminRaw);
+                } catch (e) {
+                    penjamin = [];
+                }
+            }
+            $('input[name="penjamin[]"]').each(function () {
+                $(this).prop('checked', penjamin.includes($(this).val()));
+            });
+
             $('#btn-simpan').removeAttr('disabled');
             $('#form-detail').parsley().validate();
             $('#modal-detail').modal('show');
             $('#nama_obat').select();
             $('#nama_obat').focus();
         });
+
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
             swal({
@@ -308,6 +429,7 @@
         });
         return;
     }
+
 
 </script>
 @endpush
