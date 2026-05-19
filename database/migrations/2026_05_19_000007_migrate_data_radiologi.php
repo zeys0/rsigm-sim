@@ -13,6 +13,7 @@ class MigrateDataRadiologi extends Migration
             INSERT INTO log_rekam_medis (
                 log_pendaftaran_id, tipe, master_form, tanggal_mulai,
                 instalasi_id, unit_id, dokter_id, pasien_id,
+                pasien_type, tarif_jenis_id,
                 information, total, status, sort, user_id,
                 referensi_id, referensi_tabel,
                 created_at, updated_at, deleted_at
@@ -21,14 +22,16 @@ class MigrateDataRadiologi extends Migration
                 a.log_pendaftaran_id,
                 'Radiologi',
                 'radiologi',
-                a.tanggal,
+                a.datetime,
                 c.instalasi_id,
                 b.unit_id,
                 a.dokter_id,
                 a.pasien_id,
+                a.pasien_type,
+                a.tarif_jenis_id,
                 JSON_SET(
                     COALESCE(a.information, '{}'),
-                    '$.radiologi_teknik_id', a.radiologi_teknik_id
+                    '$.teknik_radiologi_id', a.teknik_radiologi_id
                 ),
                 b.total_cost,
                 a.status,
