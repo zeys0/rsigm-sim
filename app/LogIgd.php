@@ -41,33 +41,47 @@ class LogIgd extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
-    public function tindakan() 
+    public function rekamMedis()
     {
-        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'IGD');
+        return $this->hasOne('App\LogRekamMedis', 'referensi_id', 'id')
+            ->where('referensi_tabel', 'log_igd');
     }
 
-    public function odontogram() 
+    public function tindakan()
     {
-        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
-            ->where('log_type', '=', 'IGD')
-            ->where('keterangan', '=', 'Odontogram')
-            ->orderBy('id', 'DESC');
+        return $this->hasManyThrough(
+            'App\LogTindakan', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_igd');
     }
 
-    public function mukosa() 
+    public function odontogram()
     {
-        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
-            ->where('log_type', '=', 'IGD')
-            ->where('keterangan', '=', 'Mukosa')
-            ->orderBy('id', 'DESC');
+        return $this->hasManyThrough(
+            'App\LogOdontogram', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_igd')
+         ->where('log_odontogram.keterangan', 'Odontogram')
+         ->orderBy('log_odontogram.id', 'DESC');
+    }
+
+    public function mukosa()
+    {
+        return $this->hasManyThrough(
+            'App\LogOdontogram', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_igd')
+         ->where('log_odontogram.keterangan', 'Mukosa')
+         ->orderBy('log_odontogram.id', 'DESC');
     }
 
     public function resep()
     {
-        return $this->belongsTo('App\LogResep', 'id', 'log_id')
-            ->where('log_type', '=', 'IGD')
-            ->where('log_table', '=', 'log_igd')
-            ->orderBy('id', 'DESC');
+        return $this->hasManyThrough(
+            'App\LogResep', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_igd')
+         ->orderBy('log_resep.id', 'DESC');
     }
     
 }

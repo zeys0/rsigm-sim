@@ -41,15 +41,26 @@ class LogRawatInap extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
+    public function rekamMedis()
+    {
+        return $this->hasOne('App\LogRekamMedis', 'referensi_id', 'id')
+            ->where('referensi_tabel', 'log_rawat_inap');
+    }
+
     public function riwayatPasien()
     {
-        return $this->belongsTo('App\RiwayatPasien', 'id', 'log_id')
-            ->where('log_type', 'Rawat Inap');
+        return $this->hasOneThrough(
+            'App\RiwayatPasien', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_rawat_inap')
+         ->where('riwayat_pasien.log_table', 'log_rekam_medis');
     }
 
     public function rawat_inap_layanan()
     {
-        // return $this->hasMany('App\LogRawatInapLayanan', 'log_rawat_inap_id', 'id');
-        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Rawat Inap');
+        return $this->hasManyThrough(
+            'App\LogTindakan', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_rawat_inap');
     }
 }

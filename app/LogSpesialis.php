@@ -45,25 +45,38 @@ class LogSpesialis extends Model
         return $this->belongsTo('App\MasterUnit', 'unit_id', 'id');
     }
 
+    public function rekamMedis()
+    {
+        return $this->hasOne('App\LogRekamMedis', 'referensi_id', 'id')
+            ->where('referensi_tabel', 'log_spesialis');
+    }
+
     public function tindakan()
     {
-        return $this->hasMany('App\LogTindakan', 'log_id', 'id')->where('log_type', 'Spesialis');
+        return $this->hasManyThrough(
+            'App\LogTindakan', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_spesialis');
     }
 
     public function odontogram()
     {
-        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
-            ->where('log_type', '=', 'Spesialis')
-            ->where('keterangan', '=', 'Odontogram')
-            ->orderBy('id', 'DESC');
+        return $this->hasManyThrough(
+            'App\LogOdontogram', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_spesialis')
+         ->where('log_odontogram.keterangan', 'Odontogram')
+         ->orderBy('log_odontogram.id', 'DESC');
     }
 
     public function mukosa()
     {
-        return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
-            ->where('log_type', '=', 'Spesialis')
-            ->where('keterangan', '=', 'Mukosa')
-            ->orderBy('id', 'DESC');
+        return $this->hasManyThrough(
+            'App\LogOdontogram', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_spesialis')
+         ->where('log_odontogram.keterangan', 'Mukosa')
+         ->orderBy('log_odontogram.id', 'DESC');
     }
 
     public function bahan()
@@ -73,10 +86,11 @@ class LogSpesialis extends Model
 
     public function resep()
     {
-        return $this->belongsTo('App\LogResep', 'id', 'log_id')
-            ->where('log_type', '=', 'Spesialis')
-            ->where('log_table', '=', 'log_spesialis')
-            ->orderBy('id', 'DESC');
+        return $this->hasManyThrough(
+            'App\LogResep', 'App\LogRekamMedis',
+            'referensi_id', 'log_id', 'id', 'id'
+        )->where('log_rekam_medis.referensi_tabel', 'log_spesialis')
+         ->orderBy('log_resep.id', 'DESC');
     }
 
     public function billing()

@@ -36,9 +36,9 @@ class LogBahan extends Model
         return $this->belongsTo('App\Karyawan', 'user_id', 'id');
     }
 
-    public function log_spesialis()
+    public function rekamMedis()
     {
-        return $this->belongsTo('App\LogSpesialis', 'log_id', 'id');
+        return $this->belongsTo('App\LogRekamMedis', 'log_id', 'id');
     }
 
 }
