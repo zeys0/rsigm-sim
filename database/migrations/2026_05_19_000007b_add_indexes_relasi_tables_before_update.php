@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -26,9 +27,12 @@ class AddIndexesRelasiTablesBeforeUpdate extends Migration
         ];
 
         foreach ($tables as $table) {
-            Schema::table($table, function (Blueprint $blueprint) {
-                $blueprint->index('log_table', 'idx_log_table');
-            });
+            $exists = collect(DB::select("SHOW INDEX FROM `{$table}` WHERE Key_name = 'idx_log_table'"))->isNotEmpty();
+            if (!$exists) {
+                Schema::table($table, function (Blueprint $blueprint) {
+                    $blueprint->index('log_table', 'idx_log_table');
+                });
+            }
         }
     }
 
