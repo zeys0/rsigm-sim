@@ -101,9 +101,11 @@ class PasienRepository
     protected function createNewNomorRm()
     {
         $defaultFormat = date('y-m-');
+        // FOR UPDATE prevents race condition: concurrent transactions will wait until
+        // the first one commits before reading MAX, avoiding duplicate nomor RM
         $getLastNomorRm = DB::select(
             "SELECT IFNULL(MAX(RIGHT(nomor_rm,6)),0) AS id_max
-            FROM pasien WHERE pasien_type='pasien';");
+            FROM pasien WHERE pasien_type='pasien' FOR UPDATE;");
         $resultNewNomorRm = $defaultFormat.str_pad(((int) (substr($getLastNomorRm[0]->id_max, -5)) + 1), 6, '0', STR_PAD_LEFT);
 
         return $resultNewNomorRm;

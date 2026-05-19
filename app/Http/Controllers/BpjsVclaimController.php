@@ -16,6 +16,7 @@ use Carbon\Carbon;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\PdfController;
+use App\Karyawan;
 
 class BpjsVclaimController extends Controller
 {
@@ -436,6 +437,7 @@ class BpjsVclaimController extends Controller
         $sep = $this->requestGetBpjs('SEP/' . $param);
         if ($sep['code'] == '200') {
             $data = $sep['data'];
+            // dd($data);
             $data['rujukan'] = $rujukan;
             if ($data['kontrol']['noSurat'] != null) {
                 $rujukan = $this->requestGetBpjs('RencanaKontrol/noSep/' . $param)['data'];
@@ -444,6 +446,7 @@ class BpjsVclaimController extends Controller
                 $data['rujukan']['poli'] = $rujukan['poli'];
             } elseif ($data['noRujukan'] != "") {
                 $rujukan = $this->requestGetBpjs('Rujukan/' . $data['noRujukan'])['data']['rujukan'];
+                // dd($rujukan);
                 $data['diagnosa'] = $rujukan['diagnosa']['kode'] . ' - ' . $rujukan['diagnosa']['nama'];
                 $data['rujukan']['provPerujuk'] = $rujukan['provPerujuk']['nama'];
                 $data['rujukan']['poli'] = $rujukan['poliRujukan']['nama'];
@@ -477,29 +480,57 @@ class BpjsVclaimController extends Controller
             }
 
             $dataPendaftaran = LogPendaftaran::where('noSep', $param)->first();
-            $dataRekamMedis = $dataPendaftaran->riwayat_pasien->where('unit_id', $dataPendaftaran->unit_id)->where('log_type', '!=', 'Pendaftaran')->first();
-            if ($dataPendaftaran != null){
+            if ($dataPendaftaran != null) {
                 $data['pendaftaran'] = $dataPendaftaran;
                 $data['pendaftaranDetail'] = json_decode($data['pendaftaran']->information);
                 $data['pendaftaran']->printedBy = Auth::user()->name;
                 $data['pendaftaran']->printDate = date('d/m/Y H:i:s', strtotime(now()));
-                switch ($dataRekamMedis->log_type) {
-                    case 'Spesialis':
-                        $data['pendaftaran']->informationDsc = json_decode($data['pendaftaran']->log_spesialis[0]->information);
-                        break;
 
-                    case 'Rawat Inap':
-                        $dataCpptDefault = $data['pendaftaran']->logRekamMedis->where('tipe', 'Rawat Inap')->first()->logRekamMedisCppt->where('is_default', 1)->first();
-                        if ($dataCpptDefault != null) {
-                            $data['pendaftaran']->informationDsc = json_decode($dataCpptDefault->information);
-                        }
-                        break;
+                $dataRekamMedis = $dataPendaftaran->riwayat_pasien
+                    ->where('unit_id', $dataPendaftaran->unit_id)
+                    ->where('log_type', '!=', 'Pendaftaran')
+                    ->first();
 
-                    default:
-                        $data['pendaftaran']->informationDsc = json_decode($data['pendaftaran']->log_spesialis[0]->information);
-                        break;
+                if ($dataRekamMedis != null) {
+                    switch ($dataRekamMedis->log_type) {
+                        case 'Spesialis':
+                            $logSpesialis = $data['pendaftaran']->log_spesialis->first();
+                            if ($logSpesialis != null) {
+                                $data['pendaftaran']->informationDsc = json_decode($logSpesialis->information);
+                            }
+                            break;
+
+                        case 'Rawat Inap':
+                            $logRawatInap = $data['pendaftaran']->logRekamMedis->where('tipe', 'Rawat Inap')->first();
+                            if ($logRawatInap != null) {
+                                $dataCpptDefault = $logRawatInap->logRekamMedisCppt->where('is_default', 1)->first();
+                                if ($dataCpptDefault != null) {
+                                    $data['pendaftaran']->informationDsc = json_decode($dataCpptDefault->information);
+                                    $data['pendaftaran']->icd10CpptDefault = $dataCpptDefault->logIcd10;
+                                    $data['pendaftaran']->icd9CpptDefault = $dataCpptDefault->logIcd9;
+                                }
+                            }
+                            break;
+
+                        default:
+                            $logSpesialis = $data['pendaftaran']->log_spesialis->first();
+                            if ($logSpesialis != null) {
+                                $data['pendaftaran']->informationDsc = json_decode($logSpesialis->information);
+                            }
+                            break;
+                    }
                 }
+
                 $data['pendaftaran']->pemeriksaanFisik = $pdfController->getPemeriksaanFisik($data['pendaftaran']);
+            }
+
+            // cari data dokter berdasarkan dpjp -> kdDPJP
+            $dataDokter = Karyawan::where('kode_dokter_bpjs', $data['dpjp']['kdDPJP'])->first();
+            // dd($dataDokter);
+            if ($dataDokter != null) {
+                $data['nama_dokter'] = $dataDokter->name;
+            } else {
+                $data['nama_dokter'] = $data['dpjp']['nmDPJP'];
             }
 
             $filename   = "sep_" . $data['noSep'] . ".pdf";

@@ -237,7 +237,6 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
 
         'Datatables' => Yajra\DataTables\Facades\DataTables::class,
-        'DebugBar' => Barryvdh\Debugbar\Facade::class,
         'Image' => Intervention\Image\Facades\Image::class,
 
         'CustomHelpers' => App\Helpers\CustomHelpers::class,

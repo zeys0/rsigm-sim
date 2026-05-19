@@ -85,7 +85,7 @@
           <tr>
             <td style="width: 100px;">Dokter</td>
             <td style="width: 5px;">:</td>
-            <td style="width: 250px;">{{ $dpjp['nmDPJP'] != null ? $dpjp['nmDPJP'] : $kontrol['nmDokter'] }}</td>
+            <td style="width: 250px;">{{ $nama_dokter != null ? $nama_dokter : $kontrol['nmDokter'] }}</td>
           </tr>
           <tr>
             <td style="width: 100px;">Faskes Perujuk</td>
@@ -167,7 +167,7 @@
     [
       'data' => $pendaftaran ?? [],
       'tanggal' => $tglSep ?? $pendaftaran->datetime,
-      'dpjp' => $dpjp['nmDPJP'] ?? ($pendaftaran->log_spesialis->first()->dokter != null ?  $pendaftaran->log_spesialis->first()->dokter->name : '~')
+      'dpjp' => $nama_dokter ?? ($pendaftaran->log_spesialis->first()->dokter != null ?  $pendaftaran->log_spesialis->first()->dokter->name : '~')
     ]
   )
 </page>

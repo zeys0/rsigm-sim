@@ -206,6 +206,47 @@
         </td>
       </tr>
     </table>
+    Obat yang dibawa pulang
+    <table cellpadding="0" cellspacing="0" style="margin-bottom: 2mm; margin-top: 2mm; border-collapse:collapse;">
+      <tr>
+        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 10mm; border: solid;">
+          No
+        </td>
+        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 65mm; border: solid;">
+          Nama Obat
+        </td>
+        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 35mm; border: solid;">
+          Dosis
+        </td>
+        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 20mm; border: solid;">
+          Jumlah
+        </td>
+        <td style="vertical-align: top; text-align: center; font-weight: bold; width: 35mm; border: solid;">
+          Aturan Pakai
+        </td>
+      </tr>
+      @if(isset($data->info['rw1_resep_id_obat']) && count($data->info['rw1_resep_id_obat'])>0)
+        @for($i = 0; $i < count($data->info['rw1_resep_id_obat']); $i++)
+          <tr>
+            <td style="padding: 2px 12px !important; text-align: center; border: solid;">
+              {{ $i + 1 }}
+            </td>
+            <td style="padding: 2px 12px !important; border: solid;">
+              {{ $data->info['rw1_resep_nama_obat'][$i] }}
+            </td>
+            <td style="padding: 2px 12px !important; border: solid;">
+              {{ $data->info['rw1_resep_dosis_obat'][$i] }}
+            </td>
+            <td style="padding: 2px 12px !important; text-align: center; border: solid;">
+              {{ $data->info['rw1_resep_jumlah_obat'][$i] }}
+            </td>
+            <td style="padding: 2px 12px !important; border: solid;">
+              {{ $data->info['rw1_resep_keterangan_resep'][$i] }}
+            </td>
+          </tr>
+        @endfor
+      @endif
+    </table>
 
     <table cellpadding="1" cellspacing="2" style="margin-bottom: 2mm;">
       <tr>
