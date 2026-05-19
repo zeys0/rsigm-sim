@@ -317,8 +317,8 @@ class OdontogramService
 
         $logMukosaId = LogOdontogram::create(
             [
-                'log_type'      => 'Oral Screening',
-                'log_table'     => 'log_oral_screening',
+                'log_type'      => $logType,
+                'log_table'     => $logTable,
                 'log_id'        => $logID,
                 'keterangan'    => 'Mukosa',
                 'user_id'       => Auth::user()->id,
