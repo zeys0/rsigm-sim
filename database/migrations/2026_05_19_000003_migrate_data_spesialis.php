@@ -12,7 +12,7 @@ class MigrateDataSpesialis extends Migration
                 log_pendaftaran_id, tipe, master_form, tanggal_mulai,
                 instalasi_id, unit_id, dokter_id, pasien_id,
                 information, total, status, sort, user_id,
-                referensi_id, referensi_tabel,
+                pasien_type, referensi_id, referensi_tabel,
                 created_at, updated_at, deleted_at
             )
             SELECT
@@ -29,6 +29,7 @@ class MigrateDataSpesialis extends Migration
                 a.status,
                 b.sort_riwayat_pasien,
                 a.user_id,
+                a.pasien_type,
                 a.id,
                 'log_spesialis',
                 a.created_at,
