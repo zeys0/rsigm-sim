@@ -219,7 +219,7 @@
                   data: {
                     tanggal_awal: $('#tanggal_awal').val(),
                     tanggal_akhir: $('#tanggal_akhir').val(),
-                    unit_id: $('#unit_id').val(),
+                    tipe: '{{ $unit->log_type }}',
                     status: 'All'
                   }
                 },
