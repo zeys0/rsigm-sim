@@ -43,6 +43,12 @@ class LogRadiologi extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
+    public function rekamMedis()
+    {
+        return $this->hasOne('App\LogRekamMedis', 'referensi_id', 'id')
+            ->where('referensi_tabel', 'log_radiologi');
+    }
+
     public function teknik_radiologi()
     {
         return $this->belongsTo('App\MasterTindakan', 'teknik_radiologi_id', 'id');
