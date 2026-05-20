@@ -14,13 +14,17 @@ class UpdateRelasiLogKontrol extends Migration
             do {
                 $affected = DB::update("
                     UPDATE log_kontrol lk
-                        INNER JOIN log_rekam_medis lrm
-                            ON lrm.referensi_id = lk.log_id
-                            AND lrm.referensi_tabel = '{$oldTable}'
-                    SET lk.log_id    = lrm.id,
+                        INNER JOIN (
+                            SELECT lk2.id, lrm.id AS new_log_id
+                            FROM log_kontrol lk2
+                            INNER JOIN log_rekam_medis lrm
+                                ON lrm.referensi_id = lk2.log_id
+                                AND lrm.referensi_tabel = '{$oldTable}'
+                            WHERE lk2.log_table = '{$oldTable}'
+                            LIMIT {$batchSize}
+                        ) tmp ON tmp.id = lk.id
+                    SET lk.log_id    = tmp.new_log_id,
                         lk.log_table = 'log_rekam_medis'
-                    WHERE lk.log_table = '{$oldTable}'
-                    LIMIT {$batchSize}
                 ");
             } while ($affected > 0);
         }

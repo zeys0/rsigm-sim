@@ -21,13 +21,17 @@ class UpdateRelasiLogTindakan extends Migration
             do {
                 $affected = DB::update("
                     UPDATE log_tindakan lt
-                        INNER JOIN log_rekam_medis lrm
-                            ON lrm.referensi_id = lt.log_id
-                            AND lrm.referensi_tabel = '{$oldTable}'
-                    SET lt.log_id    = lrm.id,
+                        INNER JOIN (
+                            SELECT lt2.id, lrm.id AS new_log_id
+                            FROM log_tindakan lt2
+                            INNER JOIN log_rekam_medis lrm
+                                ON lrm.referensi_id = lt2.log_id
+                                AND lrm.referensi_tabel = '{$oldTable}'
+                            WHERE lt2.log_table = '{$oldTable}'
+                            LIMIT {$batchSize}
+                        ) tmp ON tmp.id = lt.id
+                    SET lt.log_id    = tmp.new_log_id,
                         lt.log_table = 'log_rekam_medis'
-                    WHERE lt.log_table = '{$oldTable}'
-                    LIMIT {$batchSize}
                 ");
             } while ($affected > 0);
         }

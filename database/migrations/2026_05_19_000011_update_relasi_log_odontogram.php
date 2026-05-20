@@ -14,13 +14,17 @@ class UpdateRelasiLogOdontogram extends Migration
             do {
                 $affected = DB::update("
                     UPDATE log_odontogram lo
-                        INNER JOIN log_rekam_medis lrm
-                            ON lrm.referensi_id = lo.log_id
-                            AND lrm.referensi_tabel = '{$oldTable}'
-                    SET lo.log_id    = lrm.id,
+                        INNER JOIN (
+                            SELECT lo2.id, lrm.id AS new_log_id
+                            FROM log_odontogram lo2
+                            INNER JOIN log_rekam_medis lrm
+                                ON lrm.referensi_id = lo2.log_id
+                                AND lrm.referensi_tabel = '{$oldTable}'
+                            WHERE lo2.log_table = '{$oldTable}'
+                            LIMIT {$batchSize}
+                        ) tmp ON tmp.id = lo.id
+                    SET lo.log_id    = tmp.new_log_id,
                         lo.log_table = 'log_rekam_medis'
-                    WHERE lo.log_table = '{$oldTable}'
-                    LIMIT {$batchSize}
                 ");
             } while ($affected > 0);
         }

@@ -14,13 +14,17 @@ class UpdateRelasiNotifications extends Migration
             do {
                 $affected = DB::update("
                     UPDATE notifications n
-                        INNER JOIN log_rekam_medis lrm
-                            ON lrm.referensi_id = n.log_id
-                            AND lrm.referensi_tabel = '{$oldTable}'
-                    SET n.log_id    = lrm.id,
+                        INNER JOIN (
+                            SELECT n2.id, lrm.id AS new_log_id
+                            FROM notifications n2
+                            INNER JOIN log_rekam_medis lrm
+                                ON lrm.referensi_id = n2.log_id
+                                AND lrm.referensi_tabel = '{$oldTable}'
+                            WHERE n2.log_table = '{$oldTable}'
+                            LIMIT {$batchSize}
+                        ) tmp ON tmp.id = n.id
+                    SET n.log_id    = tmp.new_log_id,
                         n.log_table = 'log_rekam_medis'
-                    WHERE n.log_table = '{$oldTable}'
-                    LIMIT {$batchSize}
                 ");
             } while ($affected > 0);
         }
