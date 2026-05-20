@@ -15,6 +15,7 @@ use App\LogOdontogram;
 use App\LogOdontogramDetail;
 use App\LogFarmasi;
 use App\LogFarmasiDetail;
+use App\LogRekamMedis;
 use App\RiwayatPasien;
 use App\LogResep;
 use App\LogResepDetail;
@@ -44,16 +45,20 @@ class IgdService
 
     public function createLogIgd(int $pendaftaranId, String $igdType, int $userId, int $pasienId, ?string $keluhan, ?int $unitId)
     {
-        $igd = $this->logIgdRepository->create(
-            $pendaftaranId,
-            $userId,
-            $pasienId,
-            [
-                'keluhan_utama' => $keluhan,
-                'igd_type' => $this->igdType($igdType),
-                'form_type' => $this->igdFormType($igdType),
-            ]
-        );
+        $rekamMedis = LogRekamMedis::create([
+            'log_pendaftaran_id' => $pendaftaranId,
+            'tipe'               => 'IGD - ' . $this->igdType($igdType),
+            'master_form'        => $this->igdFormType($igdType),
+            'tanggal_mulai'      => date('Y-m-d H:i:s'),
+            'instalasi_id'       => 1,
+            'unit_id'            => $unitId,
+            'pasien_id'          => $pasienId,
+            'keluhan_utama'      => $keluhan,
+            'information'        => json_encode([]),
+            'status'             => StatusTransaksi::READY,
+            'user_id'            => $userId,
+            'sort'               => 0,
+        ]);
 
         return $this->riwayatPasienRepository->create(
             $pendaftaranId,
@@ -61,8 +66,8 @@ class IgdService
             $pasienId,
             '',
             LogType::IGD,
-            'log_igd',
-            $igd->id,
+            'log_rekam_medis',
+            $rekamMedis->id,
             ''
         );
     }

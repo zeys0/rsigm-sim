@@ -6,9 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-use App\LogOralScreening;
 use App\LogOdontogram;
 use App\LogOdontogramDetail;
+use App\LogRekamMedis;
+use Illuminate\Support\Facades\DB;
 
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
@@ -48,30 +49,36 @@ class OralScreeningService
     public function createOralScreening(int $pendaftaranId, int $userId, int $pasienId, String $tipePasien, ?int $unitId, $information = '[]', String $logType = LogType::ORAL_SCREENING)
     {
         try {
-            // FIX UnitId untuk OralScreening = 2
-            $logId = LogOralScreening::create(
-                [
-                    'log_pendaftaran_id'    => $pendaftaranId,
-                    'tipe_pasien'           => $tipePasien,
-                    'datetime'              => date('Y-m-d H:i:s'),
-                    'user_id'               => $userId,
-                    'pasien_id'             => $pasienId,
-                    'information'           => $information,
-                    'status'                => StatusTransaksi::READY,
-                ]
-            );
-            $logId = (isset($logId->id)) ? $logId->id : null;
+            $masterFormMap = [
+                'Pediatric' => 'oral-screening-pediatric',
+                'Geriatri'  => 'oral-screening-geriatri',
+            ];
+            $instalasi_id = DB::table('log_pendaftaran')->where('id', $pendaftaranId)->value('instalasi_id');
 
-            $resultOdontogram = $this->odontogramService->createFromLastData($logType, 'log_oral_screening', $logId, $pasienId);
+            $rekamMedis = LogRekamMedis::create([
+                'log_pendaftaran_id' => $pendaftaranId,
+                'tipe'               => 'Oral Screening - ' . $tipePasien,
+                'master_form'        => $masterFormMap[$tipePasien] ?? 'oral-screening-2',
+                'tanggal_mulai'      => date('Y-m-d H:i:s'),
+                'instalasi_id'       => $instalasi_id,
+                'unit_id'            => 2,
+                'pasien_id'          => $pasienId,
+                'information'        => $information,
+                'status'             => StatusTransaksi::READY,
+                'user_id'            => $userId,
+                'sort'               => 0,
+            ]);
 
-            return  $this->riwayatPasienRepository->create(
+            $this->odontogramService->createFromLastData($logType, 'log_rekam_medis', $rekamMedis->id, $pasienId);
+
+            return $this->riwayatPasienRepository->create(
                 $pendaftaranId,
                 2,
                 $pasienId,
                 '',
                 $logType,
-                'log_oral_screening',
-                $logId,
+                'log_rekam_medis',
+                $rekamMedis->id,
                 ''
             );
         } catch (\Exception $e) {

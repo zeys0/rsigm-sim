@@ -4,8 +4,8 @@ namespace App\Services;
 
 use App\Karyawan;
 use App\Location;
-use App\LogOralScreening;
 use App\LogPendaftaran;
+use App\LogRekamMedis;
 use App\MasterTarif;
 use App\MasterTindakan;
 use App\MasterUnit;
@@ -243,19 +243,14 @@ class PendaftaranService
                 //oralScreeaningGetLastId
                 if ($request->instalasi_pasien_luar == 'false') {
                     if ($request->oral_screening == 'on') {
-                        $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        $lastOralScreening = LogRekamMedis::where('pasien_id', $pasienId)
+                            ->where('tipe', 'LIKE', 'Oral Screening%')
                             ->orderBy('id', 'desc')->first();
-                        if ($oralScreeaningGetLastId != null) {
-                            $information = $oralScreeaningGetLastId->information;
-                            $informationDecode = json_decode($information, true);
-                            $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
-                            $information = json_encode($informationDecode);
-                        } else {
-                            $information = '[]';
-                        }
+                        $information = $lastOralScreening ? $lastOralScreening->information : '[]';
                         $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId, $information);
                     } else {
-                        $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                        $lastOralScreening = LogRekamMedis::where('pasien_id', $pasienId)
+                            ->where('tipe', 'LIKE', 'Oral Screening%')
                             ->orderBy('id', 'desc')->first();
                         $newRiwayatPasien = $this->riwayatPasienRepository->create(
                             $pendaftaranId,
@@ -263,8 +258,8 @@ class PendaftaranService
                             $pasienId,
                             '',
                             'Oral Screening',
-                            'log_oral_screening',
-                            $oralScreeaningGetLastId->id,
+                            'log_rekam_medis',
+                            $lastOralScreening->id,
                             ''
                         );
                         $riwayatId = $newRiwayatPasien->id;
@@ -284,7 +279,8 @@ class PendaftaranService
                 if ($request->oral_screening == 'on') {
                     $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $request->tipe_pasien, $unitId);
                 } else {
-                    $oralScreeaningGetLastId  = LogOralScreening::where('pasien_id', '=', $pasienId)
+                    $lastOralScreening = LogRekamMedis::where('pasien_id', $pasienId)
+                        ->where('tipe', 'LIKE', 'Oral Screening%')
                         ->orderBy('id', 'desc')->first();
                     $newRiwayatPasien = $this->riwayatPasienRepository->create(
                         $pendaftaranId,
@@ -292,8 +288,8 @@ class PendaftaranService
                         $pasienId,
                         '',
                         'Oral Screening',
-                        'log_oral_screening',
-                        $oralScreeaningGetLastId->id,
+                        'log_rekam_medis',
+                        $lastOralScreening->id,
                         ''
                     );
                     $riwayatId = $newRiwayatPasien->id;
@@ -611,12 +607,14 @@ class PendaftaranService
             }
             return $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $tipePasien, $unitId);
         } else {
-            $lastOralScreening = LogOralScreening::where('pasien_id', '=', $pasienId)
+            $lastOralScreening = LogRekamMedis::where('pasien_id', $pasienId)
+                ->where('tipe', 'LIKE', 'Oral Screening%')
                 ->with('pasien')
                 ->orderBy('id', 'desc')->first();
             if ($lastOralScreening) {
-                if (Carbon::parse($lastOralScreening->datetime)->diffInMonths(Carbon::now()) > 3) {
-                    return $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $lastOralScreening->tipe_pasien, $unitId);
+                $tipePasien = str_replace('Oral Screening - ', '', $lastOralScreening->tipe);
+                if (Carbon::parse($lastOralScreening->tanggal_mulai)->diffInMonths(Carbon::now()) > 3) {
+                    return $this->oralScreeningService->createOralScreening($pendaftaranId, Auth::user()->id, $pasienId, $tipePasien, $unitId);
                 } else {
                     return RiwayatPasien::create(
                         [
@@ -626,7 +624,7 @@ class PendaftaranService
                             'pasien_id'             => $pasienId,
                             'nomor_rm'              => $lastOralScreening->pasien->nomor_rm,
                             'log_type'              => 'Oral Screening',
-                            'log_table'             => 'log_oral_screening',
+                            'log_table'             => 'log_rekam_medis',
                             'log_id'                => $lastOralScreening->id,
                             'log_status'            => 'Done',
                             'nomor_referensi'       => '',

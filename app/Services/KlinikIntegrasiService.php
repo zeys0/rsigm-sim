@@ -6,6 +6,8 @@ use App\Condition;
 use App\LogResep;
 use App\LogFarmasi;
 use App\LogKlinikIntegrasi;
+use App\LogRekamMedis;
+use App\MasterUnit;
 use App\LogResepDetail;
 use App\LogBahan;
 use App\LogFarmasiDetail;
@@ -91,23 +93,22 @@ class KlinikIntegrasiService
      */
     public function createKlinikIntegrasi(int $pendaftaranId, int $userId, int $pasienId, int $unitId, $mahasiswaId, $supervisorId)
     {
-        $logId = LogKlinikIntegrasi::create(
-            [
-                'log_pendaftaran_id' => $pendaftaranId,
-                'unit_id'  => $unitId,
-                'tanggal' => date('Y-m-d H:i:s'),
-                'user_id' => $userId,
-                'mahasiswa_id' => $mahasiswaId,
-                'supervisor_id' => $supervisorId,
-                'pasien_id' => $pasienId,
-                'ok1' => StatusTransaksi::READY,
-                'tanggal_ok1' => NULL,
-                'ok2' => StatusTransaksi::READY,
-                'tanggal_ok2' => NULL,
-                'information' => '[]',
-                'status' => StatusTransaksi::READY,
-            ]
-        )->id;
+        $unit = MasterUnit::find($unitId);
+
+        $rekamMedis = LogRekamMedis::create([
+            'log_pendaftaran_id' => $pendaftaranId,
+            'tipe'               => LogType::KLINIK_INTEGRASI,
+            'master_form'        => $unit ? $unit->master_form : null,
+            'tanggal_mulai'      => date('Y-m-d H:i:s'),
+            'instalasi_id'       => 4,
+            'unit_id'            => $unitId,
+            'dokter_id'          => $supervisorId,
+            'pasien_id'          => $pasienId,
+            'information'        => '[]',
+            'status'             => StatusTransaksi::READY,
+            'user_id'            => $userId,
+            'sort'               => 0,
+        ]);
 
         return $this->riwayatPasienRepository->create(
             $pendaftaranId,
@@ -115,8 +116,8 @@ class KlinikIntegrasiService
             $pasienId,
             '',
             LogType::KLINIK_INTEGRASI,
-            'log_klinik_integrasi',
-            $logId,
+            'log_rekam_medis',
+            $rekamMedis->id,
             ''
         );
     }
