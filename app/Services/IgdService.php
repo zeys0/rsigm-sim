@@ -76,6 +76,12 @@ class IgdService
         unset($information['_method']);
         unset($information['igd_id']);
         unset($information['keluhan_utama']);
+
+        $rekamMedisId = DB::table('log_rekam_medis')
+            ->where('referensi_id', $request->igd_id)
+            ->where('referensi_tabel', 'log_igd')
+            ->value('id');
+
         DB::beginTransaction();
         try {
             if (isset($request->created_at)) {
@@ -110,7 +116,7 @@ class IgdService
 
                     DB::update(
                         "UPDATE riwayat_pasien SET log_status='Done'
-                        WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
+                        WHERE log_type='IGD' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
                     );
                 } else {
                     DB::update(
@@ -120,7 +126,7 @@ class IgdService
 
                     DB::update(
                         "UPDATE riwayat_pasien SET log_status='Ready'
-                        WHERE log_type='IGD' AND log_table='log_igd' AND log_id=$request->igd_id;"
+                        WHERE log_type='IGD' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
                     );
                 }
             }
@@ -135,7 +141,7 @@ class IgdService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_igd', $request->igd_id);
+                $logTindakanRepository->simpanTindakan($request, 'IGD', 'log_rekam_medis', $rekamMedisId);
             }
 
             //Simpan Odontogram & Mukosa Mulut
@@ -149,13 +155,13 @@ class IgdService
                 WHERE log_odontogram_id IN (
                     SELECT id FROM log_odontogram
                     WHERE log_type='IGD'
-                    AND log_id=$request->igd_id
+                    AND log_id={$rekamMedisId}
                 );
                 "
                 );
 
                 $logOdontogram = LogOdontogram::where('log_type', '=', 'IGD')
-                    ->where('log_id', '=', $request->igd_id)
+                    ->where('log_id', '=', $rekamMedisId)
                     ->where('keterangan', '=', 'Odontogram')
                     ->first();
 
@@ -163,8 +169,8 @@ class IgdService
                     $logOdontogramId = LogOdontogram::create(
                         [
                             'log_type'      => 'IGD',
-                            'log_table'     => 'log_igd',
-                            'log_id'        => $request->igd_id,
+                            'log_table'     => 'log_rekam_medis',
+                            'log_id'        => $rekamMedisId,
                             'keterangan'    => 'Odontogram',                      //Odontogram atau Mukosa
                             'user_id'       => Auth::user()->id,
                             'pasien_id'     => $request->pasien_id
@@ -193,7 +199,7 @@ class IgdService
                 $keteranganMukosa   = $request->keterangan_mukosa;
 
                 $logMukosa = LogOdontogram::where('log_type', '=', 'IGD')
-                    ->where('log_id', '=', $request->igd_id)
+                    ->where('log_id', '=', $rekamMedisId)
                     ->where('keterangan', '=', 'Mukosa')
                     ->first();
 
@@ -201,8 +207,8 @@ class IgdService
                     $logMukosaId = LogOdontogram::create(
                         [
                             'log_type'      => 'IGD',
-                            'log_table'     => 'log_igd',
-                            'log_id'        => $request->igd_id,
+                            'log_table'     => 'log_rekam_medis',
+                            'log_id'        => $rekamMedisId,
                             'keterangan'    => 'Mukosa',                      //Odontogram atau Mukosa
                             'user_id'       => Auth::user()->id,
                             'pasien_id'     => $request->pasien_id
@@ -226,7 +232,7 @@ class IgdService
             }
 
             // Simpan data Resep Obat
-            $this->resepService->createLogResep($log_pendaftaran_id, 'IGD', 'log_igd', $request->igd_id, $request);
+            $this->resepService->createLogResep($log_pendaftaran_id, 'IGD', 'log_rekam_medis', $rekamMedisId, $request);
 
             DB::commit();
             $response = array(

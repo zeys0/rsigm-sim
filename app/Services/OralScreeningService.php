@@ -114,10 +114,15 @@ class OralScreeningService
 
         $logOralScreeningId = $request->oral_screening_id;
 
+        $rekamMedisId = DB::table('log_rekam_medis')
+            ->where('referensi_id', $logOralScreeningId)
+            ->where('referensi_tabel', 'log_oral_screening')
+            ->value('id');
+
         if (isset($request->finalize)) {
             DB::update(
                 "UPDATE riwayat_pasien SET log_status='Done'
-                WHERE log_type='Oral Screening' AND log_table='log_oral_screening' AND log_id=$logOralScreeningId;"
+                WHERE log_type='Oral Screening' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
             );
         }
 
@@ -131,11 +136,11 @@ class OralScreeningService
                 return response()->json($response);
             }
             $logTindakanRepository = new LogTindakanRepository;
-            $logTindakanRepository->simpanTindakan($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
+            $logTindakanRepository->simpanTindakan($request, 'Oral Screening', 'log_rekam_medis', $rekamMedisId);
         }
 
         // Odontogram
-        $resultOdontogram = $this->odontogramService->save($request, 'Oral Screening', 'log_oral_screening', $request->oral_screening_id);
+        $resultOdontogram = $this->odontogramService->save($request, 'Oral Screening', 'log_rekam_medis', $rekamMedisId);
 
         $response   = array(
             'status'        => true,

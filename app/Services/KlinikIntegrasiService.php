@@ -134,6 +134,12 @@ class KlinikIntegrasiService
         unset($information['_token']);
         unset($information['_method']);
         unset($information['spesialis_id']);
+
+        $rekamMedisId = DB::table('log_rekam_medis')
+            ->where('referensi_id', $spesialisId)
+            ->where('referensi_tabel', 'log_klinik_integrasi')
+            ->value('id');
+
         DB::beginTransaction();
 
         try {
@@ -209,7 +215,7 @@ class KlinikIntegrasiService
 
                     DB::update(
                         "UPDATE riwayat_pasien SET log_status='Done'
-                        WHERE log_type='Klinik Integrasi' AND log_table='log_klinik_integrasi' AND log_id=$spesialisId;"
+                        WHERE log_type='Klinik Integrasi' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
                     );
                 } else {
                     if (empty($request->nama_obat)) {
@@ -221,7 +227,7 @@ class KlinikIntegrasiService
 
                     DB::update(
                         "UPDATE riwayat_pasien SET log_status='Ready'
-                        WHERE log_type='Klinik Integrasi' AND log_table='log_klinik_integrasi' AND log_id=$spesialisId;"
+                        WHERE log_type='Klinik Integrasi' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
                     );
                 }
             }
@@ -236,11 +242,11 @@ class KlinikIntegrasiService
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id);
+                $logTindakanRepository->simpanTindakan($request, 'Klinik Integrasi', 'log_rekam_medis', $rekamMedisId);
             }
 
             // Odontogram
-            $resultOdontogram = $this->odontogramService->save($request, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id);
+            $resultOdontogram = $this->odontogramService->save($request, 'Klinik Integrasi', 'log_rekam_medis', $rekamMedisId);
 
             // Simpan data Bahan
             if (isset($request->id_bahan)) {
@@ -252,7 +258,7 @@ class KlinikIntegrasiService
                 $hargaJualBahan = $request->harga_jual_bahan;
                 $jumlahBahan    = $request->jumlah_bahan;
 
-                LogBahan::destroy(LogBahan::where('log_id', '=', $spesialisId)->pluck('id'));
+                LogBahan::destroy(LogBahan::where('log_id', '=', $rekamMedisId)->pluck('id'));
 
                 if (isset($request->spesialis_dokterid)) {
                     $dokterId = $request->spesialis_dokterid;
@@ -264,8 +270,8 @@ class KlinikIntegrasiService
                         LogBahan::create(
                             [
                                 'log_type'      => 'Klinik Integrasi',
-                                'log_table'     => 'log_klinik_integrasi',
-                                'log_id'        => $spesialisId,
+                                'log_table'     => 'log_rekam_medis',
+                                'log_id'        => $rekamMedisId,
                                 'user_id'       => Auth::user()->id,
                                 'dokter_id'     => $dokterId,
                                 'kode_bahan'    => $kodeBahan[$i],
@@ -280,7 +286,7 @@ class KlinikIntegrasiService
             }
 
             // Simpan data Resep Obat
-            $this->resepService->createLogResep($log_pendaftaran_id, 'Klinik Integrasi', 'log_klinik_integrasi', $request->spesialis_id, $request);
+            $this->resepService->createLogResep($log_pendaftaran_id, 'Klinik Integrasi', 'log_rekam_medis', $rekamMedisId, $request);
 
             // ada atau tadak dihapus dulu, kendala awalnya ada tapi dihapus semua maka jika hapus ada di dalam kondisi maka tetap tidak ada action hapusnya
             LogIcd9::where('log_pendaftaran_id', $request->log_pendaftaran_id)->delete();

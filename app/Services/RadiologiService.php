@@ -32,6 +32,11 @@ class RadiologiService
         unset($information['_method']);
         unset($information['radiologi_image']);
 
+        $rekamMedisId = DB::table('log_rekam_medis')
+            ->where('referensi_id', $radiologiId)
+            ->where('referensi_tabel', 'log_radiologi')
+            ->value('id');
+
         $this->logRadiologiRepository->update(
             $radiologiId,
             json_encode($information),
@@ -43,12 +48,12 @@ class RadiologiService
             if ($request->finalize=='1') {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done'
-                    WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
+                    WHERE log_type='Radiologi' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
                 );
             } else {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Ready'
-                    WHERE log_type='Radiologi' AND log_table='log_radiologi' AND log_id=$radiologiId;"
+                    WHERE log_type='Radiologi' AND log_table='log_rekam_medis' AND log_id={$rekamMedisId};"
                 );
             }
         }
