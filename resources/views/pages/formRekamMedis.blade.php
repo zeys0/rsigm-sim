@@ -62,6 +62,7 @@
                               'tab' => $tab,
                               'column' => $column,
                               'data' => $information,
+                              'detail' => $logRekamMedis,
                             ])
                           @endforeach
                         </div>
@@ -79,6 +80,7 @@
                                   'tab' => $column['content'],
                                   'column' => $sectionedColumn,
                                   'data' => $information,
+                                  'detail' => $logRekamMedis,
                                 ])
                               @endforeach
                             </div>
@@ -105,11 +107,12 @@
                           @include(
                             'components.forms.tabs.tab_content_table',
                             [
-                              'tab' => $tab['content'],
-                              'tabIndex' => $loop->index,
-                              'data' => $data,
-                              'dataTindakan' => $dataTindakan,
-                              'status' => $riwayatPasien['status']
+                              'tab'           => $tab['content'],
+                              'tabIndex'      => $loop->index,
+                              'data'          => $logRekamMedis->pendaftaran,
+                              'dataTindakan'  => $logRekamMedis->tindakan,
+                              'status'        => $logRekamMedis->status,
+                              'formID'        => $logRekamMedis->id,
                             ]
                           )
                         </div>
@@ -131,13 +134,13 @@
                     @elseif ($tab['type'] == 'odontogram')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
-                          @include('pages.odontogram.form_odontogram_v2', ['log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram ])
+                          @include('pages.odontogram.form_odontogram_v2', ['log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram, 'name' => $logRekamMedis->id])
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'mukosa')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
-                          @include('pages.odontogram.form_mukosa_v2', ['log_type' => $logRekamMedis->tipe, 'dataMukosa' => $logRekamMedis->mukosa ])
+                          @include('pages.odontogram.form_mukosa_v2', ['log_type' => $logRekamMedis->tipe, 'dataMukosa' => $logRekamMedis->mukosa, 'name' => $logRekamMedis->id])
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'bahan')
@@ -148,15 +151,20 @@
                       ])
                     @elseif ($tab['type'] == 'resep')
                       @include('components.forms.tabs.tab_content_resep', [
-                        'tab' => $tab['content'],
+                        'tab'      => $tab['content'],
                         'tabIndex' => $loop->index,
-                        'data' => $logRekamMedis->resep
+                        'data'     => $logRekamMedis->resep,
+                        'dataForm' => $logRekamMedis,
                       ])
                     @elseif ($tab['type'] == 'tindakanradiologi')
                       @include('components.forms.tabs.tab_content_tindakan_radiologi', [
                         'tab' => $tab['content'],
                         'tabIndex' => $loop->index,
-                        'data' => $data
+                        'data' => array_merge(
+                            $logRekamMedis->toArray(),
+                            is_array($information) ? $information : [],
+                            ['tarif_jenis_id' => optional($logRekamMedis->master_unit)->tarif_jenis_id]
+                        )
                       ])
                     @endif
 

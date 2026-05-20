@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\LogBilling;
+use App\LogFarmasi;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
 use App\LogTindakan;
+use App\RiwayatPasien;
 use App\LogTindakanDental;
 use App\MasterUnit;
 use App\Models\LogType;
@@ -160,8 +163,41 @@ class LogRekamMedisController extends Controller
 
     public function show(int $id)
     {
+        // Cek farmasi
+        $logFarmasi = \App\LogFarmasi::where('id', $id)->first();
+        if ($logFarmasi) {
+            $logPendaftaran = LogPendaftaran::where('id', $logFarmasi->log_pendaftaran_id)->firstOrFail();
+            $riwayatPasien  = \App\RiwayatPasien::where('log_pendaftaran_id', $logFarmasi->log_pendaftaran_id)
+                ->where('log_type', LogType::FARMASI)->first();
+            return view('pages.farmasi.form_farmasi', compact('logPendaftaran', 'riwayatPasien'));
+        }
+
+        // Cek billing
+        $logBilling = \App\LogBilling::where('id', $id)->first();
+        if ($logBilling) {
+            $logPendaftaran = LogPendaftaran::where('id', $logBilling->log_pendaftaran_id)->firstOrFail();
+            $isMhsNew = Auth()->user()->tipe == 'Mahasiswa'
+                ? (Auth()->user()->created_at
+                    ? \Carbon\Carbon::parse(Auth()->user()->created_at)->gte(\Carbon\Carbon::parse('2022-10-01'))
+                    : false)
+                : false;
+            return view('pages.billing.form_billing', compact('logPendaftaran', 'isMhsNew'));
+        }
+
+        // Log rekam medis
         $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $id)->firstOrFail();
-        $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+        $tipeFallback = ['Radiologi' => 'radiologi-normal'];
+        $masterFormName = $data['logRekamMedis']->master_form;
+        $formPath = base_path("etc/forms/{$masterFormName}.json");
+        if (!file_exists($formPath) && $data['logRekamMedis']->master_unit) {
+            $masterFormName = $data['logRekamMedis']->master_unit->master_form;
+            $formPath = base_path("etc/forms/{$masterFormName}.json");
+        }
+        if (!file_exists($formPath)) {
+            $masterFormName = $tipeFallback[$data['logRekamMedis']->tipe] ?? null;
+            $formPath = $masterFormName ? base_path("etc/forms/{$masterFormName}.json") : null;
+        }
+        $masterForm             = file_get_contents($formPath);
         $data['formRekamMedis'] = json_decode($masterForm, true);
         $data['information']    = json_decode($data['logRekamMedis']->information, true);
         $data['riwayatPasien']  = $data['logRekamMedis'];

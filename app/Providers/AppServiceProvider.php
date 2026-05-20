@@ -118,15 +118,17 @@ class AppServiceProvider extends ServiceProvider
         View::composer(
             'components.forms.lists.riwayat_dosis_radiologi',
             function ($view) use ($logRadiologiRepository) {
-                $pasienId = $view->getData()['value']['pasien_id'];
-                $view->with('logRadiologiList', $logRadiologiRepository->getByPasien($pasienId));
+                $value = $view->getData()['value'] ?? null;
+                $pasienId = is_array($value) ? ($value['pasien_id'] ?? null) : null;
+                $view->with('logRadiologiList', $pasienId ? $logRadiologiRepository->getByPasien($pasienId) : collect());
             }
         );
         View::composer(
             'components.forms.lists.image_list_radiologi',
             function ($view) use ($logRadiologiRepository) {
-                $pasienId = $view->getData()['value']['pasien_id'];
-                $view->with('logRadiologiList', $logRadiologiRepository->getImage($pasienId));
+                $value = $view->getData()['value'] ?? null;
+                $pasienId = is_array($value) ? ($value['pasien_id'] ?? null) : null;
+                $view->with('radiologiImage', $pasienId ? $logRadiologiRepository->getImage($pasienId) : collect());
             }
         );
         View::composer(

@@ -44,8 +44,9 @@
           @include(
             'pages.odontogram.form_odontogram_v2',
             [
-              'log_type'    => $riwayatPasien->tipe,
-              'riwayatId'   => $riwayatPasien->id,
+              'name'            => $formItem['name'] ?? $riwayatPasien->id,
+              'log_type'        => $riwayatPasien->tipe,
+              'riwayatId'       => $riwayatPasien->id,
               'dataOdontogram'  => isset($dataOdontogram) ? $dataOdontogram : []
             ]
           )

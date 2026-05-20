@@ -111,9 +111,8 @@ class LogRekamMedis extends Model
 
     public function resep()
     {
-        return $this->hasMany('App\LogResep', 'id', 'log_id')
-            ->where('log_type', '=', 'Spesialis')
-            ->where('log_table', '=', 'log_spesialis')
+        return $this->hasMany('App\LogResep', 'log_id', 'id')
+            ->where('log_table', '=', 'log_rekam_medis')
             ->orderBy('id', 'DESC');
     }
 
@@ -132,6 +131,16 @@ class LogRekamMedis extends Model
     {
         return $this->hasMany('App\LogRekamMedisCppt', 'log_rekam_medis_id', 'id')
             ->orderBy('id', 'DESC');
+    }
+
+    public function getLogTypeAttribute()
+    {
+        return $this->tipe;
+    }
+
+    public function getLogStatusAttribute()
+    {
+        return $this->status;
     }
 
     public function getInfoAttribute()

@@ -296,7 +296,7 @@
                           @elseif ($tab['type'] == 'odontogram')
                             <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                               <div class="row">
-                                @include('pages.odontogram.form_odontogram_v2', ['log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram ])
+                                @include('pages.odontogram.form_odontogram_v2', ['log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram, 'name' => $logRekamMedis->id])
                               </div>
                             </div>
                           @elseif ($tab['type'] == 'mukosa')
