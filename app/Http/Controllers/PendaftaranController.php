@@ -661,56 +661,72 @@ class PendaftaranController extends Controller
             switch ($riwayatPasien->log_type) {
 
                 case LogType::IGD:
-                    $response               = new IgdFormResponse(
-                        $logIgdRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-
+                    $rekamMedis = LogRekamMedis::find($riwayatPasien->log_id);
+                    if ($rekamMedis && $rekamMedis->referensi_id) {
+                        $response = new IgdFormResponse(
+                            $logIgdRepository->get($rekamMedis->referensi_id),
+                            $riwayatPasien
+                        );
+                        $form[] = $response->toView();
+                    } elseif ($rekamMedis) {
+                        $data['logRekamMedis']  = $rekamMedis;
+                        $masterForm             = file_get_contents(base_path("etc/forms/" . $rekamMedis->master_form . ".json"));
+                        $data['formRekamMedis'] = json_decode($masterForm, true);
+                        $data['information']    = json_decode($rekamMedis->information, true);
+                        $data['riwayatPasien']  = $rekamMedis;
+                        $data['finalisasi']     = $rekamMedis;
+                        $data['formID']         = 'form-rekam-medis-' . $rekamMedis->id;
+                        $form[] = View::make('pages.formRekamMedisOld', $data);
+                    }
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::ORAL_SCREENING:
-                    $response               = new OralScreeningFormResponse(
-                        $logOralScreeningRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-
-                    break;
-
                 case LogType::ASSESSMENT_AWAL:
-                    $response               = new OralScreeningFormResponse(
-                        $logOralScreeningRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-
+                    $rekamMedis = LogRekamMedis::find($riwayatPasien->log_id);
+                    if ($rekamMedis && $rekamMedis->referensi_id) {
+                        $response = new OralScreeningFormResponse(
+                            $logOralScreeningRepository->get($rekamMedis->referensi_id),
+                            $riwayatPasien
+                        );
+                        $form[] = $response->toView();
+                    } elseif ($rekamMedis) {
+                        $data['logRekamMedis']  = $rekamMedis;
+                        $masterForm             = file_get_contents(base_path("etc/forms/" . $rekamMedis->master_form . ".json"));
+                        $data['formRekamMedis'] = json_decode($masterForm, true);
+                        $data['information']    = json_decode($rekamMedis->information, true);
+                        $data['riwayatPasien']  = $rekamMedis;
+                        $data['finalisasi']     = $rekamMedis;
+                        $data['formID']         = 'form-rekam-medis-' . $rekamMedis->id;
+                        $form[] = View::make('pages.formRekamMedisOld', $data);
+                    }
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::RADIOLOGI:
-                    $radiologiImage         = $logRadiologiRepository->getImage($riwayatPasien->log_id);
-                    $log                    = $logRadiologiRepository->get($riwayatPasien->log_id);
-                    $information  = json_decode($log->information);
-
-                    try {
-                        $idDokterInterpretasi = $information->dokter_interpretasi;
-                    } catch (\Exception $e) {
-                        $idDokterInterpretasi = null;
+                    $rekamMedis = LogRekamMedis::find($riwayatPasien->log_id);
+                    if ($rekamMedis && $rekamMedis->referensi_id) {
+                        $radiologiImage = $logRadiologiRepository->getImage($rekamMedis->referensi_id);
+                        $log            = $logRadiologiRepository->get($rekamMedis->referensi_id);
+                        $information    = json_decode($log->information);
+                        try {
+                            $idDokterInterpretasi = $information->dokter_interpretasi;
+                        } catch (\Exception $e) {
+                            $idDokterInterpretasi = null;
+                        }
+                        $response = new RadiologiFormResponse($log, $riwayatPasien, $radiologiImage);
+                        $form[] = $response->toView();
+                    } elseif ($rekamMedis) {
+                        $data['logRekamMedis']  = $rekamMedis;
+                        $masterForm             = file_get_contents(base_path("etc/forms/" . $rekamMedis->master_form . ".json"));
+                        $data['formRekamMedis'] = json_decode($masterForm, true);
+                        $data['information']    = json_decode($rekamMedis->information, true);
+                        $data['riwayatPasien']  = $rekamMedis;
+                        $data['finalisasi']     = $rekamMedis;
+                        $data['formID']         = 'form-rekam-medis-' . $rekamMedis->id;
+                        $form[] = View::make('pages.formRekamMedisOld', $data);
                     }
-
-                    $response = new RadiologiFormResponse(
-                        $log,
-                        $riwayatPasien,
-                        $radiologiImage
-                    );
-
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-
+                    $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::RAWAT_INAP:
@@ -738,22 +754,44 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::SPESIALIS:
-                    $response = new SpesialisFormResponse(
-                        $logSpesialisRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-
-                    $form[] = $response->toView();
+                    $rekamMedis = LogRekamMedis::find($riwayatPasien->log_id);
+                    if ($rekamMedis && $rekamMedis->referensi_id) {
+                        $response = new SpesialisFormResponse(
+                            $logSpesialisRepository->get($rekamMedis->referensi_id),
+                            $riwayatPasien
+                        );
+                        $form[] = $response->toView();
+                    } elseif ($rekamMedis) {
+                        $data['logRekamMedis']  = $rekamMedis;
+                        $masterForm             = file_get_contents(base_path("etc/forms/" . $rekamMedis->master_form . ".json"));
+                        $data['formRekamMedis'] = json_decode($masterForm, true);
+                        $data['information']    = json_decode($rekamMedis->information, true);
+                        $data['riwayatPasien']  = $rekamMedis;
+                        $data['finalisasi']     = $rekamMedis;
+                        $data['formID']         = 'form-rekam-medis-' . $rekamMedis->id;
+                        $form[] = View::make('pages.formRekamMedisOld', $data);
+                    }
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
                 case LogType::KLINIK_INTEGRASI:
-                    $response = new KlinikIntegrasiFormResponse(
-                        $logKlinikIntegrasiRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-
-                    $form[] = $response->toView();
+                    $rekamMedis = LogRekamMedis::find($riwayatPasien->log_id);
+                    if ($rekamMedis && $rekamMedis->referensi_id) {
+                        $response = new KlinikIntegrasiFormResponse(
+                            $logKlinikIntegrasiRepository->get($rekamMedis->referensi_id),
+                            $riwayatPasien
+                        );
+                        $form[] = $response->toView();
+                    } elseif ($rekamMedis) {
+                        $data['logRekamMedis']  = $rekamMedis;
+                        $masterForm             = file_get_contents(base_path("etc/forms/" . $rekamMedis->master_form . ".json"));
+                        $data['formRekamMedis'] = json_decode($masterForm, true);
+                        $data['information']    = json_decode($rekamMedis->information, true);
+                        $data['riwayatPasien']  = $rekamMedis;
+                        $data['finalisasi']     = $rekamMedis;
+                        $data['formID']         = 'form-rekam-medis-' . $rekamMedis->id;
+                        $form[] = View::make('pages.formRekamMedisOld', $data);
+                    }
                     $riwayatPasienList[] = $riwayatPasien;
                     break;
 
