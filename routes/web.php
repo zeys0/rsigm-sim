@@ -499,6 +499,17 @@ Route::group(
                             Route::post('create', 'LogPembelianController@create');
                         });
 
+                        Route::prefix('stock')->group(function () {
+                            Route::get('/',           'LogStockMovementController@index');
+                            Route::post('data',       'LogStockMovementController@data');
+                            Route::get('stokTerkini', 'LogStockMovementController@stokTerkini');
+                            Route::get('riwayat',     'LogStockMovementController@riwayat');
+                           
+                            Route::prefix('opname')->group(function () {
+                                Route::post('create', 'LogStockOpnameController@create');
+                            });
+                        });
+
                         Route::prefix('kelompokMahasiswa')->group(
                             function () {
                                 Route::get('/', 'KelompokMahasiswaController@index');
