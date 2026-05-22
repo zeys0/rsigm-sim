@@ -398,13 +398,13 @@
             ]
         });
 
-       
 
-        // Filter Tanggal 
+
+        // Filter Tanggal
         $('#btn-filter').on('click', function () {
             tabel.ajax.reload();
         });
-        
+
 
         // Buka modal tambah
         $('#btn-tambah').click(function () {
@@ -459,7 +459,7 @@
             validasiSimpan();
         });
         $('#supplier_id').on('change', function () { validasiSimpan(); });
-// Simpan pembelian 
+// Simpan pembelian
 $('#btn-simpan').on('click', function () {
     // Bangun array detail dari baris tabel
     var detail = [];
@@ -492,7 +492,7 @@ $('#btn-simpan').on('click', function () {
         return;
     }
 
-    // Konfirmasi sebelum simpan 
+    // Konfirmasi sebelum simpan
     swal({
         title  : 'Data yang sudah disimpan tidak bisa diubah',
         icon   : 'warning',
@@ -589,6 +589,6 @@ $('#btn-simpan').on('click', function () {
             });
         });
 
-    }); 
+    });
 </script>
 @endpush
