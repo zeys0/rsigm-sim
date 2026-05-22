@@ -12,7 +12,7 @@ class LogStockMovement extends Model
     protected $fillable = [
         'master_obat_id',
         'nomor_batch',
-        'expired_date', 
+        'expired_date',
         'tipe_pergerakan',
         'referensi_id',
         'referensi_type',
@@ -48,5 +48,5 @@ class LogStockMovement extends Model
                      ->where('nomor_batch', $nomorBatch)
                      ->where('expired_date', $expiredDate);
     }
-    
+
 }
