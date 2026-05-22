@@ -492,6 +492,13 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('pembelian')->group(function () {
+                            Route::get('/', 'LogPembelianController@index');
+                            Route::post('data', 'LogPembelianController@data');
+                            Route::get('detail', 'LogPembelianController@detail');
+                            Route::post('create', 'LogPembelianController@create');
+                        });
+
                         Route::prefix('kelompokMahasiswa')->group(
                             function () {
                                 Route::get('/', 'KelompokMahasiswaController@index');
