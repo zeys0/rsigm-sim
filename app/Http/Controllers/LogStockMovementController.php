@@ -66,7 +66,7 @@ class LogStockMovementController extends Controller
                 'mosup.nama_supplier'
             );
 
-        
+
         if ($request->filled('search') && isset($request->search['value'])) {
             $keyword = $request->search['value'];
             $data->where(function ($q) use ($keyword) {
