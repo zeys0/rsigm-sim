@@ -560,7 +560,7 @@
             $('#btn-simpan-opname').prop('disabled', fisik === '');
         }
 
-        // Simpan opname 
+        // Simpan opname
         $('#btn-simpan-opname').on('click', function () {
             var sebelumnya = parseFloat($('#opn-stock-sebelumnya').val()) || 0;
             var fisik = parseFloat($('#opn-stock-fisik').val());
