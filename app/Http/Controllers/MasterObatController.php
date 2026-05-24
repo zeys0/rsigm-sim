@@ -10,10 +10,10 @@ use App\MasterObat;
 use App\MasterObatSupplier;
 use App\MasterObatKategori;
 use App\MasterObatSatuan;
-use App\MasterGolonganObat;   // [TAMBAH]
-use App\MasterRutePemberian;  // [TAMBAH]
-use App\MasterPabrikan;       // [TAMBAH]
-use App\MasterSediaan;        // [TAMBAH]
+use App\MasterGolonganObat;   
+use App\MasterRutePemberian;  
+use App\MasterPabrikan;      
+use App\MasterSediaan;       
 
 class MasterObatController extends Controller
 {
@@ -22,10 +22,10 @@ class MasterObatController extends Controller
         $supplierList   = MasterObatSupplier::get();
         $satuanList     = MasterObatSatuan::get();
         $kategoriList   = MasterObatKategori::get();
-        $golonganList   = MasterGolonganObat::where('status', 'aktif')->get();  // [TAMBAH]
-        $ruteList       = MasterRutePemberian::where('status', 'aktif')->get();  // [TAMBAH]
-        $pabrikanList   = MasterPabrikan::where('status', 'aktif')->get();       // [TAMBAH]
-        $sediaanList    = MasterSediaan::where('status', 'aktif')->get();        // [TAMBAH]
+        $golonganList   = MasterGolonganObat::where('status', 'aktif')->get();  
+        $ruteList       = MasterRutePemberian::where('status', 'aktif')->get();  
+        $pabrikanList   = MasterPabrikan::where('status', 'aktif')->get();       
+        $sediaanList    = MasterSediaan::where('status', 'aktif')->get();       
         return view('pages.obat.data_obat', compact('supplierList', 'kategoriList', 'satuanList', 'golonganList', 'ruteList', 'pabrikanList', 'sediaanList'));
     }
 
@@ -37,13 +37,13 @@ class MasterObatController extends Controller
                 'kategori_id'   => 'required',
                 'satuan_id'     => 'required',
                 'supplier_id'   => 'required',
-                'pabrikan_id'   => 'required',  // [TAMBAH]
-                'golongan_id'   => 'required',  // [TAMBAH]
-                'rute_id'       => 'required',  // [TAMBAH]
-                'sediaan_id'    => 'required',  // [TAMBAH]
-                'kode_kfa'      => 'required',  // [TAMBAH]
-                'merek'         => 'required',  // [TAMBAH]
-                'dosis'         => 'required',  // [TAMBAH]
+                'pabrikan_id'   => 'required', 
+                'golongan_id'   => 'required',  
+                'rute_id'       => 'required',  
+                'sediaan_id'    => 'required',  
+                'kode_kfa'      => 'required',  
+                'merek'         => 'required',  
+                'dosis'         => 'required',  
                 'nama_obat'     => 'required',
                 'harga_jual'    => 'required'
             ]
@@ -54,16 +54,16 @@ class MasterObatController extends Controller
                 'kategori_id'   => $request->kategori_id,
                 'satuan_id'     => $request->satuan_id,
                 'supplier_id'   => $request->supplier_id,
-                'pabrikan_id'   => $request->pabrikan_id,  // [TAMBAH]
-                'sediaan_id'    => $request->sediaan_id,   // [TAMBAH]
-                'golongan_id'   => $request->golongan_id,  // [TAMBAH]
-                'rute_id'       => $request->rute_id,      // [TAMBAH]
-                'kode_kfa'      => $request->kode_kfa,     // [TAMBAH]
-                'merek'         => $request->merek,        // [TAMBAH]
-                'dosis'         => $request->dosis,        // [TAMBAH]
+                'pabrikan_id'   => $request->pabrikan_id, 
+                'sediaan_id'    => $request->sediaan_id,   
+                'golongan_id'   => $request->golongan_id,  
+                'rute_id'       => $request->rute_id,      
+                'kode_kfa'      => $request->kode_kfa,    
+                'merek'         => $request->merek,        
+                'dosis'         => $request->dosis,       
                 'nama_obat'     => $request->nama_obat,
                 'harga_jual'    => $request->harga_jual,
-                'penjamin'      => json_encode($request->penjamin ?? []),  // [TAMBAH]
+                'penjamin'      => json_encode($request->penjamin ?? []),  
             ]
         );
 
@@ -90,13 +90,13 @@ class MasterObatController extends Controller
                 'kategori_id'   => 'required',
                 'satuan_id'     => 'required',
                 'supplier_id'   => 'required',
-                'pabrikan_id'   => 'required',  // [TAMBAH]
-                'sediaan_id'    => 'required',  // [TAMBAH]
-                'golongan_id'   => 'required',  // [TAMBAH]
-                'rute_id'       => 'required',  // [TAMBAH]
-                'kode_kfa'      => 'required',  // [TAMBAH]
-                'merek'         => 'required',  // [TAMBAH]
-                'dosis'         => 'required',  // [TAMBAH]
+                'pabrikan_id'   => 'required',  
+                'sediaan_id'    => 'required',  
+                'golongan_id'   => 'required',  
+                'rute_id'       => 'required',  
+                'kode_kfa'      => 'required',  
+                'merek'         => 'required',  
+                'dosis'         => 'required',  
                 'nama_obat'     => 'required',
                 'harga_jual'    => 'required'
             ]
@@ -108,16 +108,14 @@ class MasterObatController extends Controller
                     'kategori_id'   => $request->kategori_id,
                     'satuan_id'     => $request->satuan_id,
                     'supplier_id'   => $request->supplier_id,
-                    'pabrikan_id'   => $request->pabrikan_id,  // [TAMBAH]
-                    'sediaan_id'    => $request->sediaan_id,   // [TAMBAH]
-                    'golongan_id'   => $request->golongan_id,  // [TAMBAH]
-                    'rute_id'       => $request->rute_id,      // [TAMBAH]
-                    'kode_kfa'      => $request->kode_kfa,     // [TAMBAH]
-                    'merek'         => $request->merek,        // [TAMBAH]
-                    'dosis'         => $request->dosis,        // [TAMBAH]
-                    'nama_obat'     => $request->nama_obat,
+                    'pabrikan_id'   => $request->pabrikan_id,  
+                    'sediaan_id'    => $request->sediaan_id,   
+                    'golongan_id'   => $request->golongan_id,  
+                    'rute_id'       => $request->rute_id,     
+                    'kode_kfa'      => $request->kode_kfa,     
+                    'dosis'         => $request->dosis,       
                     'harga_jual'    => $request->harga_jual,
-                    'penjamin'      => json_encode($request->penjamin ?? []),  // [TAMBAH]
+                    'penjamin'      => json_encode($request->penjamin ?? []),  
                 ]
             );
 
@@ -211,12 +209,22 @@ class MasterObatController extends Controller
 
     public function select2(Request $request)
     {
-        $data = MasterObat::select('id', 'nama_obat as text', 'satuan_id', 'harga_jual')
-            ->where(DB::raw('UPPER(nama_obat)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->with('master_obat_satuan')
+        $data = MasterObat::select('id', 'nama_obat as text', 'merek', 'satuan_id', 'sediaan_id', 'harga_jual')
+            ->where(function($query) use ($request) {
+                $query->where(DB::raw('UPPER(nama_obat)'), 'like', '%' . strtoupper($request->q) . '%')
+                      ->orWhere(DB::raw('UPPER(merek)'), 'like', '%' . strtoupper($request->q) . '%');
+            })
+            ->whereIn('id', function($query) {
+                $query->select('master_obat_id')
+                    ->from('log_stock_movements')
+                    ->groupBy('master_obat_id')
+                    ->havingRaw('SUM(kuantitas) > 0');
+            })
+            ->with(['master_obat_satuan', 'master_sediaan'])
             ->orderBy('nama_obat', 'asc')
             ->limit($request->page)
             ->get();
+
         return response()->json(
             array(
                 'total_count' => 0,
