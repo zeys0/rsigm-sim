@@ -65,6 +65,6 @@ class MasterObat extends Model
 
     public function master_sediaan()
     {
-        return $this->belongsTo('App\MasterObatSediaan', 'sediaan_id', 'id');
+        return $this->belongsTo('App\MasterSediaan', 'sediaan_id', 'id');
     }
 }
