@@ -32,7 +32,7 @@ class DokterEksternalControllerTest extends TestCase
     private function aktingUser()
     {
         $user = factory(User::class)->create();
-        return $this->actingAs($user);
+        return $this->actingAs($user)->withHeaders(['Accept' => 'application/json']);
     }
 
     // ── index ────────────────────────────────────────────────────────────────
