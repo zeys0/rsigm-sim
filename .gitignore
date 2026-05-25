@@ -21,3 +21,4 @@ yarn-error.log
 .php_cs.cache
 creds.json
 tokens.json
+.claude/settings.local.json

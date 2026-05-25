@@ -13,6 +13,8 @@ class LogRekamMedisAddFieldUpdatedBy extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('log_rekam_medis')) return;
+
         Schema::table(
             'log_rekam_medis',
             function (Blueprint $table) {
@@ -30,6 +32,8 @@ class LogRekamMedisAddFieldUpdatedBy extends Migration
      */
     public function down()
     {
+        if (!Schema::hasTable('log_rekam_medis')) return;
+
         Schema::table(
             'log_rekam_medis',
             function (Blueprint $table) {
