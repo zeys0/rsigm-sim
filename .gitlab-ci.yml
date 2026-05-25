@@ -1,0 +1,59 @@
+image: php:7.3-cli
+
+services:
+  - name: mysql:8.0
+    alias: mysql
+    command: ["--default-authentication-plugin=mysql_native_password"]
+
+variables:
+  MYSQL_ROOT_PASSWORD: ci_secret
+  MYSQL_DATABASE: rsigm_test
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}-composer
+  paths:
+    - vendor/
+
+stages:
+  - test
+
+unit-test:
+  stage: test
+  before_script:
+    # Install system dependencies dan PHP extensions
+    - apt-get update -qq
+    - apt-get install -y -qq libzip-dev zip unzip default-mysql-client
+    - docker-php-ext-install pdo pdo_mysql zip
+
+    # Install Composer
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --prefer-dist --no-ansi --no-interaction --no-progress
+
+    # Setup .env dari .env.example lalu override nilai untuk CI
+    - cp .env.example .env
+    - sed -i "s|^APP_ENV=.*|APP_ENV=testing|"              .env
+    - sed -i "s|^APP_URL=.*|APP_URL=http://localhost|"      .env
+    - sed -i "s|^DB_HOST=.*|DB_HOST=mysql|"                 .env
+    - sed -i "s|^DB_DATABASE=.*|DB_DATABASE=rsigm_test|"    .env
+    - sed -i "s|^DB_USERNAME=.*|DB_USERNAME=root|"          .env
+    - sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=ci_secret|"     .env
+    - sed -i "s|^DB_ANTRIAN_HOST=.*|DB_ANTRIAN_HOST=mysql|"                       .env
+    - sed -i "s|^DB_ANTRIAN_PORT=.*|DB_ANTRIAN_PORT=3306|"                        .env
+    - sed -i "s|^DB_ANTRIAN_DATABASE=.*|DB_ANTRIAN_DATABASE=rsigm_antrian_test|"  .env
+    - sed -i "s|^DB_ANTRIAN_USERNAME=.*|DB_ANTRIAN_USERNAME=root|"                .env
+    - sed -i "s|^DB_ANTRIAN_PASSWORD=.*|DB_ANTRIAN_PASSWORD=ci_secret|"           .env
+    - sed -i "s|^ID_PASIEN_BLANK=.*|ID_PASIEN_BLANK=1|"    .env
+
+    # Generate app key
+    - php artisan key:generate
+
+    # Buat database antrian & jalankan migrasi
+    - mysql -h mysql -u root -pci_secret -e "CREATE DATABASE IF NOT EXISTS rsigm_antrian_test;"
+    - php artisan migrate --force
+
+  script:
+    - php vendor/bin/phpunit tests/Unit tests/Feature --testdox
+
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
