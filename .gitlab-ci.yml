@@ -52,7 +52,7 @@ unit-test:
     - php artisan migrate --force
 
   script:
-    - php vendor/bin/phpunit tests/Unit tests/Feature --testdox
+    - php vendor/bin/phpunit --testsuite Unit,Feature --testdox
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
