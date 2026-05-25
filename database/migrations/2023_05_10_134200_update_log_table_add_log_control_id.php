@@ -13,33 +13,29 @@ class UpdateLogTableAddLogControlId extends Migration
      */
     public function up()
     {
-        Schema::table(
-            'log_spesialis',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_spesialis')) {
+            Schema::table('log_spesialis', function (Blueprint $table) {
                 $table->unsignedBigInteger('log_kontrol_id')->nullable();
-            }
-        );
+            });
+        }
 
-        Schema::table(
-            'log_igd',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_igd')) {
+            Schema::table('log_igd', function (Blueprint $table) {
                 $table->unsignedBigInteger('log_kontrol_id')->nullable();
-            }
-        );
+            });
+        }
 
-        Schema::table(
-            'log_klinik_integrasi',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_klinik_integrasi')) {
+            Schema::table('log_klinik_integrasi', function (Blueprint $table) {
                 $table->unsignedBigInteger('log_kontrol_id')->nullable();
-            }
-        );
+            });
+        }
 
-        Schema::table(
-            'log_rekam_medis',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_rekam_medis')) {
+            Schema::table('log_rekam_medis', function (Blueprint $table) {
                 $table->unsignedBigInteger('log_kontrol_id')->nullable();
-            }
-        );
+            });
+        }
     }
 
     /**
@@ -49,32 +45,28 @@ class UpdateLogTableAddLogControlId extends Migration
      */
     public function down()
     {
-        Schema::table(
-            'log_spesialis',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_spesialis')) {
+            Schema::table('log_spesialis', function (Blueprint $table) {
                 $table->dropColumn('log_kontrol_id');
-            }
-        );
+            });
+        }
 
-        Schema::table(
-            'log_igd',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_igd')) {
+            Schema::table('log_igd', function (Blueprint $table) {
                 $table->dropColumn('log_kontrol_id');
-            }
-        );
+            });
+        }
 
-        Schema::table(
-            'log_klinik_integrasi',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_klinik_integrasi')) {
+            Schema::table('log_klinik_integrasi', function (Blueprint $table) {
                 $table->dropColumn('log_kontrol_id');
-            }
-        );
+            });
+        }
 
-        Schema::table(
-            'log_rekam_medis',
-            function (Blueprint $table) {
+        if (Schema::hasTable('log_rekam_medis')) {
+            Schema::table('log_rekam_medis', function (Blueprint $table) {
                 $table->dropColumn('log_kontrol_id');
-            }
-        );
+            });
+        }
     }
 }
