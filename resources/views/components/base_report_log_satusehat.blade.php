@@ -87,8 +87,8 @@
                           <label for="log_status">Status</label>
                           <select name="log_status" id="log_status" class="custom-select">
                               <option value="">Semua</option>
-                              <option value="Sukses">Sukses</option>
-                              <option value="Gagal">Gagal</option>
+                              <option value="success">Sukses</option>
+                              <option value="skip">Gagal</option>
                           </select>
                       </div>
                   </div>
@@ -252,9 +252,7 @@
       sort: true,
       processing: true,
       serverSide: true,
-      order: [
-          [1, 'desc']
-      ],
+      order: [],
       ajax: {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -269,9 +267,9 @@
         },
         columns: [
         { data: 'DT_RowIndex', class: 'text-center', width: '40px', orderable: false, searchable: false},
-        { data: 'nama_pasien', width: '240px', orderable: false, searchable: false},
-        { data: 'log_pendaftaran.pasien.nomor_rm', defaultContent: '', class: 'text-center', width: '130px'},
-        { data: 'log_pendaftaran.nomor_pendaftaran', class: 'text-center', width: '140px'},
+        { data: 'nama_pasien', width: '240px', orderable: false},
+        { data: 'nomor_rm', defaultContent: '', class: 'text-center', width: '130px', orderable: false},
+        { data: 'nomor_pendaftaran', class: 'text-center', width: '140px', orderable: false},
         { data: 'nama_lokasi'},
         { data: 'status', class: 'text-center', width: '80px'},
         { data: 'retried', class: 'text-center', width: '80px'},
