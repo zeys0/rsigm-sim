@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use App\LogPendaftaran;
 use App\LogRadiologi;
 use App\LogRawatInap;
+use App\LogRekamMedis;
 use App\LogSpesialis;
 use App\LogTindakan;
 use App\MasterUnit;
@@ -148,6 +149,7 @@ class KunjunganController extends Controller
                         break;
                     case MasterUnit::RAWAT_INAP:
                         LogRawatInap::where('log_pendaftaran_id', $request->id)->delete();
+                        LogRekamMedis::where('log_pendaftaran_id', $request->id)->where('tipe', 'Rawat Inap')->delete();
                         break;
                     default: //spesialis
                         LogSpesialis::where('log_pendaftaran_id', $request->id)->delete();
