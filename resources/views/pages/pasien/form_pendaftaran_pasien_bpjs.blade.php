@@ -901,13 +901,13 @@
                                 $('#oral_screening').attr('checked', 'checked');
                             } else {
                                 alertMessage =
-                                '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
+                                '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
                                 '<span data-notify="icon" class="fa fa-bell"></span>' +
-                                '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening'+
-                                    '<p style="padding-left:40px;">tanggal : ' +
+                                '<strong style="padding-left: 40px;">Oral Screening sudah lebih dari 3 bulan, perlu dilakukan ulang.' +
+                                    '<p style="padding-left:40px;">Terakhir : ' +
                                 create_tanggal_indo(response.data['datetime']) + '</strong>' +
                                 '</div>';
-                                $('#oral_screening').removeAttr('checked');
+                                $('#oral_screening').attr('checked', 'checked');
                             }
 
                             $('#alert_oral_screening').html(alertMessage);
