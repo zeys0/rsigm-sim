@@ -5,7 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\DB;
 
 /**
- * 
+ *
  * FEFO (First Expired, First Out) Distribution Service
  */
 class FEFOService
@@ -17,7 +17,7 @@ class FEFOService
         $batches = DB::table('log_stock_movements')
             ->select('nomor_batch', 'expired_date', DB::raw('SUM(kuantitas) as sisa_stok'))
             ->where('master_obat_id', $obatId)
-            ->whereRaw('DATE(expired_date) >= CURDATE()') 
+            ->whereRaw('DATE(expired_date) >= CURDATE()')
             ->groupBy('nomor_batch', 'expired_date')
             ->havingRaw('SUM(kuantitas) > 0')
             ->orderBy('expired_date', 'asc')
@@ -85,7 +85,7 @@ class FEFOService
                 DB::raw('SUM(kuantitas) as sisa_stok')
             )
             ->where('master_obat_id', $obat_id)
-            ->whereRaw('DATE(expired_date) >= CURDATE()')  
+            ->whereRaw('DATE(expired_date) >= CURDATE()')
             ->groupBy('nomor_batch', 'expired_date')
             ->havingRaw('SUM(kuantitas) > 0')
             ->orderBy('expired_date', 'asc')
