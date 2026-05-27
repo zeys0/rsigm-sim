@@ -15,14 +15,20 @@ class LogFarmasiDetail extends Model
         'obat_id',
         'nama_obat',
         'satuan_id',
+        'tipe'
         'nama_satuan',
         'dosis',
         'jumlah',
+        'aturan_pakai',
         'cara_pemberian',
         'waktu_pemberian',
         'harga_jual',
         'etiket',
-        'keterangan'
+        'keterangan',
+        'merek',
+        'sedian_obat',
+        'nomor_batch',
+        'expired_date'
     ];
 
     public function logFarmasi()

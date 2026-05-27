@@ -18,11 +18,14 @@ class LogResepDetail extends Model
         'nama_satuan',
         'dosis',
         'jumlah',
+        'aturan_pakai',
         'cara_pemberian',
         'waktu_pemberian',
         'harga_jual',
         'etiket',
-        'keterangan'
+        'keterangan',
+        'merek',
+        'sedian_obat'
     ];
     
     protected $hidden = [
