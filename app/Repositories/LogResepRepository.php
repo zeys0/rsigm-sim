@@ -17,7 +17,7 @@ use Exception;
 
 class LogResepRepository
 {
- 
+
     public function findOrCreateLogResep(
         $idPendaftaran, $log_type, $log_table, $log_id, Request $request
     ) {
@@ -71,7 +71,7 @@ class LogResepRepository
             ->value('no_resep');
 
         if ($last) {
-            $lastSeq = (int) substr($last, -3); 
+            $lastSeq = (int) substr($last, -3);
             $seq = str_pad($lastSeq + 1, 3, '0', STR_PAD_LEFT);
         } else {
             $seq = '001';
