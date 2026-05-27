@@ -151,78 +151,189 @@ class FarmasiController extends Controller
 
     }
 
-    public function simpanDataObat(Request $request, NotificationRepository $notificationRepository)
+ public function simpanDataObat(Request $request, NotificationRepository $notificationRepository)
     {
-        $log_farmasi_id = $request->log_farmasi_id;
+        $log_farmasi_id     = $request->log_farmasi_id;
         $total_cost_farmasi = 0;
 
         try {
             DB::beginTransaction();
+
             for ($i = 0; $i < $request->totalObat; $i++) {
 
-                if ($request->jumlah[$i] == 0) {
-                    $response = [
-                        'status' => false,
+                $jumlahItem = CustomHelpers::parseNumber($request->jumlah[$i] ?? 0);
+                $obatId     = $request->obat_id[$i];
+
+                if ($jumlahItem <= 0) {
+                    DB::rollback();
+                    return response()->json([
+                        'status'  => false,
                         'message' => 'Jumlah obat tidak boleh sama dengan 0'
-                    ];
-                    return response()->json($response);
+                    ]);
                 }
 
-                $namaObat = MasterObat::where('id', $request->obat_id[$i])->first()->nama_obat;
+                // ── Ambil data lengkap dari master_obat beserta relasi ──────
+                $masterObat = DB::table('master_obat as mo')
+                    ->leftJoin('master_obat_satuan as mos',    'mo.satuan_id',  '=', 'mos.id')
+                    ->leftJoin('master_rute_pemberian as mrp', 'mo.rute_id',    '=', 'mrp.id')
+                    ->leftJoin('master_sediaan as msd',        'mo.sediaan_id', '=', 'msd.id')
+                    ->where('mo.id', $obatId)
+                    ->select(
+                        'mo.nama_obat',
+                        'mo.merek',
+                        'mo.dosis',
+                        'mo.harga_jual',
+                        'mo.satuan_id',
+                        'mos.nama_satuan',
+                        'mrp.nama_rute as cara_pemberian',
+                        'msd.nama_sediaan as sedian_obat'
+                    )
+                    ->first();
 
+                // ── Ambil aturan_pakai & keterangan dari log_resep_detail (input dokter) ──
+                $resepDetail = DB::table('log_resep_detail as lrd')
+                    ->join('log_resep as lr', 'lrd.log_resep_id', '=', 'lr.id')
+                    ->join('log_farmasi as lf', 'lr.id', '=', 'lf.log_resep_id')
+                    ->where('lf.id', $log_farmasi_id)
+                    ->where('lrd.obat_id', $obatId)
+                    ->select('lrd.aturan_pakai', 'lrd.keterangan', 'lrd.etiket', 'lrd.waktu_pemberian')
+                    ->first();
+
+                if (!$masterObat) {
+                    DB::rollback();
+                    return response()->json([
+                        'status'  => false,
+                        'message' => "Obat ID {$obatId} tidak ditemukan di master obat"
+                    ]);
+                }
+
+                // Harga total = harga satuan × jumlah
+                $hargaTotal = $masterObat->harga_jual * $jumlahItem;
+
+                // ── Cek apakah sudah pernah disimpan dengan batch ───────────
+                $sudahDisimpan = LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
+                    ->where('obat_id', $obatId)
+                    ->whereNotNull('nomor_batch')
+                    ->exists();
+
+                if ($sudahDisimpan) {
+                    $total_cost_farmasi += $hargaTotal;
+                    continue;
+                }
+
+                // ── Ambil distribusi FEFO ────────────────────────────────────
+                $batches = DB::table('log_stock_movements')
+                    ->select('nomor_batch', 'expired_date', DB::raw('SUM(kuantitas) as sisa_stok'))
+                    ->where('master_obat_id', $obatId)
+                    ->groupBy('nomor_batch', 'expired_date')
+                    ->havingRaw('SUM(kuantitas) > 0')
+                    ->orderBy('expired_date', 'asc')
+                    ->get();
+
+                $totalStokTersedia = $batches->sum('sisa_stok');
+
+                if ($totalStokTersedia < $jumlahItem) {
+                    DB::rollback();
+                    return response()->json([
+                        'status'  => false,
+                        'message' => "Stok {$masterObat->nama_obat} tidak mencukupi. Dibutuhkan: {$jumlahItem}, tersedia: {$totalStokTersedia}"
+                    ]);
+                }
+
+                // ── Hapus detail lama tanpa batch (dari resepan) ─────────────
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
-                    ->where('obat_id', $request->old_obat_id[$i])
-                    ->update(
-                        [
-                            'log_farmasi_id' => $log_farmasi_id,
-                            'obat_id' => $request->obat_id[$i],
-                            'dosis' => $request->dosis[$i],
-                            'jumlah' => CustomHelpers::parseNumber($request->jumlah[$i]),
-                            'harga_jual' => CustomHelpers::parseNumber($request->total[$i]),
-                            'etiket' => $request->etiket[$i],
-                            'keterangan' => $request->keterangan[$i],
-                            'nama_satuan' => $request->nama_satuan[$i],
-                            'cara_pemberian' => $request->cara_pemberian[$i],
-                            'waktu_pemberian' => $request->waktu_pemberian[$i],
-                            'nama_obat' => $namaObat
-                        ]
-                    );
-                $total_cost_farmasi += CustomHelpers::parseNumber($request->total[$i]);
-                RiwayatPasien::where('id', $request->riwayatPasienId)
-                    ->update(
-                        [
-                            'log_status' => $request->status
-                        ]
-                    );
+                    ->where('obat_id', $obatId)
+                    ->whereNull('nomor_batch')
+                    ->delete();
 
-                if ($request->status == 'Done') {
-                    $notificationRepository->readBy('Farmasi', $log_farmasi_id);
+                // ── Loop tiap batch FEFO, buat detail + potong stok ──────────
+                $sisaAmbil = $jumlahItem;
+
+                foreach ($batches as $batch) {
+                    if ($sisaAmbil <= 0) break;
+
+                    $ambil       = min($sisaAmbil, (int) $batch->sisa_stok);
+                    $expiredDate = substr($batch->expired_date, 0, 10);
+
+                    // Harga proporsional per batch
+                    $hargaBatch = round(($ambil / $jumlahItem) * $hargaTotal);
+
+                    // 1. Simpan detail per batch
+                    // dosis, merek, satuan, cara_pemberian, sediaan → dari master_obat
+                    // aturan_pakai, keterangan, etiket, waktu_pemberian → dari form (input apoteker)
+                    $detail = LogFarmasiDetail::create([
+                        'log_farmasi_id'  => $log_farmasi_id,
+                        'obat_id'         => $obatId,
+                        'tipe'            => 'NC',
+                        // dari master_obat
+                        'nama_obat'       => $masterObat->nama_obat,
+                        'merek'           => $masterObat->merek,
+                        'sedian_obat'     => $masterObat->sedian_obat,
+                        'satuan_id'       => $masterObat->satuan_id,
+                        'nama_satuan'     => $masterObat->nama_satuan,
+                        'dosis'           => $masterObat->dosis,       // angka dari master_obat.dosis
+                        'cara_pemberian'  => $masterObat->cara_pemberian, // dari master_rute_pemberian
+                        // dari log_resep_detail (input dokter saat peresepan)
+                        'aturan_pakai'    => $resepDetail->aturan_pakai    ?? null,
+                        'keterangan'      => $resepDetail->keterangan      ?? null,
+                        'etiket'          => $resepDetail->etiket          ?? null,
+                        'waktu_pemberian' => $resepDetail->waktu_pemberian ?? null,
+                        // batch & stok
+                        'jumlah'          => $ambil,
+                        'harga_jual'      => $hargaBatch,
+                        'nomor_batch'     => $batch->nomor_batch,
+                        'expired_date'    => $expiredDate,
+                    ]);
+
+                    // 2. Potong stok
+                    $stokSblm = \App\LogStockMovement::where('master_obat_id', $obatId)
+                        ->where('nomor_batch',  $batch->nomor_batch)
+                        ->where('expired_date', $expiredDate)
+                        ->sum('kuantitas');
+
+                    \App\LogStockMovement::create([
+                        'master_obat_id'   => $obatId,
+                        'nomor_batch'      => $batch->nomor_batch,
+                        'expired_date'     => $expiredDate,
+                        'tipe_pergerakan'  => 'penjualan',
+                        'referensi_id'     => $detail->id,
+                        'referensi_type'   => 'App\LogFarmasiDetail',
+                        'kuantitas'        => -abs($ambil),
+                        'stock_sebelumnya' => $stokSblm,
+                        'stock_setelahnya' => $stokSblm - abs($ambil),
+                        'created_by'       => auth()->id() ?? 1,
+                    ]);
+
+                    $sisaAmbil -= $ambil;
                 }
 
+                $total_cost_farmasi += $hargaTotal;
             }
+
+            // ── Update status & total cost ───────────────────────────────────
             RiwayatPasien::where('id', $request->riwayatPasienId)
-                ->update(
-                    [
-                        'total_cost' => CustomHelpers::parseNumber($total_cost_farmasi)
-                    ]
-                );
+                ->update([
+                    'log_status' => $request->status,
+                    'total_cost' => CustomHelpers::parseNumber($total_cost_farmasi),
+                ]);
+
+            if ($request->status == 'Done') {
+                $notificationRepository->readBy('Farmasi', $log_farmasi_id);
+            }
+
             DB::commit();
-            $response = [
-                'status' => true,
+
+            return response()->json([
+                'status'  => true,
                 'message' => 'Data berhasil disimpan'
-            ];
+            ]);
+
         } catch (\Exception $e) {
             DB::rollback();
-            $response = [
-                'status' => false,
-                'message' => 'Gagal mengedit data'
-            ];
             throw $e;
         }
-
-        return response()->json($response);
     }
-
+    
     public function pdfResep($id)
     {
         $data['data']   = LogResep::where('log_pendaftaran_id', $id)->first();
@@ -240,4 +351,6 @@ class FarmasiController extends Controller
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
+
+    
 }

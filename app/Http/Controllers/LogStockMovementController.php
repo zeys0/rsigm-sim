@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use App\LogStockMovement;
 use App\MasterObat;
 use App\MasterObatKategori;
+use App\Services\FEFOService;
 
 class LogStockMovementController extends Controller
 {
@@ -28,14 +29,14 @@ class LogStockMovementController extends Controller
             ->leftJoin('log_pembelian_detail as lpd', function ($join) {
                 $join->on('lsm.master_obat_id', '=', 'lpd.master_obat_id')
                      ->on('lsm.nomor_batch',    '=', 'lpd.nomor_batch')
-                     ->on('lsm.expired_date',   '=', 'lpd.expired_date');  // ← BARU
+                     ->on('lsm.expired_date',   '=', 'lpd.expired_date');
             })
             ->leftJoin('log_pembelian as lp',             'lpd.pembelian_id', '=', 'lp.id')
             ->leftJoin('master_obat_supplier as mosup',   'lp.supplier_id',   '=', 'mosup.id')
             ->select(
                 'lsm.master_obat_id',
                 'lsm.nomor_batch',
-                'lsm.expired_date',     
+                'lsm.expired_date',
                 'mo.nama_obat',
                 'mo.merek',
                 'mos.nama_satuan',
@@ -62,7 +63,7 @@ class LogStockMovementController extends Controller
             ->groupBy(
                 'lsm.master_obat_id',
                 'lsm.nomor_batch',
-                'lsm.expired_date',        
+                'lsm.expired_date',
                 'mo.nama_obat',
                 'mo.merek',
                 'mos.nama_satuan',
@@ -80,20 +81,20 @@ class LogStockMovementController extends Controller
 
         return Datatables::of($data)
             ->addColumn('action', function ($row) {
-                $supplier   = $row->nama_supplier ?? '-';
-                $expiredDate = $row->expired_date ?? '';
+                $supplier    = $row->nama_supplier ?? '-';
+                $expiredDate = $row->expired_date  ?? '';
                 return '
                     <div class="btn-group">
                         <button type="button"
                             class="btn btn-success btn-xs btn-update-opname"
                             title="Update Stock Opname"
-                            data-obat-id="'    . $row->master_obat_id . '"
-                            data-batch="'      . $row->nomor_batch    . '"
-                            data-expired-date="' . $expiredDate       . '"
-                            data-nama-obat="'  . $row->nama_obat      . '"
-                            data-merek="'      . $row->merek          . '"
-                            data-supplier="'   . $supplier            . '"
-                            data-stok="'       . $row->jumlah_batch   . '"
+                            data-obat-id="'      . $row->master_obat_id . '"
+                            data-batch="'        . $row->nomor_batch    . '"
+                            data-expired-date="' . $expiredDate         . '"
+                            data-nama-obat="'    . $row->nama_obat      . '"
+                            data-merek="'        . $row->merek          . '"
+                            data-supplier="'     . $supplier            . '"
+                            data-stok="'         . $row->jumlah_batch   . '"
                             ><i class="fas fa-edit"></i>
                         </button>
                     </div>';
@@ -105,8 +106,8 @@ class LogStockMovementController extends Controller
             ->make(true);
     }
 
-    // Riwayat pergerakan stok per obat + batch + expired_date 
-     
+    // Riwayat pergerakan stok per obat + batch + expired_date
+
     public function riwayat(Request $request)
     {
         $this->validate($request, [
@@ -124,7 +125,6 @@ class LogStockMovementController extends Controller
         return Datatables::of($data)->addIndexColumn()->make(true);
     }
 
-    
     // Hitung stok terkini per obat + batch + expired_date (AJAX)
 
     public function stokTerkini(Request $request)
@@ -147,5 +147,43 @@ class LogStockMovementController extends Controller
             'expired_date'   => $request->expired_date,
             'stok_terkini'   => $stok,
         ]);
+    }
+
+    /**
+     * GET admin/stock/batches/{obat_id}
+     *
+     * Mengembalikan daftar batch tersedia untuk satu obat,
+     * diurutkan FEFO (expired terdekat dulu).
+     * Dipanggil via AJAX loadBatch() di halaman farmasi (untuk dropdown batch racik).
+     */
+    public function getBatchesByObat($obat_id)
+    {
+        $fefoService = new FEFOService();
+        $batches     = $fefoService->getAvailableBatches($obat_id);
+
+        return response()->json($batches);
+    }
+
+    /**
+     * GET admin/stock/fefo-preview?obat_id=X&jumlah=Y
+     *
+     * Menghitung distribusi FEFO untuk jumlah yang diminta
+     * dan mengembalikan detail per batch (nomor_batch, expired_date, sisa_stok, akan_diambil).
+     * Dipanggil via AJAX loadFefoPreview() di halaman farmasi (untuk preview obat non-racik).
+     */
+    public function fefoPreview(Request $request)
+    {
+        $this->validate($request, [
+            'obat_id' => 'required|integer',
+            'jumlah'  => 'required|numeric|min:1',
+        ]);
+
+        $fefoService = new FEFOService();
+        $result      = $fefoService->calculateDistribution(
+            $request->obat_id,
+            $request->jumlah
+        );
+
+        return response()->json($result);
     }
 }
