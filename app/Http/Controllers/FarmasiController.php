@@ -96,7 +96,7 @@ class FarmasiController extends Controller
 
                 if ($obat->tipe === 'SD') continue;
 
-                $rowItems = []; 
+                $rowItems = [];
 
                 if ($obat->tipe === 'EP') {
                     $komponenRacikan = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $obat->id)
@@ -431,7 +431,7 @@ class FarmasiController extends Controller
                             'obat_id'          => null,
                             'tipe'             => 'EP',
                             'nama_obat'        => $namaRacikanDisplay,
-                            'jumlah'           => $jumlahBungkus, 
+                            'jumlah'           => $jumlahBungkus,
                             'aturan_pakai'     => $aturanPakaiRacik,
                             'keterangan'       => $keteranganRacik,
                             'harga_jual'       => 0,
@@ -577,7 +577,7 @@ class FarmasiController extends Controller
         }
     }
 
-    public function simpanDataObat(Request $request, NotificationRepository $notificationRepository)
+ public function simpanDataObat(Request $request, NotificationRepository $notificationRepository)
     {
         $log_farmasi_id     = $request->log_farmasi_id;
         $total_cost_farmasi = 0;
@@ -962,7 +962,7 @@ class FarmasiController extends Controller
         $data['info']   = $info;
         $content        = view('pages.resep.pdf_resep', $data)->render();
         $html2pdf       = new Html2Pdf('P', array(165, 215), 'en',  false, 'UTF-8', array(4, 2, 4, 2));
-        if (ob_get_contents()) ob_end_clean();  
+        if (ob_get_contents()) ob_end_clean();
         $html2pdf->writeHTML($content);
         $html2pdf->output();
     }
