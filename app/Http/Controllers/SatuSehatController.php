@@ -9,7 +9,7 @@ use App\SatuSehat;
 use App\Services\DatatableService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-Use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 use App\Http\Traits\SatuSehatTraits;
 
@@ -101,6 +101,15 @@ class SatuSehatController extends Controller
     {
         $data = $logResponBundleSatuSehat->getDataLog($request);
         return Datatables::of($data)
+            ->filterColumn('nama_pasien', function ($query, $keyword) {
+                $query->where('log_satu_sehat.nama_pasien', 'LIKE', '%' . $keyword . '%');
+            })
+            ->filterColumn('nomor_rm', function ($query, $keyword) {
+                $query->where('pasien.nomor_rm', 'LIKE', '%' . $keyword . '%');
+            })
+            ->filterColumn('nomor_pendaftaran', function ($query, $keyword) {
+                $query->where('log_pendaftaran.nomor_pendaftaran', 'LIKE', '%' . $keyword . '%');
+            })
             ->addColumn(
                     'created_at',
                     function ($data) {
@@ -110,7 +119,7 @@ class SatuSehatController extends Controller
                 ->addColumn(
                     'action',
                     function ($data) {
-                        if ($data->status === 'skip') {
+                        if ($data->status === 'skip' && $data->logPendaftaran) {
                             $button = '<div class="btn-group">
                                             <button class="btn btn-info btn-xs" id="btn-edit" data-id="' . $data->logPendaftaran->id . '">
                                                 <i class="fas fa-sync-alt"></i>
