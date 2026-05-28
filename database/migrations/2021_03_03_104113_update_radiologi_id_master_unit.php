@@ -13,14 +13,15 @@ class UpdateRadiologiIdMasterUnit extends Migration
      */
     public function up()
     {
-        $getUnitRadiologi = DB::table('master_unit')->where('unit', 'Radiologi')->first();
+        $getUnitRadiologi       = DB::table('master_unit')->where('unit', 'Radiologi')->first();
         $getDepartemenRadiologi = DB::table('master_departemen')->where('nama', 'Radiologi')->first();
-        $getTarifRadiologi = DB::table('master_tarif_jenis')->where('nama_tarif_jenis', 'Tarif Radiologi')->first();
+        $getTarifRadiologi      = DB::table('master_tarif_jenis')->where('nama_tarif_jenis', 'Tarif Radiologi')->first();
 
-        DB::statement(
-            "UPDATE master_unit SET departemen_id=$getDepartemenRadiologi->id, tarif_jenis_id=$getTarifRadiologi->id, updated_at=NOW() WHERE id=$getUnitRadiologi->id;"
-        );
-
+        if ($getUnitRadiologi && $getDepartemenRadiologi && $getTarifRadiologi) {
+            DB::statement(
+                "UPDATE master_unit SET departemen_id=$getDepartemenRadiologi->id, tarif_jenis_id=$getTarifRadiologi->id, updated_at=NOW() WHERE id=$getUnitRadiologi->id;"
+            );
+        }
     }
 
     /**
@@ -31,9 +32,11 @@ class UpdateRadiologiIdMasterUnit extends Migration
     public function down()
     {
         $getUnitRadiologi = DB::table('master_unit')->where('unit', 'Radiologi')->first();
-        // Default master unit radiologi
-        DB::statement(
-            "UPDATE master_unit SET departemen_id=6, tarif_jenis_id=6, updated_at=NOW() WHERE id=$getUnitRadiologi->id;"
-        );
+
+        if ($getUnitRadiologi) {
+            DB::statement(
+                "UPDATE master_unit SET departemen_id=6, tarif_jenis_id=6, updated_at=NOW() WHERE id=$getUnitRadiologi->id;"
+            );
+        }
     }
 }
