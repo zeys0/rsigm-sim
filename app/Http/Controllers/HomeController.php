@@ -18,7 +18,8 @@ class HomeController extends Controller
             "SELECT kt.id, kt.`type`, kt.keterangan, COUNT(k.id) AS total, COUNT(lri.id) AS terpakai, (COUNT(k.id) - COUNT(lri.id)) AS tersedia
             FROM kamar_type kt
             INNER JOIN kamar k ON k.kamar_type_id=kt.id
-            LEFT JOIN log_rawat_inap lri ON lri.kamar_id=k.id AND lri.`status`='Ready'
+            LEFT JOIN log_rekam_medis lri ON lri.kamar_id=k.id AND lri.`status`='Ready'
+                AND lri.tipe='Rawat Inap' AND lri.deleted_at IS NULL
             WHERE kt.deleted_at IS NULL
             GROUP BY kt.id, kt.`type`, kt.keterangan
             ORDER BY kt.keterangan;"

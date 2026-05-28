@@ -167,14 +167,15 @@ class MorbiditasController extends Controller
             FROM (
                 SELECT
                     c.keterangan, b.nomor,
-                    TIMESTAMPDIFF(DAY, a.`datetime`, a.updated_at) AS hari_perawatan
-                FROM log_rawat_inap a
+                    TIMESTAMPDIFF(DAY, a.`tanggal_mulai`, IFNULL(a.tanggal_selesai, a.updated_at)) AS hari_perawatan
+                FROM log_rekam_medis a
                     INNER JOIN kamar b ON a.kamar_id=b.id
                     INNER JOIN kamar_type c ON b.kamar_type_id=c.id
                 WHERE
+                    a.tipe='Rawat Inap' AND
                     a.deleted_at IS NULL AND
-                    cast(a.`datetime` as DATE)>='$tanggalAwal' AND
-                    cast(a.`datetime` as DATE)<='$tanggalAkhir'
+                    cast(a.`tanggal_mulai` as DATE)>='$tanggalAwal' AND
+                    cast(a.`tanggal_mulai` as DATE)<='$tanggalAkhir'
                 ) result
             GROUP BY result.keterangan
             ORDER BY result.keterangan;";

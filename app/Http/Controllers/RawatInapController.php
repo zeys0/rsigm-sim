@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Kamar;
 use Illuminate\Support\Facades\DB;
 use Auth;
-use App\LogRawatInap;
 use App\Pasien;
 use App\Karyawan;
 use App\LogRekamMedis;
@@ -13,6 +12,7 @@ use App\MasterUnit;
 use App\MasterTarif;
 use App\Repositories\RawatInapRepository;
 use Illuminate\Http\Request;
+use App\Models\LogType;
 use App\Models\StatusTransaksi;
 use App\Repositories\LogTindakanRepository;
 use App\Services\DatatableService;
@@ -66,10 +66,11 @@ class RawatInapController extends Controller
 
     public function dataRawatInap(Request $request, DatatableService $datatableService)
     {
-        $data = LogRawatInap::with('pasien')
+        $data = LogRekamMedis::where('tipe', LogType::RAWAT_INAP)
+            ->with('pasien')
             ->with('pendaftaran:id,nomor_pendaftaran')
             ->with('kamar.kamar_type')
-            ->orderby('log_rawat_inap.id', 'desc');
+            ->orderby('log_rekam_medis.id', 'desc');
 
         return $datatableService->logTransaction(
             $data, function ($datum) {
@@ -110,10 +111,11 @@ class RawatInapController extends Controller
         try {
             // Cek jika ganti kamar, kamar sebelumnya diset ready dulu
             // baru di set ready lagi (jika kamar tidak berubah tetap sama)
-            $checkIfChangeKamar = Kamar::where('id', LogRawatInap::where('id', $request->log_id)->first()->kamar_id)
+            $checkIfChangeKamar = Kamar::where('id', LogRekamMedis::where('id', $request->log_id)->first()->kamar_id)
                 ->update(['status_kamar' => 'Ready']);
 
-            LogRawatInap::where('id', '=', $request->log_id)
+            LogRekamMedis::where('id', '=', $request->log_id)
+                ->where('tipe', LogType::RAWAT_INAP)
                 ->update(
                     [
                         'kamar_id'    => $request->kamar_id,
@@ -133,13 +135,13 @@ class RawatInapController extends Controller
                     return response()->json($response);
                 }
                 $logTindakanRepository = new LogTindakanRepository;
-                $logTindakanRepository->simpanTindakan($request, 'Rawat Inap', 'log_rawat_inap', $request->spesialis_id);
+                $logTindakanRepository->simpanTindakan($request, 'Rawat Inap', 'log_rekam_medis', $request->spesialis_id);
             }
 
             if (isset($request->finalize)) {
                 DB::update(
                     "UPDATE riwayat_pasien SET log_status='Done'
-                    WHERE log_type='Rawat Inap' AND log_table='log_rawat_inap' AND log_id=$request->log_id;"
+                    WHERE log_type='Rawat Inap' AND log_table='log_rekam_medis' AND log_id=$request->log_id;"
                 );
             }
             $rawatInapRepository->updateKetersediaanKamar();
@@ -166,7 +168,7 @@ class RawatInapController extends Controller
     public function insertTindakanRawatInap(Request $request, LogTindakanRepository $logTindakanRepository)
     {
         if (!empty($request->tindakan_id)) {
-            $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rawat Inap', 'log_rawat_inap', $request->log_id);
+            $createTindakan = $logTindakanRepository->simpanTindakan($request, 'Rawat Inap', 'log_rekam_medis', $request->log_id);
             if ($createTindakan == true) {
                 $response = array(
                     'status' => true,

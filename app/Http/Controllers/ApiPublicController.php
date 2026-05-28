@@ -13,7 +13,8 @@ class ApiPublicController extends Controller
         $dataRuangan    = DB::select(
             "SELECT a.`type`,b.nomor,IFNULL(c.`status`,'Tersedia') as status_ketersediaan FROM kamar_type a
             INNER JOIN kamar b ON a.id=b.kamar_type_id
-            LEFT JOIN log_rawat_inap c ON b.id=c.kamar_id AND c.`status`='Ready';"
+            LEFT JOIN log_rekam_medis c ON b.id=c.kamar_id AND c.`status`='Ready'
+                AND c.tipe='Rawat Inap' AND c.deleted_at IS NULL;"
         );
 
         return response()->json($dataRuangan);
@@ -32,7 +33,8 @@ class ApiPublicController extends Controller
             "SELECT a.`type`,SUM(IF(c.`status`='Ready',1,0)) AS terisi, COUNT(a.`type`) AS total
             FROM kamar_type a
             INNER JOIN kamar b ON a.id=b.kamar_type_id
-            LEFT JOIN log_rawat_inap c ON b.id=c.kamar_id AND c.`status`='Ready'
+            LEFT JOIN log_rekam_medis c ON b.id=c.kamar_id AND c.`status`='Ready'
+                AND c.tipe='Rawat Inap' AND c.deleted_at IS NULL
             WHERE a.deleted_at IS NULL
             GROUP BY a.`type`;"
         );

@@ -416,6 +416,7 @@
   },
   "6. Mukosa Mulut": {
     "type": "mukosa",
+    "name": "mukosa_mulut",
     "content": [
       [
         {
@@ -428,6 +429,7 @@
   },
   "7. Odontogram": {
     "type": "odontogram",
+    "name": "odontogram_gigi",
     "content": [
       [
         {

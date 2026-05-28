@@ -145,7 +145,7 @@
                         {
                             "type": "textarea",
                             "label": "Odontogram",
-                            "name": "odontogram"
+                            "name": "odontogram_deskripsi"
                         },
                         {
                             "type": "textarea",
@@ -318,6 +318,7 @@
     },
     "3. Mukosa Mulut": {
         "type": "mukosa",
+        "name": "mukosa_mulut",
         "content": [
             [
                 {
@@ -330,6 +331,7 @@
     },
     "4. Odontogram Awal": {
         "type": "odontogram",
+        "name": "odontogram_gigi",
         "content": [
             [
                 {
