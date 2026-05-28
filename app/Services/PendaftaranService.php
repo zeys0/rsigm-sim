@@ -418,7 +418,7 @@ class PendaftaranService
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RAWAT_INAP;
-                    $logTable = 'log_rawat_inap';
+                    $logTable = 'log_rekam_medis';
                     break;
                 default:
                     $log = $this->logSpesialisRepository->create(
@@ -562,7 +562,7 @@ class PendaftaranService
                     $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId, $pasienType);
                     $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request, $pasienType);
                     break;
-                case 'log_rawat_inap':
+                case 'log_rekam_medis':
                     $instalasiId = 3;
                     $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId, $pasienType);
                     $unitId = $request->unit_id;
