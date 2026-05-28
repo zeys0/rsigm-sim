@@ -371,10 +371,12 @@
         "content": [
           [
             {
-              "type": "mukosa"
+              "type": "mukosa",
+              "name": "mukosa_mulut"
             },
             {
-              "type": "odontogram"
+              "type": "odontogram",
+              "name": "odontogram_gigi"
             },
             {
               "label": "Oklusi",

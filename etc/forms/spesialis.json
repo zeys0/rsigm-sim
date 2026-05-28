@@ -23,11 +23,13 @@
     },
     "2. Mukosa Mulut": {
         "type": "mukosa",
+        "name": "mukosa_mulut",
         "content": [
         ]
     },
     "3. Odontogram": {
         "type": "odontogram",
+        "name": "odontogram_gigi",
         "content": [
         ]
     },

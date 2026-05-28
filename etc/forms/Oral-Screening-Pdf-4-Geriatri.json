@@ -269,10 +269,12 @@
   },
   "MUKOSA MULUT" : {
     "type" : "mukosa",
+    "name": "mukosa_mulut",
     "content" : []
   },
   "ODONTOGRAM" : {
     "type" : "odontogram",
+    "name": "odontogram_gigi",
     "content" : []
   },
   " " : {
