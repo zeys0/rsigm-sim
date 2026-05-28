@@ -38,17 +38,39 @@ Ketika rawat inap diselesaikan, tidak muncul di halaman antrian rawat inap, seda
 | File | Baris | Konteks | Status |
 |------|-------|---------|--------|
 | `app/Repositories/RawatInapRepository.php` | 41,49,65–71,124,135 | Query utama antrian & filter data | ✅ Fixed |
-| `app/Http/Controllers/RawatInapController.php` | 72,136,142,169 | Query antrian + simpan tindakan | 🔲 Todo |
-| `app/Http/Controllers/ApiPublicController.php` | 16,27,35 | LEFT JOIN kamar + status `Ready` | 🔲 Todo |
-| `app/Http/Controllers/HomeController.php` | 21 | LEFT JOIN kamar + status `Ready` | 🔲 Todo |
-| `app/Services/PendaftaranService.php` | 421,565 | Set `log_table = 'log_rawat_inap'` saat pendaftaran | 🔲 Todo |
-| `app/Http/Controllers/MorbiditasController.php` | 171 | Laporan morbiditas | 🔲 Todo |
+| `app/Http/Controllers/RawatInapController.php` | 72,136,142,169 | Query antrian + simpan tindakan | ✅ Fixed |
+| `app/Http/Controllers/ApiPublicController.php` | 16,35 | LEFT JOIN kamar + status `Ready` | ✅ Fixed |
+| `app/Http/Controllers/HomeController.php` | 21 | LEFT JOIN kamar + status `Ready` | ✅ Fixed |
+| `app/Services/PendaftaranService.php` | 421,565 | Set `log_table` saat pendaftaran & import | ✅ Fixed |
+| `app/Http/Controllers/MorbiditasController.php` | 171 | Laporan morbiditas | ✅ Fixed |
 | `app/Http/Controllers/LaporanKeuanganV2Controller.php` | 557 | Di dalam comment (tidak perlu diubah) | ⬛ Skip |
 
-**Catatan fix `RawatInapRepository.php`:**
-- Semua query ganti `LogRawatInap` → `LogRekamMedis` + filter `where('tipe', LogType::RAWAT_INAP)`
+**Catatan fix per file:**
+
+`RawatInapRepository.php`
+- Ganti `LogRawatInap` → `LogRekamMedis` + filter `where('tipe', LogType::RAWAT_INAP)`
 - Kolom `datetime` → `tanggal_mulai`
-- Raw SQL tambah filter `tipe='Rawat Inap' AND deleted_at IS NULL` (LogRekamMedis pakai SoftDeletes)
+- Raw SQL tambah filter `tipe='Rawat Inap' AND deleted_at IS NULL`
+
+`RawatInapController.php`
+- Hapus `use App\LogRawatInap`, tambah `use App\Models\LogType`
+- `dataRawatInap()`: ganti ke `LogRekamMedis` + filter tipe
+- `updateRawatInap()`: ganti model update + `log_table` tindakan + update `riwayat_pasien` → `log_table='log_rekam_medis'`
+- `insertTindakanRawatInap()`: ganti `log_table` tindakan
+
+`ApiPublicController.php`
+- `ketersediaanRuangan()` & `fotoRuanganRawatInap()`: LEFT JOIN ke `log_rekam_medis` + filter `tipe='Rawat Inap' AND deleted_at IS NULL`
+
+`HomeController.php`
+- Dashboard summary kamar: LEFT JOIN ke `log_rekam_medis` + filter tipe + deleted_at
+
+`PendaftaranService.php`
+- Baris 421: `$logTable = 'log_rekam_medis'`
+- Baris 565: `case 'log_rekam_medis'` — ⚠️ **Perlu update kolom `master_unit.log_table`** untuk unit Rawat Inap di DB dari `'log_rawat_inap'` → `'log_rekam_medis'`, kalau tidak import pendaftaran rawat inap tidak akan jalan
+
+`MorbiditasController.php`
+- Ganti tabel + kolom `datetime` → `tanggal_mulai`
+- `TIMESTAMPDIFF` pakai `IFNULL(tanggal_selesai, updated_at)` agar pasien yang belum selesai tetap terhitung
 
 ---
 
