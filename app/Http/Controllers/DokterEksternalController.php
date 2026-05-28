@@ -3,11 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Helpers\CustomHelpers;
-use App\MasterDokterEksternal;
+use App\Services\DokterEksternalService;
 use App\Http\Responses\SelectOptionResponse;
 use DataTables;
-use DB;
 
 class DokterEksternalController extends Controller
 {
@@ -16,110 +14,49 @@ class DokterEksternalController extends Controller
         return view('pages.dokter_eksternal.data_dokter_eksternal');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, DokterEksternalService $dokterEksternalService)
     {
-        $this->validate(
-            $request,
-            [
-                'nama' => 'required',
-                'alamat' => 'required',
-                'telepon' => 'required',
-            ]
-        );
+        $this->validate($request, [
+            'nama'    => 'required',
+            'alamat'  => 'required',
+            'telepon' => 'required',
+        ]);
 
-        $resultCreate = MasterDokterEksternal::create(
-            [
-                'nama' => $request->nama,
-                'alamat' => $request->alamat,
-                'telepon' => $request->telepon,
-            ]
-        );
-
-        if ($resultCreate) {
-            $response = array(
-                'status' => true,
-                'message' => 'Simpan data sukses.'
-            );
-        } else {
-            $response = array(
-                'status' => false,
-                'message' => 'Simpan data gagal.'
-            );
-        }
-
-        return response()->json($response);
+        return response()->json($dokterEksternalService->store($request));
     }
 
-    public function update(Request $request)
+    public function update(Request $request, $id, DokterEksternalService $dokterEksternalService)
     {
-        $this->validate(
-            $request,
-            [
-                'id' => 'required',
-                'nama' => 'required',
-                'alamat' => 'required',
-                'telepon' => 'required',
-            ]
-        );
+        $this->validate($request, [
+            'nama'    => 'required',
+            'alamat'  => 'required',
+            'telepon' => 'required',
+        ]);
 
-        $resultUpdate = MasterDokterEksternal::find($request->id)->update(
-            [
-                'nama' => $request->nama,
-                'alamat' => $request->alamat,
-                'telepon' => $request->telepon,
-            ]
-        );
+        $request->merge(['id' => $id]);
 
-        if ($resultUpdate) {
-            $response = array(
-                'status' => true,
-                'message' => 'Update data sukses.'
-            );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Update data gagal.'
-            );
-        }
-
-        return response()->json($response);
+        return response()->json($dokterEksternalService->update($request));
     }
 
-    public function delete(Request $request, $id)
+    public function delete(Request $request, $id, DokterEksternalService $dokterEksternalService)
     {
-        $resultDelete = MasterDokterEksternal::find($id)->delete();
-
-        if ($resultDelete) {
-            $response   = array(
-                'status'    => true,
-                'message'   => 'Hapus data sukses.'
-            );
-        } else {
-            $response   = array(
-                'status'    => false,
-                'message'   => 'Hapus data gagal.'
-            );
-        }
-
-        return response()->json($response);
+        return response()->json($dokterEksternalService->delete((int) $id));
     }
 
-    public function data(Request $request)
+    public function data(Request $request, DokterEksternalService $dokterEksternalService)
     {
-        $dataMasterDokterEksternal = MasterDokterEksternal::query();
-
-        return Datatables::of($dataMasterDokterEksternal)->addColumn(
+        return Datatables::of($dokterEksternalService->query())->addColumn(
             'action',
             function ($data) {
                 return '<div class="btn-group">
                             <button id="btn-ubah" class="btn btn-xs btn-warning"
-                                data-id="'       . $data->id           . '"
-                                data-nama="'     . $data->nama   . '"
-                                data-alamat="' . $data->alamat  . '"
-                                data-telepon="' . $data->telepon   . '"
+                                data-id="'       . $data->id      . '"
+                                data-nama="'     . $data->nama    . '"
+                                data-alamat="'   . $data->alamat  . '"
+                                data-telepon="'  . $data->telepon . '"
                                 ><i class="icon-note"></i></button>
                             <button id="btn-hapus" class="btn btn-xs btn-danger"
-                                data-id="'      . $data->id               . '"
+                                data-id="' . $data->id . '"
                                 ><i class="icon-trash"></i></button>
                         </div>';
             }
@@ -129,15 +66,11 @@ class DokterEksternalController extends Controller
         ->make(true);
     }
 
-    public function getList(Request $request)
+    public function getList(Request $request, DokterEksternalService $dokterEksternalService)
     {
-        $data = MasterDokterEksternal::select('id', 'nama', 'nama as text')
-            ->where(DB::raw('UPPER(nama)'), 'like', '%' . strtoupper($request->q) . '%')
-            ->offset(0)
-            ->limit($request->page)
-            ->get();
-
+        $data   = $dokterEksternalService->getList($request->q ?? '', (int) $request->page);
         $result = new SelectOptionResponse($data);
+
         return $result->toResponse($request);
     }
 }
