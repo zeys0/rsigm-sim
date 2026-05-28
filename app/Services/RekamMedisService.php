@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Services;
 
+use App\LogRekamMedis;
+use App\Repositories\LogRekamMedisRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class RekamMedisRepository
+class RekamMedisService
 {
     private $logRekamMedisRepository;
 
@@ -14,7 +16,7 @@ class RekamMedisRepository
         $this->logRekamMedisRepository = $logRekamMedisRepository;
     }
 
-    public function create(Request $request, int $pendaftaranId, string $logType, $unit, $pasienId, $status = 'Ready')
+    public function create(Request $request, int $pendaftaranId, string $logType, $unit, $pasienId, $status = 'Ready'): LogRekamMedis
     {
         $information = array_filter($request->all());
         unset($information['_token']);
