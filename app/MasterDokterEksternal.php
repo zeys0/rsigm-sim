@@ -13,13 +13,9 @@ class MasterDokterEksternal extends Model
     protected $softDelete = true;
 
     protected $fillable = [
-        'id',
         'nama',
         'alamat',
         'telepon',
-        'created_at',
-        'updated_at',
-        'deleted_at',
     ];
 
     protected $dates = [
