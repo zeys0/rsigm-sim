@@ -2,94 +2,79 @@
 
 namespace App\Repositories;
 
-use App\Kamar;
-use App\LogRekamMedis;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
-use App\RiwayatPasien;
 use App\Models\LogType;
 use App\Models\StatusTransaksi;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Debugbar;
 
 class RawatInapRepository implements LogRepository
 {
+    private $logRekamMedisRepository;
+
+    public function __construct(LogRekamMedisRepository $logRekamMedisRepository)
+    {
+        $this->logRekamMedisRepository = $logRekamMedisRepository;
+    }
+
     public function get(int $rawatInapId)
     {
-        return LogRekamMedis::where('id', '=', $rawatInapId)
-            ->where('tipe', LogType::RAWAT_INAP)
-            ->first();
+        return $this->logRekamMedisRepository->get($rawatInapId, LogType::RAWAT_INAP);
     }
 
     public function getInRange($startDate, $endDate)
     {
-        return LogRekamMedis::where('tipe', LogType::RAWAT_INAP)
-            ->where(
-                DB::raw('LEFT(`log_rekam_medis`.`tanggal_mulai`, 10)'),
-                '>=',
-                date('Y-m-d', strtotime($startDate))
-            )
-            ->where(
-                DB::raw('LEFT(`log_rekam_medis`.`tanggal_mulai`, 10)'),
-                '<=',
-                date('Y-m-d', strtotime($endDate))
-            )
-            ->with('pasien')
-            ->with('dokter')
-            ->with('kamar.kamar_type')
-            ->with('pendaftaran:id,nomor_pendaftaran');
+        return $this->logRekamMedisRepository->getInRange(
+            $startDate,
+            $endDate,
+            LogType::RAWAT_INAP,
+            ['pasien', 'dokter', 'kamar.kamar_type', 'pendaftaran:id,nomor_pendaftaran']
+        );
     }
 
     public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $pasienId)
     {
         if ($status_finalisasi == 'All') {
-            return LogRekamMedis::where('tipe', LogType::RAWAT_INAP)
-                ->where(DB::raw('LEFT(log_rekam_medis.tanggal_mulai,10)'), '>=', date('Y-m-d', strtotime($startDate)))
-                ->where(DB::raw('LEFT(log_rekam_medis.tanggal_mulai,10)'), '<=', date('Y-m-d', strtotime($endDate)))
+            return $this->logRekamMedisRepository->getInRange(
+                    $startDate,
+                    $endDate,
+                    LogType::RAWAT_INAP,
+                    ['pasien:id,nomor_rm,nama,kelamin', 'pendaftaran:id,nomor_pendaftaran', 'dokter:id,name']
+                )
                 ->where(DB::raw('CONVERT(log_rekam_medis.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
-                ->with('pasien:id,nomor_rm,nama,kelamin')
-                ->with('pendaftaran:id,nomor_pendaftaran')
-                ->with('dokter:id,name')
                 ->orderby('log_rekam_medis.id', 'desc');
         }
     }
 
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
-        return LogRekamMedis::create(
-            array_merge(
-                [
-                    'log_pendaftaran_id'    => $pendaftaranId,
-                    'tipe'                  => LogType::RAWAT_INAP,
-                    'tanggal_mulai'         => date('Y-m-d H:i:s'),
-                    'user_id'               => $userId,
-                    'pasien_id'             => $pasienId,
-                    'information'           => json_encode(array()),
-                    'status'                => StatusTransaksi::READY,
-                ],
-                $detail
-            )
-        );
+        return $this->logRekamMedisRepository->create(array_merge(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'tipe'               => LogType::RAWAT_INAP,
+                'tanggal_mulai'      => date('Y-m-d H:i:s'),
+                'user_id'            => $userId,
+                'pasien_id'          => $pasienId,
+                'information'        => json_encode([]),
+                'status'             => StatusTransaksi::READY,
+            ],
+            $detail ?? []
+        ));
     }
 
     public function update(int $logRawatInapId, ?string $information, ?int $dokterId)
     {
-        LogRekamMedis::where('id', '=', $logRawatInapId)
-            ->where('tipe', LogType::RAWAT_INAP)
-            ->update(
-                [
-                    'information' => $information,
-                    'dokter_id' => $dokterId,
-                ]
-            );
+        $this->logRekamMedisRepository->updateById(
+            $logRawatInapId,
+            [
+                'information' => $information,
+                'dokter_id'   => $dokterId,
+            ],
+            LogType::RAWAT_INAP
+        );
     }
 
     public function getByPendaftaran($id)
     {
-        return LogRekamMedis::where('log_pendaftaran_id', $id)
-            ->where('tipe', LogType::RAWAT_INAP)
-            ->first();
+        return $this->logRekamMedisRepository->getByPendaftaran($id, LogType::RAWAT_INAP);
     }
 
     public function updateKetersediaanKamar()
