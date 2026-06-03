@@ -40,6 +40,6 @@ class CreateTableLogRekamMedis extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('log_rekam_medis');
+        // Schema::dropIfExists('log_rekam_medis');
     }
 }
