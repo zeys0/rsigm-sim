@@ -897,7 +897,7 @@ class LogRekamMedisController extends Controller
                                 ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = 6 AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND
                                 LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir' " . ($conditionWithIndikatorMutu !== '' ? " AND
                                 $conditionWithIndikatorMutu" : "") . "
                             GROUP BY

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\LogPendaftaran;
 use App\LogRekamMedis;
+use App\Models\LogType;
 use App\Kamar;
 use App\KamarType;
 use Illuminate\Support\Facades\Auth;
@@ -66,7 +67,7 @@ class PdfController extends Controller
     public function ibs($reportType, $idPendaftaran, $namaFile)
     {
         $data['data'] = LogRekamMedis::where('log_pendaftaran_id', '=', $idPendaftaran)
-                ->where('tipe', '=', 'IBS')
+                ->where('tipe', '=', LogType::IBS)
                 ->first();
             $data['dataDetail'] = json_decode($data['data']->information);
             $data['data']->printedBy = Auth::user()->name;
