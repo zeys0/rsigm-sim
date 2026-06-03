@@ -22,7 +22,14 @@ class LogRekamMedisRepositoryTest extends TestCase
     {
         parent::setUp();
         $this->repo = app(LogRekamMedisRepository::class);
-        $this->existing = LogRekamMedis::first();
+        $this->existing = LogRekamMedis::first() ?? LogRekamMedis::create([
+            'log_pendaftaran_id' => 99999,
+            'tipe'               => 'Rawat Jalan',
+            'pasien_id'          => 99999,
+            'user_id'            => 99999,
+            'tanggal_mulai'      => now()->toDateTimeString(),
+            'status'             => 'Selesai',
+        ]);
     }
 
     public function test_get_returns_record_by_id()
