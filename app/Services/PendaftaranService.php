@@ -19,7 +19,7 @@ use App\Repositories\LogRadiologiRepository;
 use App\Repositories\LogSpesialisRepository;
 use App\Repositories\LogTindakanRepository;
 use App\Repositories\PasienRepository;
-use App\Repositories\RekamMedisRepository;
+use App\Services\RekamMedisService;
 use App\Repositories\RiwayatPasienRepository;
 use App\Repositories\SatuSehatRepository;
 use Illuminate\Http\Request;
@@ -57,7 +57,7 @@ class PendaftaranService
     protected $billingService;
     protected $bpjsVclaimService;
     protected $logTindakanRepository;
-    protected $rekamMedisRepository;
+    protected $rekamMedisService;
     protected $satuSehatRepository;
 
     public function __construct(
@@ -75,7 +75,7 @@ class PendaftaranService
         FarmasiService $farmasiService,
         BillingService $billingService,
         BpjsVclaimService $bpjsVclaimService,
-        RekamMedisRepository $rekamMedisRepository,
+        RekamMedisService $rekamMedisService,
         SatuSehatRepository $satuSehatRepository
     ) {
         $this->riwayatPasienRepository  = $riwayatPasienRepository;
@@ -92,7 +92,7 @@ class PendaftaranService
         $this->farmasiService           = $farmasiService;
         $this->billingService           = $billingService;
         $this->bpjsVclaimService        = $bpjsVclaimService;
-        $this->rekamMedisRepository     = $rekamMedisRepository;
+        $this->rekamMedisService        = $rekamMedisService;
         $this->satuSehatRepository      = $satuSehatRepository;
     }
 
@@ -418,7 +418,7 @@ class PendaftaranService
                     );
                     $logId = (isset($log->id)) ? $log->id : null;
                     $logType = LogType::RAWAT_INAP;
-                    $logTable = 'log_rawat_inap';
+                    $logTable = 'log_rekam_medis';
                     break;
                 default:
                     $log = $this->logSpesialisRepository->create(
@@ -562,7 +562,7 @@ class PendaftaranService
                     $this->_validateAndCreateOralSCreening($request, $pendaftaranId, $pasienId, $unitId, $pasienType);
                     $this->createUnitLog($pendaftaranId, Auth::user()->id, $pasienId, $request->unit_id, $request, $pasienType);
                     break;
-                case 'log_rawat_inap':
+                case 'log_rekam_medis':
                     $instalasiId = 3;
                     $pendaftaranId = $this->importDataLogPendaftaran($request, $instalasiId, $pasienId, $pasienType);
                     $unitId = $request->unit_id;
@@ -745,7 +745,7 @@ class PendaftaranService
     {
         // BEGIN::Pemeriksaan Fisik/Assessment Ulang
             $informasiUnit = MasterUnit::where('id', 21)->first();
-            $createdPemeriksaanFisik = $this->rekamMedisRepository->create($request ,$pendaftaranId, 'Pemeriksaan Fisik', $informasiUnit, $pasienId, 'Ready');
+            $createdPemeriksaanFisik = $this->rekamMedisService->create($request, $pendaftaranId, 'Pemeriksaan Fisik', $informasiUnit, $pasienId, 'Ready');
             $newRiwayatPasien = $this->riwayatPasienRepository->create(
                 $pendaftaranId,
                 21,

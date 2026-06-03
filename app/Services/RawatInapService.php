@@ -2,24 +2,20 @@
 
 namespace App\Services;
 
-use App\LogRawatInap;
 use App\Models\LogType;
-use App\Models\StatusTransaksi;
-use App\Repositories\LogRadiologiRepository;
 use App\Repositories\RiwayatPasienRepository;
-use App\Repositories\RekamMedisRepository;
 use Illuminate\Http\Request;
 use App\MasterUnit;
 
 class RawatInapService
 {
     protected $riwayatPasienRepository;
-    protected $rekamMedisRepository;
+    protected $rekamMedisService;
 
-    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, RekamMedisRepository $rekamMedisRepository)
+    public function __construct(RiwayatPasienRepository $riwayatPasienRepository, RekamMedisService $rekamMedisService)
     {
         $this->riwayatPasienRepository = $riwayatPasienRepository;
-        $this->rekamMedisRepository = $rekamMedisRepository;
+        $this->rekamMedisService = $rekamMedisService;
     }
 
     /**
@@ -41,7 +37,7 @@ class RawatInapService
         //     ]
         // )->id;
 
-        $logId =  $this->rekamMedisRepository->create($request, $pendaftaranId, 'Rawat Inap', $informasiUnit, $pasienId, 'Ready')->id;
+        $logId = $this->rekamMedisService->create($request, $pendaftaranId, 'Rawat Inap', $informasiUnit, $pasienId, 'Ready')->id;
 
 
         return $this->riwayatPasienRepository->create(

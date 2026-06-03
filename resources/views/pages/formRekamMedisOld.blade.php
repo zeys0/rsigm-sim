@@ -128,13 +128,13 @@
                     @elseif ($tab['type'] == 'odontogram')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
-                          @include('pages.odontogram.form_odontogram_v2', ['log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram ])
+                          @include('pages.odontogram.form_odontogram_v2', ['name' => ($tab['name'] ?? 'odontogram') . '_' . $logRekamMedis->id, 'log_type' => $logRekamMedis->tipe, 'dataOdontogram' => $logRekamMedis->odontogram ])
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'mukosa')
                       <div class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}" id="area-tab-{{ $loop->index }}-{{ $logRekamMedis->id }}" role="tabpanel" style="min-height: 300px;">
                         <div class="row">
-                          @include('pages.odontogram.form_mukosa_v2', ['log_type' => $logRekamMedis->tipe, 'dataMukosa' => $logRekamMedis->mukosa ])
+                          @include('pages.odontogram.form_mukosa_v2', ['name' => ($tab['name'] ?? 'mukosa') . '_' . $logRekamMedis->id, 'log_type' => $logRekamMedis->tipe, 'dataMukosa' => $logRekamMedis->mukosa ])
                         </div>
                       </div>
                     @elseif ($tab['type'] == 'bahan')

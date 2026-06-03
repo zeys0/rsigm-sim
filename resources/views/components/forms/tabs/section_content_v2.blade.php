@@ -1,7 +1,7 @@
 <div class="col-12">
   <div class="row">
     @foreach ($column as $formItem)
-      @switch($formItem['type'])
+      @switch($formItem['type'] ?? 'column_title')
         @case('column')
           @include(
             'components.forms.tabs.section_column',
