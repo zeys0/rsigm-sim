@@ -347,16 +347,44 @@
                                 <tbody>
                                   @foreach($allDetail->where('obat_id', $farmasi->obat_id) as $fd)
                                     @if(!empty($fd->nomor_batch))
-                                      <tr>
+                                      @php
+                                        $fdExp      = $fd->expired_date ? \Carbon\Carbon::parse($fd->expired_date) : null;
+                                        $fdDiff     = $fdExp ? now()->startOfDay()->diffInDays($fdExp->startOfDay(), false) : null;
+                                        $fdRowStyle = '';
+                                        if ($fdDiff !== null) {
+                                            if ($fdDiff < 0)       $fdRowStyle = 'background:#fff5f5;';
+                                            elseif ($fdDiff <= 90) $fdRowStyle = 'background:#fff8e1;';
+                                        }
+                                        $fdExpLabel = $fdExp ? $fdExp->format('Y-m-d') : '-';
+                                      @endphp
+                                      <tr style="{{ $fdRowStyle }}">
                                         <td>{{ $fd->nomor_batch }}</td>
-                                        <td>{{ $fd->expired_date ? \Carbon\Carbon::parse($fd->expired_date)->format('Y-m-d') : '-' }}</td>
+                                        <td>{{ $fdExpLabel }}</td>
                                         <td>{{ $fd->jumlah }}</td>
                                       </tr>
                                     @endif
                                   @endforeach
                                 </tbody>
                               </table>
-                              <span class="batch-stock-info ok">✓ Sudah disimpan</span>
+                              @php
+                                $nearestExpTunggal = $allDetail->where('obat_id', $farmasi->obat_id)
+                                    ->filter(function($fd) { return !empty($fd->expired_date) && !empty($fd->nomor_batch); })
+                                    ->sortBy('expired_date')
+                                    ->first();
+                                $summDiffTunggal   = ($nearestExpTunggal && $nearestExpTunggal->expired_date)
+                                    ? now()->startOfDay()->diffInDays(\Carbon\Carbon::parse($nearestExpTunggal->expired_date)->startOfDay(), false)
+                                    : null;
+                                $summClassTunggal  = 'ok';
+                                $summIconTunggal   = '✓';
+                                $summExtraTunggal  = '';
+                                if ($summDiffTunggal !== null) {
+                                    if ($summDiffTunggal < 0)       { $summClassTunggal = 'err';  $summIconTunggal = '⛔'; $summExtraTunggal = ' (Kadaluarsa!)'; }
+                                    elseif ($summDiffTunggal <= 90) { $summClassTunggal = 'warn'; $summIconTunggal = '⚠'; $summExtraTunggal = " ({$summDiffTunggal} hari lagi)"; }
+                                }
+                              @endphp
+                              <span class="batch-stock-info {{ $summClassTunggal }}">
+                                {{ $summIconTunggal }} Sudah disimpan{{ $summExtraTunggal }}
+                              </span>
                             </div>
                           @else
                             <div class="fefo-preview-table" id="fefo-{{ $farmasi->id }}">
@@ -397,7 +425,7 @@
                                  class="form-control catatan-label-tunggal"
                                  id="catatan-label-tunggal-{{ $farmasi->id }}"
                                  data-farmasi-id="{{ $farmasi->id }}"
-                                 placeholder="Ketik catatan untuk label..."
+                                 placeholder="Catatan Label"
                                  style="border-color:#28a745; background:#f0fff4;"
                                  value="">
                         </td>
@@ -580,7 +608,7 @@
                                 @php
                                     $expCarbon   = $farmasi->expired_date ? \Carbon\Carbon::parse($farmasi->expired_date) : null;
                                     $diffHari    = $expCarbon ? now()->startOfDay()->diffInDays($expCarbon->startOfDay(), false) : null;
-                                    $expLabel    = $expCarbon ? $expCarbon->format('d/m/Y') : '-';
+                                    $expLabel    = $expCarbon ? $expCarbon->format('Y-m-d') : '-';
                                     $expClass    = 'ok';
                                     $expIcon     = '✓';
                                     if ($diffHari !== null) {
@@ -654,7 +682,7 @@
                           <td></td>
                           <td></td>
                           <td>
-                            <span class="racik-extra-label">Jumlah Racikan</span>
+                            <span class="racik-extra-label">Jml. Racik</span>
                             <input type="text" class="form-control" disabled
                                    value="{{ is_numeric($jumlahRacik) ? ($jumlahRacik + 0) : $jumlahRacik }}">
                           </td>
@@ -672,7 +700,7 @@
                                    class="form-control catatan-label-input"
                                    id="catatan-label-{{ $groupId }}"
                                    data-group-id="{{ $groupId }}"
-                                   placeholder="Ketik catatan untuk label..."
+                                   placeholder="Catatan Label"
                                    style="border-color:#28a745; background:#f0fff4;"
                                    value="">
                           </td>
@@ -849,12 +877,25 @@ function loadFefoPreview(obatId, farmasiId, jumlah) {
         return;
       }
 
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+
       var html = '<table class="table table-bordered table-condensed" style="font-size:11px;margin-bottom:3px;">';
       html += '<thead><tr><th>Batch</th><th>Expired</th><th>Stok</th><th>Diambil</th></tr></thead><tbody>';
 
       $.each(res.distribusi, function(i, d) {
-        var rowClass = d.akan_diambil < d.sisa_stok ? 'fefo-row-ok' : 'fefo-row-warn';
-        html += '<tr class="' + rowClass + '">';
+        // Hitung selisih hari ke expired
+        var expDate  = d.expired_date ? new Date(d.expired_date) : null;
+        var diffDays = expDate ? Math.floor((expDate - today) / 86400000) : null;
+
+        // Tentukan warna baris (icon warning hanya di badge bawah, bukan di kolom)
+        var rowStyle = '';
+        if (diffDays !== null) {
+          if (diffDays < 0)       rowStyle = 'background:#fff5f5;';
+          else if (diffDays <= 90) rowStyle = 'background:#fff8e1;';
+        }
+
+        html += '<tr style="' + rowStyle + '">';
         html += '<td>' + d.nomor_batch + '</td>';
         html += '<td>' + d.expired_date + '</td>';
         html += '<td>' + Number(d.sisa_stok).toLocaleString('id-ID') + '</td>';
