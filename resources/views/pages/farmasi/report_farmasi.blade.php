@@ -38,6 +38,62 @@
         }
     }
 
+
+    .card-body>.row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+    }
+
+    .card-body>.row>.col-md-3 {
+        width: 180px;
+        max-width: 180px;
+        flex: 0 0 180px;
+
+        border-right: 1px solid #e5e9f2;
+        padding-right: 16px;
+        margin-right: 16px;
+    }
+
+    .card-body>.row>.col-md-9 {
+        flex: 1;
+        max-width: none;
+    }
+
+    .card-body>.row>.col-md-3:before {
+        content: "Filter Laporan Resep";
+        display: block;
+
+        font-size: 13px;
+        font-weight: 700;
+        color: #3b3f5c;
+
+        margin-bottom: 12px;
+    }
+
+    .card-body>.row>.col-md-3 .form-group {
+        padding: 0;
+        margin-bottom: 10px;
+    }
+
+    .card-body>.row>.col-md-3 label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 3px;
+        display: block;
+    }
+
+    .card-body>.row>.col-md-3 .form-control {
+        font-size: 12px;
+        height: 32px;
+        padding: 4px 8px;
+    }
+
+    .card-body>.row>.col-md-3 .btn {
+        width: 100%;
+        font-size: 12px;
+    }
 </style>
 @endsection
 
@@ -46,7 +102,7 @@
     <div class="page-inner py-5">
         <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row">
             <div>
-                <h2 class="text-white pb-2 fw-bold">Laporan Farmasi</h2>
+                <h2 class="text-white pb-2 fw-bold">Laporan Resep</h2>
             </div>
         </div>
     </div>
@@ -110,11 +166,14 @@
                                     <thead>
                                         <tr>
                                             <th style="text-align: center; vertical-align: middle;">No</th>
-                                            <th style="text-align: center; vertical-align: middle;">No Pendaftaran</th>
-                                            <th style="text-align: center; vertical-align: middle;">Tgl. Daftar</th>
+                                            <th style="text-align: center; vertical-align: middle;">No. Pendaftaran</th>
+                                            <th style="text-align: center; vertical-align: middle;">No. Resep </th>
                                             <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                             <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                            <th style="text-align: center; vertical-align: middle;">Jenis Kelamin</th>
+                                            <th style="text-align: center; vertical-align: middle;">Unit</th>
+                                            <th style="text-align: center; vertical-align: middle;">Dokter</th>
+                                            <th style="text-align: center; vertical-align: middle;">Tipe Pasien</th>
+                                            <!-- <th style="text-align: center; vertical-align: middle;">Total Harga</th> -->
                                             <th style="text-align: center; vertical-align: middle;"><i
                                                     class="icon-grid"></i></th>
                                         </tr>
@@ -127,7 +186,7 @@
             </div>
         </div>
     </div>
-</div>>
+</div>
 @endsection
 
 @push('javascript')
@@ -144,7 +203,7 @@
                 delay: 500,
                 data: function (params) {
                     return {
-                        q: params.term, // search term
+                        q: params.term,
                         page: params.page || 1
                     };
                 },
@@ -185,13 +244,15 @@
                 }
             },
             columns: [
-                { data: 'DT_RowIndex',                   class: 'text-center', width: '20px', orderable: false, searchable: false },
+                { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
-                { data: 'created_at',                    class: 'text-center', width: '100px' },
-                { data: 'pendaftaran.pasien.nomor_rm',   class: 'text-center', width: '100px' },
+                { data: 'no_resep' },
+                { data: 'pendaftaran.pasien.nomor_rm', class: 'text-center', width: '100px' },
                 { data: 'pendaftaran.pasien.nama' },
-                { data: 'pendaftaran.pasien.kelamin' },
-                { data: 'action',                        class: 'text-center', width: '20px', orderable: false, searchable: false }
+                { data: 'log_resep.dokter.name' },
+                { data: 'pendaftaran.master_unit.unit' },
+                { data: 'pendaftaran.tipe' },
+                { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
     }
@@ -207,7 +268,7 @@
 
         window.location = '{{ url("farmasi/laporan/print/excell?") }}' +
             'tanggal_awal=' + tanggal_awal + '&tanggal_akhir=' + tanggal_akhir +
-            '&status_finalisasi=' + status_finalisasi  
+            '&status_finalisasi=' + status_finalisasi;
     }
 
     function exportPdf() {
