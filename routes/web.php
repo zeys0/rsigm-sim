@@ -52,6 +52,8 @@ Route::group(
         Route::prefix('select2')->group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
+                Route::get('batchRacikan', 'MasterObatController@batchRacikan')->name('select2.batchRacikan');
+                Route::get('pencarianObatRacikan', 'MasterObatController@select2Racikan'); 
                 Route::get('diagnosa', 'DiagnosaController@select2');
                 Route::get('tindakan', 'TindakanController@select2');
                 Route::get('dokter', 'KaryawanController@getDokter');
@@ -497,6 +499,7 @@ Route::group(
                             Route::post('data', 'LogPembelianController@data');
                             Route::get('detail', 'LogPembelianController@detail');
                             Route::post('create', 'LogPembelianController@create');
+                            Route::get('export',    'LogPembelianController@export');
                         });
 
                         Route::prefix('stock')->group(function () {
@@ -504,6 +507,7 @@ Route::group(
                             Route::post('data',       'LogStockMovementController@data');
                             Route::get('stokTerkini', 'LogStockMovementController@stokTerkini');
                             Route::get('riwayat',     'LogStockMovementController@riwayat');
+                            Route::get('export',          'LogStockMovementController@export');
                             Route::get('batches/{obat_id}', 'LogStockMovementController@getBatchesByObat');
                             Route::get('fefo-preview', 'LogStockMovementController@fefoPreview');
                             Route::prefix('opname')->group(function () {
@@ -846,10 +850,13 @@ Route::group(
                 Route::get('', 'FarmasiController@index');
                 Route::post('list-antrian', 'FarmasiController@listAntrian');
                 Route::post('simpan', 'FarmasiController@simpanDataObat');
+                Route::post('simpanSemua', 'FarmasiController@simpanSemuaObat');
+                Route::post('simpanRacikan', 'FarmasiController@simpanRacikan');
                 Route::get('laporan', 'FarmasiController@report');
                 Route::get('list', 'FarmasiController@list');
                 Route::get('laporan/print/pdf', 'FarmasiController@laporanPdf');
                 Route::get('laporan/print/excell', 'FarmasiController@laporanExcell');
+                Route::get('cetakLabel/{id}', 'FarmasiController@cetakLabel');
             }
         );
 
