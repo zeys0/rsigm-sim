@@ -279,7 +279,41 @@
                 { data: 'nama_satuan', defaultContent: '-' },
                 { data: 'jumlah_batch', class: 'text-center' },
                 { data: 'nama_kategori', defaultContent: '-' },
-                { data: 'expired_date', defaultContent: '-' },
+                {
+                    data: 'expired_date',
+                    defaultContent: '-',
+                    render: function (d) {
+                        if (!d || d === '-') return '-';
+
+                        var today = new Date();
+                        today.setHours(0, 0, 0, 0);
+
+                        var expDate = new Date(d);
+                        expDate.setHours(0, 0, 0, 0);
+
+                        // Selisih hari
+                        var diffMs = expDate - today;
+                        var diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+                        // Format tanggal: dd-mm-yyyy
+                        var parts = d.substring(0, 10).split('-');
+                        var label = parts[2] + '-' + parts[1] + '-' + parts[0];
+
+                        if (diffDays < 0) {
+                            // Sudah expired → merah
+                            return '<span class="badge badge-danger px-2 py-1" title="Sudah Kadaluarsa">'
+                                + label + '</span>';
+                        } else if (diffDays <= 90) {
+                            // Akan expired ≤ 3 bulan → kuning
+                            return '<span class="badge badge-warning px-2 py-1" title="Mendekati Kadaluarsa (' + diffDays + ' hari lagi)">'
+                                + label + '</span>';
+                        } else {
+                            // Aman
+                            return '<span class="badge badge-success px-2 py-1" title="Aman (' + diffDays + ' hari lagi)">'
+                                + label + '</span>';
+                        }
+                    }
+                },
                 { data: 'nama_supplier', defaultContent: '-' },
 
                 {
