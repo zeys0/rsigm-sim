@@ -214,18 +214,15 @@
 
                 $nonRacikList = $allDetail->filter(function($d) { return $d->obat_id != 0 && !in_array($d->tipe, ['SD', 'EP', 'LF']); })->unique('obat_id')->values();
                 $luarFormList = $allDetail->filter(function($d) { return $d->tipe === 'LF'; })->values();
-
                 // Ambil grup racikan dari log_resep_detail
                 $racikParents = $resepDetails->filter(function($item) {
                     return in_array($item->tipe, ['SD', 'EP']);
                 });
-
                 // Siapkan data untuk ditampilkan
                 $racikGroups = [];
                 foreach ($racikParents as $parent) {
                     $groupId = $parent->racikan_reference;
                     $komponenList = $parent->komponen_racikan ?? collect();
-
                     if ($komponenList->isNotEmpty()) {
                         foreach ($komponenList as $komponen) {
                             $komponen->jumlah_racik    = $parent->jumlah;
@@ -237,7 +234,6 @@
                         $racikGroups[$groupId] = $komponenList;
                     }
                 }
-
                 // Jika sudah disimpan di farmasi, ambil batch dari log_farmasi_racikan_detail
                 foreach ($racikGroups as $groupId => $komposisiList) {
                     $farmasiParent = $allDetail->whereIn('tipe', ['SD', 'EP'])->where('racikan_reference', $groupId)->first();
@@ -606,7 +602,6 @@
                               @endif
                             </td>
                             <td style="min-width:190px;">
-
                             @if($sudahAdaBatch)
                                 @php
                                     $expCarbon   = $farmasi->expired_date ? \Carbon\Carbon::parse($farmasi->expired_date) : null;
@@ -1095,11 +1090,24 @@ function collectRacikanBatches() {
 }
 
 $(document).ready(function() {
+  // Load FEFO preview untuk tunggal items yang belum punya batch
   @foreach($logPendaftaran->logFarmasi->logFarmasiDetail->where('obat_id', '!=', 0) as $item)
     @if(empty($item->nomor_batch))
       loadFefoPreview({{ $item->obat_id }}, {{ $item->id }}, {{ $item->jumlah }});
     @endif
   @endforeach
+
+  // Load batch options untuk racikan items yang belum tersimpan (select masih kosong)
+  $('[id^="select-batch-"]').each(function() {
+    var $sel      = $(this);
+    var obatId    = $sel.data('obat');
+    var farmasiId = $sel.data('id');
+    var jumlah    = parseInt($sel.data('jumlah')) || 0;
+
+    if (obatId && $sel.find('option').length <= 1) {
+      loadBatch(obatId, farmasiId, jumlah);
+    }
+  });
 });
 
   $('[id^="select-batch-"]').each(function() {
