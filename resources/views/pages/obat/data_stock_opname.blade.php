@@ -253,15 +253,16 @@
                 },
                 {
                     data: 'last_update',
+                    searchable: false,
                     render: function (d) {
                         return d ? d.substring(0, 10) : '-';
                     }
                 },
-                { data: 'nama_obat', defaultContent: '-' },
-                { data: 'merek', defaultContent: '-' },
-
+                { data: 'nama_obat', searchable: false, defaultContent: '-' },
+                { data: 'merek', searchable: false, defaultContent: '-' },
                 {
                     data: 'total_stok',
+                    searchable: false,
                     class: 'text-center',
                     render: function (d) {
 
@@ -275,13 +276,14 @@
                     }
                 },
 
-                { data: 'nomor_batch', defaultContent: '-' },
-                { data: 'nama_satuan', defaultContent: '-' },
-                { data: 'jumlah_batch', class: 'text-center' },
-                { data: 'nama_kategori', defaultContent: '-' },
+                { data: 'nomor_batch', searchable: false, defaultContent: '-' },
+                { data: 'nama_satuan', searchable: false, defaultContent: '-' },
+                { data: 'jumlah_batch', class: 'text-center', searchable: false, defaultContent: '-' },
+                { data: 'nama_kategori', searchable: false, defaultContent: '-' },
                 {
                     data: 'expired_date',
                     defaultContent: '-',
+                    searchable: false,
                     render: function (d) {
                         if (!d || d === '-') return '-';
 
@@ -314,7 +316,7 @@
                         }
                     }
                 },
-                { data: 'nama_supplier', defaultContent: '-' },
+                { data: 'nama_supplier', searchable: false, defaultContent: '-' },
 
                 {
                     data: 'action',
