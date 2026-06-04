@@ -206,7 +206,7 @@
                     {{ $dataResep1->nama_satuan }}
                   </td>
 
-                  
+
                   <!-- ATURAN PAKAI -->
                   <!-- - Belum disimpan (kosong) → input bisa diisi -->
                   <!-- Sudah disimpan (terisi)  → disabled, + hidden -->
@@ -364,7 +364,7 @@
       <hr style="margin:20px 0;">
 
 
-   
+
       <!-- SECTION 3 : RACIK -->
       <p class="resep-section-title">Obat Racik</p>
 
@@ -397,7 +397,7 @@
                   $rawRacikan = collect($dataResep)->filter(function($item) {
                       return in_array($item->tipe, ['SD', 'EP']) || !empty($item->racikan_reference);
                   });
-                  
+
                   // Kumpulkan parent dan pastikan format lama ter-handle dengan digroup
                   $racikanGroups = $rawRacikan->groupBy('racikan_reference');
               @endphp
@@ -405,13 +405,13 @@
               @foreach($racikanGroups as $groupId => $groupItems)
                 @php
                     $parent = $groupItems->first();
-                    
+
                     if (in_array($parent->tipe, ['SD', 'EP'])) {
                         $komponenList = $parent->komponen_racikan ?? collect();
                     } else {
                         $komponenList = $groupItems;
                     }
-                    
+
                     $first = $komponenList->first();
                 @endphp
 
@@ -583,7 +583,7 @@
 
 
 
-  // ADD NON RACIK ROW 
+  // ADD NON RACIK ROW
   $('#btn-tambah{{ $riwayatPasien->id }}').click(function () {
     addNonRacikRow{{ $riwayatPasien->id }}('#non-racik-body-{{ $riwayatPasien->id }}');
   });
@@ -626,7 +626,7 @@
     initSelect2($(tbodySelector).find('.select2resep').last());
   }
 
-  //  LUAR FORMULARIUM                                        
+  //  LUAR FORMULARIUM
   function addLuarFormulariumRow{{ $riwayatPasien->id }}() {
     var row =
       '<tr>' +
@@ -662,7 +662,7 @@
     $('#luar-formularium-body-{{ $riwayatPasien->id }}').append(row);
   }
 
-  //  pilihObat                                                
+  //  pilihObat
   function pilihObat(a) {
     var data   = $(a).find(':selected').data();
     var parent = $(a).closest('tr');
@@ -725,8 +725,8 @@
   }
 
 
- 
-  // Hitung                                                     
+
+  // Hitung
   function hitungRowResep(a) {
     hitungBiayaResep(a.parentNode.parentNode.parentNode.parentNode);
   }
@@ -743,7 +743,7 @@
 
 
 
-  // Hapus resep                                                 
+  // Hapus resep
   function hapusResep(a) {
     var tabel    = a.parentNode.parentNode.parentNode.parentNode;
     var rowIndex = a.parentNode.parentNode.rowIndex;
@@ -751,7 +751,7 @@
     hitungBiayaResep(tabel);
   }
 
-  // RACIK                                                       
+  // RACIK
   function komposisiRowHtml() {
     return '<tr class="racik-komposisi-row">' +
       '<td></td>' +
@@ -833,7 +833,7 @@
     );
 
     $('#racik-body-{{ $riwayatPasien->id }}').append(group);
-    initSelect2Racikan(group.find('.select2resep-racik')); 
+    initSelect2Racikan(group.find('.select2resep-racik'));
   }
 
   function hapusGrupRacik(btn) {
@@ -849,7 +849,7 @@
     $.each(toDelete, function () { $(this).remove(); });
   }
 
-  // READY                                                       
+  // READY
   $(document).ready(function () {
     if ('{{ $riwayatPasien->log_status }}' === 'Done') {
       $('.btn-delete-obat').attr('disabled', true);
@@ -864,20 +864,20 @@
 
             var racikanData = {};
             var counter = 1;
-            
+
             var today = new Date();
             var yyyy = today.getFullYear();
             var mm = String(today.getMonth() + 1).padStart(2, '0');
             var dd = String(today.getDate()).padStart(2, '0');
             var datePrefix = yyyy + mm + dd;
-            
+
           // Loop per group racikan
           $('#racik-body-{{ $riwayatPasien->id }}').find('.racik-group-row').each(function() {
-          var idPendaftaran = '{{ $riwayatPasien->id }}'; 
+          var idPendaftaran = '{{ $riwayatPasien->id }}';
           var groupKey = datePrefix + '-' + idPendaftaran + '-' + String(counter++).padStart(3, '0');
-          
+
           racikanData[groupKey] = [];
-                
+
                 var $groupRow = $(this);
                 // Komposisi pertama di baris grup
                 var metode = $groupRow.find('select[name="metode_racikan[]"], input[type="hidden"][name="metode_racikan[]"]').val();
@@ -886,7 +886,7 @@
                 var jumlah = $groupRow.find('input[type="text"][name="jumlah_racik[]"], input[type="hidden"][name="jumlah_racik[]"]').first().val();
                 var satuan = $groupRow.find('input[type="text"][name="satuan_racik[]"], input[type="hidden"][name="satuan_racik[]"]').first().val();
                 var dosis = $groupRow.find('input[type="text"][name="dosis_racik[]"], input[type="hidden"][name="dosis_racik[]"]').first().val();
-                
+
                 // Cari baris ekstra untuk ambil aturan pakai dll
                 var $extraRow = $groupRow.nextAll('.racik-extra-row').first();
                 var jumlahRacik = $extraRow.find('input[type="text"][name="jumlah_total_racik[]"], input[type="hidden"][name="jumlah_total_racik[]"]').first().val();
@@ -898,7 +898,7 @@
                         obat_id: obatId,
                         nama_obat: namaObat,
                         jumlah: jumlah,
-                        satuan_id: '', 
+                        satuan_id: '',
                         nama_satuan: satuan,
                         dosis: dosis,
                         metode_racikan: metode,
@@ -908,7 +908,7 @@
                         catatan_racik: catatan
                     });
                 }
-                
+
                 var $next = $groupRow.next();
                 while ($next.length && $next.hasClass('racik-komposisi-row')) {
                     var cObatId = $next.find('select[name="id_obat_racik[]"], input[type="hidden"][name="id_obat_racik[]"]').val();
@@ -916,7 +916,7 @@
                     var cJumlah = $next.find('input[type="text"][name="jumlah_racik[]"], input[type="hidden"][name="jumlah_racik[]"]').first().val();
                     var cSatuan = $next.find('input[type="text"][name="satuan_racik[]"], input[type="hidden"][name="satuan_racik[]"]').first().val();
                     var cDosis = $next.find('input[type="text"][name="dosis_racik[]"], input[type="hidden"][name="dosis_racik[]"]').first().val();
-                    
+
                     if (cObatId) {
                         racikanData[groupKey].push({
                             obat_id: cObatId,
@@ -943,7 +943,7 @@
                 }).appendTo(this);
             }
         });
-        
+
     }
   });
 
