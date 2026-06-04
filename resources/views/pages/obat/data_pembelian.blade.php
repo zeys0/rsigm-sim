@@ -406,6 +406,7 @@
         });
 
 
+
         // Buka modal tambah
         $('#btn-tambah').click(function () {
             $('#header-modal').css({ 'background-color': '#31CE36', 'color': '#fff' });
@@ -571,6 +572,7 @@ $('#btn-simpan').on('click', function () {
                             html += `<tr>
                                 <td class="text-center">${i + 1}</td>
                                 <td>${item.obat ? item.obat.nama_obat + ' - ' + item.obat.merek : '-'}</td>
+                                <td class="text-center">${satuan}</td>
                                 <td>${item.nomor_batch}</td>
                                 <td>${item.expired_date ? item.expired_date.substring(0, 10) : '-'}</td>
                                 <td class="text-center">${item.jumlah}</td>
