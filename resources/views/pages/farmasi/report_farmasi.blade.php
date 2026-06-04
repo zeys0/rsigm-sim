@@ -170,8 +170,8 @@
                                             <th style="text-align: center; vertical-align: middle;">No. Resep </th>
                                             <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                                             <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
-                                            <th style="text-align: center; vertical-align: middle;">Unit</th>
                                             <th style="text-align: center; vertical-align: middle;">Dokter</th>
+                                            <th style="text-align: center; vertical-align: middle;">Unit</th>
                                             <th style="text-align: center; vertical-align: middle;">Tipe Pasien</th>
                                             <!-- <th style="text-align: center; vertical-align: middle;">Total Harga</th> -->
                                             <th style="text-align: center; vertical-align: middle;"><i
@@ -246,12 +246,12 @@
             columns: [
                 { data: 'DT_RowIndex', class: 'text-center', width: '20px', orderable: false, searchable: false },
                 { data: 'pendaftaran.nomor_pendaftaran', class: 'text-center', width: '110px' },
-                { data: 'no_resep' },
+                { data: 'no_resep', searchable: false },
                 { data: 'pendaftaran.pasien.nomor_rm', class: 'text-center', width: '100px' },
                 { data: 'pendaftaran.pasien.nama' },
-                { data: 'log_resep.dokter.name' },
-                { data: 'pendaftaran.master_unit.unit' },
-                { data: 'pendaftaran.tipe' },
+                { data: 'log_resep.dokter.name', searchable: false },
+                { data: 'pendaftaran.master_unit.unit', searchable: false },
+                { data: 'pendaftaran.tipe', searchable: false },
                 { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
             ]
         });
