@@ -129,16 +129,17 @@
               <h6>Filter Antrian Resep</h6>
 
               <div class="form-group">
+                <label for="tanggal_awal">Tanggal Awal</label>
+                <input type="text" class="form-control tanggal" name="tanggal_awal" id="tanggal_awal"
+                  value="{{ date('d-m-Y') }}" />
+              </div>
+
+              <div class="form-group">
                 <label for="tanggal_akhir">Tanggal Akhir</label>
                 <input type="text" class="form-control tanggal" name="tanggal_akhir" id="tanggal_akhir"
                   value="{{ date('d-m-Y') }}" />
               </div>
 
-              <div class="form-group">
-                <label for="tanggal_awal">Tanggal Awal</label>
-                <input type="text" class="form-control tanggal" name="tanggal_awal" id="tanggal_awal"
-                  value="{{ date('d-m-Y') }}" />
-              </div>
 
               <div class="form-group">
                 <button type="button" id="filter_button" class="btn btn-success" onclick="refresh_data()">
@@ -219,9 +220,9 @@
         { data: 'pendaftaran.pasien.nama' },
         { data: 'pendaftaran.pasien.tanggal_lahir', class: 'text-center' },
         { data: 'pendaftaran.pasien.kelamin' },
-        { data: 'log_resep.dokter.name' },
-        { data: 'pendaftaran.master_unit.unit' },
-        { data: 'pendaftaran.tipe' },
+        { data: 'log_resep.dokter.name', searchable: false },
+        { data: 'pendaftaran.master_unit.unit', searchable: false },
+        { data: 'pendaftaran.tipe', searchable: false },
         { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
       ]
     });
