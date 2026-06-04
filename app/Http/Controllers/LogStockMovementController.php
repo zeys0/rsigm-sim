@@ -73,6 +73,16 @@ class LogStockMovementController extends Controller
                 'mosup.nama_supplier'
             );
 
+        
+        if ($request->filled('search') && isset($request->search['value'])) {
+            $keyword = $request->search['value'];
+            $data->where(function ($q) use ($keyword) {
+                $q->where('mo.nama_obat',      'like', "%{$keyword}%")
+                ->orWhere('mo.merek',        'like', "%{$keyword}%")
+                ->orWhere('lsm.nomor_batch', 'like', "%{$keyword}%");
+            });
+        }
+
         if ($request->filter_stock == 'tersedia') {
             $data->havingRaw('SUM(lsm.kuantitas) > 0');
         }
