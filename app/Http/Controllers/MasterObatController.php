@@ -13,7 +13,8 @@ use App\MasterObatSatuan;
 use App\MasterGolonganObat;   
 use App\MasterRutePemberian;  
 use App\MasterPabrikan;      
-use App\MasterSediaan;       
+use App\MasterSediaan;
+use App\LogStockMovement;
 
 class MasterObatController extends Controller
 {
@@ -218,12 +219,86 @@ class MasterObatController extends Controller
             ->whereIn('id', function($query) {
                 $query->select('master_obat_id')
                     ->from('log_stock_movements')
+                    ->whereRaw('DATE(expired_date) >= CURDATE()')
                     ->groupBy('master_obat_id')
                     ->havingRaw('SUM(kuantitas) > 0');
             })
             ->with(['master_obat_satuan', 'master_sediaan'])
             ->orderBy('nama_obat', 'asc')
             ->limit($request->page)
+            ->get();
+
+        return response()->json(
+            array(
+                'total_count' => 0,
+                'incomplete_results' => true,
+                'items' => $data
+            )
+        );
+    }
+
+    public function batchRacikan(Request $request)
+    {
+        $obatId = $request->obat_id;
+
+        if (empty($obatId)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'obat_id required'
+            ]);
+        }
+
+        $batches = DB::table('log_stock_movements')
+            ->select(
+                'nomor_batch',
+                DB::raw('DATE(expired_date) as expired_date'),
+                DB::raw('SUM(kuantitas) as sisa_stok')
+            )
+            ->where('master_obat_id', $obatId)
+            ->whereRaw('DATE(expired_date) >= CURDATE()')
+            ->groupBy('nomor_batch', DB::raw('DATE(expired_date)'))
+            ->havingRaw('SUM(kuantitas) > 0')
+            ->orderBy('expired_date', 'asc')
+            ->limit(10)
+            ->get();
+
+        $items = $batches->map(function ($batch) {
+
+            $expDate = date('d/m/Y', strtotime($batch->expired_date));
+            return [
+                'id'        => $batch->nomor_batch,
+                'text'      => "{$batch->nomor_batch} (Exp: {$expDate}, Stok: {$batch->sisa_stok})",
+                'batch_no'  => $batch->nomor_batch,
+                'exp_date'  => $batch->expired_date, 
+                'stok'      => $batch->sisa_stok,
+            ];
+        })->values();
+
+        return response()->json([
+            'status' => true,
+            'items'  => $items,
+            'total'  => count($items)
+        ]);
+    }
+
+    public function select2Racikan(Request $request)
+    {
+        $data = MasterObat::select('id', 'nama_obat as text', 'merek', 'satuan_id', 'sediaan_id', 'harga_jual')
+            ->where(function($query) use ($request) {
+                $query->where(DB::raw('UPPER(nama_obat)'), 'like', '%' . strtoupper($request->q) . '%')
+                      ->orWhere(DB::raw('UPPER(merek)'), 'like', '%' . strtoupper($request->q) . '%');
+            })
+            // agar obat yang stoknya terbagi per batch tetap bisa dipilih
+            ->whereIn('id', function($query) {
+                $query->select('master_obat_id')
+                    ->from('log_stock_movements')
+                    ->whereRaw('DATE(expired_date) >= CURDATE()')
+                    ->havingRaw('SUM(kuantitas) > 0')
+                    ->groupBy('master_obat_id');
+            })
+            ->with(['master_obat_satuan', 'master_sediaan'])
+            ->orderBy('nama_obat', 'asc')
+            ->limit($request->page ?? 20)
             ->get();
 
         return response()->json(
