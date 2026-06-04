@@ -415,7 +415,7 @@ class LogRekamMedisController extends Controller
             $logRekamMedisCreated = LogRekamMedis::create(
                 [
                     'log_pendaftaran_id'=> $request->log_pendaftaran_id,
-                    'tipe'              => $unit->unit,
+                    'tipe'              => $unit->log_type,
                     'master_form'       => $unit->master_form,
                     'tanggal_mulai'     => $fulldate,
                     'tanggal_selesai'   => null,
