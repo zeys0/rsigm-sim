@@ -102,6 +102,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="satuan_id" name="satuan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Satuan --</option>
                                         @foreach($satuanList as $satuan)
                                         <option value="{{ $satuan->id }}">{{ $satuan->nama_satuan }}</option>
                                         @endforeach
@@ -113,6 +114,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="kategori_id" name="kategori_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Kategori --</option>
                                         @foreach($kategoriList as $kategori)
                                         <option value="{{ $kategori->id }}">{{ $kategori->nama_kategori }}</option>
                                         @endforeach
@@ -136,6 +138,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="supplier_id" name="supplier_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Supplier --</option>
                                         @foreach($supplierList as $supplier)
                                         <option value="{{ $supplier->id }}">{{ $supplier->nama_supplier }}</option>
                                         @endforeach
@@ -148,6 +151,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="pabrikan_id" name="pabrikan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Pabrikan --</option>
                                         @foreach($pabrikanList as $pabrikan)
                                         <option value="{{ $pabrikan->id }}">{{ $pabrikan->nama_pabrikan }}</option>
                                         @endforeach
@@ -160,6 +164,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="golongan_id" name="golongan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Golongan --</option>
                                         @foreach($golonganList as $golongan)
                                         <option value="{{ $golongan->id }}">{{ $golongan->nama_golongan }}</option>
                                         @endforeach
@@ -172,6 +177,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="sediaan_id" name="sediaan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Sediaan --</option>
                                         @foreach($sediaanList as $sediaan)
                                         <option value="{{ $sediaan->id }}">{{ $sediaan->nama_sediaan }}</option>
                                         @endforeach
@@ -184,6 +190,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="rute_id" name="rute_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Rute Pemberian --</option>
                                         @foreach($ruteList as $rute)
                                         <option value="{{ $rute->id }}">{{ $rute->nama_rute }}</option>
                                         @endforeach
