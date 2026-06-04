@@ -27,19 +27,16 @@ class LogStockMovement extends Model
         'expired_date' => 'date',
     ];
 
-    // Relasi ke master obat
     public function obat()
     {
         return $this->belongsTo('App\MasterObat', 'master_obat_id', 'id');
     }
 
-    // Relasi polimorfik ke sumber pergerakan
     public function referensi()
     {
         return $this->morphTo();
     }
 
-    // Relasi ke user yang input
     public function user()
     {
         return $this->belongsTo('App\User', 'created_by', 'id');
@@ -51,11 +48,5 @@ class LogStockMovement extends Model
                      ->where('nomor_batch', $nomorBatch)
                      ->where('expired_date', $expiredDate);
     }
-
     
-    // Hitung total stok per obat (semua batch & expired)
-    public function scopeTotalStok($query, $masterObatId)
-    {
-        return $query->where('master_obat_id', $masterObatId);
-    }
 }
