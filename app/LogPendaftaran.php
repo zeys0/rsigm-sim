@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\LogType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Carbon\Carbon;
@@ -200,7 +201,7 @@ class LogPendaftaran extends Model
 
             case 3:
                 return $this->hasOne('App\LogRekamMedis', 'log_pendaftaran_id', 'id')
-                    ->where('tipe', 'Rawat Inap');
+                    ->where('tipe', LogType::RAWAT_INAP);
                 break;
 
             case 4:
