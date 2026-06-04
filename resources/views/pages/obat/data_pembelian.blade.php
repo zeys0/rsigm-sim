@@ -218,6 +218,7 @@
                             <thead>
                                 <tr class="text-center">
                                     <th style="min-width:180px;">Nama Obat</th>
+                                    <th style="min-width:80px;">Satuan</th>
                                     <th style="min-width:130px;">No. Batch</th>
                                     <th style="min-width:130px;">Expired Date</th>
                                     <th style="min-width:90px;">Jumlah</th>
@@ -232,7 +233,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="5" class="text-right font-weight-bold">Total Nilai :</td>
+                                    <td colspan="6" class="text-right font-weight-bold">Total Nilai :</td>
                                     <td id="total-nilai" class="font-weight-bold text-right">Rp 0</td>
                                     <td colspan="2"></td>
                                 </tr>
@@ -273,6 +274,7 @@
                                 <th>No. Batch</th>
                                 <th>Expired Date</th>
                                 <th>Jumlah</th>
+                                <th>Satuan</th>
                                 <th>Harga Beli</th>
                                 <th>Subtotal</th>
                                 <th>Notes</th>
@@ -301,7 +303,7 @@
     function templateRow(idx) {
         var obatOptions = '<option value="">-- Pilih --</option>';
         @foreach($obatList as $obat)
-        obatOptions += '<option value="{{ $obat->id }}" data-nama="{{ $obat->nama_obat }}">{{ $obat->nama_obat }} - {{ $obat->merek }}</option>';
+        obatOptions += '<option value="{{ $obat->id }}" data-nama="{{ $obat->nama_obat }}" data-satuan="{{ $obat->nama_satuan }}">{{ $obat->nama_obat }} - {{ $obat->merek }}</option>';
         @endforeach
 
         return `
@@ -310,6 +312,9 @@
                 <select name="detail[${idx}][master_obat_id]" class="form-control form-control-sm select2-obat" style="width:100%;" required>
                     ${obatOptions}
                 </select>
+            </td>
+            <td class="text-center align-middle">
+                <span class="satuan-display">-</span>
             </td>
             <td><input type="text" name="detail[${idx}][nomor_batch]" class="form-control form-control-sm" placeholder="No. Batch" required></td>
             <td><input type="date" name="detail[${idx}][expired_date]" class="form-control form-control-sm" required></td>
@@ -352,6 +357,13 @@
         $('#btn-simpan').prop('disabled', !valid);
     }
 
+    function exportExcel() {
+            var awal   = $('#filter-tanggal-awal').val();
+            var akhir  = $('#filter-tanggal-akhir').val();
+            var url    = '{{ url("admin/pembelian/export") }}?tanggal_awal=' + awal + '&tanggal_akhir=' + akhir;
+            window.location.href = url;
+    }
+
     $(document).ready(function () {
 
         // DataTable
@@ -388,10 +400,13 @@
             ]
         });
 
+       
+
         // Filter Tanggal 
         $('#btn-filter').on('click', function () {
             tabel.ajax.reload();
         });
+        
 
         // Buka modal tambah
         $('#btn-tambah').click(function () {
@@ -412,6 +427,13 @@
             $('#row-' + rowIndex + ' .select2-obat').select2({ width: '100%', dropdownParent: $('#modal-detail') });
             rowIndex++;
             validasiSimpan();
+        });
+
+        // Auto-isi satuan saat pilih obat
+        $('#tbody-item').on('change', '.select2-obat', function () {
+            var satuan = $(this).find(':selected').data('satuan') || '-';
+            $(this).closest('tr').find('.satuan-display').text(satuan);
+            hitungTotal();
         });
 
         // Hapus baris item
@@ -532,7 +554,7 @@ $('#btn-simpan').on('click', function () {
             var id = $(this).data('id');
             var invoice = $(this).data('invoice');
             $('#label-invoice').text(invoice);
-            $('#tbody-view-detail').html('<tr><td colspan="8" class="text-center">Memuat...</td></tr>');
+            $('#tbody-view-detail').html('<tr><td colspan="9" class="text-center">Memuat...</td></tr>');
             $('#modal-view-detail').modal('show');
 
             $.ajax({
@@ -543,13 +565,15 @@ $('#btn-simpan').on('click', function () {
                 success: function (data) {
                     var html = '';
                     if (data.length === 0) {
-                        html = '<tr><td colspan="8" class="text-center">Tidak ada data.</td></tr>';
+                        html = '<tr><td colspan="9" class="text-center">Tidak ada data.</td></tr>';
                     } else {
                         $.each(data, function (i, item) {
-                            var sub = item.jumlah * item.harga_beli;
+                            var sub    = item.jumlah * item.harga_beli;
+                            var satuan = (item.obat && item.obat.nama_satuan) ? item.obat.nama_satuan : '-';
                             html += `<tr>
                                 <td class="text-center">${i + 1}</td>
                                 <td>${item.obat ? item.obat.nama_obat + ' - ' + item.obat.merek : '-'}</td>
+                                <td class="text-center">${satuan}</td>
                                 <td>${item.nomor_batch}</td>
                                 <td>${item.expired_date ? item.expired_date.substring(0, 10) : '-'}</td>
                                 <td class="text-center">${item.jumlah}</td>
@@ -562,7 +586,7 @@ $('#btn-simpan').on('click', function () {
                     $('#tbody-view-detail').html(html);
                 },
                 error: function () {
-                    $('#tbody-view-detail').html('<tr><td colspan="8" class="text-center text-danger">Gagal memuat data.</td></tr>');
+                    $('#tbody-view-detail').html('<tr><td colspan="9" class="text-center text-danger">Gagal memuat data.</td></tr>');
                 }
             });
         });
