@@ -126,6 +126,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="pabrikan_id" name="pabrikan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Pabrikan --</option>
                                         @foreach($pabrikanList as $pabrikan)
                                         <option value="{{ $pabrikan->id }}">{{ $pabrikan->nama_pabrikan }}</option>
                                         @endforeach
@@ -138,6 +139,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="golongan_id" name="golongan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Golongan --</option>
                                         @foreach($golonganList as $golongan)
                                         <option value="{{ $golongan->id }}">{{ $golongan->nama_golongan }}</option>
                                         @endforeach
@@ -150,6 +152,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="sediaan_id" name="sediaan_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Sediaan --</option>
                                         @foreach($sediaanList as $sediaan)
                                         <option value="{{ $sediaan->id }}">{{ $sediaan->nama_sediaan }}</option>
                                         @endforeach
@@ -162,6 +165,7 @@
                                 <div class="col-md-8 p-0">
                                     <select id="rute_id" name="rute_id" class="form-control select2"
                                         style="width: 100%;">
+                                        <option value="">-- Pilih Rute Pemberian --</option>
                                         @foreach($ruteList as $rute)
                                         <option value="{{ $rute->id }}">{{ $rute->nama_rute }}</option>
                                         @endforeach
