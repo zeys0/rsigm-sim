@@ -199,7 +199,8 @@ class LogPendaftaran extends Model
                 break;
 
             case 3:
-                return $this->hasOne('App\LogRawatInap', 'log_pendaftaran_id', 'id');
+                return $this->hasOne('App\LogRekamMedis', 'log_pendaftaran_id', 'id')
+                    ->where('tipe', 'Rawat Inap');
                 break;
 
             case 4:
