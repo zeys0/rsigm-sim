@@ -29,12 +29,12 @@ class ResepService
 
         if ($request->has('id_obat') || $request->has('racikan_items')) {
             $logResep = $this->logResepRepository->findOrCreateLogResep($idPendaftaran, $log_type, $log_table, $log_id, $request);
-            
+
             // Simpan ke LogResepDetail (tunggal dan racikan)
             $this->logResepRepository->createLogResepDetailWithRacikan($logResep->id, $request);
 
             $logFarmasi = LogFarmasi::where('log_pendaftaran_id', $idPendaftaran)->first();
-            
+
             // Simpan ke LogFarmasiDetail (tunggal dan racikan placeholder)
             $this->logResepRepository->createLogFarmasiDetail($logFarmasi->id, $request);
 
