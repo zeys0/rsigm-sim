@@ -573,10 +573,10 @@ $('#btn-simpan').on('click', function () {
                             html += `<tr>
                                 <td class="text-center">${i + 1}</td>
                                 <td>${item.obat ? item.obat.nama_obat + ' - ' + item.obat.merek : '-'}</td>
-                                <td class="text-center">${satuan}</td>
                                 <td>${item.nomor_batch}</td>
                                 <td>${item.expired_date ? item.expired_date.substring(0, 10) : '-'}</td>
                                 <td class="text-center">${item.jumlah}</td>
+                                <td class="text-center">${satuan}</td>
                                 <td class="text-right">Rp ${numeral(item.harga_beli).format('0,0')}</td>
                                 <td class="text-right">Rp ${numeral(sub).format('0,0')}</td>
                                 <td>${item.notes ?? '-'}</td>
