@@ -520,6 +520,7 @@ Route::group(
                             Route::post('data',       'LogStockMovementController@data');
                             Route::get('stokTerkini', 'LogStockMovementController@stokTerkini');
                             Route::get('riwayat',     'LogStockMovementController@riwayat');
+                            Route::get('export',          'LogStockMovementController@export');
                             Route::get('batches/{obat_id}', 'LogStockMovementController@getBatchesByObat');
                             Route::get('fefo-preview', 'LogStockMovementController@fefoPreview');
                             Route::prefix('opname')->group(function () {
@@ -809,7 +810,7 @@ Route::group(
                 );
             }
         );
-    
+
         Route::prefix('satusehat')->group(
             function(){
                 Route::get('/','SatuSehatController@index');
