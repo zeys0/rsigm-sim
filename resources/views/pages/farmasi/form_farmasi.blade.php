@@ -379,7 +379,7 @@
                                 $summExtraTunggal  = '';
                                 if ($summDiffTunggal !== null) {
                                     if ($summDiffTunggal < 0)       { $summClassTunggal = 'err';  $summIconTunggal = '⛔'; $summExtraTunggal = ' (Kadaluarsa!)'; }
-                                    elseif ($summDiffTunggal <= 90) { $summClassTunggal = 'warn'; $summIconTunggal = '⚠'; $summExtraTunggal = " ({$summDiffTunggal} hari lagi)"; }
+                                    elseif ($summDiffTunggal <= 90) { $summClassTunggal = 'warn'; $summIconTunggal = '⚠'; $summExtraTunggal = " ({$summDiffTunggal} hari lagi expired)"; }
                                 }
                               @endphp
                               <span class="batch-stock-info {{ $summClassTunggal }}">
@@ -623,7 +623,7 @@
                                         @if($diffHari !== null && $diffHari < 0)
                                             &nbsp;<strong>(Kadaluarsa!)</strong>
                                         @elseif($diffHari !== null && $diffHari <= 90)
-                                            &nbsp;<small>({{ $diffHari }} hari lagi)</small>
+                                            &nbsp;<small>({{ $diffHari }} hari lagi expired)</small>
                                         @endif
                                     </span>
                                 </div>
