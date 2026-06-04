@@ -15,9 +15,11 @@ class LogResep extends Model
         'log_type',
         'log_table',
         'log_id',
+        'no_resep',
         'dokter_id',
         'keterangan',
         'user_id',
+        'tipe_resep',
     ];
 
     protected $hidden = [
@@ -44,6 +46,21 @@ class LogResep extends Model
     public function resep_detail()
     {
         return $this->hasMany('App\LogResepDetail', 'log_resep_id', 'id');
+    }
+
+    public function scopeTunggal($query)
+    {
+        return $query->where('tipe_resep', 'tunggal');
+    }
+
+    public function scopeRacikan($query)
+    {
+        return $query->where('tipe_resep', 'racikan');
+    }
+
+    public function scopeCampuran($query)
+    {
+        return $query->where('tipe_resep', 'campuran');
     }
 
     public function getInformation()
