@@ -80,10 +80,42 @@ class LogResepRepository
         return $tgl . '-' . $seq;
     }
 
+    // =========================================================================
+    //  GENERATE NO RESEP
+    // =========================================================================
+
+    /**
+     * Generate nomor resep dari log_pendaftaran_id.
+     *
+     * Format: RES-YYMMDD-{log_pendaftaran_id}
+     * Contoh: RES-260601-79965
+     *
+     * Keunikan dijamin karena:
+     *   1. log_pendaftaran_id sudah unik di sistem pendaftaran
+     *   2. 1 pendaftaran hanya bisa punya 1 log_resep (tipe_resep
+     *      menentukan tunggal/racikan/campuran, bukan baris baru)
+     *   3. UNIQUE constraint di kolom no_resep sebagai jaring pengaman
+     *
+     * Tidak perlu lock atau tabel counter — kompleksitas nol.
+     */
+    private function generateNoResep($idPendaftaran)
+    {
+        $tgl = date('ymd'); // format 2 digit tahun: 260601
+        return 'RES-' . $tgl . '-' . $idPendaftaran;
+    }
+
+    // =========================================================================
+    //  GET DATA OBAT
+    // =========================================================================
+
     public function getDataObat($log_resep_id)
     {
         return LogResepDetail::where('log_resep_id', $log_resep_id)->get();
     }
+
+    // =========================================================================
+    //  CREATE LOG RESEP DETAIL
+    // =========================================================================
 
     public function createLogResepDetail($idResep, Request $request)
     {
@@ -184,6 +216,7 @@ class LogResepRepository
         $expiredDate        = $request->expired_date          ?? [];
         $tipeObat           = $request->tipe_obat             ?? [];
 
+        // 1. Handle Obat Tunggal + Luar Formularium
         for ($i = 0; $i < count($idObat); $i++) {
             $tipe = $tipeObat[$i] ?? null;
             $isLF = ($tipe === 'LF');
