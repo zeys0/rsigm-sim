@@ -79,7 +79,7 @@ class RacikanService
         foreach ($racikanGroup as $item) {
             $obatId = $item['obat_id'] ?? $item->obat_id;
             $qty = $item['jumlah'] ?? $item->jumlah;
-            
+
             if (!isset($quantities[$obatId])) {
                 $quantities[$obatId] = 0;
             }
