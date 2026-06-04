@@ -12,7 +12,7 @@ class AddNoResepToLogResep extends Migration
      * Run the migrations.
      *
      * @return void
-     */   
+     */
     public function up()
     {
         Schema::table('log_resep', function (Blueprint $table) {
