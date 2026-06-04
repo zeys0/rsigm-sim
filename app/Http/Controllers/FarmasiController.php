@@ -56,6 +56,8 @@ class FarmasiController extends Controller
             ->with([
                 'logFarmasiDetail',
                 'logFarmasiDetail.racikan_komponen',
+                'logResep.dokter:id,name',
+                'pendaftaran.masterUnit:id,unit',
             ])
             ->get();
 
@@ -87,14 +89,35 @@ class FarmasiController extends Controller
         }
         foreach ($data as $content) {
             $row = 10 + $number;
+
+            // A: No
             $sheet->setCellValue('A' . $row, $number);
             $sheet->getStyle('A' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+            // B: Tanggal
             $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('DD-MM-YYYY'));
             $sheet->getStyle('B' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $sheet->setCellValue('C' . $row, $content->pendaftaran->pasien->nomor_rm);
+
+            // C: No. Resep
+            $sheet->setCellValue('C' . $row, $content->no_resep ?? '-');
             $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-            $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nama);
+
+            // D: No. RM
+            $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nomor_rm ?? '-');
             $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+            // E: Nama Pasien
+            $sheet->setCellValue('E' . $row, $content->pendaftaran->pasien->nama ?? '-');
+            $sheet->getStyle('E' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+            // F: Dokter
+            $sheet->setCellValue('F' . $row, optional(optional($content->logResep)->dokter)->name ?? '-');
+            $sheet->getStyle('F' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+            // G: Unit
+            $sheet->setCellValue('G' . $row, optional($content->pendaftaran->masterUnit)->unit ?? '-');
+            $sheet->getStyle('G' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
             $namaObat   = '';
             $jumlahObat = '';
             $HargaObat  = '';
@@ -168,20 +191,28 @@ class FarmasiController extends Controller
                 }
                 $total_biaya += $barisharga;
             }
-            $sheet->setCellValue('E' . $row, $namaObat);
-            $sheet->getStyle('E' . $row)->getAlignment()->setWrapText(true);
-            $sheet->setCellValue('F' . $row, $jumlahObat);
-            $sheet->getStyle('F' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true);
-            $sheet->setCellValue('G' . $row, $HargaObat);
-            $sheet->getStyle('G' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true);
+            // H: Nama Obat
+            $sheet->setCellValue('H' . $row, $namaObat);
+            $sheet->getStyle('H' . $row)->getAlignment()->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
+            // I: Jumlah
+            $sheet->setCellValue('I' . $row, $jumlahObat);
+            $sheet->getStyle('I' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
+            // J: Harga Obat
+            $sheet->setCellValue('J' . $row, $HargaObat);
+            $sheet->getStyle('J' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
             $number++;
         }
+
+        // Grand Total — merge A:I, nilai di J
         $row = 10 + $number;
-        $sheet->mergeCells('A'.$row.':F'.$row);
-        $sheet->setCellValue('A'. $row, 'GrandTotal');
+        $sheet->mergeCells('A'.$row.':I'.$row);
+        $sheet->setCellValue('A'. $row, 'Grand Total');
         $sheet->getStyle('A'. $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-        $sheet->setCellValue('G'. $row, $total_biaya);
-        $sheet->getStyle('A'.$row.':G'.$row)->getFont()->setBold(true);
+        $sheet->setCellValue('J'. $row, $total_biaya);
+        $sheet->getStyle('A'.$row.':J'.$row)->getFont()->setBold(true);
 
         $styleArray = [
             'borders' => [
@@ -190,7 +221,7 @@ class FarmasiController extends Controller
                 ],
             ]
         ];
-        $sheet->getStyle('A11:G' . $row)->applyFromArray($styleArray);
+        $sheet->getStyle('A11:J' . $row)->applyFromArray($styleArray);
 
         if (ob_get_contents()) ob_end_clean();
         $writer = new Xlsx($spreadsheet);
