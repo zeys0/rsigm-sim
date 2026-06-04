@@ -453,6 +453,7 @@
                 processing: true,
                 serverSide: true,
                 searching: false,
+                pageLength: 5,
                 order: [[1, 'desc']],
                 ajax: {
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
@@ -476,7 +477,9 @@
                             var date = new Date(d);
                             return date.toLocaleDateString('id-ID', {
                                 day: 'numeric', month: 'long', year: 'numeric'
-                            });
+                            }) + ' ' + date.toLocaleTimeString('id-ID', {
+                                hour: '2-digit', minute: '2-digit', second: '2-digit'
+                            }).replace(/\./g, ':');
                         }
                     },
                     { data: 'stock_sebelumnya', class: 'text-center' },
