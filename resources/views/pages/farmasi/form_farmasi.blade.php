@@ -1,4 +1,3 @@
-
 <style>
   /* ---- Input & select dalam tabel farmasi ---- */
   .farmasi-table input[type="text"].form-control,
@@ -203,16 +202,57 @@
               @php
                 $grandTotal   = 0;
                 $totalObat    = 0;
-                $allDetail    = $logPendaftaran->logFarmasi->logFarmasiDetail;
-                $nonRacikList = $allDetail->filter(function($d) { return $d->obat_id != 0 && $d->tipe != 'racik'; })->unique('obat_id')->values();
-                $luarFormList = $allDetail->filter(function($d) { return $d->obat_id == 0; })->values();
-                $racikGroups  = $allDetail->filter(function($d) { return $d->tipe == 'racik'; })->groupBy('racik_group_id');
+                $allDetail    = ($logPendaftaran->logFarmasi && $logPendaftaran->logFarmasi->logFarmasiDetail) 
+                                ? $logPendaftaran->logFarmasi->logFarmasiDetail 
+                                : collect();
+                $logResep     = \App\LogResep::where('log_pendaftaran_id', $logPendaftaran->id)->first();
+                $resepDetails = $logResep ? \App\LogResepDetail::where('log_resep_id', $logResep->id)->get() : collect();
+
+                $nonRacikList = $allDetail->filter(function($d) { return $d->obat_id != 0 && !in_array($d->tipe, ['SD', 'EP', 'LF']); })->unique('obat_id')->values();
+                $luarFormList = $allDetail->filter(function($d) { return $d->tipe === 'LF'; })->values();
+                
+                // Ambil grup racikan dari log_resep_detail
+                $racikParents = $resepDetails->filter(function($item) {
+                    return in_array($item->tipe, ['SD', 'EP']);
+                });
+                
+                // Siapkan data untuk ditampilkan
+                $racikGroups = [];
+                foreach ($racikParents as $parent) {
+                    $groupId = $parent->racikan_reference;
+                    $komponenList = $parent->komponen_racikan ?? collect();
+                    
+                    if ($komponenList->isNotEmpty()) {
+                        foreach ($komponenList as $komponen) {
+                            $komponen->jumlah_racik    = $parent->jumlah;
+                            $komponen->aturan_pakai    = $parent->aturan_pakai;
+                            $komponen->catatan_racik   = $parent->keterangan;
+                            $komponen->metode_racikan  = $parent->metode_racikan;
+                            $komponen->farmasi_parent_id = null;
+                        }
+                        $racikGroups[$groupId] = $komponenList;
+                    }
+                }
+                
+                // Jika sudah disimpan di farmasi, ambil batch dari log_farmasi_racikan_detail
+                foreach ($racikGroups as $groupId => $komposisiList) {
+                    $farmasiParent = $allDetail->whereIn('tipe', ['SD', 'EP'])->where('racikan_reference', $groupId)->first();
+                    if ($farmasiParent) {
+                        $savedComponents = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $farmasiParent->id)->get();
+                        foreach ($komposisiList as $komposisi) {
+                            $komposisi->farmasi_parent_id = $farmasiParent->id;
+                            $saved = $savedComponents->where('obat_id', $komposisi->obat_id)->first();
+                            if ($saved) {
+                                $komposisi->nomor_batch      = $saved->nomor_batch;
+                                $komposisi->expired_date     = $saved->expired_date;
+                                $komposisi->jumlah_terpenuhi = $saved->jumlah;
+                            }
+                        }
+                    }
+                }
               @endphp
 
-
-              {{-- ================================================ --}}
-              {{-- SECTION 1 : OBAT NON RACIK                       --}}
-              {{-- ================================================ --}}
+              <!-- SECTION 1 : OBAT NON RACIK -->
               <p class="farmasi-section-title">Obat Non Racik</p>
 
               <div class="table-responsive mb-2">
@@ -221,13 +261,14 @@
                     <tr>
                       <th style="width:36px; text-align:center;">No</th>
                       <th style="min-width:160px;">Nama Obat</th>
-                      <th class="th-batch" style="min-width:190px;">Batch</th>
+                      <th class="th-batch" style="min-width:140px;">Batch</th>
                       <th style="width:70px;">Jumlah</th>
                       <th style="width:80px;">Satuan</th>
                       <th style="min-width:140px;">Aturan Pakai</th>
                       <th style="min-width:140px;">Catatan</th>
                       <th style="width:100px;">Harga Satuan</th>
                       <th style="width:100px;">Total Harga</th>
+                      <th style="min-width:140px; color:#155724;">Catatan Label</th>
                       <th style="width:100px; text-align:center;"><i class="icon-grid"></i></th>
                     </tr>
                   </thead>
@@ -267,23 +308,24 @@
                         }
                       @endphp
 
-                      {{-- Hidden fields --}}
-                      <input type="hidden" name="id[]"              value="{{ $farmasi->id }}">
-                      <input type="hidden" name="obat_id[]"         value="{{ $farmasi->obat_id }}">
-                      <input type="hidden" name="old_obat_id[]"     value="{{ $farmasi->obat_id }}">
-                      <input type="hidden" name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
-                      <input type="hidden" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}">
-                      <input type="hidden" name="satuan_id[]"       value="{{ $farmasi->satuan_id }}">
-                      <input type="hidden" name="aturan_pakai[]"    value="{{ $aturanTampil }}">
-                      <input type="hidden" name="keterangan[]"      value="{{ $keteranganTampil }}">
-                      <input type="hidden" name="etiket[]"          value="{{ $farmasi->etiket }}">
-                      <input type="hidden" name="nomor_batch[]"
-                             id="batch-hidden-{{ $farmasi->id }}"   value="{{ $farmasi->nomor_batch ?? '' }}">
-                      <input type="hidden" name="expired_date[]"
-                             id="expired-hidden-{{ $farmasi->id }}" value="{{ $farmasi->expired_date ?? '' }}">
-
                       <tr>
-                        <td style="text-align:center;">{{ $noNonRacik }}</td>
+                        <td style="text-align:center;">
+                          <!-- Hidden fields TUNGGAL - di dalam tr agar HTML valid -->
+                          <input type="hidden" name="id[]"              class="tunggal-field" value="{{ $farmasi->id }}">
+                          <input type="hidden" name="obat_id[]"         class="tunggal-field" value="{{ $farmasi->obat_id }}">
+                          <input type="hidden" name="old_obat_id[]"     class="tunggal-field" value="{{ $farmasi->obat_id }}">
+                          <input type="hidden" name="cara_pemberian[]"  class="tunggal-field" value="{{ $farmasi->cara_pemberian }}">
+                          <input type="hidden" name="waktu_pemberian[]" class="tunggal-field" value="{{ $farmasi->waktu_pemberian }}">
+                          <input type="hidden" name="satuan_id[]"       class="tunggal-field" value="{{ $farmasi->satuan_id }}">
+                          <input type="hidden" name="aturan_pakai[]"    class="tunggal-field" value="{{ $aturanTampil }}">
+                          <input type="hidden" name="keterangan[]"      class="tunggal-field" value="{{ $keteranganTampil }}">
+                          <input type="hidden" name="etiket[]"          class="tunggal-field" value="{{ $farmasi->etiket }}">
+                          <input type="hidden" name="nomor_batch[]"
+                                 id="batch-hidden-{{ $farmasi->id }}"   value="{{ $farmasi->nomor_batch ?? '' }}">
+                          <input type="hidden" name="expired_date[]"
+                                 id="expired-hidden-{{ $farmasi->id }}" value="{{ $farmasi->expired_date ?? '' }}">
+                          {{ $noNonRacik }}
+                        </td>
                         <td>
                           <input type="text" class="form-control" disabled
                                  value="{{ $farmasi->nama_obat }}">
@@ -303,7 +345,7 @@
                                   <tr><th>Batch</th><th>Exp</th><th>Diambil</th></tr>
                                 </thead>
                                 <tbody>
-                                  @foreach($logPendaftaran->logFarmasi->logFarmasiDetail->where('obat_id', $farmasi->obat_id) as $fd)
+                                  @foreach($allDetail->where('obat_id', $farmasi->obat_id) as $fd)
                                     @if(!empty($fd->nomor_batch))
                                       <tr>
                                         <td>{{ $fd->nomor_batch }}</td>
@@ -325,7 +367,7 @@
                         </td>
 
                         <td>
-                          <input type="hidden" name="jumlah[]" value="{{ $farmasi->jumlah }}">
+                          <input type="hidden" name="jumlah[]" class="tunggal-field" value="{{ $farmasi->jumlah }}">
                           <input type="text" class="form-control" disabled
                                  value="{{ number_format($farmasi->jumlah) }}">
                         </td>
@@ -343,17 +385,26 @@
                         </td>
                         <td>
                           <input type="text" class="form-control" disabled
-                                 value="{{ number_format($farmasi->harga_jual) }}">
+                          value="{{ number_format($farmasi->harga_jual) }}">
                         </td>
                         <td>
                           <input type="text" class="form-control" readonly
-                                 id="total-{{ $farmasi->id }}"
-                                 value="{{ number_format($subtotalBaris) }}">
+                          id="total-{{ $farmasi->id }}"
+                          value="{{ number_format($subtotalBaris) }}">
+                        </td>
+                        <td>
+                          <input type="text"
+                                 class="form-control catatan-label-tunggal"
+                                 id="catatan-label-tunggal-{{ $farmasi->id }}"
+                                 data-farmasi-id="{{ $farmasi->id }}"
+                                 placeholder="Ketik catatan untuk label..."
+                                 style="border-color:#28a745; background:#f0fff4;"
+                                 value="">
                         </td>
                         <td style="text-align:center;">
-                          <a href="{{ url('farmasi/cetakLabel') }}/{{ $farmasi->id }}"
-                             target="_blank"
-                             class="btn btn-sm btn-success btn-print-label">
+                          <a href="javascript:void(0)"
+                             class="btn btn-sm btn-success btn-print-label"
+                             onclick="printLabelTunggal('{{ $farmasi->id }}', '{{ url('farmasi/cetakLabel') }}/{{ $farmasi->id }}')">
                             <i class="icon-printer"></i>
                           </a>
                         </td>
@@ -361,7 +412,7 @@
 
                     @empty
                       <tr>
-                        <td colspan="10" class="text-center text-muted"
+                        <td colspan="11" class="text-center text-muted"
                             style="padding:14px; font-style:italic;">
                           Tidak ada obat non racik
                         </td>
@@ -371,7 +422,7 @@
 
                   <tfoot>
                     <tr>
-                      <th colspan="8" style="text-align:right; font-size:15px; font-weight:700;">Total :</th>
+                      <th colspan="9" style="text-align:right; font-size:15px; font-weight:700;">Total :</th>
                       <th>
                         <input type="text" class="form-control" disabled
                                id="subtotal-non-racik"
@@ -390,7 +441,7 @@
                     <i class="icon-info" style="color:#856404;"></i>
                     Obat di Luar Formularium
                     <small style="font-weight:400; font-size:12px; color:#856404; margin-left:6px;">
-                      — pasien membeli sendiri, tidak perlu batch
+                      — pasien membeli sendiri, tidak perlu batch, tidak masuk billing
                     </small>
                   </p>
 
@@ -399,33 +450,28 @@
                       <thead>
                         <tr>
                           <th style="width:36px; text-align:center;">No</th>
-                          <th style="min-width:160px;">Nama Obat</th>
+                          <th style="min-width:200px;">Nama Obat</th>
                           <th style="width:70px;">Jumlah</th>
-                          <th style="width:80px;">Satuan</th>
+                          <th style="width:90px;">Satuan</th>
                           <th style="min-width:140px;">Aturan Pakai</th>
                           <th style="min-width:140px;">Catatan</th>
-                          <th style="width:100px;">Harga Est.</th>
-                          <th style="width:130px; text-align:center;">Keterangan</th>
+                          <th style="width:100px; text-align:center;">Keterangan</th>
                         </tr>
                       </thead>
                       <tbody>
                         @foreach($luarFormList as $i => $farmasi)
-                          <input type="hidden" name="id[]"              value="{{ $farmasi->id }}">
-                          <input type="hidden" name="obat_id[]"         value="0">
-                          <input type="hidden" name="old_obat_id[]"     value="0">
-                          <input type="hidden" name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
-                          <input type="hidden" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}">
-                          <input type="hidden" name="satuan_id[]"       value="{{ $farmasi->satuan_id }}">
-                          <input type="hidden" name="batch_id[]"        value="">
-
                           <tr>
-                            <td style="text-align:center;">{{ $i + 1 }}</td>
+                            <td style="text-align:center;">
+                              {{-- Hidden fields LF - di dalam tr agar HTML valid --}}
+                              <input type="hidden" name="lf_id[]"   value="{{ $farmasi->id }}">
+                              <input type="hidden" name="lf_tipe[]" value="LF">
+                              {{ $i + 1 }}
+                            </td>
                             <td>
                               <input type="text" class="form-control" disabled
                                      value="{{ $farmasi->nama_obat }}">
                             </td>
                             <td>
-                              <input type="hidden" name="jumlah[]" value="{{ $farmasi->jumlah }}">
                               <input type="text" class="form-control" disabled
                                      value="{{ number_format($farmasi->jumlah) }}">
                             </td>
@@ -435,15 +481,11 @@
                             </td>
                             <td>
                               <input type="text" class="form-control" disabled
-                                     value="{{ $farmasi->dosis }}">
+                                     value="{{ $farmasi->aturan_pakai ?? '-' }}">
                             </td>
                             <td>
                               <input type="text" class="form-control" disabled
-                                     value="{{ $farmasi->keterangan }}">
-                            </td>
-                            <td>
-                              <input type="text" class="form-control" disabled
-                                     value="{{ $farmasi->harga_jual ? number_format($farmasi->harga_jual) : '-' }}">
+                                     value="{{ $farmasi->keterangan ?? '-' }}">
                             </td>
                             <td style="text-align:center;">
                               <span class="badge-luar-formularium">
@@ -457,9 +499,7 @@
                   </div>
                 </div>
               @endif
-
-
-             
+              
               <!-- SECTION 3 : OBAT RACIK -->
               @if(count($racikGroups) > 0)
                 <p class="farmasi-section-title" style="margin-top:20px;">Obat Racik</p>
@@ -477,7 +517,7 @@
                         <th style="width:110px;">Dosis (mg/ml)</th>
                         <th style="width:100px;">Harga Satuan</th>
                         <th style="width:100px;">Total Harga</th>
-                        <th style="width:100px; text-align:center;">Print Label</th>
+                        <th style="width:100px; text-align:center;"><i class="icon-grid"></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -489,10 +529,10 @@
                           $firstRow     = true;
                           $groupTotal   = 0;
                           $firstItem    = $komposisiList->first();
-                          $jumlahRacik  = $firstItem->jumlah_racik   ?? '-';
+                          $jumlahRacik  = $firstItem->waktu_pemberian ?? $firstItem->jumlah_racik ?? '-';
                           $aturanPakai  = $firstItem->aturan_pakai   ?? $firstItem->dosis ?? '-';
                           $catatanRacik = $firstItem->catatan_racik  ?? $firstItem->keterangan ?? '-';
-                          $metode       = $firstItem->metode_racikan ?? '-';
+                          $metode       = $firstItem->cara_pemberian ?? $firstItem->metode_racikan ?? '-';
                         @endphp
 
                         @foreach($komposisiList as $farmasi)
@@ -502,21 +542,22 @@
                             $totalRacik   += $subtotalBaris;
                             $grandTotal   += $subtotalBaris;
                             $totalObat++;
+                            $sudahAdaBatch = !empty($farmasi->nomor_batch);
                           @endphp
-
-                          <input type="hidden" name="id[]"              value="{{ $farmasi->id }}">
-                          <input type="hidden" name="obat_id[]"         value="{{ $farmasi->obat_id }}">
-                          <input type="hidden" name="old_obat_id[]"     value="{{ $farmasi->obat_id }}">
-                          <input type="hidden" name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
-                          <input type="hidden" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}">
-                          <input type="hidden" name="satuan_id[]"       value="{{ $farmasi->satuan_id }}">
-                          <input type="hidden" name="nomor_batch[]"
-                                 id="batch-hidden-{{ $farmasi->id }}"   value="{{ $farmasi->nomor_batch ?? '' }}">
-                          <input type="hidden" name="expired_date[]"
-                                 id="expired-hidden-{{ $farmasi->id }}" value="{{ $farmasi->expired_date ?? '' }}">
 
                           <tr class="{{ $firstRow ? '' : 'tr-komposisi' }}">
                             <td style="text-align:center; vertical-align:middle;">
+                              <!-- Hidden fields RACIK - di dalam tr agar HTML valid -->
+                              <input type="hidden" name="id[]"              value="{{ $farmasi->id }}">
+                              <input type="hidden" name="obat_id[]"         value="{{ $farmasi->obat_id }}">
+                              <input type="hidden" name="old_obat_id[]"     value="{{ $farmasi->obat_id }}">
+                              <input type="hidden" name="cara_pemberian[]"  value="{{ $farmasi->cara_pemberian }}">
+                              <input type="hidden" name="waktu_pemberian[]" value="{{ $farmasi->waktu_pemberian }}">
+                              <input type="hidden" name="satuan_id[]"       value="{{ $farmasi->satuan_id }}">
+                              <input type="hidden" name="nomor_batch[]"
+                                     id="batch-hidden-{{ $farmasi->id }}"   value="{{ $farmasi->nomor_batch ?? '' }}">
+                              <input type="hidden" name="expired_date[]"
+                                     id="expired-hidden-{{ $farmasi->id }}" value="{{ $farmasi->expired_date ?? '' }}">
                               @if($firstRow) {{ $noRacik }} @endif
                             </td>
                             <td style="vertical-align:middle;">
@@ -527,22 +568,50 @@
                             <td>
                               <input type="text" class="form-control" disabled
                                      value="{{ $farmasi->nama_obat }}">
-                              @if(!empty($farmasi->master_obat) && !empty($farmasi->master_obat->merek))
+                              @if(!empty($farmasi->masterObat) && !empty($farmasi->masterObat->merek))
                                 <small class="text-muted" style="font-size:11px;">
-                                  {{ $farmasi->master_obat->merek }}
+                                  {{ $farmasi->masterObat->merek }}
                                 </small>
                               @endif
                             </td>
                             <td style="min-width:190px;">
-                              <select class="select-batch"
-                                      id="select-batch-{{ $farmasi->id }}"
-                                      data-id="{{ $farmasi->id }}"
-                                      data-obat="{{ $farmasi->obat_id }}"
-                                      data-jumlah="{{ $farmasi->jumlah }}"
-                                      onchange="onBatchChange(this)">
-                                <option value="">— pilih batch —</option>
-                              </select>
-                              <div class="batch-stock-info" id="stk-{{ $farmasi->id }}">Memuat...</div>
+                          
+                            @if($sudahAdaBatch)
+                                @php
+                                    $expCarbon   = $farmasi->expired_date ? \Carbon\Carbon::parse($farmasi->expired_date) : null;
+                                    $diffHari    = $expCarbon ? now()->startOfDay()->diffInDays($expCarbon->startOfDay(), false) : null;
+                                    $expLabel    = $expCarbon ? $expCarbon->format('d/m/Y') : '-';
+                                    $expClass    = 'ok';
+                                    $expIcon     = '✓';
+                                    if ($diffHari !== null) {
+                                        if ($diffHari < 0)       { $expClass = 'err';  $expIcon = '⛔'; }
+                                        elseif ($diffHari <= 90) { $expClass = 'warn'; $expIcon = '⚠'; }
+                                    }
+                                @endphp
+                                <div style="font-size:13px; padding:6px 0;">
+                                    <span class="batch-stock-info {{ $expClass }}">
+                                        {{ $expIcon }} {{ $farmasi->nomor_batch }}
+                                        &nbsp;·&nbsp; exp {{ $expLabel }}
+                                        @if($diffHari !== null && $diffHari < 0)
+                                            &nbsp;<strong>(Kadaluarsa!)</strong>
+                                        @elseif($diffHari !== null && $diffHari <= 90)
+                                            &nbsp;<small>({{ $diffHari }} hari lagi)</small>
+                                        @endif
+                                    </span>
+                                </div>
+                              @else
+                                {{-- Belum ada batch, tampilkan dropdown pilih --}}
+                                <select class="select-batch"
+                                        id="select-batch-{{ $farmasi->id }}"
+                                        data-id="{{ $farmasi->id }}"
+                                        data-obat="{{ $farmasi->obat_id }}"
+                                        data-jumlah="{{ $farmasi->jumlah }}"
+                                        data-group-id="{{ $groupId }}"
+                                        onchange="onBatchChange(this)">
+                                  <option value="">— pilih batch —</option>
+                                </select>
+                                <div class="batch-stock-info" id="stk-{{ $farmasi->id }}">Memuat...</div>
+                              @endif
                             </td>
                             <td>
                               <input type="hidden" name="jumlah[]" value="{{ $farmasi->jumlah }}">
@@ -568,10 +637,10 @@
                             </td>
                             <td style="text-align:center; vertical-align:middle;">
                               @if($loop->last)
-                                <a href="{{ url('farmasi/cetakLabel') }}/{{ $groupId }}?type=racik"
-                                   target="_blank"
-                                   class="btn btn-sm btn-success btn-print-label">
-                                  <i class="icon-printer"></i> Label
+                                <a href="javascript:void(0)"
+                                   class="btn btn-sm btn-success btn-print-label"
+                                   onclick="printLabelRacik('{{ $groupId }}', '{{ url('farmasi/cetakLabel') }}/{{ $groupId }}')">
+                                  <i class="icon-printer"></i>
                                 </a>
                               @endif
                             </td>
@@ -586,15 +655,26 @@
                           <td></td>
                           <td>
                             <span class="racik-extra-label">Jumlah Racikan</span>
-                            <input type="text" class="form-control" disabled value="{{ $jumlahRacik }}">
+                            <input type="text" class="form-control" disabled
+                                   value="{{ is_numeric($jumlahRacik) ? ($jumlahRacik + 0) : $jumlahRacik }}">
                           </td>
                           <td colspan="2">
                             <span class="racik-extra-label">Aturan Pakai</span>
                             <input type="text" class="form-control" disabled value="{{ $aturanPakai }}">
                           </td>
-                          <td colspan="2">
+                          <td>
                             <span class="racik-extra-label">Catatan</span>
                             <input type="text" class="form-control" disabled value="{{ $catatanRacik }}">
+                          </td>
+                          <td>
+                            <span class="racik-extra-label" style="color:#155724; font-weight:700;">Catatan Label</span>
+                            <input type="text"
+                                   class="form-control catatan-label-input"
+                                   id="catatan-label-{{ $groupId }}"
+                                   data-group-id="{{ $groupId }}"
+                                   placeholder="Ketik catatan untuk label..."
+                                   style="border-color:#28a745; background:#f0fff4;"
+                                   value="">
                           </td>
                           <td></td>
                         </tr>
@@ -628,11 +708,7 @@
                    target="_blank">
                   <i class="icon-doc"></i> Cetak Resep
                 </a>
-                <a class="btn btn-success btn-border"
-                   href="{{ url('farmasi/cetakSemuaLabel') }}/{{ $logPendaftaran->logFarmasi->id }}"
-                   target="_blank">
-                  <i class="icon-printer"></i> Cetak Semua Label
-                </a>
+              
               </div>
 
               <div class="col-md-7">
@@ -685,22 +761,22 @@ function loadBatch(obatId, farmasiId, jumlahNeeded) {
   $sel.html('<option value="">Memuat...</option>').prop('disabled', true);
 
   $.ajax({
-    url      : '{{ url("admin/stock/batches") }}/' + obatId,
+    url      : '{{ route("select2.batchRacikan") }}?obat_id=' + obatId,
     type     : 'GET',
     dataType : 'json',
     success  : function(data) {
       $sel.html('<option value="">— pilih batch —</option>');
 
-      if (!data || data.length === 0) {
+      if (!data || !data.items || data.items.length === 0) {
         $info.text('Tidak ada batch tersedia').removeClass().addClass('batch-stock-info err');
         $sel.prop('disabled', false);
         return;
       }
 
-      $.each(data, function(i, b) {
-        var noBatch = b.nomor_batch  || b.no_batch || '';
-        var expired = b.expired_date || b.expired  || '';
-        var stok    = b.sisa_stok    || b.stok     || 0;
+      $.each(data.items, function(i, b) {
+        var noBatch = b.batch_no  || '';
+        var expired = b.exp_date  || '';
+        var stok    = b.stok      || 0;
         if (expired.length > 10) expired = expired.substring(0, 10);
 
         $sel.append(
@@ -824,23 +900,82 @@ function validateBatch() {
   return valid;
 }
 
-$('#btn-simpan-farmasi').on('click', function() {
+function collectTunggalData() {
+  var obatIds = [];
+  var jumlahArr = [];
+
+  // Ambil HANYA dari hidden field yang punya class tunggal-field
+  $('input.tunggal-field[name="obat_id[]"]').each(function() {
+    obatIds.push($(this).val());
+  });
+  $('input.tunggal-field[name="jumlah[]"]').each(function() {
+    jumlahArr.push($(this).val());
+  });
+
+  return {
+    obat_id   : obatIds,
+    jumlah    : jumlahArr,
+    totalObat : obatIds.length
+  };
+}
+
+/**
+ * Kirim request simpan/finalisasi ke endpoint baru /farmasi/simpanSemua.
+ * Menggabungkan obat tunggal + racikan dalam 1 kali POST.
+ */
+function doSimpan(status) {
   if (!validateBatch()) return;
+
+  var hasRacikan = $('[id^="select-batch-"]').length > 0;
+
+  // Jika ada racikan, validasi semua batch racikan sudah dipilih
+  var racikanData = null;
+  if (hasRacikan) {
+    racikanData = collectRacikanBatches();
+    if (racikanData === false) return; // ada batch kosong, alert sudah muncul di dalam fungsi
+  }
+
+  var tunggalData = collectTunggalData();
+
+  var payload = {
+    _token          : '{{ csrf_token() }}',
+    log_farmasi_id  : $('[name="log_farmasi_id"]').val(),
+    riwayatPasienId : $('[name="riwayatPasienId"]').val(),
+    status          : status,
+    totalObat       : tunggalData.totalObat,
+    'obat_id[]'     : tunggalData.obat_id,
+    'jumlah[]'      : tunggalData.jumlah,
+  };
+
+  if (racikanData && Object.keys(racikanData).length > 0) {
+    payload.racikan_items = JSON.stringify(racikanData);
+  }
+
   $('#overlay').show();
   $.ajax({
-    url  : '{{ url("farmasi/simpan") }}',
-    type : 'POST',
-    data : $('#farmasi-form').serialize() + '&status=Ready',
-    success: function(r) {
+    url     : '{{ url("farmasi/simpanSemua") }}',
+    type    : 'POST',
+    data    : payload,
+    success : function(r) {
       $('#overlay').hide();
       swal({ title: r.message, icon: r.status ? 'success' : 'error' })
         .then(function() { location.reload(); });
+    },
+    error   : function(xhr) {
+      $('#overlay').hide();
+      var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Error: ' + xhr.status;
+      swal({ title: msg, icon: 'error' });
     }
   });
+}
+
+$('#btn-simpan-farmasi').on('click', function() {
+  doSimpan('Ready');
 });
 
 $('#btn-finalisasi-farmasi').on('click', function() {
   if (!validateBatch()) return;
+
   swal({
     title : 'Finalisasi data?',
     text  : 'Data yang sudah terfinalisasi tidak dapat diedit lagi.',
@@ -853,27 +988,112 @@ $('#btn-finalisasi-farmasi').on('click', function() {
     }
   }).then(function(ok) {
     if (!ok) return;
-    $('#overlay').show();
-    $.ajax({
-      url  : '{{ url("farmasi/simpan") }}',
-      type : 'POST',
-      data : $('#farmasi-form').serialize() + '&status=Done',
-      success: function(r) {
-        $('#overlay').hide();
-        swal({ title: r.message, icon: r.status ? 'success' : 'error' })
-          .then(function() { location.reload(); });
-      }
-    });
+    doSimpan('Done');
   });
 });
 
+/**
+ * Collect racikan batch selections dari form.
+ * Returns: { 'groupId': [...] }  → ada racikan, semua valid
+ *          false                 → ada batch yang belum dipilih (error sudah di-alert)
+ *          null                  → tidak ada racikan (select-batch tidak ada di halaman)
+ */
+function collectRacikanBatches() {
+  var allRacikanData = {};
+  var hasError       = false;
+
+  var racikGroups = {};
+  $('[id^="select-batch-"]').each(function() {
+    var $sel    = $(this);
+    var groupId = $sel.data('group-id');
+    if (groupId) {
+      if (!racikGroups[groupId]) racikGroups[groupId] = [];
+      racikGroups[groupId].push($sel);
+    }
+  });
+
+  for (var groupId in racikGroups) {
+    if (!racikGroups.hasOwnProperty(groupId)) continue;
+
+    var components = [];
+    var groupSels  = racikGroups[groupId];
+
+    for (var i = 0; i < groupSels.length; i++) {
+      var $sel       = groupSels[i];
+      var batchValue = $sel.val();
+
+      if (!batchValue) {
+        $sel.addClass('is-invalid');
+        hasError = true;
+      }
+
+      var $selected = $sel.find(':selected');
+      components.push({
+        obat_id                : $sel.data('obat'),
+        jumlah                 : $sel.data('jumlah'),
+        selected_batch_nomor   : $selected.data('batch')   || $sel.val(),
+        selected_batch_expired : $selected.data('expired') || ''
+      });
+    }
+
+    if (components.length > 0) {
+      allRacikanData[groupId] = components;
+    }
+  }
+
+  if (hasError) {
+    swal({
+      title : 'Batch belum dipilih',
+      text  : 'Harap pilih batch untuk semua komponen racikan',
+      icon  : 'warning'
+    });
+    return false; // error, hentikan proses
+  }
+
+  // Tidak ada select-batch di halaman = tidak ada racikan yang perlu dipilih
+  if (Object.keys(allRacikanData).length === 0) return null;
+
+  return allRacikanData;
+}
+
 $(document).ready(function() {
+  // Load FEFO preview untuk tunggal items yang belum punya batch
   @foreach($logPendaftaran->logFarmasi->logFarmasiDetail->where('obat_id', '!=', 0) as $item)
     @if(empty($item->nomor_batch))
       loadFefoPreview({{ $item->obat_id }}, {{ $item->id }}, {{ $item->jumlah }});
     @endif
   @endforeach
+
+  // Load batch options untuk racikan items yang belum tersimpan (select masih kosong)
+  $('[id^="select-batch-"]').each(function() {
+    var $sel      = $(this);
+    var obatId    = $sel.data('obat');
+    var farmasiId = $sel.data('id');
+    var jumlah    = parseInt($sel.data('jumlah')) || 0;
+
+    if (obatId && $sel.find('option').length <= 1) {
+      loadBatch(obatId, farmasiId, jumlah);
+    }
+  });
 });
+
+function printLabelRacik(groupId, baseUrl) {
+  var catatanLabel = $('#catatan-label-' + groupId).val().trim();
+  var url = baseUrl + '?type=racik';
+  if (catatanLabel !== '') {
+    url += '&catatan_label=' + encodeURIComponent(catatanLabel);
+  }
+  window.open(url, '_blank');
+}
+
+function printLabelTunggal(farmasiId, baseUrl) {
+  var catatanLabel = $('#catatan-label-tunggal-' + farmasiId).val().trim();
+  var url = baseUrl + '?type=tunggal';
+  if (catatanLabel !== '') {
+    url += '&catatan_label=' + encodeURIComponent(catatanLabel);
+  }
+  window.open(url, '_blank');
+}
 
 </script>
 @endpush
