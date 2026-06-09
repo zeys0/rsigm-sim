@@ -848,7 +848,7 @@ class PendaftaranController extends Controller
 
     public function tarifPendaftaranIndex()
     {
-        $tarifPendaftaran = MasterTindakan::where('status', 'fixed')->get();
+        $tarifPendaftaran = MasterTindakan::where('status', 'fixed')->orderBy('id', 'asc')->get();
         return view('pages.pengaturan.tarif_pendaftaran', compact('tarifPendaftaran'));
     }
 
