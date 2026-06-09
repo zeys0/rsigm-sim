@@ -106,6 +106,24 @@ function addRowIntoTableOdontogram(nomorGigi, prefixName) {
         $(this).closest('td').find('input[name*="kode_terapi"]').val(data.kode_tindakan);
         $(this).closest('td').find('input[name*="nama_terapi"]').val(data.tindakan);
         $(this).closest('td').find('input[name*="simbol_terapi"]').val(data.simbol_odontogram);
+
+        var pName      = $(this).closest('table').attr('id').replace('table_', '');
+        var posisiGigi = $(this).closest('tr').find('input[name*="posisi_gigi"]').val();
+        tagTerapiOdontogram(posisiGigi, pName);
+        if (data.simbol_odontogram === 'Cabut') {
+          tagCabutOdontogram(posisiGigi, pName);
+        }
+        svgToBase64(`svg_${pName}`, `odontogram_${pName}_base64`);
+      });
+
+      $('.select2tindakan').on('select2:unselect select2:clear', function () {
+        var pName      = $(this).closest('table').attr('id').replace('table_', '');
+        var posisiGigi = $(this).closest('tr').find('input[name*="posisi_gigi"]').val();
+        $(this).closest('td').find('input[name*="kode_terapi"]').val('');
+        $(this).closest('td').find('input[name*="nama_terapi"]').val('');
+        $(this).closest('td').find('input[name*="simbol_terapi"]').val('');
+        tagDiagnosaOdontogram(posisiGigi, pName);
+        svgToBase64(`svg_${pName}`, `odontogram_${pName}_base64`);
       });
   } else {
     document.getElementById(tableNameId).deleteRow(removeIndex);
@@ -129,7 +147,28 @@ function deleteRowTableOdontogram(r, prefixName) {
       children[index].attributes['fill'].nodeValue='white';
     }
   }
+
   document.getElementById(tableNameId).deleteRow(i);
+
+  // Cek apakah masih ada entri cabut lain untuk gigi yang sama
+  var remainingRows = document.getElementById(tableNameId).rows;
+  var hasCabutRemaining = false;
+  for (var j = 1; j < remainingRows.length; j++) {
+    var hiddenGigi = remainingRows[j].cells[0].querySelector('input[type="hidden"]');
+    var simbolInput = remainingRows[j].querySelector('input[name*="simbol_terapi"]');
+    if (hiddenGigi && hiddenGigi.value.substr(0,3) === nomorGigi
+        && simbolInput && simbolInput.value === 'Cabut') {
+      hasCabutRemaining = true;
+      break;
+    }
+  }
+  if (!hasCabutRemaining) {
+    var lines = parent.querySelectorAll('line');
+    for (let index = 0; index < lines.length; index++) {
+      lines[index].attributes['style'].nodeValue = 'stroke:rgb(0,0,0); stroke-width:3; display: none;';
+    }
+  }
+
   svgToBase64(`svg_${prefixName}`, `odontogram_${prefixName}_base64`);
 };
 
@@ -185,20 +224,31 @@ function norm(str) {
     .trim();
 }
 
+const _svgToBase64Counter = {};
+
 async function svgToBase64(sourceObject, targetObject, scale = 1) {
-  // const svg = document.getElementById(svgId);
+  _svgToBase64Counter[targetObject] = (_svgToBase64Counter[targetObject] || 0) + 1;
+  const myCallId = _svgToBase64Counter[targetObject];
+
   const svg = document.getElementById(sourceObject);
+  const container = svg.parentElement;
 
-  // pastikan xmlns ada
-  if (!svg.getAttribute("xmlns")) {
-    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  }
+  // Prioritas dimensi: viewBox → clientWidth (visible) → style attribute (hidden tab) → fallback
+  const width  = svg.viewBox?.baseVal?.width  || svg.clientWidth
+                 || parseFloat(container?.style.width)  || 610;
+  const height = svg.viewBox?.baseVal?.height || svg.clientHeight
+                 || parseFloat(container?.style.height) || 230;
 
-  // serialize SVG
+  // Clone agar tidak memodifikasi SVG asli, set dimensi eksplisit
+  // sehingga saat dimuat sebagai <img> blob browser tahu ukuran yang benar
+  const svgClone = svg.cloneNode(true);
+  svgClone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  svgClone.setAttribute('width', width);
+  svgClone.setAttribute('height', height);
+
   const serializer = new XMLSerializer();
-  const svgStr = serializer.serializeToString(svg);
+  const svgStr = serializer.serializeToString(svgClone);
 
-  // SVG → Image
   const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
   const url = URL.createObjectURL(svgBlob);
 
@@ -209,11 +259,6 @@ async function svgToBase64(sourceObject, targetObject, scale = 1) {
     img.src = url;
   });
 
-  // tentukan ukuran
-  const width  = svg.viewBox?.baseVal?.width  || svg.clientWidth  || 800;
-  const height = svg.viewBox?.baseVal?.height || svg.clientHeight || 400;
-
-  // Image → Canvas
   const canvas = document.createElement("canvas");
   canvas.width  = width * scale;
   canvas.height = height * scale;
@@ -222,6 +267,9 @@ async function svgToBase64(sourceObject, targetObject, scale = 1) {
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
   URL.revokeObjectURL(url);
+
+  // Batalkan jika sudah ada call yang lebih baru
+  if (_svgToBase64Counter[targetObject] !== myCallId) return;
 
   var result = canvas.toDataURL("image/png");
   document.getElementById(targetObject).value = result;

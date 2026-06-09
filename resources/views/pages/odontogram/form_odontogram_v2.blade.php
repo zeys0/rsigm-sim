@@ -533,7 +533,7 @@
       </g>
     </svg>
   </div>
-  <input type="hidden" id="odontogram_{{ $name }}_base64" name="odontogram_{{ $name }}_base64" value=""/>
+  <input type="hidden" id="odontogram_{{ $name }}_base64" name="odontogram_{{ $name }}_base64" value="{{ $data['odontogram_' . $name . '_base64'] ?? '' }}"/>
   </center>
 </div style="margin-bottom: 20px;">
 <div class="col-12">
@@ -627,10 +627,41 @@
         <script>tagTerapiOdontogram('{{ $dataOdontogram2->posisi_gigi }}', '{{ $dataOdontogram->form_id }}');</script>
       @endif
     @else
-      {{ dd('tagDiagnosaOdontogram', $dataOdontogram2->posisi_gigi, $dataOdontogram->form_id) }}
       <script>tagDiagnosaOdontogram('{{ $dataOdontogram2->posisi_gigi }}', '{{ $dataOdontogram->form_id }}');</script>
     @endif
   @endforeach
+
+  {{-- Init Select2 untuk baris existing yang belum punya tindakan --}}
+  <script>
+    $(document).ready(function () {
+      var tableId = '#table_{{ $name }}';
+      $(tableId + ' .select2tindakan').select2({
+        ajax: {
+          url: '/select2/tindakan',
+          dataType: 'json',
+          type: 'GET',
+          delay: 500,
+          data: function (params) {
+            return { q: params.term, page: params.page || 30 };
+          },
+          processResults: function (data) {
+            return { results: data };
+          },
+          cache: true
+        },
+        placeholder: 'Pilih Terapi',
+        minimumInputLength: 2,
+        allowClear: true
+      });
+
+      $(tableId + ' .select2tindakan').on('select2:select', function (e) {
+        var data = e.params.data;
+        $(this).closest('td').find('input[name*="kode_terapi"]').val(data.kode_tindakan);
+        $(this).closest('td').find('input[name*="nama_terapi"]').val(data.tindakan);
+        $(this).closest('td').find('input[name*="simbol_terapi"]').val(data.simbol_odontogram);
+      });
+    });
+  </script>
 @endif
 
 
