@@ -484,9 +484,12 @@
       });
     }
 
-    function submit_form(data) {
+    async function submit_form(data) {
       $('#overlay').show();
       $('.readonly').removeAttr('readonly');
+      if (typeof captureAllOdontogramBase64 === 'function') {
+        await captureAllOdontogramBase64();
+      }
       $('#form-rekam-medis').ajaxForm({
         data: data,
         success: function (response) {

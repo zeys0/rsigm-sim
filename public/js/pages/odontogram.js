@@ -106,6 +106,24 @@ function addRowIntoTableOdontogram(nomorGigi, prefixName) {
         $(this).closest('td').find('input[name*="kode_terapi"]').val(data.kode_tindakan);
         $(this).closest('td').find('input[name*="nama_terapi"]').val(data.tindakan);
         $(this).closest('td').find('input[name*="simbol_terapi"]').val(data.simbol_odontogram);
+
+        var pName      = $(this).closest('table').attr('id').replace('table_', '');
+        var posisiGigi = $(this).closest('tr').find('input[name*="posisi_gigi"]').val();
+        tagTerapiOdontogram(posisiGigi, pName);
+        if (data.simbol_odontogram === 'Cabut') {
+          tagCabutOdontogram(posisiGigi, pName);
+        }
+        svgToBase64(`svg_${pName}`, `odontogram_${pName}_base64`);
+      });
+
+      $('.select2tindakan').on('select2:unselect select2:clear', function () {
+        var pName      = $(this).closest('table').attr('id').replace('table_', '');
+        var posisiGigi = $(this).closest('tr').find('input[name*="posisi_gigi"]').val();
+        $(this).closest('td').find('input[name*="kode_terapi"]').val('');
+        $(this).closest('td').find('input[name*="nama_terapi"]').val('');
+        $(this).closest('td').find('input[name*="simbol_terapi"]').val('');
+        tagDiagnosaOdontogram(posisiGigi, pName);
+        svgToBase64(`svg_${pName}`, `odontogram_${pName}_base64`);
       });
   } else {
     document.getElementById(tableNameId).deleteRow(removeIndex);
@@ -329,3 +347,23 @@ function hapusRowMukosa(r, prefixName) {
   document.getElementById(tableNameId).deleteRow(i);
   svgToBase64(`svg_mukosa_${prefixName}`, `mukosa_${prefixName}_base64`);
 };
+
+async function captureAllOdontogramBase64() {
+  const promises = [];
+
+  document.querySelectorAll('input[id^="odontogram_"][id$="_base64"]').forEach(input => {
+    const name = input.id.slice('odontogram_'.length, -'_base64'.length);
+    if (document.getElementById(`svg_${name}`)) {
+      promises.push(svgToBase64(`svg_${name}`, input.id));
+    }
+  });
+
+  document.querySelectorAll('input[id^="mukosa_"][id$="_base64"]').forEach(input => {
+    const name = input.id.slice('mukosa_'.length, -'_base64'.length);
+    if (document.getElementById(`svg_mukosa_${name}`)) {
+      promises.push(svgToBase64(`svg_mukosa_${name}`, input.id));
+    }
+  });
+
+  await Promise.all(promises);
+}
