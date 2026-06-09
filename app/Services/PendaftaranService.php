@@ -248,7 +248,7 @@ class PendaftaranService
                         if ($oralScreeaningGetLastId != null) {
                             $information = $oralScreeaningGetLastId->information;
                             $informationDecode = json_decode($information, true);
-                            $informationDecode['oral_screening_id'] = (int) $informationDecode['oral_screening_id'] + 1;
+                            $informationDecode['oral_screening_id'] = (int) ($informationDecode['oral_screening_id'] ?? 0) + 1;
                             $information = json_encode($informationDecode);
                         } else {
                             $information = '[]';
@@ -515,15 +515,12 @@ class PendaftaranService
                 $faskesEksternal,
             );
 
-            $checkPasien = LogPendaftaran::where('pasien_id', $pasienId)->count();
-
-            if ($checkPasien > 1) {
+            if ($status_pasien == 'Pasien Lama') {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_LAMA_ID)->first();
-                $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
             } else {
                 $tarifPendaftaran = MasterTindakan::where('id', PendaftaranService::TARIF_PASIEN_BARU_ID)->first();
-                $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
             }
+            $logPendaftaranRepository->tarifPendaftaran($pendaftaranId, $pasienId, $tarifPendaftaran, $userId);
 
             $riwayatPasienRepository->insertTotalCost($pendaftaranId, $pendaftaranId, $tarifPendaftaran->harga);
 

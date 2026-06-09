@@ -280,7 +280,7 @@
     <div class="form-group form-inline">
       <label class="col-md-4 col-form-label" style="text-align: left;">Alergi</label>
       <div class="col-md-8 p-0">
-        <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Alergi"></textarea>
+        <textarea id="alergi" name="alergi" rows="2" class="form-control input-full" placeholder="Alergi" required></textarea>
       </div>
     </div>
   </div>
