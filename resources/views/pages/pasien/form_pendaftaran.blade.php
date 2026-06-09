@@ -41,7 +41,7 @@
     <div class="col-md-12">
       <div class="card full-height">
         <div class="card-body">
-          <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}">
+          <form class="m-form m-form--label-align-left- m-form--state-" id="form_pendaftaran" method="POST" action="{{ url('pendaftaran/create') }}" data-parsley-validate>
             {{ csrf_field() }} {{ method_field('POST') }}
             <input type="hidden" name="pasienType" id="pasienType" value="{{ $id==5 ? 'pasien_luar': 'pasien' }}">
             <!-- form pendaftaran klinik integrasi -->
@@ -582,6 +582,10 @@
       }
     }).then((Confirm) => {
       if (Confirm) {
+        var isValid = $('#form_pendaftaran').parsley({ excluded: 'input[type=hidden], [disabled], :hidden' }).validate();
+        if (!isValid) {
+          return;
+        }
         $('#overlay').show();
         var dataForm = $("#form_pendaftaran").serialize();
         $.ajax({
@@ -937,13 +941,13 @@
                 $('#oral_screening').attr('checked', 'checked');
               } else {
                 alertMessage =
-                  '<div class="alert alert-success" role="alert" style="width: 100%;"> ' +
+                  '<div class="alert alert-warning" role="alert" style="width: 100%;"> ' +
                   '<span data-notify="icon" class="fa fa-bell"></span>' +
-                  '<strong style="padding-left: 40px;">Pasien terakhir melakukan Oral Screening' +
-                  '<p style="padding-left:40px;">tanggal : ' +
+                  '<strong style="padding-left: 40px;">Oral Screening sudah lebih dari 3 bulan, perlu dilakukan ulang.' +
+                  '<p style="padding-left:40px;">Terakhir : ' +
                   create_tanggal_indo(response.data['datetime']) + '</strong>' +
                   '</div>';
-                $('#oral_screening').removeAttr('checked');
+                $('#oral_screening').attr('checked', 'checked');
               }
 
               $('#alert_oral_screening').html(alertMessage);
