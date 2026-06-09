@@ -248,7 +248,7 @@
         </tr>
       </table>
       @if (!empty($data->odontogramImage))
-        <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
+        <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm 0mm 15mm;">
       @endif
       <table cellpadding="1" cellspacing="2">
         <tr>

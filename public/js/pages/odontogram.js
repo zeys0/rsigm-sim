@@ -106,6 +106,24 @@ function addRowIntoTableOdontogram(nomorGigi, prefixName) {
         $(this).closest('td').find('input[name*="kode_terapi"]').val(data.kode_tindakan);
         $(this).closest('td').find('input[name*="nama_terapi"]').val(data.tindakan);
         $(this).closest('td').find('input[name*="simbol_terapi"]').val(data.simbol_odontogram);
+
+        var pName      = $(this).closest('table').attr('id').replace('table_', '');
+        var posisiGigi = $(this).closest('tr').find('input[name*="posisi_gigi"]').val();
+        tagTerapiOdontogram(posisiGigi, pName);
+        if (data.simbol_odontogram === 'Cabut') {
+          tagCabutOdontogram(posisiGigi, pName);
+        }
+        svgToBase64(`svg_${pName}`, `odontogram_${pName}_base64`);
+      });
+
+      $('.select2tindakan').on('select2:unselect select2:clear', function () {
+        var pName      = $(this).closest('table').attr('id').replace('table_', '');
+        var posisiGigi = $(this).closest('tr').find('input[name*="posisi_gigi"]').val();
+        $(this).closest('td').find('input[name*="kode_terapi"]').val('');
+        $(this).closest('td').find('input[name*="nama_terapi"]').val('');
+        $(this).closest('td').find('input[name*="simbol_terapi"]').val('');
+        tagDiagnosaOdontogram(posisiGigi, pName);
+        svgToBase64(`svg_${pName}`, `odontogram_${pName}_base64`);
       });
   } else {
     document.getElementById(tableNameId).deleteRow(removeIndex);
