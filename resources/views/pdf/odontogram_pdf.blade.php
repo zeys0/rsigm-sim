@@ -6,7 +6,7 @@
   </tr>
 </table>
 @if (!empty($data->odontogramImage))
-  <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm -35mm 30mm;">
+  <img src="{{ $data->odontogramImage }}" alt="Odontogram Image" style="display: block; width: 150mm; margin: 5mm 0mm 0mm 15mm;">
 @else
   <img src="images/odontogram_pdf.png" alt="Odontogram Image" style="display: block; width: 130mm; margin: 5mm 0mm 0mm 20mm;">
 @endif
