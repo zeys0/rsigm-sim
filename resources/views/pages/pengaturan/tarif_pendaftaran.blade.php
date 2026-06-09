@@ -26,9 +26,9 @@
                         {{ csrf_field() }}
                         @foreach($tarifPendaftaran as $tarifPendaftaranList)
                         <div class="form-group row ">
-                            @if($tarifPendaftaranList->tindakan == 'Tarif Pasien Baru')
+                            @if($tarifPendaftaranList->tindakan == 'Pendaftaran Pasien Baru')
                                 <label class="col-md-3 col-form-label" style="text-align: left;">Pasien Baru</label>
-                            @else 
+                            @else
                                 <label class="col-md-3 col-form-label" style="text-align: left;">Pasien Lama</label>
                             @endif
                             <div class="col-md-9">
@@ -36,10 +36,10 @@
                                 <input type="text" class="form-control input-full rupiah" name="tarifPasien[]" value="{{ number_format($tarifPendaftaranList->harga) }}">
                             </div>
                         </div>
-                        @endforeach                                
+                        @endforeach
                     </form>
                     <div class="form-group pull-right ">
-                        <button class="btn btn-success" id="btn-simpan">Simpan</button> 
+                        <button class="btn btn-success" id="btn-simpan">Simpan</button>
                     </div>
                 </div>
             </div>
@@ -57,10 +57,10 @@
             swal({
                 title: "Apakah Anda yakin akan mengubah Tarif Pendaftaran?",
                 text: "Perubahan tarif akan diberlakukan hari ini",
-                icon: "warning", 
-                type: "warning", 
-                showCancelButton: true, 
-                showLoaderOnConfirm: true, 
+                icon: "warning",
+                type: "warning",
+                showCancelButton: true,
+                showLoaderOnConfirm: true,
                 buttons: {
                 cancel: {
                     visible: true,
