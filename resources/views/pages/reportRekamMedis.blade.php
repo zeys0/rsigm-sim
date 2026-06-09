@@ -241,7 +241,7 @@
             function exportExcel() {
               const form = document.getElementById('form-report');
               const params = new URLSearchParams(new FormData(form));
-              window.location = `{{ url($reportPdf) }}?${params}`;
+              window.location = `{{ url($reportExcel) }}?${params}`;
             }
         </script>
         @endpush
