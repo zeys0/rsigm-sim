@@ -672,23 +672,34 @@ class PendaftaranController extends Controller
                     break;
 
                 case LogType::ORAL_SCREENING:
-                    $response               = new OralScreeningFormResponse(
-                        $logOralScreeningRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-
+                    $logOralScreening = $logOralScreeningRepository->get($riwayatPasien->log_id);
+                    if ($logOralScreening) {
+                        $response               = new OralScreeningFormResponse($logOralScreening, $riwayatPasien);
+                        $form[]                 = $response->toView();
+                        $riwayatPasienList[]    = $riwayatPasien;
+                    }
                     break;
 
                 case LogType::ASSESSMENT_AWAL:
-                    $response               = new OralScreeningFormResponse(
-                        $logOralScreeningRepository->get($riwayatPasien->log_id),
-                        $riwayatPasien
-                    );
-                    $form[]                 = $response->toView();
-                    $riwayatPasienList[]    = $riwayatPasien;
-
+                    if ($riwayatPasien->log_table === 'log_rekam_medis') {
+                        $data['logRekamMedis']  = LogRekamMedis::where('id', '=', $riwayatPasien->log_id)->first();
+                        if ($data['logRekamMedis']) {
+                            $masterForm             = file_get_contents(base_path("etc/forms/" . $data['logRekamMedis']->master_form . ".json"));
+                            $data['formRekamMedis'] = json_decode($masterForm, true);
+                            $data['information']    = json_decode($data['logRekamMedis']->information, true);
+                            $data['riwayatPasien']  = $data['logRekamMedis'];
+                            $data['formID']         = 'form-rekam-medis-' . $data['logRekamMedis']->id;
+                            $form[]                 = View::make('pages.formRekamMedisOld', $data);
+                            $riwayatPasienList[]    = $riwayatPasien;
+                        }
+                    } else {
+                        $logOralScreening = $logOralScreeningRepository->get($riwayatPasien->log_id);
+                        if ($logOralScreening) {
+                            $response               = new OralScreeningFormResponse($logOralScreening, $riwayatPasien);
+                            $form[]                 = $response->toView();
+                            $riwayatPasienList[]    = $riwayatPasien;
+                        }
+                    }
                     break;
 
                 case LogType::RADIOLOGI:
@@ -848,7 +859,7 @@ class PendaftaranController extends Controller
 
     public function tarifPendaftaranIndex()
     {
-        $tarifPendaftaran = MasterTindakan::where('status', 'fixed')->get();
+        $tarifPendaftaran = MasterTindakan::where('status', 'fixed')->orderBy('id', 'asc')->get();
         return view('pages.pengaturan.tarif_pendaftaran', compact('tarifPendaftaran'));
     }
 

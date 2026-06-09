@@ -213,7 +213,8 @@
                             'tanggal_awal' : $('#tanggal_awal').val(),
                             'tanggal_akhir': $('#tanggal_akhir').val(),
                             'filter_pasien': $('#filter_pasien').val(),
-                            'status': 'All'
+                            'tipe'         : 'Rawat Inap',
+                            'status'       : 'All'
                         }
                     },
                     columns: [

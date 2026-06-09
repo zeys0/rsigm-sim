@@ -672,7 +672,7 @@ class LaporanKeuanganController extends Controller
                     INNER JOIN riwayat_pasien rp ON lt.log_pendaftaran_id = rp.log_pendaftaran_id
                         AND rp.log_type = 'Billing' AND rp.log_status = 'Done'
                     INNER JOIN riwayat_pasien b ON lt.log_pendaftaran_id=b.log_pendaftaran_id
-                        AND lt.log_type=b.log_type AND lt.log_table=b.log_table AND lt.log_id=b.log_id
+                        AND lt.log_table=b.log_table AND lt.log_id=b.log_id
                     INNER JOIN pasien p ON lt.pasien_id = p.id
                     INNER JOIN users u ON ltk.karyawan_id = u.id
                     INNER JOIN master_unit u2 ON u2.id = b.unit_id
