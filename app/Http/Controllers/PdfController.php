@@ -80,7 +80,8 @@ class PdfController extends Controller
                 $data['data']->mukosaImage = $this->generateImageBase64($data['dataDetail']->mukosa_apb_peta_mukosa_base64 ?? '');
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->apb_maxillofacial_image ?? '');
                 $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->apb_head_and_neck_image ?? '');
-
+                $data['odontogramName'] = 'apb_odontogram';
+                $data['mukosaName'] = 'apb_peta_mukosa';
                 $template = 'pdf.pdf_ibs_asesmen_pra_bedah';
                 break;
 
@@ -91,6 +92,9 @@ class PdfController extends Controller
                 $data['data']->mukosaImage = $this->generateImageBase64($data['dataDetail']->mukosa_lp_peta_mukosa_base64 ?? '');
                 $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? '');
                 $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? '');
+                $data['odontogramName'] = 'lp_odontogram';
+                $data['mukosaName'] = 'lp_peta_mukosa';
+
                 // Dapatkan nama-nama tenaga kesehatan berdasarkan ID
                 $data['dataDetail']->dokter_operator_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->dokter_id ?? 0);
                 $data['dataDetail']->asisten_operator_1_name = $this->karyawanRepository->getNakesNameByID($data['dataDetail']->lp_asisten_operator_1 ?? 0);
@@ -104,43 +108,10 @@ class PdfController extends Controller
                 break;
 
             case 'assesmenPraAnestesi':
-                // Siapkan data gambar base64 untuk ditampilkan di PDF
-                $data['data']->maxillofacialImage = $this->generateImageBase64($data['dataDetail']->lp_maxillofacial_image ?? '');
-                $data['data']->headNeckImage = $this->generateImageBase64($data['dataDetail']->lp_head_and_neck_image ?? '');
-
-                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? '';
-                if (!empty($maxillofacialImage)) {
-                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
-                        ? $maxillofacialImage
-                        : 'data:image/png;base64,' . $maxillofacialImage;
-                }
-
-                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? '';
-                if (!empty($headNeckImage)) {
-                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
-                        ? $headNeckImage
-                        : 'data:image/png;base64,' . $headNeckImage;
-                }
-
                 $template = 'pdf.pdf_ibs_asesmen_pra_anestesi';
                 break;
 
             case 'asesmenPraInduksi':
-                // Siapkan data gambar base64 untuk ditampilkan di PDF
-                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? '';
-                if (!empty($maxillofacialImage)) {
-                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
-                        ? $maxillofacialImage
-                        : 'data:image/png;base64,' . $maxillofacialImage;
-                }
-
-                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? '';
-                if (!empty($headNeckImage)) {
-                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
-                        ? $headNeckImage
-                        : 'data:image/png;base64,' . $headNeckImage;
-                }
-
                 $template = 'pdf.pdf_ibs_asesmen_pra_induksi';
                 break;
 
@@ -174,21 +145,6 @@ class PdfController extends Controller
                 break;
 
             case 'laporanTindakanAnestesi':
-                // Siapkan data gambar base64 untuk ditampilkan di PDF
-                $maxillofacialImage = $data['dataDetail']->lp_maxillofacial_image ?? '';
-                if (!empty($maxillofacialImage)) {
-                    $data['data']->maxillofacialImage = strpos($maxillofacialImage, 'data:image') === 0
-                        ? $maxillofacialImage
-                        : 'data:image/png;base64,' . $maxillofacialImage;
-                }
-
-                $headNeckImage = $data['dataDetail']->lp_head_and_neck_image ?? '';
-                if (!empty($headNeckImage)) {
-                    $data['data']->headNeckImage = strpos($headNeckImage, 'data:image') === 0
-                        ? $headNeckImage
-                        : 'data:image/png;base64,' . $headNeckImage;
-                }
-
                 $data['dataDetail']->dokter_anestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_dokter_anestesi ?? 0);
                 $data['dataDetail']->penata_anestesi = $this->karyawanRepository->getNakesByID($data['dataDetail']->lp_penata_anestesi ?? 0);
 

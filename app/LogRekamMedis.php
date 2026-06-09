@@ -93,12 +93,14 @@ class LogRekamMedis extends Model
     public function odontogram()
     {
         return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_table', '=', 'log_rekam_medis')
             ->where('keterangan', '=', 'Odontogram');
     }
 
     public function mukosa()
     {
         return $this->belongsTo('App\LogOdontogram', 'id', 'log_id')
+            ->where('log_table', '=', 'log_rekam_medis')
             ->where('keterangan', '=', 'Mukosa');
     }
 

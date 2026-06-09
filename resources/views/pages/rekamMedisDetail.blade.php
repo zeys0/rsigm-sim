@@ -279,10 +279,13 @@
             className: 'btn btn-success'
           }
         }
-      }).then((Simpan) => {
+      }).then(async (Simpan) => {
         if (Simpan) {
           $('#overlay').show();
           $('.readonly').removeAttr('readonly');
+          if (typeof captureAllOdontogramBase64 === 'function') {
+            await captureAllOdontogramBase64();
+          }
           $('#form-rekam-medis').ajaxForm({
             success: function (response) {
               $('#overlay').hide();
