@@ -2,116 +2,79 @@
 
 namespace App\Repositories;
 
-use App\Kamar;
-use App\LogRawatInap;
-use App\LogTindakan;
-use App\LogTindakanKaryawan;
-use App\RiwayatPasien;
-use Illuminate\Support\Facades\Auth;
+use App\Models\LogType;
 use App\Models\StatusTransaksi;
-use Debugbar;
 use Illuminate\Support\Facades\DB;
 
 class RawatInapRepository implements LogRepository
 {
-    /**
-     * Ambil data log Rawat Inap
-     *
-     * @param int $rawatInapId
-     *
-     * @return mixed
-     */
-    public function get(int $rawatInapId)
+    private $logRekamMedisRepository;
+
+    public function __construct(LogRekamMedisRepository $logRekamMedisRepository)
     {
-        return LogRawatInap::where('id', '=', $rawatInapId)->first();
+        $this->logRekamMedisRepository = $logRekamMedisRepository;
     }
 
-    /**
-     * Mengambil data log radiologi diantara 2 tanggal.
-     *
-     * @param string $startDate
-     * @param string $endDate
-     *
-     * @return mixed
-     */
+    public function get(int $rawatInapId)
+    {
+        return $this->logRekamMedisRepository->get($rawatInapId, LogType::RAWAT_INAP);
+    }
+
     public function getInRange($startDate, $endDate)
     {
-
-        return LogRawatInap::where(
-            DB::raw('LEFT(`log_rawat_inap`.`datetime`, 10)'),
-            '>=',
-            date(
-                'Y-m-d',
-                strtotime($startDate)
-            )
-        )
-            ->where(
-                DB::raw('LEFT(`log_rawat_inap`.`datetime`, 10)'),
-                '<=',
-                date(
-                    'Y-m-d',
-                    strtotime($endDate)
-                )
-            )
-            ->with('pasien')
-            ->with('dokter')
-            ->with('kamar.kamar_type')
-            ->with('pendaftaran:id,nomor_pendaftaran');
+        return $this->logRekamMedisRepository->getInRange(
+            $startDate,
+            $endDate,
+            LogType::RAWAT_INAP,
+            ['pasien', 'dokter', 'kamar.kamar_type', 'pendaftaran:id,nomor_pendaftaran']
+        );
     }
 
     public function getInRangeWithStatusFilter($startDate, $endDate, $status_finalisasi, $pasienId)
     {
         if ($status_finalisasi == 'All') {
-            return LogRawatInap::where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '>=', date('Y-m-d', strtotime($startDate)))
-                ->where(DB::raw('LEFT(log_rawat_inap.datetime,10)'), '<=', date('Y-m-d', strtotime($endDate)))
-                ->where(DB::raw('CONVERT(log_rawat_inap.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
-                ->with('pasien:id,nomor_rm,nama,kelamin')
-                ->with('pendaftaran:id,nomor_pendaftaran')
-                ->with('dokter:id,name')
-                ->orderby('log_rawat_inap.id', 'desc');
+            return $this->logRekamMedisRepository->getInRange(
+                    $startDate,
+                    $endDate,
+                    LogType::RAWAT_INAP,
+                    ['pasien:id,nomor_rm,nama,kelamin', 'pendaftaran:id,nomor_pendaftaran', 'dokter:id,name']
+                )
+                ->where(DB::raw('CONVERT(log_rekam_medis.pasien_id, CHAR(10))'), 'like', '%' . $pasienId . '%')
+                ->orderby('log_rekam_medis.id', 'desc');
         }
     }
 
     public function create(int $pendaftaranId, int $userId, int $pasienId, ?array $detail)
     {
-        return LogRawatInap::create(
-            array_merge(
-                [
-                'log_pendaftaran_id'    => $pendaftaranId,
-                'datetime'              => date('Y-m-d H:i:s'),
-                'user_id'               => $userId,
-                'pasien_id'             => $pasienId,
-                'information'           => json_encode(array()),
-                'status'                => StatusTransaksi::READY,
-                ],
-                $detail
-            )
-        );
+        return $this->logRekamMedisRepository->create(array_merge(
+            [
+                'log_pendaftaran_id' => $pendaftaranId,
+                'tipe'               => LogType::RAWAT_INAP,
+                'tanggal_mulai'      => date('Y-m-d H:i:s'),
+                'user_id'            => $userId,
+                'pasien_id'          => $pasienId,
+                'information'        => json_encode([]),
+                'status'             => StatusTransaksi::READY,
+            ],
+            $detail ?? []
+        ));
     }
 
-    /**
-     * Update data log Radiologi.
-     *
-     * @param int         $logRadiologiId
-     * @param string|null $information
-     * @param int|null    $dokterId
-     *
-     * @return none
-     */
-    public function update(int $logRadiologiId, ?string $information, ?int $dokterId)
+    public function update(int $logRawatInapId, ?string $information, ?int $dokterId)
     {
-        LogRawatInap::where('id', '=', $logRadiologiId)
-            ->update(
-                [
-                    'information' => $information,
-                    'dokter_id' => $dokterId,
-                ]
-            );
+        $this->logRekamMedisRepository->updateById(
+            $logRawatInapId,
+            [
+                'information' => $information,
+                'dokter_id'   => $dokterId,
+            ],
+            LogType::RAWAT_INAP
+        );
     }
 
     public function getByPendaftaran($id)
     {
-        return LogRawatInap::where('log_pendaftaran_id', $id)->first();
+        return $this->logRekamMedisRepository->getByPendaftaran($id, LogType::RAWAT_INAP);
     }
 
     public function updateKetersediaanKamar()
@@ -121,7 +84,8 @@ class RawatInapRepository implements LogRepository
             "UPDATE kamar SET status_kamar='Not Ready'
             WHERE id IN
                 (
-                    SELECT kamar_id FROM log_rawat_inap WHERE status='Ready'
+                    SELECT kamar_id FROM log_rekam_medis
+                    WHERE tipe='Rawat Inap' AND status='Ready' AND deleted_at IS NULL
                 );"
         );
     }
@@ -130,11 +94,12 @@ class RawatInapRepository implements LogRepository
     {
         $booked = [];
         $data = DB::select(
-            "SELECT kamar.id, lri.log_pendaftaran_id, lri.pasien_id, pasien.nama
+            "SELECT kamar.id, lrm.log_pendaftaran_id, lrm.pasien_id, pasien.nama
             FROM kamar
-            JOIN log_rawat_inap lri ON lri.kamar_id = kamar.id
-            JOIN pasien ON pasien.id = lri.pasien_id
-            WHERE lri.status = 'Ready' AND kamar.deleted_at IS NULL AND lri.deleted_at IS NULL"
+            JOIN log_rekam_medis lrm ON lrm.kamar_id = kamar.id
+            JOIN pasien ON pasien.id = lrm.pasien_id
+            WHERE lrm.tipe = 'Rawat Inap' AND lrm.status = 'Ready'
+            AND kamar.deleted_at IS NULL AND lrm.deleted_at IS NULL"
         );
 
         foreach ($data as $room) {
@@ -143,5 +108,4 @@ class RawatInapRepository implements LogRepository
 
         return $booked;
     }
-
 }
