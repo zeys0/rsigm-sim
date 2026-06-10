@@ -415,7 +415,7 @@ class LogRekamMedisController extends Controller
             $logRekamMedisCreated = LogRekamMedis::create(
                 [
                     'log_pendaftaran_id'=> $request->log_pendaftaran_id,
-                    'tipe'              => $unit->unit,
+                    'tipe'              => $unit->log_type,
                     'master_form'       => $unit->master_form,
                     'tanggal_mulai'     => $fulldate,
                     'tanggal_selesai'   => null,
@@ -897,7 +897,7 @@ class LogRekamMedisController extends Controller
                                 ON log_pendaftaran.id = li.log_pendaftaran_id
                                 LEFT JOIN pasien ON log_rekam_medis.pasien_id=pasien.id
                             WHERE
-                                log_rekam_medis.unit_id = 6 AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND
+                                log_rekam_medis.unit_id = $request->unit_id AND LEFT(log_rekam_medis.created_at, 10)>='$tanggal_awal' AND
                                 LEFT(log_rekam_medis.created_at, 10)<='$tanggal_akhir' " . ($conditionWithIndikatorMutu !== '' ? " AND
                                 $conditionWithIndikatorMutu" : "") . "
                             GROUP BY
@@ -1001,19 +1001,20 @@ class LogRekamMedisController extends Controller
     public function report(int $idUnit, Request $request)
     {
         $data['unit'] = MasterUnit::where('id', $idUnit)->first();
+        $data['reportExcel'] = '';
+        $data['reportPdf']   = '';
         switch ($data['unit']->log_type) {
             case LogType::IBS :
                 $data['reportExcel'] = 'logRekamMedis/print/excel';
-                $data['reportPdf'] = 'logRekamMedis/print/excel';
+                $data['reportPdf']   = 'logRekamMedis/print/excel';
                 break;
 
             case LogType::RAWAT_INAP :
                 $data['reportExcel'] = 'rawatInap/print/excel/lapRawatInap';
-                $data['reportPdf'] = 'rawatInap/print/pdf/lapRawatInap';
+                $data['reportPdf']   = 'rawatInap/print/pdf/lapRawatInap';
                 break;
 
             default:
-                # code...
                 break;
         }
         return view('pages.reportRekamMedis', $data);

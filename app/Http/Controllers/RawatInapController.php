@@ -26,7 +26,7 @@ class RawatInapController extends Controller
             case 'ibs':
                 # code...
                 $data['title'] = 'Instalasi Bedah Sentral (IBS)';
-                $data['tipe'] = 'IBS';
+                $data['tipe'] = LogType::IBS;
                 $data['unit_id'] = 22;
                 $page = 'transaction_ibs';
                 break;
