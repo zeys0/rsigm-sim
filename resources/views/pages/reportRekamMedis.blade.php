@@ -219,7 +219,7 @@
                   data: {
                     tanggal_awal: $('#tanggal_awal').val(),
                     tanggal_akhir: $('#tanggal_akhir').val(),
-                    tipe: '{{ $unit->log_type }}',
+                    tipe: '{{ $unit->unit }}',
                     status: 'All'
                   }
                 },
@@ -241,7 +241,7 @@
             function exportExcel() {
               const form = document.getElementById('form-report');
               const params = new URLSearchParams(new FormData(form));
-              window.location = `{{ url($reportPdf) }}?${params}`;
+              window.location = `{{ url($reportExcel) }}?${params}`;
             }
         </script>
         @endpush
