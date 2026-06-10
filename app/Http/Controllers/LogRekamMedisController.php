@@ -1001,19 +1001,20 @@ class LogRekamMedisController extends Controller
     public function report(int $idUnit, Request $request)
     {
         $data['unit'] = MasterUnit::where('id', $idUnit)->first();
+        $data['reportExcel'] = '';
+        $data['reportPdf']   = '';
         switch ($data['unit']->log_type) {
             case LogType::IBS :
                 $data['reportExcel'] = 'logRekamMedis/print/excel';
-                $data['reportPdf'] = 'logRekamMedis/print/excel';
+                $data['reportPdf']   = 'logRekamMedis/print/excel';
                 break;
 
             case LogType::RAWAT_INAP :
                 $data['reportExcel'] = 'rawatInap/print/excel/lapRawatInap';
-                $data['reportPdf'] = 'rawatInap/print/pdf/lapRawatInap';
+                $data['reportPdf']   = 'rawatInap/print/pdf/lapRawatInap';
                 break;
 
             default:
-                # code...
                 break;
         }
         return view('pages.reportRekamMedis', $data);
