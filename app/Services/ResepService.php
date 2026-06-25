@@ -4,18 +4,22 @@ namespace App\Services;
 
 use Illuminate\Http\Request;
 use App\Repositories\LogResepRepository;
+use App\Repositories\MedicationRequestRepository;
 use App\LogFarmasi;
 use App\LogResep;
 
 class ResepService
 {
     protected $logResepRepository;
+    protected $medicationRequestRepository;
 
     public function __construct(
-        LogResepRepository $logResepRepository
+        LogResepRepository $logResepRepository,
+        MedicationRequestRepository $medicationRequestRepository
     )
     {
-        $this->logResepRepository = $logResepRepository;
+        $this->logResepRepository          = $logResepRepository;
+        $this->medicationRequestRepository = $medicationRequestRepository;
     }
 
     public function createLogResep($idPendaftaran, $log_type, $log_table, $log_id, Request $request)
@@ -33,6 +37,9 @@ class ResepService
             
             // Simpan ke LogFarmasiDetail (tunggal dan racikan placeholder)
             $this->logResepRepository->createLogFarmasiDetail($logFarmasi->id, $request);
+
+            // Generate UUID Medication + MedicationRequest untuk Satu Sehat
+            $this->medicationRequestRepository->createForLogResep($logResep->id, $idPendaftaran);
 
             return $logResep;
         }
