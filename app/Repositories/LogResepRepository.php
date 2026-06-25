@@ -15,10 +15,7 @@ use App\Services\RacikanService;
 
 class LogResepRepository
 {
-    // =========================================================================
-    //  FIND OR CREATE LOG RESEP
-    // =========================================================================
-
+ 
     public function findOrCreateLogResep(
         $idPendaftaran, $log_type, $log_table, $log_id, Request $request
     ) {
@@ -39,14 +36,9 @@ class LogResepRepository
         }
 
         if ($checkAvailable !== null) {
-            // Resep sudah ada — kembalikan apa adanya.
-            // no_resep TIDAK boleh di-regenerate agar nomor konsisten.
             return $checkAvailable;
         }
 
-        // no_resep dibentuk dari log_pendaftaran_id yang sudah dijamin unik
-        // oleh sistem pendaftaran. 1 pendaftaran = 1 resep = 1 no_resep.
-        // Tidak perlu lock atau counter tambahan sama sekali.
         $noResep = $this->generateNoResep($idPendaftaran);
 
         $logResep = LogResep::create([
@@ -59,8 +51,6 @@ class LogResepRepository
             'dokter_id'          => $dokterId,
         ]);
 
-        // Sinkron log_resep_id DAN no_resep ke log_farmasi sekaligus
-        // agar keduanya selalu konsisten tanpa perlu update kedua kali.
         LogFarmasi::where('log_pendaftaran_id', $idPendaftaran)
             ->update([
                 'log_resep_id' => $logResep->id,
@@ -70,42 +60,16 @@ class LogResepRepository
         return $logResep;
     }
 
-    // =========================================================================
-    //  GENERATE NO RESEP
-    // =========================================================================
-
-    /**
-     * Generate nomor resep dari log_pendaftaran_id.
-     *
-     * Format: RES-YYMMDD-{log_pendaftaran_id}
-     * Contoh: RES-260601-79965
-     *
-     * Keunikan dijamin karena:
-     *   1. log_pendaftaran_id sudah unik di sistem pendaftaran
-     *   2. 1 pendaftaran hanya bisa punya 1 log_resep (tipe_resep
-     *      menentukan tunggal/racikan/campuran, bukan baris baru)
-     *   3. UNIQUE constraint di kolom no_resep sebagai jaring pengaman
-     *
-     * Tidak perlu lock atau tabel counter — kompleksitas nol.
-     */
     private function generateNoResep($idPendaftaran)
     {
         $tgl = date('ymd'); // format 2 digit tahun: 260601
         return 'RES-' . $tgl . '-' . $idPendaftaran;
     }
 
-    // =========================================================================
-    //  GET DATA OBAT
-    // =========================================================================
-
     public function getDataObat($log_resep_id)
     {
         return LogResepDetail::where('log_resep_id', $log_resep_id)->get();
     }
-
-    // =========================================================================
-    //  CREATE LOG RESEP DETAIL
-    // =========================================================================
 
     public function createLogResepDetail($idResep, Request $request)
     {
@@ -167,10 +131,6 @@ class LogResepRepository
         }
     }
 
-    // =========================================================================
-    //  CREATE LOG FARMASI DETAIL
-    // =========================================================================
-
     public function createLogFarmasiDetail($idFarmasi, Request $request)
     {
         $idObat             = $request->id_obat               ?? [];
@@ -191,7 +151,6 @@ class LogResepRepository
         $expiredDate        = $request->expired_date          ?? [];
         $tipeObat           = $request->tipe_obat             ?? [];
 
-        // 1. Handle Obat Tunggal + Luar Formularium
         for ($i = 0; $i < count($idObat); $i++) {
             $tipe = $tipeObat[$i] ?? null;
             $isLF = ($tipe === 'LF');
@@ -236,7 +195,6 @@ class LogResepRepository
             ]);
         }
 
-        // 2. Handle Obat Racikan (placeholder billing)
         if ($request->has('racikan_items') && !empty($request->racikan_items)) {
             $racikanItems = is_string($request->racikan_items)
                 ? json_decode($request->racikan_items, true)
@@ -285,9 +243,6 @@ class LogResepRepository
         }
     }
 
-    // =========================================================================
-    //  DELETE
-    // =========================================================================
 
     public function deleteLogResepDetailByPendaftaranId($idPendaftaran)
     {
@@ -302,14 +257,10 @@ class LogResepRepository
     {
         $checkAvailable = LogFarmasi::where('log_pendaftaran_id', $idPendaftaran)->first();
         if ($checkAvailable !== null) {
-            // Iterasi per-record agar Eloquent delete() ter-trigger
-            // (bulk ->delete() tidak memanggil override delete() pada model,
-            //  sehingga child log_farmasi_racikan_detail tidak ter-soft-delete)
+
             LogFarmasiDetail::where('log_farmasi_id', $checkAvailable->id)
                 ->get()
                 ->each(function ($detail) {
-                    // Soft-delete komponen racikan terlebih dahulu agar
-                    // deleted_at terisi (DB cascade hanya hard-delete)
                     \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $detail->id)
                         ->get()
                         ->each(function ($komponen) {
@@ -322,10 +273,6 @@ class LogResepRepository
         return true;
     }
 
-    // =========================================================================
-    //  CREATE RESEP DETAIL WITH RACIKAN
-    // =========================================================================
-
     public function createLogResepDetailWithRacikan(
         $idResep, Request $request, RacikanService $racikanService = null
     ) {
@@ -333,10 +280,8 @@ class LogResepRepository
             $racikanService = new RacikanService();
         }
 
-        // Handle obat tunggal
         $this->createLogResepDetail($idResep, $request);
 
-        // Handle racikan
         if ($request->has('racikan_items') && !empty($request->racikan_items)) {
             $racikanItems = is_string($request->racikan_items)
                 ? json_decode($request->racikan_items, true)
@@ -395,7 +340,6 @@ class LogResepRepository
                     }
                 }
 
-                // Update tipe_resep
                 $adaTunggal = $request->has('id_obat')
                     && count($request->id_obat) > 0
                     && !empty(array_filter($request->id_obat));
@@ -406,10 +350,6 @@ class LogResepRepository
             }
         }
     }
-
-    // =========================================================================
-    //  GET RACIKAN GROUPS
-    // =========================================================================
 
     public function getRacikanGroups($idResep)
     {
