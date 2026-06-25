@@ -44,11 +44,7 @@ class LogStockMovementController extends Controller
                 'mos.nama_satuan',
                 'mok.nama_kategori',
                 'mosup.nama_supplier',
-
-                // Stok per kombinasi obat + batch + expired_date
                 DB::raw('SUM(lsm.kuantitas) as jumlah_batch'),
-
-                // Total stok seluruh batch & expired per obat + merek
                 DB::raw('(
                     SELECT SUM(lsm2.kuantitas)
                     FROM log_stock_movements lsm2
@@ -56,10 +52,7 @@ class LogStockMovementController extends Controller
                     WHERE mo2.nama_obat = mo.nama_obat
                       AND mo2.merek    = mo.merek
                 ) as total_stok'),
-
                 DB::raw('MAX(lsm.created_at) as last_update'),
-
-                // expired_date diambil langsung dari kolom lsm (sudah ada di GROUP BY)
                 DB::raw('DATE_FORMAT(lsm.expired_date, "%Y-%m-%d") as expired_date_fmt')
             )
             ->groupBy(
@@ -118,8 +111,6 @@ class LogStockMovementController extends Controller
             ->make(true);
     }
 
-    // Riwayat pergerakan stok per obat + batch + expired_date
-
     public function riwayat(Request $request)
     {
         $this->validate($request, [
@@ -136,8 +127,6 @@ class LogStockMovementController extends Controller
 
         return Datatables::of($data)->addIndexColumn()->make(true);
     }
-
-    // Hitung stok terkini per obat + batch + expired_date (AJAX)
 
     public function stokTerkini(Request $request)
     {
@@ -161,13 +150,6 @@ class LogStockMovementController extends Controller
         ]);
     }
 
-    /**
-     * GET admin/stock/batches/{obat_id}
-     *
-     * Mengembalikan daftar batch tersedia untuk satu obat,
-     * diurutkan FEFO (expired terdekat dulu).
-     * Dipanggil via AJAX loadBatch() di halaman farmasi (untuk dropdown batch racik).
-     */
     public function getBatchesByObat($obat_id)
     {
         $fefoService = new FEFOService();
@@ -176,13 +158,6 @@ class LogStockMovementController extends Controller
         return response()->json($batches);
     }
 
-    /**
-     * GET admin/stock/fefo-preview?obat_id=X&jumlah=Y
-     *
-     * Menghitung distribusi FEFO untuk jumlah yang diminta
-     * dan mengembalikan detail per batch (nomor_batch, expired_date, sisa_stok, akan_diambil).
-     * Dipanggil via AJAX loadFefoPreview() di halaman farmasi (untuk preview obat non-racik).
-     */
     public function fefoPreview(Request $request)
     {
         $this->validate($request, [
@@ -199,18 +174,9 @@ class LogStockMovementController extends Controller
         return response()->json($result);
     }
 
-    /**
-     * GET admin/stock/export
-     *
-     * Export data stock opname ke Excel menggunakan template.
-     * Parameter GET (opsional):
-     *   - filter_stock    : 'tersedia' | 'kosong'
-     *   - filter_obat     : master_obat_id
-     *   - filter_kategori : kategori_id
-     */
     public function export(Request $request)
     {
-        // 1. Bangun query (identik dengan data(), tanpa DataTables)
+
         $query = DB::table('log_stock_movements as lsm')
             ->join('master_obat as mo',               'lsm.master_obat_id', '=', 'mo.id')
             ->leftJoin('master_obat_satuan as mos',   'mo.satuan_id',       '=', 'mos.id')
@@ -255,7 +221,6 @@ class LogStockMovementController extends Controller
             ->orderBy('mo.nama_obat', 'asc')
             ->orderBy('mo.merek',     'asc');
 
-        // 2. Filter opsional
         if ($request->filter_stock === 'tersedia') {
             $query->havingRaw('SUM(lsm.kuantitas) > 0');
         }
@@ -274,18 +239,13 @@ class LogStockMovementController extends Controller
 
         $rows = $query->get();
 
-        // 3. Load template Excel
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(
             public_path('template/template_laporan_stock_opname.xlsx')
         );
         $sheet = $spreadsheet->setActiveSheetIndex(0);
 
-        // 4. Tulis periode di A9
         $sheet->setCellValue('A9', 'Periode : ' . Carbon::now()->locale('id')->isoFormat('Do MMMM YYYY'));
 
-        // 5. Isi baris data mulai row 11
-        // Kolom: A=No | B=Tanggal | C=Nama Barang | D=Merek | E=No Batch
-        //        F=Jumlah | G=Total Stock | H=Satuan | I=Kategori | J=Exp Date | K=Supplier
         $number = 1;
 
         foreach ($rows as $content) {
@@ -348,7 +308,6 @@ class LogStockMovementController extends Controller
             $number++;
         }
 
-        // 6. Border semua baris data
         if ($number > 1) {
             $lastDataRow = 10 + ($number - 1);
             $sheet->getStyle('A11:K' . $lastDataRow)->applyFromArray([
@@ -360,12 +319,10 @@ class LogStockMovementController extends Controller
             ]);
         }
 
-        // 7. Reset row height supaya konten tidak terpotong
         foreach ($spreadsheet->getActiveSheet()->getRowDimensions() as $rd) {
             $rd->setRowHeight(-1);
         }
 
-        // 8. Stream ke browser
         $filename = 'laporan_stock_opname_' . date('YmdHis') . '.xlsx';
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
