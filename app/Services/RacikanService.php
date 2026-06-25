@@ -7,12 +7,7 @@ use Exception;
 
 class RacikanService
 {
-    /**
-     * Validate racikan components
-     * - Minimum 2 components per racikan
-     * - No duplicate obat_id within same racikan
-     * - All components must have valid obat_id
-     */
+
     public function validateRacikanComponents(array $components): bool
     {
         if (count($components) < 2) {
@@ -27,10 +22,6 @@ class RacikanService
         return true;
     }
 
-    /**
-     * Group resep detail items by racikan_reference
-     * Returns array with keys: 'tunggal' and 'racikan_groups'
-     */
     public function groupRacikanItems(array $items): array
     {
         $grouped = [
@@ -53,18 +44,11 @@ class RacikanService
         return $grouped;
     }
 
-    /**
-     * Generate unique racikan_reference identifier
-     * Format: racik_{timestamp}_{counter}
-     */
     public function generateKelompokRacikanId(int $counter = 1): string
     {
         return 'racik_' . time() . '_' . $counter;
     }
 
-    /**
-     * Get racikan components by racikan_reference from database
-     */
     public function getRacikanComponents(string $kelompokRacikan): array
     {
         return LogResepDetail::where('racikan_reference', $kelompokRacikan)
@@ -72,9 +56,6 @@ class RacikanService
             ->toArray();
     }
 
-    /**
-     * Extract obat_ids from racikan group for stock checking
-     */
     public function extractObatIds(array $racikanGroup): array
     {
         return array_map(function ($item) {
@@ -82,10 +63,6 @@ class RacikanService
         }, $racikanGroup);
     }
 
-    /**
-     * Calculate total quantity for each component across all prescriptions
-     * Useful for batch recommendation
-     */
     public function getTotalQuantityPerComponent(array $racikanGroup): array
     {
         $quantities = [];
