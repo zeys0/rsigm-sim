@@ -17,7 +17,6 @@ use Exception;
 
 class LogResepRepository
 {
-
     public function findOrCreateLogResep(
         $idPendaftaran, $log_type, $log_table, $log_id, Request $request
     ) {
@@ -104,18 +103,10 @@ class LogResepRepository
         return 'RES-' . $tgl . '-' . $idPendaftaran;
     }
 
-    // =========================================================================
-    //  GET DATA OBAT
-    // =========================================================================
-
     public function getDataObat($log_resep_id)
     {
         return LogResepDetail::where('log_resep_id', $log_resep_id)->get();
     }
-
-    // =========================================================================
-    //  CREATE LOG RESEP DETAIL
-    // =========================================================================
 
     public function createLogResepDetail($idResep, Request $request)
     {
@@ -216,7 +207,6 @@ class LogResepRepository
         $expiredDate        = $request->expired_date          ?? [];
         $tipeObat           = $request->tipe_obat             ?? [];
 
-        // 1. Handle Obat Tunggal + Luar Formularium
         for ($i = 0; $i < count($idObat); $i++) {
             $tipe = $tipeObat[$i] ?? null;
             $isLF = ($tipe === 'LF');
