@@ -13,6 +13,7 @@ use App\Helpers\CustomHelpers;
 use App\LogFarmasi;
 use App\LogResep;
 use App\Repositories\NotificationRepository;
+use App\Repositories\MedicationDispenseRepository;
 use Illuminate\Support\Facades\DB;
 use Spipu\Html2Pdf\Html2Pdf;
 use Illuminate\Support\Carbon;
@@ -122,8 +123,6 @@ class FarmasiController extends Controller
             $jumlahObat = '';
             $HargaObat  = '';
 
-            // Kumpulkan semua obat_id yang sudah masuk sebagai komponen racikan (EP)
-            // agar record NC-nya tidak dihitung dua kali di grand total.
             $obatIdDalamRacikan = [];
             foreach ($content->logFarmasiDetail as $obat) {
                 if ($obat->tipe === 'EP') {
@@ -136,15 +135,11 @@ class FarmasiController extends Controller
             $obatIdDalamRacikan = array_unique($obatIdDalamRacikan);
 
             foreach ($content->logFarmasiDetail as $obat) {
-                // Skip tipe SD — sub-komponen racikan, direpresentasikan oleh EP (parent)
-                if ($obat->tipe === 'SD') continue;
-
-                // Skip NC yang obat_id-nya sudah tercakup dalam komponen racikan EP
-                // agar tidak terjadi double count di grand total
+                
+                if ($obat->tipe === 'SD') continue;                
                 if ($obat->tipe === 'NC' && in_array($obat->obat_id, $obatIdDalamRacikan)) continue;
-
                 if ($obat->tipe === 'EP') {
-                    // Obat racikan: ambil komponen dari log_farmasi_racikan_detail
+                  
                     $komponenRacikan = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $obat->id)
                         ->join('master_obat', 'log_farmasi_racikan_detail.obat_id', '=', 'master_obat.id')
                         ->leftJoin('master_obat_satuan', 'master_obat.satuan_id', '=', 'master_obat_satuan.id')
@@ -156,15 +151,12 @@ class FarmasiController extends Controller
                         )
                         ->get();
 
-                    // Harga: pakai harga_jual EP (sudah = total saat simpan)
-                    // Fallback: hitung dari harga_per_satuan × jumlah tiap komponen
                     $hargaRacikan = ($obat->harga_jual > 0)
                         ? $obat->harga_jual
                         : $komponenRacikan->sum(function ($k) {
                             return ($k->jumlah ?? 0) * ($k->harga_per_satuan ?? 0);
                           });
 
-                    // Detail komponen ditulis di bawah nama racikan
                     $detailKomponen = $komponenRacikan->map(function ($k) {
                         $satuan = $k->nama_satuan ?? '';
                         return "  - {$k->nama_komponen} ({$k->jumlah} {$satuan})";
@@ -174,7 +166,6 @@ class FarmasiController extends Controller
                     $barisjumlah = $obat->jumlah . ' paket';
                     $barisharga  = $hargaRacikan;
                 } else {
-                    // Obat tunggal (NC) dan Luar Formularium (LF)
                     $barisnama   = $obat->nama_obat;
                     $barisjumlah = $obat->jumlah;
                     $barisharga  = $obat->harga_jual;
@@ -260,7 +251,6 @@ class FarmasiController extends Controller
         try {
             DB::beginTransaction();
 
-            // BAGIAN 1: Simpan obat tunggal 
             $obatIds   = $request->obat_id   ?? [];
             $jumlahArr = $request->jumlah    ?? [];
             $totalObat = (int) $request->totalObat;
@@ -269,9 +259,6 @@ class FarmasiController extends Controller
                 $obatId     = $obatIds[$i]   ?? null;
                 $jumlahItem = CustomHelpers::parseNumber($jumlahArr[$i] ?? 0);
 
-                // Skip baris kosong, null, atau 0 (placeholder racikan / LF dari blade)
-                // Setelah migrasi standardize_obat_id_nullable, LF dan EP header pakai null.
-                // Guard (int)===0 dipertahankan untuk kompatibilitas data lama jika ada.
                 if (is_null($obatId) || $obatId === '' || (int)$obatId === 0) continue;
 
                 if ($jumlahItem <= 0) {
@@ -402,7 +389,6 @@ class FarmasiController extends Controller
                 $total_cost_farmasi += $hargaTotal;
             }
 
-            // BAGIAN 2: Simpan racikan (jika ada) 
             if ($request->has('racikan_items') && !empty($request->racikan_items)) {
                 $racikanItems = is_string($request->racikan_items)
                     ? json_decode($request->racikan_items, true)
@@ -411,9 +397,6 @@ class FarmasiController extends Controller
                 if (is_array($racikanItems)) {
                     foreach ($racikanItems as $kelompokRacikan => $components) {
 
-                        // Cek berdasarkan racikan_reference (bukan nama_obat) karena
-                        // placeholder dari simpan resep ("Obat Racikan Puyer") dan
-                        // record farmasi ("Racikan (RACIK-...)") punya nama berbeda.
                         $existingFarmasiDetail = LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                             ->where('tipe', 'EP')
                             ->where('racikan_reference', $kelompokRacikan)
@@ -423,7 +406,6 @@ class FarmasiController extends Controller
                             $sudahAdaKomponen = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $existingFarmasiDetail->id)->exists();
 
                             if ($sudahAdaKomponen) {
-                                // Sudah tersimpan lengkap — hitung cost dari komponen yang ada
                                 $existingCost = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $existingFarmasiDetail->id)
                                     ->join('master_obat', 'log_farmasi_racikan_detail.obat_id', '=', 'master_obat.id')
                                     ->selectRaw('SUM(log_farmasi_racikan_detail.jumlah * master_obat.harga_jual) as total')
@@ -432,13 +414,9 @@ class FarmasiController extends Controller
                                 continue;
                             }
 
-                            // Placeholder dari simpan resep (belum ada komponen) — hapus
-                            // agar tidak double di billing
                             $existingFarmasiDetail->delete();
                         }
 
-                        // Ambil nama display dari log_resep_detail (misal: "Obat Racikan Puyer")
-                        // agar billing tetap menampilkan nama yang diinput dokter, bukan kode internal.
                         $namaRacikanDisplay = DB::table('log_resep_detail as lrd')
                             ->join('log_resep as lr', 'lrd.log_resep_id', '=', 'lr.id')
                             ->join('log_farmasi as lf', 'lr.id', '=', 'lf.log_resep_id')
@@ -455,7 +433,7 @@ class FarmasiController extends Controller
                             'obat_id'          => null,
                             'tipe'             => 'EP',
                             'nama_obat'        => $namaRacikanDisplay,
-                            'jumlah'           => 1, // 1 paket racikan; harga_jual sudah = total semua komponen
+                            'jumlah'           => 1, 
                             'harga_jual'       => 0,
                         ]);
 
@@ -571,7 +549,6 @@ class FarmasiController extends Controller
                 }
             }
 
-            // Update status & total cost 
             RiwayatPasien::where('id', $request->riwayatPasienId)
                 ->update([
                     'log_status' => $request->status ?? 'Ready',
@@ -580,6 +557,8 @@ class FarmasiController extends Controller
 
             if (($request->status ?? '') == 'Done') {
                 $notificationRepository->readBy('Farmasi', $log_farmasi_id);
+
+                (new MedicationDispenseRepository())->createForLogFarmasi($log_farmasi_id);
             }
 
             DB::commit();
@@ -598,10 +577,6 @@ class FarmasiController extends Controller
         }
     }
 
-    /**
-     * Simpan obat tunggal (FEFO otomatis).
-     * Endpoint: POST /farmasi/simpan
-     */
     public function simpanDataObat(Request $request, NotificationRepository $notificationRepository)
     {
         $log_farmasi_id     = $request->log_farmasi_id;
@@ -623,8 +598,6 @@ class FarmasiController extends Controller
                     ]);
                 }
 
-                // Skip null, kosong, atau 0 (placeholder racikan & luar formularium)
-                // Guard (int)===0 dipertahankan untuk kompatibilitas data lama jika ada.
                 if (is_null($obatId) || $obatId === '' || (int)$obatId === 0) {
                     $total_cost_farmasi += 0; // LF harga = 0
                     continue;
@@ -647,13 +620,12 @@ class FarmasiController extends Controller
                     )
                     ->first();
 
-                // Ambil aturan_pakai & keterangan dari log_resep_detail (input dokter)
                 $resepDetail = DB::table('log_resep_detail as lrd')
                     ->join('log_resep as lr', 'lrd.log_resep_id', '=', 'lr.id')
                     ->join('log_farmasi as lf', 'lr.id', '=', 'lf.log_resep_id')
                     ->where('lf.id', $log_farmasi_id)
                     ->where('lrd.obat_id', $obatId)
-                    ->whereNull('lrd.racikan_reference') // ← hanya ambil obat tunggal, bukan komponen racikan
+                    ->whereNull('lrd.racikan_reference')
                     ->select('lrd.aturan_pakai', 'lrd.keterangan', 'lrd.etiket', 'lrd.waktu_pemberian')
                     ->first();
 
@@ -665,7 +637,6 @@ class FarmasiController extends Controller
                     ]);
                 }
 
-                // Harga total = harga satuan × jumlah
                 $hargaTotal = $masterObat->harga_jual * $jumlahItem;
 
 
@@ -680,7 +651,6 @@ class FarmasiController extends Controller
                     continue;
                 }
 
-                // Ambil distribusi FEFO 
                 $batches = DB::table('log_stock_movements')
                     ->select('nomor_batch', 'expired_date', DB::raw('SUM(kuantitas) as sisa_stok'))
                     ->where('master_obat_id', $obatId)
@@ -700,15 +670,12 @@ class FarmasiController extends Controller
                     ]);
                 }
 
-                // Hapus detail lama tanpa batch (dari resepan) 
-                // Filter tipe='NC' agar tidak salah hapus placeholder racikan
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                     ->where('obat_id', $obatId)
                     ->where('tipe', 'NC')
                     ->whereNull('nomor_batch')
                     ->delete();
 
-                // Loop tiap batch FEFO, buat detail + potong stok 
                 $sisaAmbil = $jumlahItem;
 
                 foreach ($batches as $batch) {
@@ -717,7 +684,6 @@ class FarmasiController extends Controller
                     $ambil       = min($sisaAmbil, (int) $batch->sisa_stok);
                     $expiredDate = substr($batch->expired_date, 0, 10);
 
-                    // Harga proporsional per batch
                     $hargaBatch = round(($ambil / $jumlahItem) * $hargaTotal);
 
                     $detail = LogFarmasiDetail::create([
@@ -741,7 +707,6 @@ class FarmasiController extends Controller
                         'expired_date'    => $expiredDate,
                     ]);
 
-                    // Potong stok
                     $stokSblm = \App\LogStockMovement::where('master_obat_id', $obatId)
                         ->where('nomor_batch',  $batch->nomor_batch)
                         ->where('expired_date', $expiredDate)
@@ -766,7 +731,6 @@ class FarmasiController extends Controller
                 $total_cost_farmasi += $hargaTotal;
             }
 
-            // Update status & total cost 
             RiwayatPasien::where('id', $request->riwayatPasienId)
                 ->update([
                     'log_status' => $request->status,
@@ -775,6 +739,7 @@ class FarmasiController extends Controller
 
             if ($request->status == 'Done') {
                 $notificationRepository->readBy('Farmasi', $log_farmasi_id);
+                (new MedicationDispenseRepository())->createForLogFarmasi($log_farmasi_id);
             }
 
             DB::commit();
@@ -809,9 +774,6 @@ class FarmasiController extends Controller
 
             foreach ($racikanItems as $kelompokRacikan => $components) {
 
-                // Cek apakah group racikan ini sudah pernah disimpan 
-                // Gunakan racikan_reference (bukan nama_obat) karena placeholder dari
-                // simpan resep dan record farmasi punya nama_obat yang berbeda.
                 $existingFarmasiDetail = LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                     ->where('tipe', 'EP')
                     ->where('racikan_reference', $kelompokRacikan)
@@ -829,12 +791,9 @@ class FarmasiController extends Controller
                         continue;
                     }
 
-                    // Placeholder dari simpan resep (belum ada komponen) — hapus agar tidak double
                     $existingFarmasiDetail->delete();
                 }
 
-                // Buat LogFarmasiDetail parent untuk group racikan 
-                // Ambil nama display dari log_resep_detail (misal: "Obat Racikan Puyer")
                 $namaRacikanDisplay = DB::table('log_resep_detail as lrd')
                     ->join('log_resep as lr', 'lrd.log_resep_id', '=', 'lr.id')
                     ->join('log_farmasi as lf', 'lr.id', '=', 'lf.log_resep_id')
@@ -851,8 +810,8 @@ class FarmasiController extends Controller
                     'obat_id'          => null,
                     'tipe'             => 'EP',
                     'nama_obat'        => $namaRacikanDisplay,
-                    'jumlah'           => 1, // 1 paket racikan; harga_jual sudah = total semua komponen
-                    'harga_jual'       => 0, // akan diupdate setelah semua komponen dihitung
+                    'jumlah'           => 1,
+                    'harga_jual'       => 0,
                 ]);
 
                 $totalHargaGroup = 0;
@@ -872,7 +831,6 @@ class FarmasiController extends Controller
                         ]);
                     }
 
-                    // ambil info master obat 
                     $masterObat = DB::table('master_obat as mo')
                         ->leftJoin('master_obat_satuan as mos', 'mo.satuan_id', '=', 'mos.id')
                         ->leftJoin('master_sediaan as msd',     'mo.sediaan_id', '=', 'msd.id')
@@ -891,8 +849,6 @@ class FarmasiController extends Controller
                         ]);
                     }
 
-                    // Jika user memilih batch spesifik → filter by nomor_batch + expired_date
-                    // Jika tidak memilih → ambil FEFO otomatis
                     if (!empty($selectedBatchNomor) && !empty($selectedBatchExpired)) {
                         $batch = DB::table('log_stock_movements')
                             ->select('nomor_batch', 'expired_date', DB::raw('SUM(kuantitas) as sisa_stok'))
@@ -903,7 +859,6 @@ class FarmasiController extends Controller
                             ->havingRaw('SUM(kuantitas) > 0')
                             ->first();
                     } else {
-                        // FEFO otomatis — ambil batch paling awal expired
                         $batch = DB::table('log_stock_movements')
                             ->select('nomor_batch', 'expired_date', DB::raw('SUM(kuantitas) as sisa_stok'))
                             ->where('master_obat_id', $obatId)
@@ -927,7 +882,6 @@ class FarmasiController extends Controller
                     $hargaComponent = $masterObat->harga_jual * $jumlahComponent;
                     $totalHargaGroup += $hargaComponent;
 
-                    // Simpan komponen racikan
                     $racikanKomponen = \App\LogFarmasiRacikanDetail::create([
                         'log_farmasi_detail_id' => $racikanDetail->id,
                         'obat_id'               => $obatId,
@@ -943,7 +897,6 @@ class FarmasiController extends Controller
                         'jumlah'                => $jumlahComponent,
                     ]);
 
-                    // Potong stok 
                     $stokSblm = \App\LogStockMovement::where('master_obat_id', $obatId)
                         ->where('nomor_batch',  $batch->nomor_batch)
                         ->where('expired_date', $expiredDate)
@@ -962,22 +915,21 @@ class FarmasiController extends Controller
                         'created_by'       => auth()->id() ?? 1,
                     ]);
 
-                    // Update FK log_stock_movement_id di komponen
                     $racikanKomponen->update(['log_stock_movement_id' => $logStockMovement->id]);
 
                     $total_cost_farmasi += $hargaComponent;
                 }
 
-                // Update harga_jual di parent LogFarmasiDetail 
                 $racikanDetail->update(['harga_jual' => $totalHargaGroup]);
             }
 
-            // Update status riwayat pasien
             RiwayatPasien::where('id', $request->riwayatPasienId)
                 ->update([
                     'log_status' => $request->status ?? 'Done',
                     'total_cost' => CustomHelpers::parseNumber($total_cost_farmasi),
                 ]);
+
+            (new MedicationDispenseRepository())->createForLogFarmasi($log_farmasi_id);
 
             DB::commit();
 
@@ -1018,15 +970,12 @@ class FarmasiController extends Controller
 
     public function cetakLabel($id, Request $request)
     {
-        $type         = $request->query('type', 'tunggal'); // 'tunggal' | 'racik'
-        $catatanLabel = $request->query('catatan_label');   // free text dari apoteker (nullable)
+        $type         = $request->query('type', 'tunggal');
+        $catatanLabel = $request->query('catatan_label');
 
         /** @var \App\User $apoteker */
         $apoteker = Auth::user();
 
-        /* ------------------------------------------------------------------ */
-        /*  RACIKAN                                                             */
-        /* ------------------------------------------------------------------ */
         if ($type === 'racik') {
 
             $details = \App\LogFarmasiDetail::where('racikan_reference', $id)
@@ -1043,13 +992,10 @@ class FarmasiController extends Controller
             $pendaftaran = $logFarmasi ? $logFarmasi->pendaftaran : null;
             $pasien      = $pendaftaran ? $pendaftaran->pasien    : null;
 
-            // Ambil dari log_resep_detail tipe EP — nama_obat sudah berisi:
-            // "Obat Racikan {metode} ({jumlah} bks)" dari LogResepRepository
             $resepDetail = \App\LogResepDetail::where('racikan_reference', $id)
                 ->whereIn('tipe', ['EP', 'SD'])
                 ->first();
 
-            // Fallback: EP parent di log_farmasi_detail juga menyimpan nama display
             $epFarmasiParent = $details->whereIn('tipe', ['EP'])->first()
                             ?? $details->first();
 
@@ -1057,7 +1003,6 @@ class FarmasiController extends Controller
                             ?? $epFarmasiParent->nama_obat
                             ?? 'Obat Racikan';
 
-            // Catatan: prioritas input apoteker → keterangan dokter di resep
             $keteranganFinal = ($catatanLabel !== null && $catatanLabel !== '')
                              ? $catatanLabel
                              : ($resepDetail->keterangan ?? null);
@@ -1075,9 +1020,7 @@ class FarmasiController extends Controller
                 'printedBy'       => $apoteker->name,
             ];
 
-        /* ------------------------------------------------------------------ */
-        /*  TUNGGAL                                                             */
-        /* ------------------------------------------------------------------ */
+
         } else {
 
             $detail = \App\LogFarmasiDetail::with('master_obat')->find($id);
@@ -1111,9 +1054,6 @@ class FarmasiController extends Controller
             ];
         }
 
-        /* ------------------------------------------------------------------ */
-        /*  RENDER HTML → PDF                                                  */
-        /* ------------------------------------------------------------------ */
         $content = view('pages.printTemplate.print_label_obat', $data)->render();
 
         if (ob_get_contents()) {
