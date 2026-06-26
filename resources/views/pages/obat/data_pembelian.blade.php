@@ -193,9 +193,7 @@
                                     <select id="jenis_pembayaran" name="jenis_pembayaran" class="form-control required"
                                         required data-parsley-errors-messages-disabled>
                                         <option value="">-- Pilih --</option>
-                                        <option value="CASH">CASH</option>
                                         <option value="COD">COD</option>
-                                        <option value="JUST IN TIME">JUST IN TIME</option>
                                         <option value="TEMPO">TEMPO</option>
                                     </select>
                                 </div>
