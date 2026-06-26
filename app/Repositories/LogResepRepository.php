@@ -205,8 +205,7 @@ class LogResepRepository
                     $firstComponent = $components[0] ?? null;
                     if (!$firstComponent) continue;
 
-                    $metodeRacikDisplay = $firstComponent['metode_racikan'] ?? 'Campuran';
-                    $namaObatDisplay    = 'Obat Racikan ' . $metodeRacikDisplay;
+                    $namaObatDisplay = 'Obat Racikan';
 
                     $jumlahRacikStr = isset($firstComponent['jumlah_total_racik'])
                         ? $firstComponent['jumlah_total_racik']
@@ -294,9 +293,8 @@ class LogResepRepository
                     $firstComponent = $components[0] ?? null;
                     if (!$firstComponent) continue;
 
-                    $metodeRacikDisplay = $firstComponent['metode_racikan'] ?? 'Campuran';
-                    $jumlahBungkus      = (float) str_replace(',', '.', ($firstComponent['jumlah_racik'] ?? '1'));
-                    $namaObatDisplay    = 'Obat Racikan ' . $metodeRacikDisplay . ' (' . ($jumlahBungkus + 0) . ' bks)';
+                    $jumlahBungkus   = (float) str_replace(',', '.', ($firstComponent['jumlah_racik'] ?? '1'));
+                    $namaObatDisplay = 'Obat Racikan (' . ($jumlahBungkus + 0) . ' bks)';
 
                     $parentDetail = LogResepDetail::create([
                         'log_resep_id'      => $idResep,
