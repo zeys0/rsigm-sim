@@ -1090,14 +1090,12 @@ function collectRacikanBatches() {
 }
 
 $(document).ready(function() {
-  // Load FEFO preview untuk tunggal items yang belum punya batch
   @foreach($logPendaftaran->logFarmasi->logFarmasiDetail->where('obat_id', '!=', 0) as $item)
     @if(empty($item->nomor_batch))
       loadFefoPreview({{ $item->obat_id }}, {{ $item->id }}, {{ $item->jumlah }});
     @endif
   @endforeach
 
-  // Load batch options untuk racikan items yang belum tersimpan (select masih kosong)
   $('[id^="select-batch-"]').each(function() {
     var $sel      = $(this);
     var obatId    = $sel.data('obat');
