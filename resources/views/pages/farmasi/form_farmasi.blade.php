@@ -686,7 +686,7 @@
                             <input type="text" class="form-control" disabled
                                    value="{{ is_numeric($jumlahRacik) ? ($jumlahRacik + 0) : $jumlahRacik }}">
                           </td>
-                          <td colspan="2">
+                          <td>
                             <span class="racik-extra-label">Aturan Pakai</span>
                             <input type="text" class="form-control" disabled value="{{ $aturanPakai }}">
                           </td>
@@ -701,6 +701,16 @@
                                    id="catatan-label-{{ $groupId }}"
                                    data-group-id="{{ $groupId }}"
                                    placeholder="Catatan Label"
+                                   style="border-color:#28a745; background:#f0fff4;"
+                                   value="">
+                          </td>
+                          <td>
+                            <span class="racik-extra-label" style="color:#155724; font-weight:700;">Exp. Label</span>
+                            <input type="date"
+                                   class="form-control expired-label-input"
+                                   id="expired-label-{{ $groupId }}"
+                                   data-group-id="{{ $groupId }}"
+                                   placeholder="Exp. Label"
                                    style="border-color:#28a745; background:#f0fff4;"
                                    value="">
                           </td>
@@ -888,7 +898,6 @@ function loadFefoPreview(obatId, farmasiId, jumlah) {
         var expDate  = d.expired_date ? new Date(d.expired_date) : null;
         var diffDays = expDate ? Math.floor((expDate - today) / 86400000) : null;
 
-        // Tentukan warna baris (icon warning hanya di badge bawah, bukan di kolom)
         var rowStyle = '';
         if (diffDays !== null) {
           if (diffDays < 0)       rowStyle = 'background:#fff5f5;';
@@ -945,7 +954,6 @@ function collectTunggalData() {
   var obatIds = [];
   var jumlahArr = [];
 
-  // Ambil HANYA dari hidden field yang punya class tunggal-field
   $('input.tunggal-field[name="obat_id[]"]').each(function() {
     obatIds.push($(this).val());
   });
@@ -960,20 +968,15 @@ function collectTunggalData() {
   };
 }
 
-/**
- * Kirim request simpan/finalisasi ke endpoint baru /farmasi/simpanSemua.
- * Menggabungkan obat tunggal + racikan dalam 1 kali POST.
- */
 function doSimpan(status) {
   if (!validateBatch()) return;
 
   var hasRacikan = $('[id^="select-batch-"]').length > 0;
 
-  // Jika ada racikan, validasi semua batch racikan sudah dipilih
   var racikanData = null;
   if (hasRacikan) {
     racikanData = collectRacikanBatches();
-    if (racikanData === false) return; // ada batch kosong, alert sudah muncul di dalam fungsi
+    if (racikanData === false) return; 
   }
 
   var tunggalData = collectTunggalData();
@@ -1033,12 +1036,6 @@ $('#btn-finalisasi-farmasi').on('click', function() {
   });
 });
 
-/**
- * Collect racikan batch selections dari form.
- * Returns: { 'groupId': [...] }  → ada racikan, semua valid
- *          false                 → ada batch yang belum dipilih (error sudah di-alert)
- *          null                  → tidak ada racikan (select-batch tidak ada di halaman)
- */
 function collectRacikanBatches() {
   var allRacikanData = {};
   var hasError       = false;
@@ -1088,24 +1085,20 @@ function collectRacikanBatches() {
       text  : 'Harap pilih batch untuk semua komponen racikan',
       icon  : 'warning'
     });
-    return false; // error, hentikan proses
+    return false; 
   }
 
-  // Tidak ada select-batch di halaman = tidak ada racikan yang perlu dipilih
   if (Object.keys(allRacikanData).length === 0) return null;
-
   return allRacikanData;
 }
 
 $(document).ready(function() {
-  // Load FEFO preview untuk tunggal items yang belum punya batch
   @foreach($logPendaftaran->logFarmasi->logFarmasiDetail->where('obat_id', '!=', 0) as $item)
     @if(empty($item->nomor_batch))
       loadFefoPreview({{ $item->obat_id }}, {{ $item->id }}, {{ $item->jumlah }});
     @endif
   @endforeach
 
-  // Load batch options untuk racikan items yang belum tersimpan (select masih kosong)
   $('[id^="select-batch-"]').each(function() {
     var $sel      = $(this);
     var obatId    = $sel.data('obat');
@@ -1120,9 +1113,13 @@ $(document).ready(function() {
 
 function printLabelRacik(groupId, baseUrl) {
   var catatanLabel = $('#catatan-label-' + groupId).val().trim();
+  var expiredLabel = $('#expired-label-' + groupId).val();
   var url = baseUrl + '?type=racik';
   if (catatanLabel !== '') {
     url += '&catatan_label=' + encodeURIComponent(catatanLabel);
+  }
+  if (expiredLabel) {
+    url += '&expired_label=' + encodeURIComponent(expiredLabel);
   }
   window.open(url, '_blank');
 }
