@@ -972,6 +972,7 @@ class FarmasiController extends Controller
     {
         $type         = $request->query('type', 'tunggal');
         $catatanLabel = $request->query('catatan_label');
+        $expiredLabel = $request->query('expired_label');
 
         /** @var \App\User $apoteker */
         $apoteker = Auth::user();
@@ -1007,19 +1008,27 @@ class FarmasiController extends Controller
                              ? $catatanLabel
                              : ($resepDetail->keterangan ?? null);
 
-            $data = [
-                'type'            => 'racik',
-                'details'         => $details,
-                'resepDetail'     => $resepDetail,
-                'namaObatDisplay' => $namaObatDisplay,
-                'keteranganLabel' => $keteranganFinal,
-                'pasien'          => $pasien,
-                'pendaftaran'     => $pendaftaran,
-                'apoteker'        => $apoteker,
-                'printDate'       => date('Y-m-d H:i:s'),
-                'printedBy'       => $apoteker->name,
-            ];
+            $aturanPakaiFinal = $resepDetail->aturan_pakai
+                             ?? $epFarmasiParent->aturan_pakai
+                             ?? null;
 
+            $expiredDateFinal = $expiredLabel ?: null;
+
+            $data = [
+                'type'             => 'racik',
+                'details'          => $details,
+                'resepDetail'      => $resepDetail,
+                'epFarmasiParent'  => $epFarmasiParent,
+                'namaObatDisplay'  => $namaObatDisplay,
+                'keteranganLabel'  => $keteranganFinal,
+                'aturanPakai'      => $aturanPakaiFinal,
+                'expiredDate'      => $expiredDateFinal,
+                'pasien'           => $pasien,
+                'pendaftaran'      => $pendaftaran,
+                'apoteker'         => $apoteker,
+                'printDate'        => date('d-m-Y H:i:s'),
+                'printedBy'        => $apoteker->name,
+            ];
 
         } else {
 
@@ -1041,15 +1050,23 @@ class FarmasiController extends Controller
                              ? $catatanLabel
                              : ($resepDetail->keterangan ?? null);
 
+            $aturanPakaiFinal = $resepDetail->aturan_pakai
+                             ?? $detail->aturan_pakai
+                             ?? null;
+
+            $expiredDateFinal = $expiredLabel ?: $detail->expired_date;
+
             $data = [
                 'type'            => 'tunggal',
                 'detail'          => $detail,
                 'resepDetail'     => $resepDetail,
                 'keteranganLabel' => $keteranganFinal,
+                'aturanPakai'     => $aturanPakaiFinal,
+                'expiredDate'     => $expiredDateFinal,
                 'pasien'          => $pasien,
                 'pendaftaran'     => $pendaftaran,
                 'apoteker'        => $apoteker,
-                'printDate'       => date('Y-m-d H:i:s'),
+                'printDate'       => date('d-m-Y H:i:s'),
                 'printedBy'       => $apoteker->name,
             ];
         }
@@ -1060,7 +1077,7 @@ class FarmasiController extends Controller
             ob_end_clean();
         }
 
-        $customSize = [76, 101];
+        $customSize = [80, 101];
 
         $html2pdf = new \Spipu\Html2Pdf\Html2Pdf(
             'P',
