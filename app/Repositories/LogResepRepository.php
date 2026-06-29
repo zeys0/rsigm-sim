@@ -62,8 +62,20 @@ class LogResepRepository
 
     private function generateNoResep($idPendaftaran)
     {
-        $tgl = date('ymd'); // format 2 digit tahun: 260601
-        return 'RES-' . $tgl . '-' . $idPendaftaran;
+        $tgl = date('Ymd');
+
+        $last = \DB::table('log_resep')
+            ->orderBy('no_resep', 'desc')
+            ->value('no_resep');
+
+        if ($last) {
+            $lastSeq = (int) substr($last, -3); 
+            $seq = str_pad($lastSeq + 1, 3, '0', STR_PAD_LEFT);
+        } else {
+            $seq = '001';
+        }
+
+        return $tgl . '-' . $seq;
     }
 
     public function getDataObat($log_resep_id)
