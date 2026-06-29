@@ -79,7 +79,7 @@
             <tr>
               <td style="vertical-align: top; width: 75mm; font-weight: bold;">Tanggal / Jam</td>
               <td style="vertical-align: top; width: 06mm; text-align: center; font-weight: bold;">:</td>
-              <td style="vertical-align: top; width: 95mm;">{{ \Carbon\Carbon::parse($data->created_at)->format('d F Y, H.i') }}</td>
+              <td style="vertical-align: top; width: 95mm;">{{ \Carbon\Carbon::parse($data->datetime)->format('d F Y, H.i') }}</td>
             </tr>
             <tr>
               <td style="vertical-align: top; width: 75mm; font-weight: bold;">PPA</td>
@@ -154,7 +154,7 @@
             <tr>
               <td style="vertical-align: top; width: 75mm; font-weight: bold;">Tanggal / Jam</td>
               <td style="vertical-align: top; width: 06mm; text-align: center; font-weight: bold;">:</td>
-              <td style="vertical-align: top; width: 95mm;">{{ \Carbon\Carbon::parse($data->created_at)->format('d F Y, H.i') }}</td>
+              <td style="vertical-align: top; width: 95mm;">{{ \Carbon\Carbon::parse($data->datetime)->format('d F Y, H.i') }}</td>
             </tr>
             <tr>
               <td style="vertical-align: top; width: 75mm; font-weight: bold;">PPA</td>
@@ -213,7 +213,7 @@
             <tr>
               <td style="vertical-align: top; width: 75mm; font-weight: bold;">Tanggal / Jam</td>
               <td style="vertical-align: top; width: 06mm; text-align: center; font-weight: bold;">:</td>
-              <td style="vertical-align: top; width: 95mm;">{{ \Carbon\Carbon::parse($data->created_at)->format('d F Y, H.i') }}</td>
+              <td style="vertical-align: top; width: 95mm;">{{ \Carbon\Carbon::parse($data->datetime)->format('d F Y, H.i') }}</td>
             </tr>
             <tr>
               <td style="vertical-align: top; width: 75mm; font-weight: bold;">PPA</td>
@@ -265,7 +265,7 @@
           <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
           </td>
           <td style="vertical-align: top; width: 88mm; text-align: center; vertical-align: bottom;">
-            Semarang, {{ \Carbon\Carbon::parse($data->created_at)->format('d F Y') }} <br>
+            Semarang, {{ \Carbon\Carbon::parse($data->datetime)->format('d F Y') }} <br>
             <b>
               @switch($data->tipe)
                 @case('CPPT DPJP')
