@@ -16,8 +16,8 @@ class AddTipeToLogResepDetail extends Migration
         Schema::table('log_resep_detail', function (Blueprint $table) {
             if (!Schema::hasColumn('log_resep_detail', 'tipe')) {
                 $table->enum('tipe', ['NC', 'SD', 'EP', 'LF'])
-                      ->default('NC')
                       ->after('log_resep_id')
+                      ->nullable()
                       ->comment(
                           'Tipe obat sesuai SATU SEHAT MedicationType | ' .
                           'NC=Non-compound (non-racik) | ' .
