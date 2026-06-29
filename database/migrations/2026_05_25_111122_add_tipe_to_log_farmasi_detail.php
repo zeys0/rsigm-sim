@@ -16,8 +16,8 @@ class AddTipeToLogFarmasiDetail extends Migration
         Schema::table('log_farmasi_detail', function (Blueprint $table) {
             if (!Schema::hasColumn('log_farmasi_detail', 'tipe')) {
                 $table->enum('tipe', ['NC', 'SD', 'EP', 'LF'])
-                      ->default('NC')
                       ->after('log_farmasi_id')
+                      ->nullable()
                       ->comment(
                           'Tipe obat sesuai SATU SEHAT MedicationType | ' .
                           'NC=Non-compound (non-racik) | ' .
