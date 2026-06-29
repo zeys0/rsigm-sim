@@ -135,7 +135,7 @@
       <h5 class="text-warning" style="font-weight:bold;">Catatan :</h5>
       <h5 class="text-warning">* Pastikan sudah mengisi informasi dokter.</h5>
       <h5 class="text-warning">* Hapus data resep akan otomatis meskipun belum ditekan tombol simpan</h5>
-        <h5 class="text-warning">* Jika data obat tidak ada pada pencarian obat tunggal, tambahkan sebagai obat luar formularium</h5>
+      <h5 class="text-warning">* Jika data obat tidak ada pada pencarian obat tunggal, tambahkan sebagai obat luar formularium</h5>
 
 
 
@@ -383,10 +383,8 @@
                     $parent = $groupItems->first();
                     
                     if (in_array($parent->tipe, ['SD', 'EP'])) {
-                        // Format BARU: parent punya relasi komponen_racikan
                         $komponenList = $parent->komponen_racikan ?? collect();
                     } else {
-                        // Format LAMA (Legacy fallback): Semua baris di-group ini adalah komponennya
                         $komponenList = $groupItems;
                     }
                     
@@ -519,9 +517,6 @@
     cache: true
   };
 
-  // FIX: Endpoint khusus racikan — tidak memfilter SUM(kuantitas) > 0 secara global
-  // agar semua obat yang pernah masuk stok bisa dipilih sebagai komponen racikan.
-  // Pengecekan stok per-batch dilakukan saat pemilihan batch di halaman farmasi.
   var select2AjaxConfigRacikan = {
     url: '{{ url("/select2/pencarianObatRacikan") }}',
     dataType: 'json',
@@ -607,8 +602,6 @@
     initSelect2($(tbodySelector).find('.select2resep').last());
   }
 
-
- 
   //  LUAR FORMULARIUM                                        
   function addLuarFormulariumRow{{ $riwayatPasien->id }}() {
     var row =
@@ -644,8 +637,6 @@
 
     $('#luar-formularium-body-{{ $riwayatPasien->id }}').append(row);
   }
-
-
 
   //  pilihObat                                                
   function pilihObat(a) {
@@ -697,8 +688,6 @@
     hitungBiayaResep(tabel);
   }
 
-
-
   // RACIK                                                       
   function komposisiRowHtml() {
     return '<tr class="racik-komposisi-row">' +
@@ -708,9 +697,9 @@
           '<option value="">Pilih Obat</option>' +
         '</select>' +
       '</td>' +
-      '<td><input type="text" class="form-control" name="jumlah_racik[]"></td>' +
-      '<td><input type="text" class="form-control" name="satuan_racik[]" readonly></td>' +
-      '<td><input type="text" class="form-control" name="dosis_racik[]"></td>' +
+      '<td><input type="text" class="form-control" placeholder="Jumlah" name="jumlah_racik[]"></td>' +
+      '<td><input type="text" class="form-control" placeholder="Auto" name="satuan_racik[]" readonly></td>' +
+      '<td><input type="text" class="form-control" placeholder="Dosis" name="dosis_racik[]"></td>' +
       '<td style="text-align:center;">' +
         '<button type="button" class="btn btn-danger btn-aksi" onclick="$(this).closest(\'tr\').remove()">' +
           '<i class="icon-trash"></i>' +
@@ -730,7 +719,7 @@
   function addKomposisiRacik{{ $riwayatPasien->id }}(btn) {
     var extraRow = $(btn).closest('tr').nextAll('.racik-extra-row').first();
     var newRow   = $(komposisiRowHtml()).insertBefore(extraRow);
-    initSelect2Racikan(newRow.find('.select2resep-racik')); // FIX: pakai endpoint racikan
+    initSelect2Racikan(newRow.find('.select2resep-racik'));
   }
 
   function addRacikGroup{{ $riwayatPasien->id }}() {
@@ -762,7 +751,7 @@
         '<td></td>' +
         '<td>' +
           '<label class="racik-extra-label">Jumlah Racik</label>' +
-          '<input type="text" class="form-control" name="jumlah_total_racik[]" placeholder="Jumlah Total">' +
+          '<input type="text" class="form-control" name="jumlah_total_racik[]" placeholder="Jumlah Racik">' +
         '</td>' +
         '<td colspan="2">' +
           '<label class="racik-extra-label">Aturan Pakai</label>' +
@@ -781,7 +770,7 @@
     );
 
     $('#racik-body-{{ $riwayatPasien->id }}').append(group);
-    initSelect2Racikan(group.find('.select2resep-racik')); // FIX: pakai endpoint racikan
+    initSelect2Racikan(group.find('.select2resep-racik')); 
   }
 
   function hapusGrupRacik(btn) {
@@ -819,10 +808,12 @@
             var dd = String(today.getDate()).padStart(2, '0');
             var datePrefix = yyyy + mm + dd;
             
-            // Loop per group racikan
-            $('#racik-body-{{ $riwayatPasien->id }}').find('.racik-group-row').each(function() {
-                var groupKey = 'RACIK-' + datePrefix + '-' + String(counter++).padStart(3, '0');
-                racikanData[groupKey] = [];
+          // Loop per group racikan
+          $('#racik-body-{{ $riwayatPasien->id }}').find('.racik-group-row').each(function() {
+          var idPendaftaran = '{{ $riwayatPasien->id }}'; 
+          var groupKey = datePrefix + '-' + idPendaftaran + '-' + String(counter++).padStart(3, '0');
+          
+          racikanData[groupKey] = [];
                 
                 var $groupRow = $(this);
                 // Komposisi pertama di baris grup
@@ -844,7 +835,7 @@
                         obat_id: obatId,
                         nama_obat: namaObat,
                         jumlah: jumlah,
-                        satuan_id: '', // Bisa di-set jika ada
+                        satuan_id: '', 
                         nama_satuan: satuan,
                         dosis: dosis,
                         metode_racikan: metode,
@@ -855,7 +846,6 @@
                     });
                 }
                 
-                // Ambil komposisi lain di bawahnya sampai ketemu grup baru atau ekstra
                 var $next = $groupRow.next();
                 while ($next.length && $next.hasClass('racik-komposisi-row')) {
                     var cObatId = $next.find('select[name="id_obat_racik[]"], input[type="hidden"][name="id_obat_racik[]"]').val();
@@ -891,9 +881,6 @@
             }
         });
         
-        // Handle Simpan via button click (sometimes the forms use button type="button" and trigger ajax manually)
-        // Let's hook into window.simpan... if it exists, or just rely on the form submit above if the main page uses it.
-        // The most robust way is to build racikan_items JSON before any simpan function fires.
     }
   });
 
