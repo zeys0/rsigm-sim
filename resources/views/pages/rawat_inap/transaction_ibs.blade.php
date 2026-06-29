@@ -98,6 +98,8 @@
                   <th style="text-align: center; vertical-align: middle;">Ruang Operasi</th>
                   <th style="text-align: center; vertical-align: middle;">Nomor RM</th>
                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
+                  <th style="text-align: center; vertical-align: middle;">Diagnosa</th>
+                  <th style="text-align: center; vertical-align: middle;">Rencana Tindakan</th>
                   <th style="text-align: center; vertical-align: middle;">Dokter Bedah</th>
                   <th style="text-align: center; vertical-align: middle;">Dokter Anestesi</th>
                   <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
@@ -154,6 +156,8 @@
         { data: 'ruang_operasi', class: 'text-center' },
         { data: 'pasien.nomor_rm', class: 'text-center', width: '100px' },
         { data: 'pasien.nama' },
+        { data: 'apb_diagnosa_pre_operasi' },
+        { data: 'apb_rencana_tindakan_operasi' },
         { data: 'dokter_bedah' },
         { data: 'dokter_anestesi' },
         { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
