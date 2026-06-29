@@ -908,7 +908,6 @@
                         catatan_racik: catatan
                     });
                 }
-
                 var $next = $groupRow.next();
                 while ($next.length && $next.hasClass('racik-komposisi-row')) {
                     var cObatId = $next.find('select[name="id_obat_racik[]"], input[type="hidden"][name="id_obat_racik[]"]').val();
@@ -943,7 +942,6 @@
                 }).appendTo(this);
             }
         });
-
     }
   });
 
