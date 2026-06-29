@@ -7,19 +7,9 @@ use Illuminate\Database\Migrations\Migration;
 class AddNoResepToLogFarmasi extends Migration
 {
     /**
-     * Tambah kolom no_resep ke log_farmasi.
+     * Run the migrations.
      *
-     * Data lama dibiarkan NULL — tidak di-backfill.
-     * no_resep hanya terisi untuk resep baru, disinkron dari
-     * log_resep.no_resep oleh LogResepRepository::findOrCreateLogResep().
-     * Tidak pernah di-generate sendiri di sini.
-     *
-     * Index biasa (bukan UNIQUE) karena log_farmasi adalah turunan
-     * dari log_resep — satu no_resep bisa muncul lebih dari sekali
-     * jika ada revisi resep. Index diperlukan untuk performa query
-     * filter riwayat pasien dan cetak struk.
-     *
-     * Jalankan SETELAH 2026_06_01_153405_add_no_resep_to_log_resep.php.
+     * @return void
      */
     public function up()
     {
@@ -28,12 +18,16 @@ class AddNoResepToLogFarmasi extends Migration
                 $table->string('no_resep', 20)
                       ->nullable()
                       ->index()
-                      ->after('log_resep_id')
-                      ->comment('Disinkron dari log_resep.no_resep. Tidak di-generate sendiri. Data lama NULL.');
+                      ->after('log_resep_id');
             }
         });
     }
 
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
     public function down()
     {
         Schema::table('log_farmasi', function (Blueprint $table) {
