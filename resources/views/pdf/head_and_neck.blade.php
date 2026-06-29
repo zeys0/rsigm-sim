@@ -1,6 +1,6 @@
 <table cellpadding="1" cellspacing="2">
   <tr>
-    <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm;" colspan="3">
+    <td style="vertical-align: top;font-weight: bold; border-bottom: solid 1px black; padding: 2mm 0mm; width: 176mm;" colspan="3">
       HEAD AND NECK
     </td>
   </tr>

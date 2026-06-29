@@ -83,7 +83,8 @@ class RawatInapController extends Controller
     {
         $start = date('Y-m-d', strtotime($request->tanggal_awal));
         $end = date('Y-m-d', strtotime($request->tanggal_akhir));
-        $data = LogRekamMedis::where('log_rekam_medis.tipe', $request->tipe ?? 'Rawat Inap')
+        $data = LogRekamMedis::select('log_rekam_medis.*')
+            ->where('log_rekam_medis.tipe', $request->tipe ?? 'Rawat Inap')
             ->where('log_rekam_medis.deleted_at', null)
             ->when($request->status != 'All', function ($query) use ($request) {
                 return $query->where('log_rekam_medis.status', $request->status);
