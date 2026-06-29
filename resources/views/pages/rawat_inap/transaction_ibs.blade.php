@@ -100,6 +100,8 @@
                   <th style="text-align: center; vertical-align: middle;">Nama Pasien</th>
                   <th style="text-align: center; vertical-align: middle;">Dokter Bedah</th>
                   <th style="text-align: center; vertical-align: middle;">Dokter Anestesi</th>
+                  <th style="text-align: center; vertical-align: middle;">Diagnosa Pre Operasi</th>
+                  <th style="text-align: center; vertical-align: middle;">Rencana Tindakan Operasi</th>
                   <th style="text-align: center; vertical-align: middle;"><i class="icon-grid"></i>
                   </th>
                 </tr>
@@ -156,6 +158,8 @@
         { data: 'pasien.nama' },
         { data: 'dokter_bedah' },
         { data: 'dokter_anestesi' },
+        { data: 'apb_diagnosa_pre_operasi' },
+        { data: 'apb_rencana_tindakan_operasi' },
         { data: 'action', class: 'text-center', width: '20px', orderable: false, searchable: false }
       ]
     });
