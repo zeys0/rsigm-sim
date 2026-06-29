@@ -92,18 +92,40 @@
           </thead>
           <tbody>
             @if($dataMukosa!=null)
-              @foreach($dataMukosa->odontogram_detail as $dataMukosa1)
+              @php
+                $mukosaAliasesV2 = ['M30a' => 'M30', 'M31a' => 'M31', 'M32a' => 'M32'];
+                $mukosaGroupsV2 = [];
+                foreach ($dataMukosa->odontogram_detail as $detail) {
+                  $pos = $detail->posisi_gigi;
+                  $canonical = $mukosaAliasesV2[$pos] ?? $pos;
+                  if (!isset($mukosaGroupsV2[$canonical])) {
+                    $mukosaGroupsV2[$canonical] = ['positions' => [], 'keterangan' => []];
+                  }
+                  $mukosaGroupsV2[$canonical]['positions'][] = $pos;
+                  $mukosaGroupsV2[$canonical]['keterangan'][] = $detail->keterangan_odontogram_detail;
+                }
+              @endphp
+              @foreach($mukosaGroupsV2 as $canonical => $group)
+                @php
+                  $displayNum = ltrim($canonical, 'M');
+                  $ketUniq = array_unique(array_filter($group['keterangan']));
+                  $ketDisplay = implode('; ', $ketUniq);
+                @endphp
                 <tr>
                   <td style="text-align: center;">
-                    <input type="hidden" name="mukosa[{{ $name }}][posisi_gigi][]" value="{{ $dataMukosa1->posisi_gigi }}">
-                    {{ $dataMukosa1->posisi_gigi }}
+                    @foreach($group['positions'] as $pos)
+                      <input type="hidden" name="mukosa[{{ $name }}][posisi_gigi][]" value="{{ $pos }}">
+                    @endforeach
+                    {{ $displayNum }}
                   </td>
                   <td>
-                    <input type="hidden" name="mukosa[{{ $name }}][keterangan_mukosa][]" value="{{ $dataMukosa1->keterangan_odontogram_detail }}">
-                    {{ $dataMukosa1->keterangan_odontogram_detail }}
+                    @foreach($group['keterangan'] as $ket)
+                      <input type="hidden" name="mukosa[{{ $name }}][keterangan_mukosa][]" value="{{ $ket }}">
+                    @endforeach
+                    {{ $ketDisplay }}
                   </td>
                   <td style="text-align: center;">
-                    <button data-surface="{{ $dataMukosa1->posisi_gigi }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapusRowMukosa(this, `{{ $name }}`);">
+                    <button data-surface="{{ $canonical }}" type="button" class="btn btn-danger btn-xs btn-round" onclick="hapusRowMukosa(this, `{{ $name }}`);">
                       <i class="icon-trash"></i>
                     </button>
                   </td>
@@ -118,7 +140,15 @@
 </div>
 
 @if($dataMukosa!=null)
+  @php $taggedMukosa = []; @endphp
   @foreach($dataMukosa->odontogram_detail as $dataMukosa2)
-    <script>tagMukosa('{{ $dataMukosa2->posisi_gigi }}', '{{ $name }}');</script>
+    @php
+      $posTag = $dataMukosa2->posisi_gigi;
+      $canonicalTag = $mukosaAliasesV2[$posTag] ?? $posTag;
+    @endphp
+    @if(!in_array($canonicalTag, $taggedMukosa))
+      <script>tagMukosa('{{ $canonicalTag }}', '{{ $name }}');</script>
+      @php $taggedMukosa[] = $canonicalTag; @endphp
+    @endif
   @endforeach
 @endif
