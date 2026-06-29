@@ -15,7 +15,7 @@ class AddTipeResepToLogResep extends Migration
     {
         Schema::table('log_resep', function (Blueprint $table) {
             $table->enum('tipe_resep', ['tunggal', 'racikan', 'campuran'])
-                  ->default('tunggal')
+                  ->nullable()
                   ->after('log_id')
                   ->comment('Tipe resep: tunggal, racikan, atau campuran');
         });
