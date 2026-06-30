@@ -56,6 +56,8 @@
   .resep-table td {
     padding: 5px 4px;
     vertical-align: middle;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   /* Footer total */
@@ -173,13 +175,15 @@
                 <tr>
 
                   <!-- NAMA OBAT -->
-                  <td>
+                  <td style="overflow-wrap:break-word; word-break:break-word; white-space:normal;">
                     <input type="hidden" name="id_obat[]"    value="{{ $dataResep1->obat_id }}">
                     <input type="hidden" name="tipe_obat[]"  value="NC">
                     <input type="hidden" name="nama_obat[]"  value="{{ $dataResep1->nama_obat }}">
 
-                    {{ $dataResep1->nama_obat }}
-                    {{ $dataResep1->master_obat && $dataResep1->master_obat->merek ? ' - ' . $dataResep1->master_obat->merek : '' }}
+                    <span style="overflow-wrap:break-word; word-break:break-word;">
+                      {{ $dataResep1->nama_obat }}
+                      {{ $dataResep1->master_obat && $dataResep1->master_obat->merek ? ' - ' . $dataResep1->master_obat->merek : '' }}
+                    </span>
 
                     @if($dataResep1->master_obat == null)
                       <br>
@@ -279,6 +283,16 @@
 
         <div class="table-responsive">
           <table id="tabel-luar-formularium-{{ $riwayatPasien->id }}" class="resep-table">
+
+            <colgroup>
+              <col style="width:200px">
+              <col style="width:70px">
+              <col style="width:100px">
+              <col style="width:160px">
+              <col style="width:160px">
+              <col style="width:36px">
+            </colgroup>
+
             <thead>
               <tr>
                 <th>Nama Obat</th>
@@ -286,7 +300,7 @@
                 <th>Satuan</th>
                 <th>Aturan Pakai</th>
                 <th>Catatan</th>
-                <th></th>
+                <th style="text-align:center;"><i class="icon-grid"></i></th>
               </tr>
             </thead>
             <tbody id="luar-formularium-body-{{ $riwayatPasien->id }}">
@@ -294,11 +308,11 @@
                 @foreach($dataResep as $lf)
                   @if($lf->tipe === 'LF')
                   <tr>
-                    <td>
+                    <td style="overflow-wrap:break-word; word-break:break-word; white-space:normal;">
                       <input type="hidden" name="id_obat[]"   value="">
                       <input type="hidden" name="tipe_obat[]" value="LF">
                       <input type="hidden" name="nama_obat[]" value="{{ $lf->nama_obat }}">
-                      {{ $lf->nama_obat }}
+                      <span style="overflow-wrap:break-word; word-break:break-word;">{{ $lf->nama_obat }}</span>
                       <span class="badge-luar-formularium" style="margin-left:4px;">Luar Formularium</span>
                     </td>
                     <td>
@@ -356,6 +370,16 @@
 
       <div class="table-responsive">
         <table id="tabel-racik-{{ $riwayatPasien->id }}" class="resep-table">
+
+          <colgroup>
+            <col style="width:160px">
+            <col style="width:200px">
+            <col style="width:70px">
+            <col style="width:100px">
+            <col style="width:160px">
+            <col style="width:36px">
+          </colgroup>
+
           <thead>
             <tr>
               <th>Metode Racikan</th>
@@ -363,7 +387,7 @@
               <th>Jumlah</th>
               <th>Satuan</th>
               <th>Dosis (mg/ml)</th>
-              <th></th>
+              <th style="text-align:center;"><i class="icon-grid"></i></th>
             </tr>
           </thead>
           <tbody id="racik-body-{{ $riwayatPasien->id }}">
