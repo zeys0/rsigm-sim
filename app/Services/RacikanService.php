@@ -10,13 +10,23 @@ class RacikanService
 
     public function validateRacikanComponents(array $components): bool
     {
-        if (count($components) < 2) {
-            throw new Exception('Racikan harus memiliki minimal 2 komponen obat');
+        if (count($components) < 1) {
+            throw new Exception('Racikan harus memiliki minimal 1 komponen obat');
         }
 
         $obatIds = array_column($components, 'obat_id');
         if (count($obatIds) !== count(array_unique($obatIds))) {
             throw new Exception('Terdapat duplikasi obat dalam kelompok racikan');
+        }
+
+        foreach ($components as $i => $component) {
+            $jumlahRaw = $component['jumlah'] ?? 0;
+            $jumlah    = (float) str_replace(',', '.', (string) $jumlahRaw);
+
+            if ($jumlah <= 0) {
+                $namaObat = $component['nama_obat'] ?? ('komponen ke-' . ($i + 1));
+                throw new Exception("Jumlah obat \"{$namaObat}\" pada racikan tidak boleh 0 atau kosong");
+            }
         }
 
         return true;
