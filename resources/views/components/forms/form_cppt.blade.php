@@ -320,7 +320,7 @@
               <a class="nav-link active" id="cppt-dpjp-tab" data-toggle="tab" href="#cppt-dpjp" role="tab" onclick="setForm('form_cppt_dpjp');">SOAP Dokter</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" id="cppt-perawat-tab" data-toggle="tab" href="#cppt-perawat" role="tab" onclick="setForm('form_cppt_perawat');">SOAP Perawat</a>
+              <a class="nav-link" id="cppt-perawat-tab" data-toggle="tab" href="#cppt-perawat" role="tab" onclick="setForm('form_cppt_perawat');">SOAP Nakes</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" id="cppt-nutrisionis-tab" data-toggle="tab" href="#cppt-nutrisionis" role="tab" onclick="setForm('form_cppt_nutrisionis');">ADIME Nutrisionis</a>
