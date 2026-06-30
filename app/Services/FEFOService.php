@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\DB;
 
 /**
+ * 
  * FEFO (First Expired, First Out) Distribution Service
  */
 class FEFOService
@@ -46,6 +47,33 @@ class FEFOService
             'kurang'          => $sisa,
             'cukup'           => $sisa <= 0,
         ];
+    }
+
+    /**
+     * Enforcement stok: lempar Exception kalau stok tidak cukup.
+     *
+     * @throws \Exception
+     */
+    public function validateStokCukup($obatId, $jumlahNeeded, $namaObat = null)
+    {
+        $jumlahDibutuhkan = (float) $jumlahNeeded;
+
+        if ($jumlahDibutuhkan <= 0) {
+            $nama = $namaObat ?: "obat ID {$obatId}";
+            throw new \Exception("Jumlah {$nama} tidak boleh 0 atau kosong");
+        }
+
+        $hasil = $this->calculateDistribution($obatId, $jumlahDibutuhkan);
+
+        if (!$hasil['cukup']) {
+            $nama = $namaObat ?: "obat ID {$obatId}";
+            throw new \Exception(
+                "Stok {$nama} tidak mencukupi. Diminta {$hasil['jumlah_diminta']}, " .
+                "tersedia {$hasil['total_terpenuhi']}, kurang {$hasil['kurang']}."
+            );
+        }
+
+        return $hasil;
     }
 
     public function getAvailableBatches($obat_id)
