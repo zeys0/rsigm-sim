@@ -22,3 +22,4 @@ yarn-error.log
 creds.json
 tokens.json
 .claude/settings.local.json
+local_*
