@@ -12,6 +12,8 @@ use App\LogSpesialis;
 use App\LogFarmasi;
 use App\LogFarmasiDetail;
 use App\Services\RacikanService;
+use App\Services\FEFOService;
+use Exception;
 
 class LogResepRepository
 {
@@ -101,12 +103,17 @@ class LogResepRepository
             if ($isLF && empty($namaObat[$i])) continue;
 
             if ($isLF) {
+                $jumlahLF = (float) CustomHelpers::parseNumber($jumlahObat[$i] ?? 0);
+                if ($jumlahLF <= 0) {
+                    throw new Exception("Jumlah obat \"{$namaObat[$i]}\" tidak boleh 0 atau kosong");
+                }
+
                 LogResepDetail::create([
                     'log_resep_id'   => $idResep,
                     'tipe'           => 'LF',
                     'obat_id'        => null,
                     'nama_obat'      => $namaObat[$i],
-                    'jumlah'         => (float) CustomHelpers::parseNumber($jumlahObat[$i] ?? 0),
+                    'jumlah'         => $jumlahLF,
                     'nama_satuan'    => $request->nama_satuan[$i]      ?? null,
                     'aturan_pakai'   => $request->aturan_pakai[$i]     ?? null,
                     'keterangan'     => $request->keterangan_resep[$i] ?? null,
@@ -123,13 +130,19 @@ class LogResepRepository
                 ->select('mo.*', 'mos.nama_satuan', 'msd.nama_sediaan', 'mrp.nama_rute as cara_pemberian')
                 ->first();
 
+            $jumlahResep = (float) CustomHelpers::parseNumber($jumlahObat[$i] ?? 0);
+            if ($jumlahResep <= 0) {
+                $namaUntukError = !empty($namaObat[$i]) ? $namaObat[$i] : ($masterObat->nama_obat ?? "obat ID {$obatId}");
+                throw new Exception("Jumlah obat \"{$namaUntukError}\" tidak boleh 0 atau kosong");
+            }
+
             LogResepDetail::create([
                 'log_resep_id'    => $idResep,
                 'obat_id'         => $obatId,
                 'nama_obat'       => !empty($namaObat[$i])    ? $namaObat[$i]    : ($masterObat->nama_obat ?? null),
                 'merek'           => !empty($merekObat[$i])   ? $merekObat[$i]   : ($masterObat->merek ?? null),
                 'sedian_obat'     => !empty($sediaanObat[$i]) ? $sediaanObat[$i] : ($masterObat->nama_sediaan ?? null),
-                'jumlah'          => (float) CustomHelpers::parseNumber($jumlahObat[$i] ?? 0),
+                'jumlah'          => $jumlahResep,
                 'dosis'           => !empty($request->dosis_obat[$i])          ? $request->dosis_obat[$i]          : ($masterObat->dosis ?? null),
                 'aturan_pakai'    => $request->aturan_pakai[$i]                ?? null,
                 'keterangan'      => $request->keterangan_resep[$i]            ?? null,
@@ -143,8 +156,15 @@ class LogResepRepository
         }
     }
 
-    public function createLogFarmasiDetail($idFarmasi, Request $request)
+    public function createLogFarmasiDetail($idFarmasi, Request $request, FEFOService $fefoService = null, RacikanService $racikanService = null)
     {
+        if ($fefoService === null) {
+            $fefoService = new FEFOService();
+        }
+        if ($racikanService === null) {
+            $racikanService = new RacikanService();
+        }
+
         $idObat             = $request->id_obat               ?? [];
         $namaObat           = $request->nama_obat             ?? [];
         $merekObat          = $request->merek_obat            ?? [];
@@ -170,12 +190,17 @@ class LogResepRepository
             if ($isLF) {
                 if (empty($namaObat[$i])) continue;
 
+                $jumlahLF = (float) CustomHelpers::parseNumber($jumlahObat[$i] ?? 0);
+                if ($jumlahLF <= 0) {
+                    throw new Exception("Jumlah obat \"{$namaObat[$i]}\" tidak boleh 0 atau kosong");
+                }
+
                 LogFarmasiDetail::create([
                     'log_farmasi_id' => $idFarmasi,
                     'tipe'           => 'LF',
                     'obat_id'        => null,
                     'nama_obat'      => $namaObat[$i],
-                    'jumlah'         => CustomHelpers::parseNumber($jumlahObat[$i] ?? 0),
+                    'jumlah'         => $jumlahLF,
                     'nama_satuan'    => $namaSatuan[$i]      ?? null,
                     'aturan_pakai'   => $aturanPakai[$i]     ?? null,
                     'keterangan'     => $keteranganResep[$i] ?? null,
@@ -186,6 +211,10 @@ class LogResepRepository
 
             if (empty($idObat[$i])) continue;
 
+            $jumlahFarmasi = (float) CustomHelpers::parseNumber($jumlahObat[$i] ?? 0);
+
+            $fefoService->validateStokCukup($idObat[$i], $jumlahFarmasi, $namaObat[$i] ?? null);
+
             LogFarmasiDetail::create([
                 'log_farmasi_id'  => $idFarmasi,
                 'obat_id'         => $idObat[$i],
@@ -193,7 +222,7 @@ class LogResepRepository
                 'merek'           => $merekObat[$i]          ?? null,
                 'sedian_obat'     => $sediaanObat[$i]        ?? null,
                 'dosis'           => $dosisObat[$i]          ?? null,
-                'jumlah'          => CustomHelpers::parseNumber($jumlahObat[$i] ?? 0),
+                'jumlah'          => $jumlahFarmasi,
                 'cara_pemberian'  => $caraPemberianObat[$i]  ?? null,
                 'waktu_pemberian' => $waktuPemberianObat[$i] ?? null,
                 'satuan_id'       => $idSatuan[$i]           ?? null,
@@ -214,6 +243,9 @@ class LogResepRepository
 
             if (is_array($racikanItems)) {
                 foreach ($racikanItems as $groupKey => $components) {
+
+                    $racikanService->validateRacikanComponents($components);
+
                     $firstComponent = $components[0] ?? null;
                     if (!$firstComponent) continue;
 
@@ -229,9 +261,12 @@ class LogResepRepository
                     foreach ($components as $comp) {
                         $compObatId = $comp['obat_id'] ?? null;
                         if ($compObatId) {
+                            $compQty = (float) str_replace(',', '.', ($comp['jumlah'] ?? 0));
+
+                            $fefoService->validateStokCukup($compObatId, $compQty, $comp['nama_obat'] ?? null);
+
                             $mObat = DB::table('master_obat')->where('id', $compObatId)->first();
                             if ($mObat) {
-                                $compQty = (float) str_replace(',', '.', ($comp['jumlah'] ?? 0));
                                 $totalHargaEstimasi += ($mObat->harga_jual * $compQty);
                             }
                         }
