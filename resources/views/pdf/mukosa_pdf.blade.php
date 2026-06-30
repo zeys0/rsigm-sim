@@ -15,23 +15,38 @@
  @php
   $dataMukosa = null;
   if ($data->mukosa != null) {
-    $dataMukosa = $data->mukosa->where('form_id', $odontogramName)->first();
+    $dataMukosa = $data->mukosa->where('form_id', $mukosaName)->first();
   }
 @endphp
 @if($dataMukosa != null)
+  @php
+    $mukosaAliases = ['M30a' => 'M30', 'M31a' => 'M31', 'M32a' => 'M32'];
+    $mukosaGrouped = [];
+    foreach ($dataMukosa->odontogram_detail as $detail) {
+      $pos = $detail->posisi_gigi;
+      $canonical = $mukosaAliases[$pos] ?? $pos;
+      $displayNum = ltrim($canonical, 'M');
+      $ket = $detail->keterangan_odontogram_detail;
+      if (!isset($mukosaGrouped[$canonical])) {
+        $mukosaGrouped[$canonical] = ['display' => $displayNum, 'keterangan' => $ket];
+      } elseif ($ket && $ket !== $mukosaGrouped[$canonical]['keterangan']) {
+        $mukosaGrouped[$canonical]['keterangan'] .= ($mukosaGrouped[$canonical]['keterangan'] ? '; ' : '') . $ket;
+      }
+    }
+  @endphp
   <table cellpadding="1" cellspacing="2">
     <tr>
       <th>Nomor</th>
       <th>Keterangan</th>
     </tr>
-    @foreach($dataMukosa->odontogram_detail as $dataMukosa1)
+    @foreach($mukosaGrouped as $item)
       <tr>
-        <td style="width: 30mm; vertical-align: top;">
-          {{ $dataMukosa1->posisi_gigi }}
+        <td style="width: 45mm; vertical-align: top;">
+          {{ $item['display'] }}
         </td>
-        <td style="width: 145mm; vertical-align: top;">
-          @if ($dataMukosa1->keterangan_odontogram_detail != null)
-            {{ $dataMukosa1->keterangan_odontogram_detail }}
+        <td style="width: 130mm; vertical-align: top;">
+          @if ($item['keterangan'] != null)
+            {{ $item['keterangan'] }}
           @else
             ~
           @endif

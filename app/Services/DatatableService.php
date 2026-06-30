@@ -90,6 +90,18 @@ class DatatableService
                     return $datum->info['lp_rencana_tindakan_operasi'] ?? '-';
                 }
             )
+            ->addColumn(
+                'apb_diagnosa_pre_operasi',
+                function ($datum) {
+                    return $datum->info['apb_diagnosa_pre_operasi'] ?? '-';
+                }
+            )
+            ->addColumn(
+                'apb_rencana_tindakan_operasi',
+                function ($datum) {
+                    return $datum->info['apb_rencana_tindakan_operasi'] ?? '-';
+                }
+            )
             ->addIndexColumn()
             ->make(true);
     }
