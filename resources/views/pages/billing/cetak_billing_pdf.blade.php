@@ -155,26 +155,39 @@
             <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Dosis</td>
             <td style="width: 50px;text-align: center; font-weight: bold; padding: 4px;">Jumlah</td>
             <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Cara<br>Pemberian</td>
-            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Waktu<br>Pemberian</td>
+            <td style="width: 80px;text-align: center; font-weight: bold; padding: 4px;">Aturan<br>Pakai</td>
             <td style="width: 60px;text-align: right; font-weight: bold; padding: 4px;">Harga</td>
             <td style="width: 70px;text-align: right; font-weight: bold; padding: 4px;">Total</td>
           </tr>
           @php
             $subTotal = 0;
+            $noPdf = 0;
           @endphp
           @foreach($logPendaftaran->logFarmasi->logFarmasiDetail as $dataFarmasi)
+            @if($dataFarmasi->tipe === 'LF')
+              @continue
+            @endif
+            @php
+              $noPdf++;
+              $isRacik = ($dataFarmasi->tipe === 'EP');
+              if ($isRacik) {
+                  $hargaBaris = $dataFarmasi->harga_jual;
+              } else {
+                  $hargaBaris = $dataFarmasi->harga_jual * $dataFarmasi->jumlah;
+              }
+            @endphp
             <tr>
-              <td style="padding:5px; text-align: center;">{{ $loop->iteration }}</td>
+              <td style="padding:5px; text-align: center;">{{ $noPdf }}</td>
               <td style="padding:5px;width: 126px">{{ $dataFarmasi->nama_obat }}</td>
-              <td style="padding:5px;">{{ $dataFarmasi->dosis }}</td>
+              <td style="padding:5px;">{{ $isRacik ? '-' : $dataFarmasi->dosis }}</td>
               <td style="text-align:right; padding: 5px;">{{ $dataFarmasi->jumlah }}</td>
-              <td style="padding:5px">{{ $dataFarmasi->cara_pemberian }}</td>
-              <td style="padding:5px">{{ $dataFarmasi->waktu_pemberian }}</td>
+              <td style="padding:5px">{{ $isRacik ? '-' : $dataFarmasi->cara_pemberian }}</td>
+              <td style="padding:5px">{{ $dataFarmasi->aturan_pakai }}</td>
               <td style="text-align:right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataFarmasi->harga_jual) }}</td>
-              <td style="text-align:right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($dataFarmasi->harga_jual * $dataFarmasi->jumlah) }}</td>
+              <td style="text-align:right; padding: 5px;">{{ $isMhsNew ? 0 : number_format($hargaBaris) }}</td>
             </tr>
             @php
-              $subTotal = $subTotal + ( $dataFarmasi->harga_jual * $dataFarmasi->jumlah);
+              $subTotal = $subTotal + $hargaBaris;
             @endphp
           @endforeach
           <tr>
