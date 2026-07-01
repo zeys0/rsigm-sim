@@ -13,10 +13,11 @@
 
 <!-- Jika ada data ondontogram -->
 @php
-  $dataOdontogram = null;
-  if ($data->odontogram != null) {
-    $dataOdontogram = $data->odontogram->where('form_id', $odontogramName)->first();
-  }
+  $dataOdontogram = \App\LogOdontogram::where('log_id', $data->id)
+      ->where('log_table', 'log_rekam_medis')
+      ->where('keterangan', 'Odontogram')
+      ->where('form_id', $odontogramName)
+      ->first();
 @endphp
 @if($dataOdontogram != null)
   <table cellpadding="1" cellspacing="2">
