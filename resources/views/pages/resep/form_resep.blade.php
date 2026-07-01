@@ -666,6 +666,45 @@
   function pilihObat(a) {
     var data   = $(a).find(':selected').data();
     var parent = $(a).closest('tr');
+    var selectedId = $(a).val();
+
+    // Validasi duplikat obat non-racik
+    if (selectedId) {
+      var isDuplicate = false;
+      $(a).closest('tbody').find('select[name="id_obat[]"]').each(function() {
+        if (this !== a && $(this).val() === selectedId) {
+          isDuplicate = true;
+          return false;
+        }
+      });
+      // Cek juga hidden input id_obat[] (untuk baris yang sudah tersimpan / readonly)
+      if (!isDuplicate) {
+        $(a).closest('tbody').find('input[type="hidden"][name="id_obat[]"]').each(function() {
+          if (!$(this).closest('tr').is(parent) && $(this).val() === selectedId) {
+            isDuplicate = true;
+            return false;
+          }
+        });
+      }
+      if (isDuplicate) {
+        swal({
+          title: 'Obat Duplikat',
+          text: 'Obat "' + (data.data.text || '') + '"sudah dipilih',
+          icon: 'warning',
+        });
+        $(a).val(null).trigger('change');
+        parent.find('input[name="nama_obat[]"]').val('');
+        parent.find('input[name="merek_obat[]"]').val('');
+        parent.find('input[name="sediaan_obat[]"]').val('');
+        parent.find('input[name="jumlah_obat[]"]').val('');
+        parent.find('input[name="nama_satuan[]"]').val('');
+        parent.find('input[name="satuan_id[]"]').val('');
+        parent.find('input[name="harga_obat[]"]').val('');
+        parent.find('input[name="dosis_obat[]"]').val('');
+        hitungBiayaResep(parent.closest('table')[0]);
+        return;
+      }
+    }
 
     parent.find('input[name="nama_obat[]"]').val(data.data.text);
     parent.find('input[name="merek_obat[]"]').val(data.data.merek ?? '');
