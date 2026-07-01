@@ -578,7 +578,11 @@ class BillingController extends Controller
 
         if ($logFarmasiId <> null) {
             foreach ($data['data']->riwayatFarmasi as $dataFarmasi) {
-                $totalHargaFarmasi += $dataFarmasi->harga_jual;
+                if (in_array($dataFarmasi->tipe, ['NC', 'LF'])) {
+                    $totalHargaFarmasi += ($dataFarmasi->harga_jual * $dataFarmasi->jumlah);
+                } else {
+                    $totalHargaFarmasi += $dataFarmasi->harga_jual;
+                }
             }
         }
 
