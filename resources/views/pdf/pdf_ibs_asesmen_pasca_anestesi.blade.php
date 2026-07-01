@@ -55,7 +55,7 @@
             <td style="vertical-align: top; width: 25mm;">Tanggal Lahir</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::parse($data->pendaftaran->pasien->tanggal_lahir)->locale('id')->translatedFormat('d F Y') }}
+              {{ parseTanggal($data->pendaftaran->pasien->tanggal_lahir, 'd F Y', '-') }}
             </td>
           </tr>
           <tr>
@@ -65,7 +65,7 @@
             <td style="vertical-align: top; width: 25mm;">Umur</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::createFromDate($data->pendaftaran->pasien->tanggal_lahir)->diff($data->created_at)->format('%y Tahun') }}
+              {{ hitungUmur($data->pendaftaran->pasien->tanggal_lahir, $data->created_at) }}
             </td>
           </tr>
           <tr>
@@ -100,7 +100,7 @@
         <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Masuk</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['ibs6_tanggal_masuk']) ? \Carbon\Carbon::parse($data->info['ibs6_tanggal_masuk'])->translatedFormat('d/m/Y') : '' }}
+          {{ parseTanggal($data->info['ibs6_tanggal_masuk'] ?? null, 'd/m/Y') }}
           ,
           {{ isset($data->info['ibs6_jam_masuk']) ? $data->info['ibs6_jam_masuk'] : '' }} WIB
         </td>
@@ -109,7 +109,7 @@
         <td style="vertical-align: top; width: 100mm;">Tanggal dan Jam Keluar</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
       <td style="vertical-align: top; width: 70mm;">
-          {{ isset($data->info['ibs6_tanggal_keluar']) ? \Carbon\Carbon::parse($data->info['ibs6_tanggal_keluar'])->translatedFormat('d/m/Y') : '' }}
+          {{ parseTanggal($data->info['ibs6_tanggal_keluar'] ?? null, 'd/m/Y') }}
           ,
           {{ isset($data->info['ibs6_jam_keluar']) ? $data->info['ibs6_jam_keluar'] : '' }} WIB
         </td>

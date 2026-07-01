@@ -55,7 +55,7 @@
             <td style="vertical-align: top; width: 25mm;">Tanggal Lahir</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::parse($data->pendaftaran->pasien->tanggal_lahir)->locale('id')->translatedFormat('d F Y') }}
+              {{ parseTanggal($data->pendaftaran->pasien->tanggal_lahir, 'd F Y', '-') }}
             </td>
           </tr>
           <tr>
@@ -65,7 +65,7 @@
             <td style="vertical-align: top; width: 25mm;">Umur</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::createFromDate($data->pendaftaran->pasien->tanggal_lahir)->diff($data->created_at)->format('%y Tahun') }}
+              {{ hitungUmur($data->pendaftaran->pasien->tanggal_lahir, $data->created_at) }}
             </td>
           </tr>
           <tr>
@@ -98,7 +98,7 @@
         <td style="vertical-align: top; width: 42mm;">Tanggal dan Jam</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 42mm;">
-          {{ isset($data->info['ibs4_tanggal']) ?  \Carbon\Carbon::parse($data->info['ibs4_tanggal'])->locale('id')->translatedFormat('d/m/Y') : '' }} -
+          {{ parseTanggal($data->info['ibs4_tanggal'] ?? null, 'd/m/Y') }} -
           {{ isset($data->info['ibs4_jam']) ? $data->info['ibs4_jam'] : '' }} WIB
         </td>
 
