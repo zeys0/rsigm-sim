@@ -77,7 +77,9 @@ class FarmasiController extends Controller
 
     public function laporanExcell(Request $request, LogFarmasiRepository $logFarmasiRepository)
     {
-        $data = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)->get();
+        $data = $logFarmasiRepository->getInRangeWithPasien($request->tanggal_awal, $request->tanggal_akhir, $request->filter_pasien, $request->status_finalisasi)
+            ->with(['logFarmasiDetail', 'logFarmasiDetail.racikan_komponen'])
+            ->get();
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="laporan_farmasi_' . date('YmdHis') . '.xlsx"');
         $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load(public_path('template/template_laporan_farmasi.xlsx'));
@@ -89,39 +91,6 @@ class FarmasiController extends Controller
             $rd->setRowHeight(-1);
         }
         foreach ($data as $content) {
-            $row = 10 + $number;
-
-            // A: No
-            $sheet->setCellValue('A' . $row, $number);
-            $sheet->getStyle('A' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            // B: Tanggal
-            $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('DD-MM-YYYY'));
-            $sheet->getStyle('B' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            // C: No. Resep
-            $sheet->setCellValue('C' . $row, $content->no_resep ?? '-');
-            $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            // D: No. RM
-            $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nomor_rm ?? '-');
-            $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            // E: Nama Pasien
-            $sheet->setCellValue('E' . $row, $content->pendaftaran->pasien->nama ?? '-');
-            $sheet->getStyle('E' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            // F: Dokter
-            $sheet->setCellValue('F' . $row, optional(optional($content->logResep)->dokter)->name ?? '-');
-            $sheet->getStyle('F' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            // G: Unit
-            $sheet->setCellValue('G' . $row, optional($content->pendaftaran->masterUnit)->unit ?? '-');
-            $sheet->getStyle('G' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-            $namaObat   = '';
-            $jumlahObat = '';
-            $HargaObat  = '';
 
             $obatIdDalamRacikan = [];
             foreach ($content->logFarmasiDetail as $obat) {
@@ -135,11 +104,13 @@ class FarmasiController extends Controller
             $obatIdDalamRacikan = array_unique($obatIdDalamRacikan);
 
             foreach ($content->logFarmasiDetail as $obat) {
-                
-                if ($obat->tipe === 'SD') continue;                
+
+                if ($obat->tipe === 'SD') continue;
                 if ($obat->tipe === 'NC' && in_array($obat->obat_id, $obatIdDalamRacikan)) continue;
+
+                $rowItems = []; // array of ['nama' => ..., 'jumlah' => ..., 'harga' => ...]
+
                 if ($obat->tipe === 'EP') {
-                  
                     $komponenRacikan = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $obat->id)
                         ->join('master_obat', 'log_farmasi_racikan_detail.obat_id', '=', 'master_obat.id')
                         ->leftJoin('master_obat_satuan', 'master_obat.satuan_id', '=', 'master_obat_satuan.id')
@@ -151,50 +122,83 @@ class FarmasiController extends Controller
                         )
                         ->get();
 
+                    // Baris header racikan
                     $hargaRacikan = ($obat->harga_jual > 0)
                         ? $obat->harga_jual
                         : $komponenRacikan->sum(function ($k) {
                             return ($k->jumlah ?? 0) * ($k->harga_per_satuan ?? 0);
                           });
 
-                    $detailKomponen = $komponenRacikan->map(function ($k) {
+                    $rowItems[] = [
+                        'nama'   => $obat->nama_obat,
+                        'jumlah' => $obat->jumlah . ' paket',
+                        'harga'  => $hargaRacikan,
+                    ];
+
+                    // Baris per komponen racikan
+                    foreach ($komponenRacikan as $k) {
                         $satuan = $k->nama_satuan ?? '';
-                        return "  - {$k->nama_komponen} ({$k->jumlah} {$satuan})";
-                    })->implode(PHP_EOL);
-
-                    $barisnama   = $obat->nama_obat . ($detailKomponen ? PHP_EOL . $detailKomponen : '');
-                    $barisjumlah = $obat->jumlah . ' paket';
-                    $barisharga  = $hargaRacikan;
+                        $rowItems[] = [
+                            'nama'   => '  ↳ ' . $k->nama_komponen . ' (' . $satuan . ')',
+                            'jumlah' => $k->jumlah,
+                            'harga'  => ($k->jumlah ?? 0) * ($k->harga_per_satuan ?? 0),
+                        ];
+                    }
                 } else {
-                    $barisnama   = $obat->nama_obat;
-                    $barisjumlah = $obat->jumlah;
-                    $barisharga  = $obat->harga_jual;
+                    $rowItems[] = [
+                        'nama'   => $obat->nama_obat,
+                        'jumlah' => $obat->jumlah,
+                        'harga'  => $obat->harga_jual * $obat->jumlah,
+                    ];
                 }
 
-                if ($namaObat == '') {
-                    $namaObat   .= $barisnama;
-                    $jumlahObat .= $barisjumlah;
-                    $HargaObat  .= $barisharga;
-                } else {
-                    $namaObat   .= PHP_EOL . $barisnama;
-                    $jumlahObat .= PHP_EOL . $barisjumlah;
-                    $HargaObat  .= PHP_EOL . $barisharga;
+                foreach ($rowItems as $item) {
+                    $row = 10 + $number;
+
+                    // A: No
+                    $sheet->setCellValue('A' . $row, $number);
+                    $sheet->getStyle('A' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // B: Tanggal
+                    $sheet->setCellValue('B' . $row, Carbon::parse($content->created_at)->locale('id')->isoFormat('DD-MM-YYYY'));
+                    $sheet->getStyle('B' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // C: No. Resep
+                    $sheet->setCellValue('C' . $row, $content->no_resep ?? '-');
+                    $sheet->getStyle('C' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // D: No. RM
+                    $sheet->setCellValue('D' . $row, $content->pendaftaran->pasien->nomor_rm ?? '-');
+                    $sheet->getStyle('D' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // E: Nama Pasien
+                    $sheet->setCellValue('E' . $row, $content->pendaftaran->pasien->nama ?? '-');
+                    $sheet->getStyle('E' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // F: Dokter
+                    $sheet->setCellValue('F' . $row, optional(optional($content->logResep)->dokter)->name ?? '-');
+                    $sheet->getStyle('F' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // G: Unit
+                    $sheet->setCellValue('G' . $row, optional($content->pendaftaran->masterUnit)->unit ?? '-');
+                    $sheet->getStyle('G' . $row)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+                    // H: Nama Obat
+                    $sheet->setCellValue('H' . $row, $item['nama']);
+                    $sheet->getStyle('H' . $row)->getAlignment()->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
+                    // I: Jumlah
+                    $sheet->setCellValue('I' . $row, $item['jumlah']);
+                    $sheet->getStyle('I' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
+                    // J: Harga Obat
+                    $sheet->setCellValue('J' . $row, $item['harga']);
+                    $sheet->getStyle('J' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
+
+                    $total_biaya += $item['harga'];
+                    $number++;
                 }
-                $total_biaya += $barisharga;
             }
-            // H: Nama Obat
-            $sheet->setCellValue('H' . $row, $namaObat);
-            $sheet->getStyle('H' . $row)->getAlignment()->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
-
-            // I: Jumlah
-            $sheet->setCellValue('I' . $row, $jumlahObat);
-            $sheet->getStyle('I' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
-
-            // J: Harga Obat
-            $sheet->setCellValue('J' . $row, $HargaObat);
-            $sheet->getStyle('J' . $row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT)->setWrapText(true)->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_TOP);
-
-            $number++;
         }
 
         // Grand Total — merge A:I, nilai di J
@@ -360,7 +364,7 @@ class FarmasiController extends Controller
                         'etiket'          => $resepDetail->etiket          ?? null,
                         'waktu_pemberian' => $resepDetail->waktu_pemberian ?? null,
                         'jumlah'          => $ambil,
-                        'harga_jual'      => $hargaBatch,
+                        'harga_jual'      => $masterObat->harga_jual,
                         'nomor_batch'     => $batch->nomor_batch,
                         'expired_date'    => $expiredDate,
                     ]);
@@ -417,15 +421,19 @@ class FarmasiController extends Controller
                             $existingFarmasiDetail->delete();
                         }
 
-                        $namaRacikanDisplay = DB::table('log_resep_detail as lrd')
+                        $resepRacikDetail = DB::table('log_resep_detail as lrd')
                             ->join('log_resep as lr', 'lrd.log_resep_id', '=', 'lr.id')
                             ->join('log_farmasi as lf', 'lr.id', '=', 'lf.log_resep_id')
                             ->where('lf.id', $log_farmasi_id)
                             ->where('lrd.racikan_reference', $kelompokRacikan)
                             ->whereIn('lrd.tipe', ['SD', 'EP'])
-                            ->value('lrd.nama_obat');
+                            ->select('lrd.nama_obat', 'lrd.jumlah', 'lrd.aturan_pakai', 'lrd.keterangan')
+                            ->first();
 
-                        $namaRacikanDisplay = $namaRacikanDisplay ?? ('Obat Racikan ' . ($components[0]['metode_racikan'] ?? ''));
+                        $namaRacikanDisplay = $resepRacikDetail->nama_obat ?? ('Obat Racikan ' . ($components[0]['metode_racikan'] ?? ''));
+                        $jumlahBungkus      = $resepRacikDetail->jumlah ?? 1;
+                        $aturanPakaiRacik   = $resepRacikDetail->aturan_pakai ?? null;
+                        $keteranganRacik    = $resepRacikDetail->keterangan ?? null;
 
                         $racikanDetail = LogFarmasiDetail::create([
                             'log_farmasi_id'   => $log_farmasi_id,
@@ -433,7 +441,9 @@ class FarmasiController extends Controller
                             'obat_id'          => null,
                             'tipe'             => 'EP',
                             'nama_obat'        => $namaRacikanDisplay,
-                            'jumlah'           => 1, 
+                            'jumlah'           => $jumlahBungkus, 
+                            'aturan_pakai'     => $aturanPakaiRacik,
+                            'keterangan'       => $keteranganRacik,
                             'harga_jual'       => 0,
                         ]);
 
