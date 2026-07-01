@@ -98,9 +98,12 @@
             </td>
             <td style="text-align: right; vertical-align: middle; border: 1px solid black; width:120px"> 
                 @foreach($detail->logFarmasiDetail as $obat)
-                    {{number_format($obat->harga_jual)}}
                     @php
-                        $total = $total + $obat->harga_jual;
+                        $hargaBaris = in_array($obat->tipe, ['NC', 'LF']) ? ($obat->harga_jual * $obat->jumlah) : $obat->harga_jual;
+                    @endphp
+                    {{number_format($hargaBaris)}}
+                    @php
+                        $total = $total + $hargaBaris;
                     @endphp
                     @if($loop->last)
                     @else 
