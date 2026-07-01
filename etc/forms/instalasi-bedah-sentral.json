@@ -171,7 +171,6 @@
               "label": "Ok Mayor",
               "show_note": false,
               "noted_id": "apb_ruang_operasi_lainnya"
-
             },
             {
               "value": "Ok Minor",
@@ -194,9 +193,32 @@
           "show": false
         },
         {
-          "type": "input",
-          "label": "Ditulis Oleh",
-          "name": "apb_ditulis_oleh"
+          "type": "button_assign",
+          "name": "apb"
+        },
+        {
+          "type": "hidden",
+          "name": "apb_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "apb_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "apb_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "apb_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "apb_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "apb_verified_at"
         },
         {
           "type": "line"
@@ -256,7 +278,6 @@
                 "label": "Penata Anestesi",
                 "name": "lp_penata_anestesi"
               },
-
               {
                 "type": "selects.nakes",
                 "label": "Sirculer",
@@ -480,7 +501,6 @@
           "name": "lp_peta_mukosa",
           "type": "mukosa_v2"
         },
-
         {
           "label": "",
           "type": "checkbox",
@@ -573,9 +593,32 @@
           "name": "lp_foto_klinis"
         },
         {
-          "type": "input",
-          "label": "Ditulis oleh",
-          "name": "lp_ditulis_oleh"
+          "type": "button_assign",
+          "name": "lp"
+        },
+        {
+          "type": "hidden",
+          "name": "lp_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "lp_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "lp_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "lp_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "lp_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "lp_verified_at"
         },
         {
           "type": "button",
@@ -621,7 +664,8 @@
             {
               "value": "Dewasa",
               "label": "Dewasa"
-            },{
+            },
+            {
               "value": "Lansia",
               "label": "Lansia"
             }
@@ -836,7 +880,8 @@
             {
               "value": "Soporous",
               "label": "Soporous"
-            },{
+            },
+            {
               "value": "Koma",
               "label": "Koma"
             }
@@ -902,7 +947,6 @@
                 "name": "ibs3_pernapasan",
                 "unit": "/mnt"
               },
-
               {
                 "type": "inputs.measurement",
                 "label": "Suhu",
@@ -1321,11 +1365,32 @@
           ]
         },
         {
-          "type": "input",
-          "label": "Ditulis Oleh",
-          "name": "ibs3_ditulis_oleh",
-          "readonly": true,
-          "placeholder": "Auto"
+          "type": "button_assign",
+          "name": "ibs3"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs3_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs3_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs3_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs3_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs3_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs3_verified_at"
         },
         {
           "type": "button",
@@ -1417,7 +1482,8 @@
             {
               "value": "Soporous",
               "label": "Soporous"
-            },{
+            },
+            {
               "value": "Koma",
               "label": "Koma"
             }
@@ -1715,7 +1781,8 @@
           "label": "Gigi Palsu",
           "type": "radio",
           "name": "ibs4_gigi_palsu",
-          "options": [            {
+          "options": [
+            {
               "value": "Tidak Ada",
               "label": "Tidak Ada",
               "show_note": false,
@@ -1773,14 +1840,12 @@
           "unit": "g/dL"
         },
         {
-
           "type": "inputs.measurement",
           "label": "Laboratorium Ht",
           "name": "ibs4_laboratorium_ht",
           "unit": "%"
         },
         {
-
           "type": "inputs.measurement",
           "label": "Laboratorium Ur/Cr",
           "name": "ibs4_laboratorium_ur/cr",
@@ -1852,11 +1917,32 @@
           ]
         },
         {
-          "type": "input",
-          "label": "Ditulis Oleh",
-          "name": "ibs4_ditulis_oleh",
-          "readonly": true,
-          "placeholder": "Auto"
+          "type": "button_assign",
+          "name": "ibs4"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs4_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs4_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs4_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs4_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs4_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs4_verified_at"
         },
         {
           "type": "button",
@@ -1878,6 +1964,34 @@
         {
           "type": "form_intra_anestesi",
           "name": "ibs5_form_intra_anestesi"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs5_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs5_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs5_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs5_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs5_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs5_verified_at"
+        },
+        {
+          "type": "button_assign",
+          "name": "ibs5"
         },
         {
           "type": "button",
@@ -2162,11 +2276,32 @@
           "placeholder": "Program Analgetik"
         },
         {
-          "type": "textarea",
-          "label": "Ditulis Oleh",
-          "name": "ibs6_ditulis_oleh",
-          "readonly": true,
-          "placeholder": "Auto"
+          "type": "button_assign",
+          "name": "ibs6"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs6_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs6_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs6_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs6_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs6_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs6_verified_at"
         },
         {
           "type": "button",
@@ -2773,9 +2908,9 @@
               {
                 "type": "inputs.label_custom",
                 "label": {
-                  "type" : "text",
-                  "placeholder" : "Lainnya",
-                  "name" : "ibs7_lainnya_masuk_text"
+                  "type": "text",
+                  "placeholder": "Lainnya",
+                  "name": "ibs7_lainnya_masuk_text"
                 },
                 "name": "ibs7_lainnya_masuk",
                 "unit": "ml"
@@ -2801,9 +2936,9 @@
               {
                 "type": "inputs.label_custom",
                 "label": {
-                  "type" : "text",
-                  "placeholder" : "Lainnya",
-                  "name" : "ibs7_lainnya_keluar_text"
+                  "type": "text",
+                  "placeholder": "Lainnya",
+                  "name": "ibs7_lainnya_keluar_text"
                 },
                 "name": "ibs7_lainnya_keluar",
                 "unit": "ml"
@@ -2824,11 +2959,32 @@
           ]
         },
         {
-          "type": "input",
-          "label": "Ditulis Oleh",
-          "name": "ibs7_ditulis_oleh",
-          "readonly": true,
-          "placeholder": "Auto"
+          "type": "button_assign",
+          "name": "ibs7"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs7_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs7_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs7_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs7_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs7_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs7_verified_at"
         },
         {
           "type": "button",
@@ -3412,7 +3568,7 @@
             {
               "name": "ibs8_baca_verbal_sign_out",
               "label": "Nama prosedur tindakan sudah dicatat",
-              "value" : "Nama prosedur tindakan sudah dicatat"
+              "value": "Nama prosedur tindakan sudah dicatat"
             }
           ]
         },
@@ -3522,11 +3678,32 @@
           "show": false
         },
         {
-          "type": "input",
-          "label": "Ditulis Oleh",
-          "name": "ibs8_ditulis_oleh",
-          "readonly": true,
-          "placeholder": "Auto"
+          "type": "button_assign",
+          "name": "ibs8"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs8_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs8_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs8_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs8_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs8_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs8_verified_at"
         },
         {
           "type": "button",
@@ -3598,15 +3775,36 @@
           "name": "ibs9_keterangan"
         },
         {
-          "type": "input",
-          "label": "Ditulis Oleh",
-          "name": "ditulis_oleh",
-          "readonly": true,
-          "placeholder": "Auto"
+          "type": "button_assign",
+          "name": "ibs9"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs9_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs9_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs9_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs9_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs9_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "ibs9_verified_at"
         },
         {
           "type": "script",
-          "script" : "/js/pages/ibs.js"
+          "script": "/js/pages/ibs.js"
         }
       ]
     ]

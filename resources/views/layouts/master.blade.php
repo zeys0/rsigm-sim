@@ -212,6 +212,7 @@
         <div class="main-panel">
             <div class="content">
                 @yield("body")
+                @include('components.forms.modal_assign_tab')
                 @stack("modal")
             </div>
             <footer class="footer">
@@ -250,6 +251,7 @@
 
     <!-- Atlantis JS -->
     <script src="{{ asset('atlantis/js/atlantis.min.js') }}"></script>
+    <script src="{{ asset('atlantis/js/plugin/imask/imask.min.js') }}"></script>
     <script>
         $('.rupiah').on('keyup',function(){
             var awal 	  = numeral($(this).val()).value();

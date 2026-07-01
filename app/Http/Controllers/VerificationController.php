@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\LogRekamMedisCppt;
+use App\LogRekamMedis;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -53,14 +54,39 @@ class VerificationController extends Controller
                         ]);
                     break;
 
+                case 'ASSIGN_TAB':
+                case 'VERIF_TAB':
+                    $tabPrefix = $request->input('tab_prefix');
+                    if (!$tabPrefix) {
+                        return response()->json(['status' => false, 'message' => 'Tab prefix tidak ditemukan'], 400);
+                    }
+                    $rekamMedis = LogRekamMedis::find($request->verification_id);
+                    if (!$rekamMedis) {
+                        return response()->json(['status' => false, 'message' => 'Data rekam medis tidak ditemukan'], 404);
+                    }
+                    $info = json_decode($rekamMedis->information, true) ?? [];
+                    if ($request->verification_type === 'ASSIGN_TAB') {
+                        $info[$tabPrefix . '_written_by']      = $user->id;
+                        $info[$tabPrefix . '_written_by_name'] = $user->name;
+                        $info[$tabPrefix . '_written_at']      = now()->format('Y-m-d H:i:s');
+                        $info[$tabPrefix . '_verified_by']      = null;
+                        $info[$tabPrefix . '_verified_by_name'] = null;
+                        $info[$tabPrefix . '_verified_at']      = null;
+                    } else {
+                        $info[$tabPrefix . '_verified_by']      = $user->id;
+                        $info[$tabPrefix . '_verified_by_name'] = $user->name;
+                        $info[$tabPrefix . '_verified_at']      = now()->format('Y-m-d H:i:s');
+                    }
+                    $rekamMedis->update(['information' => json_encode($info)]);
+                    break;
+
                 default:
-                    # code...
                     break;
             }
 
             return response()->json([
                 'status' => true,
-                'message' => 'Password verified successfully.',
+                'message' => 'Berhasil disimpan.',
             ], 200);
         }
 
