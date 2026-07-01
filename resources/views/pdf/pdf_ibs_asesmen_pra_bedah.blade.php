@@ -55,7 +55,7 @@
             <td style="vertical-align: top; width: 25mm;">Tanggal Lahir</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::parse($data->pendaftaran->pasien->tanggal_lahir)->locale('id')->translatedFormat('d F Y') }}
+              {{ parseTanggal($data->pendaftaran->pasien->tanggal_lahir, 'd F Y', '-') }}
             </td>
           </tr>
           <tr>
@@ -65,7 +65,7 @@
             <td style="vertical-align: top; width: 25mm;">Umur</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::createFromDate($data->pendaftaran->pasien->tanggal_lahir)->diff($data->created_at)->format('%y Tahun') }}
+              {{ hitungUmur($data->pendaftaran->pasien->tanggal_lahir, $data->created_at) }}
             </td>
           </tr>
           <tr>
@@ -85,7 +85,7 @@
         <td style="vertical-align: top; width: 75mm;">Tanggal dan Jam Asesmen</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['apb_tanggal_asesmen']) ?  \Carbon\Carbon::parse($data->info['apb_tanggal_asesmen'])->locale('id')->translatedFormat('d F Y') : '' }},
+          {{ parseTanggal($data->info['apb_tanggal_asesmen'] ?? null) }},
           {{ isset($data->info['apb_jam_asesmen']) ? $data->info['apb_jam_asesmen'] : '' }}
         </td>
       </tr>
@@ -143,7 +143,7 @@
         <td style="vertical-align: top; width: 75mm; height: 3mm;">Tanggal Rencana Operasi</td>
         <td style="vertical-align: top; width: 06mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 95mm;">
-          {{ isset($data->info['apb_tanggal_rencana_operasi']) ? \Carbon\Carbon::parse($data->info['apb_tanggal_rencana_operasi'])->locale('id')->translatedFormat('d F Y') : '' }}
+          {{ parseTanggal($data->info['apb_tanggal_rencana_operasi'] ?? null) }}
         </td>
       </tr>
       <tr>
