@@ -98,6 +98,7 @@
   .batch-stock-info.err  { color: #dc3545; font-weight: 500; }
 
   /* ---- FEFO Preview ---- */
+  .fefo-preview-table { overflow-x: auto; max-width: 100%; }
   .fefo-preview-table table { margin-bottom: 2px !important; }
   .fefo-preview-table th,
   .fefo-preview-table td    { padding: 2px 5px !important; font-size: 11px; white-space: nowrap; }
@@ -147,6 +148,7 @@
     background-color: #f0fff4;
     border-bottom: 2px solid #dee2e6 !important;
     padding: 6px 8px;
+    vertical-align: top;
   }
   .racik-extra-label {
     font-size: 12px;
@@ -154,6 +156,8 @@
     color: #6c757d;
     display: block;
     margin-bottom: 3px;
+    min-height: 28px;
+    line-height: 1.3;
   }
 
   /* ---- Section luar formularium ---- */
@@ -261,7 +265,7 @@
                     <tr>
                       <th style="width:36px; text-align:center;">No</th>
                       <th style="min-width:160px;">Nama Obat</th>
-                      <th class="th-batch" style="min-width:140px;">Batch</th>
+                      <th class="th-batch" style="min-width:110px;">Batch</th>
                       <th style="width:70px;">Jumlah</th>
                       <th style="width:80px;">Satuan</th>
                       <th style="min-width:140px;">Aturan Pakai</th>
@@ -337,7 +341,7 @@
                         </td>
 
                         <!-- Batch FEFO Preview -->
-                        <td style="min-width:240px;">
+                        <td style="min-width:130px;">
                           @if(!empty($farmasi->nomor_batch))
                             <div class="fefo-preview-table" id="fefo-{{ $farmasi->id }}">
                               <table class="table table-bordered table-condensed" style="font-size:11px;margin-bottom:4px;">
@@ -539,7 +543,7 @@
                         <th style="width:36px; text-align:center;">No</th>
                         <th style="min-width:120px;">Metode Racikan</th>
                         <th style="min-width:150px;">Obat (Komposisi)</th>
-                        <th class="th-batch" style="min-width:190px;">Batch</th>
+                        <th class="th-batch" style="min-width:130px;">Batch</th>
                         <th style="width:70px;">Jumlah</th>
                         <th style="width:80px;">Satuan</th>
                         <th style="width:110px;">Dosis (mg/ml)</th>
@@ -687,7 +691,7 @@
                                    value="{{ is_numeric($jumlahRacik) ? ($jumlahRacik + 0) : $jumlahRacik }}">
                           </td>
                           <td>
-                            <span class="racik-extra-label">Aturan Pakai</span>
+                            <span class="racik-extra-label">Atr. Pakai</span>
                             <input type="text" class="form-control" disabled value="{{ $aturanPakai }}">
                           </td>
                           <td>
