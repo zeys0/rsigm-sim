@@ -12,7 +12,7 @@
             value="{{ $writtenByName ? $writtenByName . ($writtenAt ? ' — ' . $writtenAt : '') : '' }}"
             placeholder="Belum ada penulis">
         <div class="input-group-append">
-            <button class="btn btn-info" type="button"
+            <button class="btn btn-outline-info" type="button"
                 style="border-radius: 0px 5px 5px 0px;"
                 onclick="setAssignPenulis('{{ $name }}', '{{ $detailId }}')">
                 Assign Penulis
@@ -27,7 +27,7 @@
             value="{{ $verifiedByName ? $verifiedByName . ($verifiedAt ? ' — ' . $verifiedAt : '') : '' }}"
             placeholder="Belum diverifikasi">
         <div class="input-group-append">
-            <button class="btn btn-warning" type="button"
+            <button class="btn btn-outline-primary" type="button"
                 style="border-radius: 0px 5px 5px 0px;"
                 onclick="setVerificationTab('{{ $name }}', '{{ $detailId }}')">
                 Verifikasi

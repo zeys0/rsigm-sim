@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-warning" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-warning" data-dismiss="modal" onclick="$('#modal-assign-tab').modal('hide');">Batal</button>
                 <button type="button" id="btn-simpan-assign-tab" class="btn btn-info">Simpan</button>
             </div>
         </div>
