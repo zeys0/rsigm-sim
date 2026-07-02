@@ -39,9 +39,11 @@
             <th>Air</th>
             <th>Inhalasi</th>
             <th>Obat dan Cairan</th>
+            @if($detail->status != 'Done')
             <th style="width: 50px">
               <i class="icon-grid"></i>
             </th>
+            @endif
           </thead>
           <tbody id="">
             @php
@@ -111,11 +113,13 @@
                     </ul>
                   @endif
                 </td>
+                @if($detail->status != 'Done')
                 <td class="text-center">
                   <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteIntraAnestesi(this);">
                     <i class="fas fa-trash-alt"></i>
                   </button>
                 </td>
+                @endif
               </tr>
             @endforeach
           </tbody>
@@ -123,9 +127,11 @@
 
   </div>
   <hr>
+  @if($detail->status != 'Done')
   <button type="button" class="btn btn-primary btn-border" onclick="resetFormIntraAnestesi(); $('#IntraAnestesiModal').modal('show');">
     Tambah Intra Anestesi
   </button>
+  @endif
 </div>
 
 <!-- Modal -->

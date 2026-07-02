@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\LogRekamMedisCppt;
+use App\LogRekamMedis;
 use Illuminate\Support\Facades\Auth;
 use App\LogIcd9;
 use App\LogIcd10;
@@ -45,6 +46,10 @@ class LogRekamMedisCpptController extends Controller
 
     public function store(Request $request)
     {
+        $parent = LogRekamMedis::find($request->log_rekam_medis_id);
+        if ($parent && $parent->status === 'Done') {
+            return response()->json(['status' => false, 'message' => 'Data sudah difinalisasi, tidak dapat diubah.'], 403);
+        }
 
         $fulldate       = date('Y-m-d H:i:s');
         $information    = array_filter($request->all());
@@ -179,6 +184,13 @@ class LogRekamMedisCpptController extends Controller
 
     public function destroy(Request $request, $id)
     {
+        $cppt = LogRekamMedisCppt::find($id);
+        if ($cppt) {
+            $parent = LogRekamMedis::find($cppt->log_rekam_medis_id);
+            if ($parent && $parent->status === 'Done') {
+                return response()->json(['status' => false, 'message' => 'Data sudah difinalisasi, tidak dapat dihapus.'], 403);
+            }
+        }
 
         $resultDelete = LogRekamMedisCppt::where('id', '=', $id)->delete();
 
