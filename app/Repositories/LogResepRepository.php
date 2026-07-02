@@ -138,6 +138,7 @@ class LogResepRepository
 
             LogResepDetail::create([
                 'log_resep_id'    => $idResep,
+                'tipe'            => $tipeObat[$i] ?? 'NC',
                 'obat_id'         => $obatId,
                 'nama_obat'       => !empty($namaObat[$i])    ? $namaObat[$i]    : ($masterObat->nama_obat ?? null),
                 'merek'           => !empty($merekObat[$i])   ? $merekObat[$i]   : ($masterObat->merek ?? null),
@@ -231,9 +232,9 @@ class LogResepRepository
                 'etiket'          => $eTiket[$i]             ?? null,
                 'keterangan'      => $keteranganResep[$i]    ?? null,
                 'harga_jual'      => CustomHelpers::parseNumber($hargaJualObat[$i] ?? 0),
-                'aturan_pakai'    => $aturanPakai[$i]        ?? null,
-                'nomor_batch'     => $nomorBatch[$i]         ?? null,
-                'expired_date'    => $expiredDate[$i]        ?? null,
+                'aturan_pakai'    => !empty($aturanPakai[$i]) ? $aturanPakai[$i] : null,
+                'nomor_batch'     => !empty($nomorBatch[$i]) ? $nomorBatch[$i] : null,
+                'expired_date'    => !empty($expiredDate[$i]) ? $expiredDate[$i] : null,
             ]);
         }
 
