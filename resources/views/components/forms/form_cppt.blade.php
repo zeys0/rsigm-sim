@@ -122,12 +122,14 @@
                     onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                     Cetak CPPT
                   </button>
-                  <button type="button" class="btn btn-default btn-border"
-                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
-                    Set Default CPPT
-                  </button>
+                  @if($detail->status != 'Done')
+                    <button type="button" class="btn btn-default btn-border"
+                      onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                      Set Default CPPT
+                    </button>
+                  @endif
                 </div>
-                @if(!$cppt->is_verified)
+                @if(!$cppt->is_verified && $detail->status != 'Done')
                   <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
@@ -184,12 +186,14 @@
                     onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                     Cetak CPPT
                   </button>
-                  <button type="button" class="btn btn-default btn-border"
-                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
-                    Set Default CPPT
-                  </button>
+                  @if($detail->status != 'Done')
+                    <button type="button" class="btn btn-default btn-border"
+                      onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                      Set Default CPPT
+                    </button>
+                  @endif
                 </div>
-                @if(!$cppt->is_verified)
+                @if(!$cppt->is_verified && $detail->status != 'Done')
                   <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
@@ -246,12 +250,14 @@
                     onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                     Cetak CPPT
                   </button>
-                  <button type="button" class="btn btn-default btn-border"
-                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
-                    Set Default CPPT
-                  </button>
+                  @if($detail->status != 'Done')
+                    <button type="button" class="btn btn-default btn-border"
+                      onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                      Set Default CPPT
+                    </button>
+                  @endif
                 </div>
-                @if(!$cppt->is_verified)
+                @if(!$cppt->is_verified && $detail->status != 'Done')
                   <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
