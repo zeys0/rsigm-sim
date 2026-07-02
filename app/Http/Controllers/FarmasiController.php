@@ -336,7 +336,9 @@ class FarmasiController extends Controller
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                     ->where('obat_id', $obatId)
                     ->where('tipe', 'NC')
-                    ->whereNull('nomor_batch')
+                    ->where(function($q) {
+                        $q->whereNull('nomor_batch')->orWhere('nomor_batch', '');
+                    })
                     ->delete();
 
                 $sisaAmbil = $jumlahItem;
@@ -683,7 +685,9 @@ class FarmasiController extends Controller
                 LogFarmasiDetail::where('log_farmasi_id', $log_farmasi_id)
                     ->where('obat_id', $obatId)
                     ->where('tipe', 'NC')
-                    ->whereNull('nomor_batch')
+                    ->where(function($q) {
+                        $q->whereNull('nomor_batch')->orWhere('nomor_batch', '');
+                    })
                     ->delete();
 
                 $sisaAmbil = $jumlahItem;
