@@ -22,12 +22,14 @@
             {{ $cppt->tipe }}
           </h3>
           <div>
-            <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
-              <i class="fas fa-edit"></i>
-            </button>
-            <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteFormCppt(this);">
-              <i class="fas fa-trash-alt"></i>
-            </button>
+            @if(!$cppt->is_verified && $detail->status != 'Done')
+              <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteFormCppt(this);">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            @endif
           </div>
         </div>
         @if($cppt->is_verified)
@@ -120,12 +122,14 @@
                     onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                     Cetak CPPT
                   </button>
-                  <button type="button" class="btn btn-default btn-border"
-                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
-                    Set Default CPPT
-                  </button>
+                  @if($detail->status != 'Done')
+                    <button type="button" class="btn btn-default btn-border"
+                      onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                      Set Default CPPT
+                    </button>
+                  @endif
                 </div>
-                @if(!$cppt->is_verified)
+                @if(!$cppt->is_verified && $detail->status != 'Done')
                   <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
@@ -182,12 +186,14 @@
                     onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                     Cetak CPPT
                   </button>
-                  <button type="button" class="btn btn-default btn-border"
-                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
-                    Set Default CPPT
-                  </button>
+                  @if($detail->status != 'Done')
+                    <button type="button" class="btn btn-default btn-border"
+                      onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                      Set Default CPPT
+                    </button>
+                  @endif
                 </div>
-                @if(!$cppt->is_verified)
+                @if(!$cppt->is_verified && $detail->status != 'Done')
                   <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
@@ -244,12 +250,14 @@
                     onclick="window.open(`/logRekamMedisCppt/print/{{ $cppt->id }}`, '_blank')">
                     Cetak CPPT
                   </button>
-                  <button type="button" class="btn btn-default btn-border"
-                    onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
-                    Set Default CPPT
-                  </button>
+                  @if($detail->status != 'Done')
+                    <button type="button" class="btn btn-default btn-border"
+                      onclick="setDefaultCppt(`{{ $cppt->log_rekam_medis_id }}`, `{{ $cppt->id }}`);">
+                      Set Default CPPT
+                    </button>
+                  @endif
                 </div>
-                @if(!$cppt->is_verified)
+                @if(!$cppt->is_verified && $detail->status != 'Done')
                   <button type="button" class="btn btn-info"
                     onclick="setVerification(`{{ $cppt->id }}`, `CPPT`);">
                     Verifikasi DPJP
@@ -292,11 +300,13 @@
 @endforeach
 
 <!-- Button trigger modal -->
+@if($detail->status != 'Done')
 <div class="col-12 mb-4">
   <button type="button" class="btn btn-primary btn-border" onclick="setDokter();">
     Tambah CPPT
   </button>
 </div>
+@endif
 
 <!-- Modal -->
 @push('modal')

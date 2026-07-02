@@ -141,7 +141,7 @@
   };
 
   $(document).ready(function(e){
-    if('{{ $detail->log_status }}' == 'Done') {
+    if('{{ $detail->status }}' == 'Done') {
       $('.btn-delete-obat').attr('disabled', true);
     }
   });
