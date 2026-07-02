@@ -12,11 +12,12 @@
 @endif
 
 <!-- Jika ada data mukosa -->
- @php
-  $dataMukosa = null;
-  if ($data->mukosa != null) {
-    $dataMukosa = $data->mukosa->where('form_id', $mukosaName)->first();
-  }
+@php
+  $dataMukosa = \App\LogOdontogram::where('log_id', $data->id)
+      ->where('log_table', 'log_rekam_medis')
+      ->where('keterangan', 'Mukosa')
+      ->where('form_id', $mukosaName)
+      ->first();
 @endphp
 @if($dataMukosa != null)
   @php

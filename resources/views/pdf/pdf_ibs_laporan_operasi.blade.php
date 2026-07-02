@@ -55,7 +55,7 @@
             <td style="vertical-align: top; width: 25mm;">Tanggal Lahir</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::parse($data->pendaftaran->pasien->tanggal_lahir)->locale('id')->translatedFormat('d F Y') }}
+              {{ parseTanggal($data->pendaftaran->pasien->tanggal_lahir, 'd F Y', '-') }}
             </td>
           </tr>
           <tr>
@@ -65,7 +65,7 @@
             <td style="vertical-align: top; width: 25mm;">Umur</td>
             <td style="vertical-align: top; width: 05mm; text-align: center;">:</td>
             <td style="vertical-align: top; width: 55mm;">
-              {{ \Carbon\Carbon::createFromDate($data->pendaftaran->pasien->tanggal_lahir)->diff($data->created_at)->format('%y Tahun') }}
+              {{ hitungUmur($data->pendaftaran->pasien->tanggal_lahir, $data->created_at) }}
             </td>
           </tr>
           <tr>
@@ -184,7 +184,7 @@
         <td style="vertical-align: top; width: 38mm;">Tanggal Operasi</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>
         <td style="vertical-align: top; width: 45mm;">
-          {{ isset($data->info['lp_tanggal_operasi']) ?  \Carbon\Carbon::parse($data->info['lp_tanggal_operasi'])->locale('id')->translatedFormat('d F Y') : '' }}
+          {{ parseTanggal($data->info['lp_tanggal_operasi'] ?? null) }}
         </td>
         <td style="vertical-align: top; width: 38mm;">Jam Operasi Selesai</td>
         <td style="vertical-align: top; width: 02mm; text-align: center;">:</td>

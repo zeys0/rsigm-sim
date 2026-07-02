@@ -380,6 +380,34 @@
           "show": false
         },
         {
+          "type": "hidden",
+          "name": "rw2_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "rw2_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "rw2_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "rw2_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "rw2_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "rw2_verified_at"
+        },
+        {
+          "type": "button_assign",
+          "name": "rw2"
+        },
+        {
           "type": "button",
           "label": "Cetak Riwayat Masuk dan Keluar RS",
           "name": "pdf_riwayat_masuk_keluar_rs",
@@ -414,8 +442,7 @@
   },
   "3. Tindakan": {
     "type": "table",
-    "content": [
-    ]
+    "content": []
   },
   "4. Ringkasan Pasien Pulang": {
     "type": "normal",
@@ -706,6 +733,34 @@
           "name": "rw1_waktu_pulang_lainnya",
           "placeholder": "Disertakan waktu pulang lainnya",
           "show": true
+        },
+        {
+          "type": "hidden",
+          "name": "rw1_written_by"
+        },
+        {
+          "type": "hidden",
+          "name": "rw1_written_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "rw1_written_at"
+        },
+        {
+          "type": "hidden",
+          "name": "rw1_verified_by"
+        },
+        {
+          "type": "hidden",
+          "name": "rw1_verified_by_name"
+        },
+        {
+          "type": "hidden",
+          "name": "rw1_verified_at"
+        },
+        {
+          "type": "button_assign",
+          "name": "rw1"
         },
         {
           "type": "button",

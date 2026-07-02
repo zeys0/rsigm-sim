@@ -154,6 +154,18 @@
           )
           @break
 
+        @case('hidden')
+          <input type="hidden" name="{{ $formItem['name'] }}" value="{{ $data[$formItem['name']] ?? '' }}">
+          @break
+
+        @case('button_assign')
+          @include('components.forms.button_assign', [
+            'name'   => $formItem['name'],
+            'data'   => $data,
+            'detail' => $detail ?? null,
+          ])
+          @break
+
         @default
           @include(
             'components.forms.' . ($formItem['type'] ?? 'column_title'),
