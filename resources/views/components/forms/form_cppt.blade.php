@@ -22,9 +22,11 @@
             {{ $cppt->tipe }}
           </h3>
           <div>
-            <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
-              <i class="fas fa-edit"></i>
-            </button>
+            @if(!$cppt->is_verified)
+              <button type="button" class="btn btn-xs btn-warning mr-1" title="Edit" data-cppt_id="{{ $cppt->id }}" onclick="showFormCppt(this);">
+                <i class="fas fa-edit"></i>
+              </button>
+            @endif
             <button type="button" class="btn btn-xs btn-danger" title="Delete" data-cppt_id="{{ $cppt->id }}" onclick="deleteFormCppt(this);">
               <i class="fas fa-trash-alt"></i>
             </button>
