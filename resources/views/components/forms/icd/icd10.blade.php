@@ -3,6 +3,7 @@
   $tableName = 'table-' . $name ?? 'table-icd9select';
 @endphp
 
+@if($riwayatPasien->log_status != 'Done')
 <div class="form-group form-inline form-check mb-3 col-12">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD10' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
@@ -10,6 +11,7 @@
     </select>
   </div>
 </div>
+@endif
 <div class="form-group form-inline form-check col-12" style="padding-left: 15px; padding-right: 15px">
   <table class="table table-striped table-bordered" style="width: 100%">
     <thead>
@@ -17,7 +19,7 @@
         <th>Kode ICD10</th>
         <th>Nama ICD10</th>
         <th>Tipe ICD10</th>
-        <th class="text-center"><i class="icon-grid"></i></th>
+        @if($riwayatPasien->log_status != 'Done')<th class="text-center"><i class="icon-grid"></i></th>@endif
       </tr>
     </thead>
     <tbody id="{{ $tableName }}">
@@ -42,9 +44,11 @@
             <option value="sekunder" @if($data['icd10tipe'][$icd10DataIndex] == 'sekunder') selected="'selected" @endif>Sekunder</option>
           </select>
         </td>
+        @if($riwayatPasien->log_status != 'Done')
         <td width="20px" style="vertical-align: middle !important;">
           <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd10(this)"><i class="fas fa-trash"></i></button>
         </td>
+        @endif
       </tr>
       @endfor
       @endif

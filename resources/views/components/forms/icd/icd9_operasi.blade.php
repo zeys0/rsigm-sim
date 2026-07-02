@@ -1,3 +1,4 @@
+@if($riwayatPasien->log_status != 'Done')
 <div class="form-group form-inline form-check mb-3 col-12">
   <label class="col-md-4 col-form-label" style="text-align: left;">{{ $label ?? 'ICD9' }}@if($required)<span class="text-danger" style="margin-left: 5px;">*</span>@endif</label>
   <div class="col-md-8">
@@ -5,13 +6,14 @@
     </select>
   </div>
 </div>
+@endif
 <div class="form-group form-inline form-check col-12" style="padding-left: 15px; padding-right: 15px">
   <table class="table table-striped table-bordered" style="width: 100%">
     <thead>
       <tr>
         <th>Kode ICD9</th>
         <th>Nama ICD9</th>
-        <th class="text-center"><i class="icon-grid"></i></th>
+        @if($riwayatPasien->log_status != 'Done')<th class="text-center"><i class="icon-grid"></i></th>@endif
       </tr>
     </thead>
     <tbody id="tableicd9operasidata">
@@ -30,9 +32,11 @@
           $kode = $data["icd9operasikode"][$icd9operasiDataIndex];
           @endphp
         </td>
+        @if($riwayatPasien->log_status != 'Done')
         <td width="20px" style="vertical-align: middle !important;">
           <button class="btn btn-danger btn-xs" type="button" onclick="removeIcd9operasi(this)"><i class="fas fa-trash"></i></button>
         </td>
+        @endif
       </tr>
       @endfor
       @endif
