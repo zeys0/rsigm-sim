@@ -300,11 +300,13 @@
 @endforeach
 
 <!-- Button trigger modal -->
+@if($detail->status != 'Done')
 <div class="col-12 mb-4">
   <button type="button" class="btn btn-primary btn-border" onclick="setDokter();">
     Tambah CPPT
   </button>
 </div>
+@endif
 
 <!-- Modal -->
 @push('modal')
