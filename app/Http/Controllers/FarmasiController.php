@@ -92,21 +92,9 @@ class FarmasiController extends Controller
         }
         foreach ($data as $content) {
 
-            $obatIdDalamRacikan = [];
-            foreach ($content->logFarmasiDetail as $obat) {
-                if ($obat->tipe === 'EP') {
-                    $ids = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $obat->id)
-                        ->pluck('obat_id')
-                        ->toArray();
-                    $obatIdDalamRacikan = array_merge($obatIdDalamRacikan, $ids);
-                }
-            }
-            $obatIdDalamRacikan = array_unique($obatIdDalamRacikan);
-
             foreach ($content->logFarmasiDetail as $obat) {
 
                 if ($obat->tipe === 'SD') continue;
-                if ($obat->tipe === 'NC' && in_array($obat->obat_id, $obatIdDalamRacikan)) continue;
 
                 $rowItems = []; // array of ['nama' => ..., 'jumlah' => ..., 'harga' => ...]
 
@@ -141,7 +129,7 @@ class FarmasiController extends Controller
                         $rowItems[] = [
                             'nama'   => '  ↳ ' . $k->nama_komponen . ' (' . $satuan . ')',
                             'jumlah' => $k->jumlah,
-                            'harga'  => ($k->jumlah ?? 0) * ($k->harga_per_satuan ?? 0),
+                            'harga'  => null,
                         ];
                     }
                 } else {
