@@ -96,7 +96,7 @@ class FarmasiController extends Controller
 
                 if ($obat->tipe === 'SD') continue;
 
-                $rowItems = []; // array of ['nama' => ..., 'jumlah' => ..., 'harga' => ...]
+                $rowItems = []; 
 
                 if ($obat->tipe === 'EP') {
                     $komponenRacikan = \App\LogFarmasiRacikanDetail::where('log_farmasi_detail_id', $obat->id)
