@@ -17,6 +17,7 @@ use Exception;
 
 class LogResepRepository
 {
+
     public function findOrCreateLogResep(
         $idPendaftaran, $log_type, $log_table, $log_id, Request $request
     ) {
@@ -77,30 +78,6 @@ class LogResepRepository
         }
 
         return $tgl . '-' . $seq;
-    }
-
-    // =========================================================================
-    //  GENERATE NO RESEP
-    // =========================================================================
-
-    /**
-     * Generate nomor resep dari log_pendaftaran_id.
-     *
-     * Format: RES-YYMMDD-{log_pendaftaran_id}
-     * Contoh: RES-260601-79965
-     *
-     * Keunikan dijamin karena:
-     *   1. log_pendaftaran_id sudah unik di sistem pendaftaran
-     *   2. 1 pendaftaran hanya bisa punya 1 log_resep (tipe_resep
-     *      menentukan tunggal/racikan/campuran, bukan baris baru)
-     *   3. UNIQUE constraint di kolom no_resep sebagai jaring pengaman
-     *
-     * Tidak perlu lock atau tabel counter — kompleksitas nol.
-     */
-    private function generateNoResep($idPendaftaran)
-    {
-        $tgl = date('ymd'); // format 2 digit tahun: 260601
-        return 'RES-' . $tgl . '-' . $idPendaftaran;
     }
 
     public function getDataObat($log_resep_id)
