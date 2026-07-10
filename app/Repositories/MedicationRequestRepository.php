@@ -17,7 +17,7 @@ class MedicationRequestRepository
         $logPendaftaran = LogPendaftaran::where('id', $idPendaftaran)->first();
 
         if (!$logPendaftaran || empty($logPendaftaran->uuid_satusehat)) {
-            return; 
+            return;
         }
 
         $logSatuSehat = SatuSehat::where('uuid', $logPendaftaran->uuid_satusehat)->first();
@@ -33,7 +33,7 @@ class MedicationRequestRepository
                 ->where('log_resep_id', $logResepId)
                 ->whereNull('deleted_at')
                 ->whereNull('racikan_reference')
-                ->whereNotNull('obat_id') 
+                ->whereNotNull('obat_id')
                 ->pluck('id');
 
             foreach ($itemTunggal as $detailId) {
@@ -56,7 +56,7 @@ class MedicationRequestRepository
 
         $medicationUuid = Uuid::uuid4()->toString();
 
-        // Simpan Medication lokal 
+        // Simpan Medication lokal
         Medication::create([
             'log_satusehat_id'    => $logSatuSehatId,
             'log_resep_detail_id' => $logResepDetailId,
@@ -68,7 +68,7 @@ class MedicationRequestRepository
             'log_satusehat_id'    => $logSatuSehatId,
             'log_resep_detail_id' => $logResepDetailId,
             'uuid'                => Uuid::uuid4()->toString(),
-            'medication_uuid'     => $medicationUuid, 
+            'medication_uuid'     => $medicationUuid,
             'status'              => 'active',
         ]);
     }
