@@ -11,7 +11,7 @@ use Ramsey\Uuid\Uuid;
 
 class MedicationDispenseRepository
 {
-    
+
     public function createForLogFarmasi(int $logFarmasiId)
     {
         $logFarmasi = LogFarmasi::where('id', $logFarmasiId)->first();
