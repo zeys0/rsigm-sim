@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class LogFarmasiRacikanDetail extends Model
 {
     use SoftDeletes;
-    
+
     protected $table = 'log_farmasi_racikan_detail';
     protected $connection = 'mysql';
     protected $fillable = [
