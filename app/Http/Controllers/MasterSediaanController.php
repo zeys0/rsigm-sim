@@ -35,15 +35,15 @@ class MasterSediaanController extends Controller
                 'action',
                 function ($data) {
                     return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'           . $data->id            . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'           . $data->id            . '"
                                     data-kode="'         . htmlspecialchars($data->kode_sediaan) . '"
                                     data-nama="'         . htmlspecialchars($data->nama_sediaan) . '"
                                     data-deskripsi="'   . htmlspecialchars($data->deskripsi) . '"
                                     data-status="'       . htmlspecialchars($data->status)        . '"
                                     ><i class="icon-note"></i></button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'           . $data->id            . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'           . $data->id            . '"
                                     data-nama="'         . htmlspecialchars($data->nama_sediaan) . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
