@@ -19,7 +19,7 @@ class LogPembelian extends Model
         'created_by'
     ];
 
-    // Relasi ke detail pembelian 
+    // Relasi ke detail pembelian
     public function detail()
     {
         return $this->hasMany('App\LogPembelianDetail', 'pembelian_id', 'id');
