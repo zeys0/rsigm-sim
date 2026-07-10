@@ -53,3 +53,4 @@ class LogFarmasiDetail extends Model
         return $this->hasMany('App\LogFarmasiRacikanDetail', 'log_farmasi_detail_id');
     }
 }
+
