@@ -40,3 +40,4 @@ class LogFarmasi extends Model
     }
 
 }
+
