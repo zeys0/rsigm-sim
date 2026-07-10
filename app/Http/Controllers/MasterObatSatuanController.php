@@ -25,16 +25,16 @@ class MasterObatSatuanController extends Controller
         $dataMasterObatSatuan = MasterObatSatuan::get();
         return Datatables::of($dataMasterObatSatuan)
             ->addColumn(
-                'action', 
+                'action',
                 function ($data) {
                     return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'          . $data->id          . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'          . $data->id          . '"
                                     data-nama="'        . $data->nama_satuan . '"
                                     data-kode="'        . $data->kode_satuan . '"
                                     ><i class="icon-note"></i></button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'          . $data->id          . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'          . $data->id          . '"
                                     data-nama="'        . $data->nama_satuan . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
@@ -108,7 +108,7 @@ class MasterObatSatuanController extends Controller
                 'kode_satuan'  => 'nullable|string|max:50',
             ]
         );
-        
+
         $checkNama = MasterObatSatuan::where('nama_satuan', '=', $request->nama_satuan)->count();
         $checkNamaID = MasterObatSatuan::where('nama_satuan', '=', $request->nama_satuan)->where('id', '=', $request->id)->count();
 
