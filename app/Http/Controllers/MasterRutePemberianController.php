@@ -18,8 +18,8 @@ class MasterRutePemberianController extends Controller
      */
     public function index()
     {
-        return view('pages.obat.data_rute_pemberian'); 
-    } 
+        return view('pages.obat.data_rute_pemberian');
+    }
 
     public function data(Request $request)
     {
@@ -35,19 +35,19 @@ class MasterRutePemberianController extends Controller
                 'action',
                 function ($data) {
                     return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'           . $data->id            . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'           . $data->id            . '"
                                     data-kode="'         . htmlspecialchars($data->kode_rute, ENT_QUOTES) . '"
                                     data-nama="'         . htmlspecialchars($data->nama_rute, ENT_QUOTES) . '"
                                     data-status="'       . $data->status        . '"
                                     data-deskripsi="'    . htmlspecialchars($data->deskripsi, ENT_QUOTES) . '"
                                     ><i class="icon-note"></i></button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'           . $data->id            . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'           . $data->id            . '"
                                     data-nama="'         . htmlspecialchars($data->nama_rute, ENT_QUOTES) . '"
                                     ><i class="icon-trash"></i></button>
-                            </div>';    
-           
+                            </div>';
+
             }
             )
             ->addIndexColumn()
@@ -193,4 +193,4 @@ class MasterRutePemberianController extends Controller
         return response()->json($response);
     }
 }
-    
+
