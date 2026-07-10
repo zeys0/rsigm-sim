@@ -34,14 +34,14 @@ class MasterGolonganObatController extends Controller
                 'action',
                 function ($data) {
                     return '<div class="btn-group">
-                                <button id="btn-ubah" class="btn btn-xs btn-warning" 
-                                    data-id="'           . $data->id            . '" 
+                                <button id="btn-ubah" class="btn btn-xs btn-warning"
+                                    data-id="'           . $data->id            . '"
                                     data-kode="'         . $data->kode_golongan . '"
                                     data-nama="'         . $data->nama_golongan . '"
                                     data-status="'       . $data->status        . '"
                                     ><i class="icon-note"></i></button>
-                                <button id="btn-hapus" class="btn btn-xs btn-danger" 
-                                    data-id="'           . $data->id            . '" 
+                                <button id="btn-hapus" class="btn btn-xs btn-danger"
+                                    data-id="'           . $data->id            . '"
                                     data-nama="'         . $data->nama_golongan . '"
                                     ><i class="icon-trash"></i></button>
                             </div>';
