@@ -30,7 +30,7 @@ class LogResepDetail extends Model
         'merek',
         'sedian_obat'
     ];
-    
+
     protected $hidden = [
         'created_at',
         'deleted_at',
@@ -54,12 +54,16 @@ class LogResepDetail extends Model
 
     public function scopeTunggal($query)
     {
-        return $query->whereNull('racikan_reference')->orWhere('tipe', 'NC');
+        return $query->where(function ($q) {
+            $q->whereNull('racikan_reference')->orWhere('tipe', 'NC');
+        });
     }
 
     public function scopeRacikan($query)
     {
-        return $query->whereNotNull('racikan_reference')->orWhereIn('tipe', ['SD', 'EP']);
+        return $query->where(function ($q) {
+            $q->whereNotNull('racikan_reference')->orWhereIn('tipe', ['SD', 'EP']);
+        });
     }
 
     public function komponen_racikan()
