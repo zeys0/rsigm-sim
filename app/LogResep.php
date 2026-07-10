@@ -69,3 +69,4 @@ class LogResep extends Model
             ->where('unit_id', 21);
     }
 }
+
