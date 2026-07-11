@@ -8,9 +8,9 @@ class MedicationDispense extends Model
 {
     protected $table = 'medication_dispense';
     protected $fillable = [
-        'log_satusehat_id', 
-        'log_farmasi_detail_id', 
-        'uuid', 
+        'log_satusehat_id',
+        'log_farmasi_detail_id',
+        'uuid',
         'status'
     ];
 }
