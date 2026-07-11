@@ -30,3 +30,4 @@ class MasterSediaan extends Model
         return $this->hasMany('App\MasterObat', 'sediaan_id', 'id');
     }
 }
+
