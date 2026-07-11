@@ -26,3 +26,4 @@ class MasterObatSatuan extends Model
         return $this->belongsTo('App\MasterObat', 'id', 'satuan_id');
     }
 }
+
