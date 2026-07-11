@@ -29,3 +29,4 @@ class MasterGolonganObat extends Model
         return $this->hasMany('App\MasterObat', 'golongan_id', 'id');
     }
 }
+
