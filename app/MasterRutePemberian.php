@@ -27,6 +27,7 @@ class MasterRutePemberian extends Model
 
     public function masterObat()
     {
-        return $this->hasMany('App\MasterObat', 'rute_pemberian_id', 'id');
+        return $this->hasMany('App\MasterObat', 'rute_id', 'id');
     }
 }
+
