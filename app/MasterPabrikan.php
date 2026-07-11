@@ -29,3 +29,4 @@ class MasterPabrikan extends Model
         return $this->hasMany('App\MasterObat', 'pabrikan_id', 'id');
     }
 }
+
