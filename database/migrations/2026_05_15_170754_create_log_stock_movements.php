@@ -21,7 +21,7 @@ class CreateLogStockMovements extends Migration
             ]);
             $table->unsignedBigInteger('referensi_id');
             $table->string('referensi_type', 100);
-            $table->integer('kuantitas');   
+            $table->integer('kuantitas');
             $table->integer('stock_sebelumnya');
             $table->integer('stock_setelahnya');
             $table->text('notes')->nullable();
