@@ -36,3 +36,4 @@ class AlterMasterObatAddSediaanId extends Migration
         });
     }
 }
+
