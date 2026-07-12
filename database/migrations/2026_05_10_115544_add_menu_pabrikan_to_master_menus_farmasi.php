@@ -63,3 +63,4 @@ class AddMenuPabrikanToMasterMenusFarmasi extends Migration
         }
     }
 }
+
