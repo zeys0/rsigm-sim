@@ -36,3 +36,4 @@ class AlterMasterObatAddPabrikanId extends Migration
         });
     }
 }
+
