@@ -12,8 +12,8 @@ class CreateLogStockOpname extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('master_obat_id');
             $table->string('nomor_batch', 100);
-            $table->date('expired_date');    
-            $table->string('alasan_penyesuaian', 100)->nullable()->default('stock opname'); 
+            $table->date('expired_date');
+            $table->string('alasan_penyesuaian', 100)->nullable()->default('stock opname');
             $table->text('notes')->nullable();
             $table->unsignedBigInteger('created_by');
             $table->timestamps();
