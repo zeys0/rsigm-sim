@@ -39,3 +39,4 @@ class CreateLogPembelianTable extends Migration
         Schema::dropIfExists('log_pembelian');
     }
 }
+
