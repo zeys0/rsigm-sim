@@ -34,3 +34,4 @@ class CreateMasterRutePemberianTable extends Migration
         Schema::dropIfExists('master_rute_pemberian');
     }
 }
+
