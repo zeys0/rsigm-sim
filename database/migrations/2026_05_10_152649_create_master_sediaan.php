@@ -16,7 +16,7 @@ class CreateMasterSediaan extends Migration
         Schema::create('master_sediaan', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('kode_sediaan', 20)->unique();
-            $table->string('nama_sediaan', 100);    
+            $table->string('nama_sediaan', 100);
             $table->text('deskripsi')->nullable();
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
             $table->timestamps();
