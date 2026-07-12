@@ -33,3 +33,4 @@ class CreateMasterPabrikan extends Migration
         Schema::dropIfExists('master_pabrikan');
     }
 }
+
