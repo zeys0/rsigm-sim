@@ -33,3 +33,4 @@ class CreateMasterGolonganObatTable extends Migration
         Schema::dropIfExists('master_golongan_obat');
     }
 }
+
