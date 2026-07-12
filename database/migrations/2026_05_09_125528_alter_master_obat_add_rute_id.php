@@ -36,3 +36,4 @@ class AlterMasterObatAddRuteId extends Migration
         });
     }
 }
+
