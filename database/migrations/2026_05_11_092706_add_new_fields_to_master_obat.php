@@ -15,7 +15,7 @@ class AddNewFieldsToMasterObat  extends Migration
     public function up()
     {
         Schema::table('master_obat', function (Blueprint $table) {
-            $table->string('kode_kfa', 200)->nullable()->after('sediaan_id');  
+            $table->string('kode_kfa', 200)->nullable()->after('sediaan_id');
             $table->string('merek', 200)->nullable()->after('kode_kfa');
             $table->integer('dosis')->default(0)->after('merek'); // mg/ml untuk racikan
             $table->json('penjamin')->nullable()->after('dosis');
