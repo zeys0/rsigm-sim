@@ -36,3 +36,4 @@ class AlterMasterObatAddGolonganId extends Migration
         });
     }
 }
+
