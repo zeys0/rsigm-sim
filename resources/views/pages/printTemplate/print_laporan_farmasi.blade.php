@@ -12,7 +12,7 @@
                 <td style="width: 80px; ">
                     <img src="assets/img/logo.png" style="width: 80px; margin-bottom: 10px;">
                 </td>
-                <td style="width: 630px;"> 
+                <td style="width: 630px;">
                     <table>
                         <tr>
                             <td style="text-align: center; width: 630px; color:#af5088; font-weight: bold; font-size: 20px;">RUMAH SAKIT ISLAM GIGI DAN MULUT SULTAN AGUNG</td>
@@ -28,8 +28,8 @@
                         </tr>
                     </table>
                 </td>
-            </tr> 
-            <tr> 
+            </tr>
+            <tr>
                 <td colspan="2" style="border-radius: 10px; border: 6px solid #009b4d; background-color:#009b4d; color: white; font-size: 14px; font-weight: bold; text-align: left; margin: 10px;"> <b style="margin-left: 10px;">a leading islamic dental education and service</b> </td>
             </tr>
         </table>
@@ -78,25 +78,25 @@
             </td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black; width:90px"> {{ $detail->pendaftaran->pasien->nomor_rm }} </td>
             <td style="vertical-align: middle; border: 1px solid black; width:170px;"> {{ $detail->pendaftaran->pasien->nama }} </td>
-            <td style="text-align: left; align-items: center; vertical-align: middle; border: 1px solid black; width:100px"> 
+            <td style="text-align: left; align-items: center; vertical-align: middle; border: 1px solid black; width:100px">
                 @foreach($detail->logFarmasiDetail as $obat)
                     {{$obat->nama_obat}}
                     @if($loop->last)
-                    @else 
+                    @else
                         <br>
                     @endif
                 @endforeach
             </td>
-            <td style="text-align: right; vertical-align: middle; border: 1px solid black; width:20px"> 
+            <td style="text-align: right; vertical-align: middle; border: 1px solid black; width:20px">
                 @foreach($detail->logFarmasiDetail as $obat)
                     {{$obat->jumlah}}
                 @if($loop->last)
-                @else 
+                @else
                     <br>
                 @endif
             @endforeach
             </td>
-            <td style="text-align: right; vertical-align: middle; border: 1px solid black; width:120px"> 
+            <td style="text-align: right; vertical-align: middle; border: 1px solid black; width:120px">
                 @foreach($detail->logFarmasiDetail as $obat)
                     @php
                         $hargaBaris = in_array($obat->tipe, ['NC', 'LF']) ? ($obat->harga_jual * $obat->jumlah) : $obat->harga_jual;
@@ -106,16 +106,16 @@
                         $total = $total + $hargaBaris;
                     @endphp
                     @if($loop->last)
-                    @else 
+                    @else
                         <br>
                     @endif
                 @endforeach
             </td>
         </tr>
-        @endforeach     
+        @endforeach
         <tr>
             <td colspan="6" style="font-weight: bold; font-size: 16px; text-align: center; border: 1px solid black;">Grand Total</td>
             <td style="font-weight: bold; font-size: 16px; text-align: right; border: 1px solid black;">{{ number_format($total) }}</td>
-        </tr>   
+        </tr>
     </table>
 </page>
