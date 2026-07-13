@@ -37,3 +37,4 @@ class AddMetodeRacikanToLogResepDetail extends Migration
         });
     }
 }
+
