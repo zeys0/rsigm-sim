@@ -406,7 +406,6 @@
         });
 
 
-
         // Buka modal tambah
         $('#btn-tambah').click(function () {
             $('#header-modal').css({ 'background-color': '#31CE36', 'color': '#fff' });
