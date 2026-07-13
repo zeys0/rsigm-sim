@@ -214,15 +214,18 @@
 
                 $nonRacikList = $allDetail->filter(function($d) { return $d->obat_id != 0 && !in_array($d->tipe, ['SD', 'EP', 'LF']); })->unique('obat_id')->values();
                 $luarFormList = $allDetail->filter(function($d) { return $d->tipe === 'LF'; })->values();
+
                 // Ambil grup racikan dari log_resep_detail
                 $racikParents = $resepDetails->filter(function($item) {
                     return in_array($item->tipe, ['SD', 'EP']);
                 });
+
                 // Siapkan data untuk ditampilkan
                 $racikGroups = [];
                 foreach ($racikParents as $parent) {
                     $groupId = $parent->racikan_reference;
                     $komponenList = $parent->komponen_racikan ?? collect();
+
                     if ($komponenList->isNotEmpty()) {
                         foreach ($komponenList as $komponen) {
                             $komponen->jumlah_racik    = $parent->jumlah;
@@ -234,6 +237,7 @@
                         $racikGroups[$groupId] = $komponenList;
                     }
                 }
+
                 // Jika sudah disimpan di farmasi, ambil batch dari log_farmasi_racikan_detail
                 foreach ($racikGroups as $groupId => $komposisiList) {
                     $farmasiParent = $allDetail->whereIn('tipe', ['SD', 'EP'])->where('racikan_reference', $groupId)->first();
@@ -527,6 +531,7 @@
                   </div>
                 </div>
               @endif
+
               <!-- SECTION 3 : OBAT RACIK -->
               @if(count($racikGroups) > 0)
                 <p class="farmasi-section-title" style="margin-top:20px;">Obat Racik</p>
@@ -602,6 +607,7 @@
                               @endif
                             </td>
                             <td style="min-width:190px;">
+
                             @if($sudahAdaBatch)
                                 @php
                                     $expCarbon   = $farmasi->expired_date ? \Carbon\Carbon::parse($farmasi->expired_date) : null;
@@ -744,6 +750,7 @@
                    target="_blank">
                   <i class="icon-doc"></i> Cetak Resep
                 </a>
+
               </div>
 
               <div class="col-md-7">
@@ -1095,18 +1102,6 @@ $(document).ready(function() {
       loadFefoPreview({{ $item->obat_id }}, {{ $item->id }}, {{ $item->jumlah }});
     @endif
   @endforeach
-
-  $('[id^="select-batch-"]').each(function() {
-    var $sel      = $(this);
-    var obatId    = $sel.data('obat');
-    var farmasiId = $sel.data('id');
-    var jumlah    = parseInt($sel.data('jumlah')) || 0;
-
-    if (obatId && $sel.find('option').length <= 1) {
-      loadBatch(obatId, farmasiId, jumlah);
-    }
-  });
-});
 
   $('[id^="select-batch-"]').each(function() {
     var $sel      = $(this);
