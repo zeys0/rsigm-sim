@@ -52,6 +52,8 @@ Route::group(
         Route::prefix('select2')->group(
             function () {
                 Route::get('pencarianObat', 'MasterObatController@select2');
+                Route::get('batchRacikan', 'MasterObatController@batchRacikan')->name('select2.batchRacikan');
+                Route::get('pencarianObatRacikan', 'MasterObatController@select2Racikan');
                 Route::get('diagnosa', 'DiagnosaController@select2');
                 Route::get('tindakan', 'TindakanController@select2');
                 Route::get('dokter', 'KaryawanController@getDokter');
@@ -419,6 +421,46 @@ Route::group(
                             }
                         );
 
+                        Route::prefix('golongan')->group(
+                            function () {
+                                Route::get('/', 'MasterGolonganObatController@index');
+                                Route::post('store', 'MasterGolonganObatController@store');
+                                Route::post('data', 'MasterGolonganObatController@data');
+                                Route::put('update', 'MasterGolonganObatController@update');
+                                Route::delete('delete', 'MasterGolonganObatController@destroy');
+                            }
+                        );
+
+                        Route::prefix('rute')->group(
+                            function () {
+                                Route::get('/', 'MasterRutePemberianController@index');
+                                Route::post('store', 'MasterRutePemberianController@store');
+                                Route::post('data', 'MasterRutePemberianController@data');
+                                Route::put('update', 'MasterRutePemberianController@update');
+                                Route::delete('delete', 'MasterRutePemberianController@destroy');
+                            }
+                        );
+
+                        Route::prefix('pabrikan')->group(
+                            function () {
+                                Route::get('/', 'MasterPabrikanController@index');
+                                Route::post('store', 'MasterPabrikanController@store');
+                                Route::post('data', 'MasterPabrikanController@data');
+                                Route::put('update', 'MasterPabrikanController@update');
+                                Route::delete('delete', 'MasterPabrikanController@destroy');
+                            }
+                        );
+
+                        Route::prefix('sediaan')->group(
+                            function () {
+                                Route::get('/', 'MasterSediaanController@index');
+                                Route::post('store', 'MasterSediaanController@store');
+                                Route::post('data', 'MasterSediaanController@data');
+                                Route::put('update', 'MasterSediaanController@update');
+                                Route::delete('delete', 'MasterSediaanController@destroy');
+                            }
+                        );
+
                         Route::prefix('teknikRadiologi')->group(
                             function () {
                                 Route::get('', 'RadiologiController@teknikRadiologiIndex');
@@ -451,6 +493,27 @@ Route::group(
                                 Route::post('delete', 'MasterObatController@delete');
                             }
                         );
+
+                        Route::prefix('pembelian')->group(function () {
+                            Route::get('/', 'LogPembelianController@index');
+                            Route::post('data', 'LogPembelianController@data');
+                            Route::get('detail', 'LogPembelianController@detail');
+                            Route::post('create', 'LogPembelianController@create');
+                            Route::get('export',    'LogPembelianController@export');
+                        });
+
+                        Route::prefix('stock')->group(function () {
+                            Route::get('/',           'LogStockMovementController@index');
+                            Route::post('data',       'LogStockMovementController@data');
+                            Route::get('stokTerkini', 'LogStockMovementController@stokTerkini');
+                            Route::get('riwayat',     'LogStockMovementController@riwayat');
+                            Route::get('export',          'LogStockMovementController@export');
+                            Route::get('batches/{obat_id}', 'LogStockMovementController@getBatchesByObat');
+                            Route::get('fefo-preview', 'LogStockMovementController@fefoPreview');
+                            Route::prefix('opname')->group(function () {
+                                Route::post('create', 'LogStockOpnameController@create');
+                            });
+                        });
 
                         Route::prefix('kelompokMahasiswa')->group(
                             function () {
@@ -787,10 +850,13 @@ Route::group(
                 Route::get('', 'FarmasiController@index');
                 Route::post('list-antrian', 'FarmasiController@listAntrian');
                 Route::post('simpan', 'FarmasiController@simpanDataObat');
+                Route::post('simpanSemua', 'FarmasiController@simpanSemuaObat');
+                Route::post('simpanRacikan', 'FarmasiController@simpanRacikan');
                 Route::get('laporan', 'FarmasiController@report');
                 Route::get('list', 'FarmasiController@list');
                 Route::get('laporan/print/pdf', 'FarmasiController@laporanPdf');
                 Route::get('laporan/print/excell', 'FarmasiController@laporanExcell');
+                Route::get('cetakLabel/{id}', 'FarmasiController@cetakLabel');
             }
         );
 

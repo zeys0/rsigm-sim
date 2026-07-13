@@ -11,6 +11,7 @@ class MasterObatSatuan extends Model
 
     protected $fillable     = [
         'id',
+        'kode_satuan',
         'nama_satuan',
     ];
 
@@ -25,3 +26,4 @@ class MasterObatSatuan extends Model
         return $this->belongsTo('App\MasterObat', 'id', 'satuan_id');
     }
 }
+

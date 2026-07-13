@@ -12,17 +12,25 @@ class LogFarmasiDetail extends Model
     protected $connection = 'mysql';
     protected $fillable = [
         'log_farmasi_id',
+        'racikan_reference',
         'obat_id',
         'nama_obat',
         'satuan_id',
+        'tipe',
         'nama_satuan',
         'dosis',
         'jumlah',
+        'aturan_pakai',
         'cara_pemberian',
         'waktu_pemberian',
         'harga_jual',
         'etiket',
-        'keterangan'
+        'keterangan',
+        'metode_racikan',
+        'merek',
+        'sedian_obat',
+        'nomor_batch',
+        'expired_date'
     ];
 
     public function logFarmasi()
@@ -39,4 +47,10 @@ class LogFarmasiDetail extends Model
     {
         return $this->belongsTo('App\MasterObatSatuan', 'satuan_id', 'id');
     }
+
+    public function racikan_komponen()
+    {
+        return $this->hasMany('App\LogFarmasiRacikanDetail', 'log_farmasi_detail_id');
+    }
 }
+

@@ -33,9 +33,9 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
+                                    <th>Kode Satuan</th>
                                     <th>Satuan</th>
-                                    <th><i class="icon-grid"></i>
-                                    </th>
+                                    <th><i class="icon-grid"></i></th>
                                 </tr>
                             </thead>
                         </table>
@@ -62,9 +62,19 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group form-inline">
-                                <label class="col-md-4 col-form-label" style="text-align: left;">Satuan Obat</label>
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Kode Satuan</label>
                                 <div class="col-md-8 p-0">
                                     <input id="id" name="id" type="hidden">
+                                    <input type="text" id="kode_satuan" name="kode_satuan"
+                                        class="form-control input-full required" placeholder="Kode Satuan" required
+                                        data-parsley-errors-messages-disabled maxlength="50">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group form-inline">
+                                <label class="col-md-4 col-form-label" style="text-align: left;">Satuan Obat</label>
+                                <div class="col-md-8 p-0">
                                     <input type="text" id="nama_satuan" name="nama_satuan"
                                         class="form-control input-full required" placeholder="Satuan Obat" required
                                         data-parsley-errors-messages-disabled>
@@ -100,9 +110,10 @@
                 method: 'POST',
             },
             columns: [
-              { data: 'DT_RowIndex', width: '40px', class: 'text-center',                 orderable: false, searchable: false },
-              { data: 'nama_satuan', },
-              { data: 'action',      width: '50px', class: 'text-center', name: 'action', orderable: false, searchable: false }
+                { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
+                { data: 'kode_satuan', },
+                { data: 'nama_satuan', },
+                { data: 'action', width: '50px', class: 'text-center', name: 'action', orderable: false, searchable: false }
             ]
         });
 
@@ -118,8 +129,7 @@
             $('#ajax-method').val('POST');
             $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
-            $('#nama_satuan').select();
-            $('#nama_satuan').focus();
+            $('#kode_satuan').focus();
         });
 
         $('#tabel-data').on('click', '#btn-ubah', function () {
@@ -128,17 +138,29 @@
             $('#modal-title').html('Edit Data');
             $('#btn-simpan').html('Simpan');
             $('#btn-simpan').attr('class', 'btn btn-warning');
-            $('#form-detail').attr('action', '{{ url("admin/obat-satuan/update") }}' + '/' + $(this)
-                .data('id'), );
+            $('#form-detail').attr('action', '{{ url("admin/obat-satuan/update") }}' + '/' + $(this).data('id'));
             $('#form-detail').parsley().validate();
             $('#ajax-method').val('PUT');
             $('#id').val($(this).data('id'));
+            $('#kode_satuan').val($(this).data('kode'));
             $('#nama_satuan').val($(this).data('nama'));
             $('#btn-simpan').removeAttr('disabled');
             $('#modal-detail').modal('show');
-            $('#nama_satuan').select();
-            $('#nama_satuan').focus();
+            $('#kode_satuan').select();
+            $('#kode_satuan').focus();
         });
+
+        var kosong = 0;
+        $('.required').each(function (i, obj) {
+            if ($(this).val() == '') {
+                kosong = kosong + 1;
+            }
+        });
+        if (kosong > 0) {
+            $('#btn-simpan').attr('disabled', 'disabled');
+        } else {
+            $('#btn-simpan').removeAttr('disabled');
+        }
 
         $('#tabel-data').on('click', '#btn-hapus', function () {
             swal({
@@ -164,8 +186,7 @@
                     $.ajax({
                         type: 'ajax',
                         method: 'DELETE',
-                        url: '{{ url("admin/obat-satuan/delete") }}' + '/' + $(this)
-                            .data('id'),
+                        url: '{{ url("admin/obat-satuan/delete") }}' + '/' + $(this).data('id'),
                         data: {
                             "_token": "{{ csrf_token() }}",
                             "id": $(this).data('id')

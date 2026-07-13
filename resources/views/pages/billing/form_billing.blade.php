@@ -87,7 +87,7 @@
                                                 $totalDiskon[$riwayatPasien->log_id] = 0;
                                               @endphp
                                             @if(\Request::is('billingAdmin/*'))
-                                                @if(in_array($riwayatPasien->log_id, $logPendaftaran->logTindakan))
+                                                @if(in_array($riwayatPasien->log_id, $logPendaftaran->logTindakan->pluck('log_id')->toArray()))
                                                     @if($logPendaftaran->log_type == 'Radiologi')
                                                         <input type="hidden" name="cekDokterInterpretasi" value="{{ $idDokterInterpretasi == null ? 'false' : 'true' }}">
                                                     @endif
@@ -221,26 +221,39 @@
                                           @if(count($logPendaftaran->logFarmasi->logFarmasiDetail))
                                             <span style="font-size: 20px;">Farmasi<b></b></span>
                                             <hr class="mb-3" style="margin-top: -1px;">
+                                            @php
+                                                $semuaObat = $logPendaftaran->logFarmasi->logFarmasiDetail;
+                                                $obatNonRacik = $semuaObat->filter(function($item) {
+                                                    return $item->tipe !== 'EP' && $item->tipe !== 'LF';
+                                                });
+                                                $obatRacik = $semuaObat->filter(function($item) {
+                                                    return $item->tipe === 'EP';
+                                                });
+                                                $totalFarmasi = array("0");
+                                            @endphp
+
                                             <div class="table-responsive mb-3">
-                                                <table class="table table-striped table-bordered" id="tabel-data-farmasi-{{$riwayatPasien->id}}">
+                                                @if(count($obatNonRacik) > 0)
+                                                <div class="mb-2"><b style="color:#555;">Obat Non-Racik</b></div>
+                                                <table class="table table-striped table-bordered mb-4" id="tabel-data-farmasi-non-racik-{{$riwayatPasien->id}}">
                                                     <thead>
                                                         <th style="width: 20px; text-align: center;">No</th>
                                                         <th style="width: 130px;">Nama Obat</th>
                                                         <th style="width: 50px;">Dosis</th>
                                                         <th style="width: 50px;">Jumlah</th>
                                                         <th style="width: 137px;">Cara Pemberian</th>
-                                                        <th style="width: 137px;">Waktu Pemberian</th>
+                                                        <th style="width: 137px;">Aturan Pakai</th>
                                                         <th style="width: 90px;">Harga Jual</th>
                                                         <th style="width: 150px;">Total</th>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach($logPendaftaran->logFarmasi->logFarmasiDetail as $farmasi)
+                                                        @foreach($obatNonRacik as $farmasi)
                                                           <tr>
                                                             @php
                                                               $totalFarmasi[] = $farmasi->harga_jual * $farmasi->jumlah;
                                                             @endphp
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td>{{ $farmasi->nama_obat }}</td>
+                                                            <td>{{ $farmasi->nama_obat }}{{ !empty($farmasi->merek) ? ' - ' . $farmasi->merek : '' }}</td>
                                                             <td>
                                                               <input type="hidden" min="0" class="form-control input-table" name="dosis[]" value="{{ $farmasi->dosis }}">
                                                               {{ $farmasi->dosis }}
@@ -254,8 +267,8 @@
                                                               {{ $farmasi->cara_pemberian }}
                                                             </td>
                                                             <td>
-                                                              <input type="hidden" class="form-control read input-table "  name="waktu_pemberian[]"  value="{{ $farmasi->waktu_pemberian }}">
-                                                              {{ $farmasi->waktu_pemberian }}
+                                                              <input type="hidden" class="form-control read input-table "  name="aturan_pakai[]"  value="{{ $farmasi->aturan_pakai }}">
+                                                              {{ $farmasi->aturan_pakai }}
                                                             </td>
                                                             <td style="text-align: right;">
                                                               <input type="hidden" min="0" class="form-control rupiah input-table" name="harga[]"  id="harga-{{$farmasi->id}}" value="{{ number_format($farmasi->harga_jual) }}">
@@ -268,17 +281,74 @@
                                                           </tr>
                                                         @endforeach
                                                     </tbody>
+                                                </table>
+                                                @endif
+
+                                                @if(count($obatRacik) > 0)
+                                                <div class="mb-2"><b style="color:#555;">Obat Racikan</b></div>
+                                                <table class="table table-striped table-bordered mb-4" id="tabel-data-farmasi-racik-{{$riwayatPasien->id}}">
+                                                    <thead>
+                                                        <th style="width: 20px; text-align: center;">No</th>
+                                                        <th style="width: 130px;">Nama Racikan</th>
+                                                        <th style="width: 50px;">Dosis</th>
+                                                        <th style="width: 50px;">Jumlah</th>
+                                                        <th style="width: 137px;">Cara Pemberian</th>
+                                                        <th style="width: 137px;">Aturan Pakai</th>
+                                                        <th style="width: 90px;">Harga Jual</th>
+                                                        <th style="width: 150px;">Total</th>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach($obatRacik as $farmasi)
+                                                          <tr>
+                                                            @php
+                                                              $totalFarmasi[] = $farmasi->harga_jual;
+                                                            @endphp
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td>{{ $farmasi->nama_obat }}</td>
+                                                            <td>
+                                                              <input type="hidden" min="0" class="form-control input-table" name="dosis[]" value="-">
+                                                              -
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                              <input type="hidden" min="0" class="form-control input-table rupiah" name="jumlah[]"  id="jumlah-{{$farmasi->id}}"  value="{{ number_format($farmasi->jumlah) }}">
+                                                              {{ number_format($farmasi->jumlah) }}
+                                                            </td>
+                                                            <td>
+                                                              <input type="hidden" class="form-control input-table"  name="cara_pemberian[]"  value="-">
+                                                              -
+                                                            </td>
+                                                            <td>
+                                                              <input type="hidden" class="form-control read input-table "  name="aturan_pakai[]"  value="{{ $farmasi->aturan_pakai }}">
+                                                              {{ $farmasi->aturan_pakai }}
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                              <input type="hidden" min="0" class="form-control rupiah input-table" name="harga[]"  id="harga-{{$farmasi->id}}" value="{{ number_format($farmasi->harga_jual) }}">
+                                                              {{ number_format($farmasi->harga_jual) }}
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                              <input type="hidden" class="form-control rupiah input-table" name="total[]" id="total-{{$farmasi->id}}"  value="{{ number_format($farmasi->harga_jual)}}">
+                                                              {{ number_format($farmasi->harga_jual) }}
+                                                            </td>
+                                                          </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
+                                                @endif
+
+                                                @if(count($obatNonRacik) > 0 || count($obatRacik) > 0)
+                                                <table class="table table-striped table-bordered" style="margin-top: -16px;">
                                                     <tfoot>
                                                         <tr>
-                                                            <td colspan="7" class="text-right"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
+                                                            <td colspan="7" class="text-right" style="width: 79.5%;"><span style="font-size: 20px;"><b>Sub Total</b></span></td>
                                                             <td class="text-right" colspan="1">
-                                                                <span style="font-size: 20px;" id="subTotalFarmasi-{{$farmasi->id}}"><b>Rp.
+                                                                <span style="font-size: 20px;" id="subTotalFarmasi-{{$logPendaftaran->logFarmasi->id}}"><b>Rp.
                                                                 {{ number_format(array_sum($totalFarmasi)) }}</b>
                                                                 </span>
                                                             </td>
                                                         </tr>
                                                     </tfoot>
                                                 </table>
+                                                @endif
                                             </div>
                                           @else
                                             @php
@@ -1107,3 +1177,4 @@
         </script>
     @endif
 @endpush
+

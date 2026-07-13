@@ -65,9 +65,12 @@ class LogFarmasiRepository
             return LogFarmasi::where(DB::raw('LEFT(log_farmasi.created_at,10)'), '>=', date('Y-m-d', strtotime($startDate)))
                 ->where(DB::raw('LEFT(log_farmasi.created_at,10)'), '<=', date('Y-m-d', strtotime($endDate)))
                 ->where(DB::raw('log_farmasi.log_resep_id'), '>', '0')
-                ->with('pendaftaran:id,nomor_pendaftaran')
-                ->with('pendaftaran.pasien:id,nomor_rm,nama,kelamin');
+                ->with('pendaftaran:id,nomor_pendaftaran,pasien_id,tipe,unit_id')
+                ->with('pendaftaran.pasien:id,nomor_rm,nama')
+                ->with('pendaftaran.masterUnit:id,unit')
+                ->with('logResep.dokter:id,name');
         }
     }
 
 }
+

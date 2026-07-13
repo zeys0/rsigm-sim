@@ -13,6 +13,7 @@ class LogFarmasi extends Model
     protected $fillable = [
         'log_pendaftaran_id',
         'log_resep_id',
+        'no_resep',
         'keterangan',
         'user_id'
     ];
@@ -27,9 +28,16 @@ class LogFarmasi extends Model
         return $this->belongsTo('App\LogPendaftaran', 'log_pendaftaran_id', 'id');
     }
 
+    public function logResep()
+    {
+        return $this->belongsTo('App\LogResep', 'log_resep_id', 'id');
+    }
+
     public function riwayatPasien()
     {
         return $this->belongsTo('App\RiwayatPasien', 'id', 'log_id')
             ->where('log_type', 'Farmasi');
     }
+
 }
+
