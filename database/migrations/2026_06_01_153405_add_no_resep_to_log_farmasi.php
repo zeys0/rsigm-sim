@@ -24,7 +24,7 @@ class AddNoResepToLogFarmasi extends Migration
     }
 
     /**
-     * Run the migrations.
+     * Reverse the migrations.
      *
      * @return void
      */
