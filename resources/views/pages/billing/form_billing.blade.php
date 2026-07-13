@@ -334,7 +334,7 @@
                                                     </tbody>
                                                 </table>
                                                 @endif
-                                                
+
                                                 @if(count($obatNonRacik) > 0 || count($obatRacik) > 0)
                                                 <table class="table table-striped table-bordered" style="margin-top: -16px;">
                                                     <tfoot>
@@ -1177,3 +1177,4 @@
         </script>
     @endif
 @endpush
+
