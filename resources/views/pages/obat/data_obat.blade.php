@@ -32,9 +32,9 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Kode KFA</th> {{-- [TAMBAH] --}}
+                                    <th>Kode KFA</th>
                                     <th>Nama Obat</th>
-                                    <th>Merek</th> {{-- [TAMBAH] --}}
+                                    <th>Merek</th>
                                     <th>Kategori</th>
                                     <th>Satuan</th>
                                     <th>Supplier</th>
@@ -50,7 +50,7 @@
 </div>
 
 <div class="modal" id="modal-detail">
-    <div class="modal-dialog modal-lg"> {{-- [TAMBAH] modal-lg karena field bertambah --}}
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div id="header-modal" class="modal-header">
                 <h4 class="modal-title" id="modal-title">Data Detail</h4>
@@ -204,7 +204,7 @@
                                     </select>
                                 </div>
                             </div>
-                            {{-- [TAMBAH] --}}
+
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Pabrikan</label>
                                 <div class="col-md-8 p-0">
@@ -217,7 +217,7 @@
                                     </select>
                                 </div>
                             </div>
-                            {{-- [TAMBAH] --}}
+
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Golongan</label>
                                 <div class="col-md-8 p-0">
@@ -230,7 +230,7 @@
                                     </select>
                                 </div>
                             </div>
-                            {{-- [TAMBAH] --}}
+
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Sediaan</label>
                                 <div class="col-md-8 p-0">
@@ -243,7 +243,7 @@
                                     </select>
                                 </div>
                             </div>
-                            {{-- [TAMBAH] --}}
+
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Rute Pemberian</label>
                                 <div class="col-md-8 p-0">
@@ -256,7 +256,7 @@
                                     </select>
                                 </div>
                             </div>
-                            {{-- [TAMBAH] --}}
+
                             <div class="form-group form-inline">
                                 <label class="col-md-4 col-form-label" style="text-align: left;">Penjamin</label>
                                 <div class="col-md-8 p-0">
@@ -305,9 +305,9 @@
             },
             columns: [
                 { data: 'DT_RowIndex', width: '40px', class: 'text-center', orderable: false, searchable: false },
-                { data: 'kode_kfa' },                          // [TAMBAH]
+                { data: 'kode_kfa' },
                 { data: 'nama_obat' },
-                { data: 'merek' },                             // [TAMBAH]
+                { data: 'merek' },
                 { data: 'master_obat_kategori.nama_kategori' },
                 { data: 'master_obat_satuan.nama_satuan' },
                 { data: 'master_obat_supplier.nama_supplier' },
@@ -323,7 +323,7 @@
             $('#btn-simpan').attr('class', 'btn btn-success');
             $('#form-detail').attr('action', '{{url("admin/masterObat/create")}}')
             $('#form-detail')[0].reset();
-            $('input[name="penjamin[]"]').prop('checked', false); // [TAMBAH] reset checkbox penjamin
+            $('input[name="penjamin[]"]').prop('checked', false);
             $('#form-detail').parsley().validate();
             $('#btn-simpan').attr('disabled', 'disabled');
             $('#modal-detail').modal('show');
@@ -342,18 +342,17 @@
             $('#nama_obat').val($(this).data('nama'));
             $('#harga_jual').val(numeral($(this).data('harga')).format('0,0'));
             $('#harga_jual_asli').val($(this).data('harga'));
-            $('#merek').val($(this).data('merek'));           // [TAMBAH]
-            $('#kode_kfa').val($(this).data('kode-kfa'));     // [TAMBAH]
-            $('#dosis').val($(this).data('dosis'));           // [TAMBAH]
+            $('#merek').val($(this).data('merek'));
+            $('#kode_kfa').val($(this).data('kode-kfa'));
+            $('#dosis').val($(this).data('dosis'));
             setSelectedIndex($('#satuan_id'), $(this).data('satuan'));
             setSelectedIndex($('#kategori_id'), $(this).data('kategori'));
             setSelectedIndex($('#supplier_id'), $(this).data('supplier'));
-            setSelectedIndex($('#pabrikan_id'), $(this).data('pabrikan')); // [TAMBAH]
-            setSelectedIndex($('#golongan_id'), $(this).data('golongan')); // [TAMBAH]
-            setSelectedIndex($('#sediaan_id'), $(this).data('sediaan'));  // [TAMBAH]
-            setSelectedIndex($('#rute_id'), $(this).data('rute'));     // [TAMBAH]
-            // [TAMBAH] set checkbox penjamin
-            // jadi ini — safe parse dengan try-catch
+            setSelectedIndex($('#pabrikan_id'), $(this).data('pabrikan'));
+            setSelectedIndex($('#golongan_id'), $(this).data('golongan'));
+            setSelectedIndex($('#sediaan_id'), $(this).data('sediaan'));
+            setSelectedIndex($('#rute_id'), $(this).data('rute'));
+
             var penjaminRaw = $(this).data('penjamin');
             var penjamin = [];
             if (Array.isArray(penjaminRaw)) {
