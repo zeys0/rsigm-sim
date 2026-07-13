@@ -15,9 +15,9 @@ class CreateMedicationTable extends Migration
     {
         Schema::create('medication', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('log_satusehat_id');     
-            $table->unsignedBigInteger('log_resep_detail_id'); 
-            $table->string('uuid')->unique();                    
+            $table->unsignedBigInteger('log_satusehat_id');
+            $table->unsignedBigInteger('log_resep_detail_id');
+            $table->string('uuid')->unique();
             $table->timestamps();
         });
     }
