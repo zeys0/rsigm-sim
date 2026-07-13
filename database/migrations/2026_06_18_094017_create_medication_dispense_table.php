@@ -16,7 +16,7 @@ class CreateMedicationDispenseTable extends Migration
         Schema::create('medication_dispense', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('log_satusehat_id');
-            $table->bigInteger('log_farmasi_detail_id'); 
+            $table->bigInteger('log_farmasi_detail_id');
             $table->string('uuid');
             $table->string('status')->default('completed');
             $table->timestamps();
