@@ -15,10 +15,10 @@ class CreateMedicationRequestTable extends Migration
     {
         Schema::create('medication_request', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('log_satusehat_id');     
-            $table->unsignedBigInteger('log_resep_detail_id');  
-            $table->string('uuid');                            
-            $table->string('medication_uuid')->nullable();      
+            $table->unsignedBigInteger('log_satusehat_id');
+            $table->unsignedBigInteger('log_resep_detail_id');
+            $table->string('uuid');
+            $table->string('medication_uuid')->nullable();
             $table->string('status')->default('active');
             $table->timestamps();
         });
